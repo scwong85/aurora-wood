@@ -256,6 +256,12 @@ def render(path):
     bpy.ops.render.render(write_still=True)
 
 
+def pack(image):
+    """Eight steps of transparency are plenty for smooth edges and make the imported texture a fifth smaller."""
+    image.putalpha(image.getchannel("A").point(lambda v: round(round(v * 7 / 255) * 255 / 7)))
+    return image
+
+
 def save_blend(name):
     root = os.path.join(os.path.dirname(__file__), "..", "src", "blender")
     os.makedirs(root, exist_ok=True)

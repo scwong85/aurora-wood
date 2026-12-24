@@ -68,6 +68,7 @@ func show_item(item: Dictionary) -> void:
 	var rarity: String = str(def.get("rarity", "common"))
 	show_icon(str(def["icon"]), Color(str(def.get("tint", "ffffff"))), str(qty) if qty > 1 else "",
 		Color.WHITE if rarity == "common" else ItemFactory.rarity_color(str(item["id"])))
+	GearSprite.paint_icon(_icon, def)
 	tooltip_text = ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item)
 
 
@@ -87,6 +88,7 @@ func _get_drag_data(_at: Vector2) -> Variant:
 	if _icon != null:
 		var preview: TextureRect = UiTheme.icon("coin", _icon.modulate, 40)
 		preview.texture = _icon.texture
+		preview.material = _icon.material
 		set_drag_preview(preview)
 	return payload
 

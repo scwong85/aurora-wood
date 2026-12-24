@@ -1,6 +1,7 @@
 """Renders the chibi hero: every paper-doll part x every animation frame, from one rig and camera.
 
 Usage: python hero.py OUT_DIR [part ...]
+Parts are the body, face, hair and clothes; gear.py renders hats, capes, shields and weapons.
 Each part becomes OUT_DIR/<part>.png, an 8x12 sheet of 160 px frames. The body is a holdout
 while other parts render, so parts hide correctly behind limbs yet stack in any combination.
 """
@@ -13,14 +14,14 @@ import bpy
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from toon import ball, box, cone, curve, empty, extrude, finish, render, reset, save_blend, torus, tube  # noqa: E402
+import gear_wear  # noqa: E402
+from toon import ball, cone, curve, empty, finish, pack, render, reset, save_blend, torus, tube  # noqa: E402
 
 FRAME = 160
 COLUMNS, ROWS = 8, 12
 ORTHO = 3.125  # world units per frame; 1 unit = 32 game px at 0.625 scale
 NEUTRAL = "f2efe9"  # near-white, tinted in the engine
-DARK = "8f8a86"
-WOOD = "a8763f"
+GEAR = ["top", "bottom", "shoes", "gloves"]  # clothes bend with the limbs; gear.py renders the rigid pieces
 
 # ---- Poses -----------------------------------------------------------------------------------
 # Angles in degrees. arm/leg: swing forward positive. r = near (weapon) side, l = far side.
@@ -232,9 +233,7 @@ def build(rig):
     rig.add("face", *face, *[o for group in rig.eyes.values() for o in group])
     # Hair -------------------------------------------------------------------------------
     build_hair(rig, ol)
-    build_clothes(rig, ol)
-    build_hats(rig, ol)
-    build_weapons(rig, ol)
+    gear_wear.build(rig, ol, GEAR)
 
 
 def _cap(rig, name, ol, grow=1.0):
@@ -289,112 +288,6 @@ def build_hair(rig, ol):
         _lock(rig, "hair_3", [(x * 0.9, y * 0.9, 0.42), (x * 1.08, y * 1.08, 0.18), (x * 0.9, y * 0.9, 0.0)], 0.105, [1, 1.1, 0.35], ol)
 
 
-def build_clothes(rig, ol):
-    chest, hips = rig.chest, rig.hips
-    # Shirt: simple tunic with short sleeves
-    rig.add("top_shirt",
-            cone(NEUTRAL, (0, 0, -0.06), 0.232, 0.165, 0.42, parent=chest, scale=(0.88, 1, 1), outline=ol, bevel=0.05),
-            tube(DARK, (0, 0, -0.20), 0.225, 0.05, parent=chest, scale=(0.9, 1, 1), outline=0.012),
-            torus(NEUTRAL, (0, 0, 0.13), 0.115, 0.04, parent=chest, outline=ol))
-    # Coat: longer, open collar, full sleeves, buttons
-    rig.add("top_coat",
-            cone(NEUTRAL, (0, 0, -0.10), 0.272, 0.172, 0.52, parent=chest, scale=(0.9, 1, 1), outline=ol, bevel=0.05),
-            torus(DARK, (0, 0, 0.135), 0.13, 0.055, parent=chest, outline=ol),
-            tube("6e4a32", (0, 0, -0.17), 0.245, 0.06, parent=chest, scale=(0.92, 1, 1), outline=0.012),
-            box("f2c14b", (0.225, 0, -0.17), (0.03, 0.08, 0.075), parent=chest, outline=0.01, bevel=0.01))
-    for z in (0.04, -0.06):
-        rig.add("top_coat", ball("f2c14b", (0.19 - z * 0.25, 0, z), 0.022, parent=chest, outline=0.008))
-    for side in "rl":
-        rig.add("top_shirt", cone(NEUTRAL, (0, 0, -0.07), 0.098, 0.082, 0.19, parent=rig.arm[side], outline=ol, bevel=0.04))
-        rig.add("top_coat",
-                cone(NEUTRAL, (0, 0, -0.075), 0.095, 0.094, 0.22, parent=rig.arm[side], outline=ol, bevel=0.04),
-                cone(NEUTRAL, (0, 0, -0.06), 0.108, 0.088, 0.19, parent=rig.fore[side], outline=ol, bevel=0.03),
-                ball(DARK, (0, 0, 0.0), 0.108, parent=rig.arm[side], outline=ol))
-        rig.add("bottom",
-                cone(NEUTRAL, (0, 0, -0.12), 0.112, 0.118, 0.30, parent=rig.leg[side], outline=ol, bevel=0.03),
-                cone(NEUTRAL, (0, 0, -0.06), 0.112, 0.102, 0.17, parent=rig.shin[side], outline=ol, bevel=0.03))
-        rig.add("shoes",
-                ball(NEUTRAL, (0.055, 0, -0.235), (0.165, 0.112, 0.095), parent=rig.shin[side], outline=ol),
-                cone(NEUTRAL, (0, 0, -0.165), 0.108, 0.115, 0.12, parent=rig.shin[side], outline=ol, bevel=0.03),
-                box(DARK, (0.05, 0, -0.31), (0.31, 0.2, 0.035), parent=rig.shin[side], outline=0.012, bevel=0.015))
-        rig.add("gloves",
-                ball(NEUTRAL, (0, 0, -0.01), 0.104, parent=rig.hand[side], outline=ol),
-                cone(NEUTRAL, (0, 0, 0.075), 0.088, 0.108, 0.08, parent=rig.hand[side], outline=ol, bevel=0.02))
-    rig.add("bottom", ball(NEUTRAL, (0, 0, 0.02), (0.185, 0.215, 0.15), parent=hips, outline=ol))
-    # Cape: a curved sheet hanging from the shoulders
-    cape = extrude(NEUTRAL, [(-0.19, 0.0), (0.19, 0.0), (0.27, -0.35), (0.33, -0.66), (0.16, -0.62), (0, -0.70), (-0.16, -0.62), (-0.33, -0.66), (-0.27, -0.35)],
-                   0.05, (-0.19, 0, 0.13), (0, 14, 90), 0.015, parent=chest, outline=ol)
-    rig.add("cape", cape, torus(NEUTRAL, (0, 0, 0.14), 0.15, 0.045, parent=chest, outline=ol),
-            ball("f2c14b", (0.15, 0, 0.12), 0.04, parent=chest, outline=0.012))
-
-
-def build_hats(rig, ol):
-    head = rig.head
-    rig.add("hat_straw",
-            cone(NEUTRAL, (-0.03, 0, 0.625), 0.70, 0.62, 0.05, parent=head, outline=ol, bevel=0.02),
-            cone(NEUTRAL, (-0.03, 0, 0.77), 0.43, 0.33, 0.28, parent=head, outline=ol, bevel=0.08),
-            tube("d9604a", (-0.03, 0, 0.675), 0.435, 0.08, parent=head, outline=0.012))
-    rig.add("hat_cap",
-            ball(NEUTRAL, (-0.05, 0, 0.60), (0.47, 0.485, 0.33), parent=head, outline=ol),
-            ball(NEUTRAL, (0.36, 0, 0.60), (0.26, 0.34, 0.05), parent=head, outline=ol),
-            curve("fff6e0", [(-0.1, -0.44, 0.62), (-0.26, -0.50, 0.90), (-0.48, -0.46, 1.06)], 0.07, [0.4, 1.1, 0.1], parent=head, outline=ol))
-    rig.add("hat_helmet",
-            ball(NEUTRAL, (-0.03, 0, 0.55), (0.485, 0.505, 0.42), parent=head, outline=ol),
-            torus(DARK, (-0.03, 0, 0.56), 0.485, 0.045, parent=head, outline=ol, scale=(1, 1.04, 1)),
-            tube(DARK, (0.40, 0, 0.72), 0.115, 0.10, (0, 68, 0), parent=head, outline=ol, bevel=0.02),
-            ball("fff2a8", (0.43, 0, 0.735), (0.075, 0.075, 0.075), parent=head, outline=0, flat=True))
-    rig.add("hat_wizard",
-            cone(NEUTRAL, (-0.03, 0, 0.60), 0.68, 0.60, 0.05, parent=head, outline=ol, bevel=0.02),
-            cone(NEUTRAL, (-0.05, 0, 0.80), 0.42, 0.24, 0.40, (0, -8, 0), parent=head, outline=ol),
-            cone(NEUTRAL, (-0.15, 0, 1.07), 0.25, 0.02, 0.36, (0, -42, 0), parent=head, outline=ol),
-            tube("f2c14b", (-0.03, 0, 0.655), 0.425, 0.08, parent=head, outline=0.012),
-            ball("ffe58a", (0.30, -0.16, 0.86), 0.06, parent=head, outline=0.012, flat=True))
-
-
-def build_weapons(rig, ol):
-    hand = rig.hand["r"]
-    # Weapons are modelled pointing along local +X, i.e. forward from a lowered fist.
-    blade = lambda length, width, tip: [(0, -width), (length, -width * 0.86), (length + tip, 0), (length, width * 0.86), (0, width)]
-
-    def held(name, *pieces):
-        node = empty(name + "_grip", (0.0, 0, -0.01), hand)
-        for piece in pieces:
-            piece.parent = node
-        rig.add(name, *pieces)
-
-    held("sword", extrude(NEUTRAL, blade(0.60, 0.062, 0.12), 0.05, (0.11, 0, 0), outline=ol, bevel=0.018),
-         box("f2c14b", (0.10, 0, 0), (0.06, 0.09, 0.25), outline=ol, bevel=0.02), tube(WOOD, (0, 0, 0), 0.034, 0.20, (0, 90, 0), outline=ol),
-         ball("f2c14b", (-0.12, 0, 0), 0.05, outline=ol))
-    held("greatsword", extrude(NEUTRAL, blade(0.86, 0.105, 0.17), 0.06, (0.15, 0, 0), outline=ol, bevel=0.025),
-         box("c98a3c", (0.13, 0, 0), (0.08, 0.11, 0.36), outline=ol, bevel=0.03), tube(WOOD, (-0.02, 0, 0), 0.038, 0.30, (0, 90, 0), outline=ol),
-         ball("d9604a", (-0.19, 0, 0), 0.06, outline=ol))
-    held("axe", tube(WOOD, (0.26, 0, 0), 0.035, 0.80, (0, 90, 0), outline=ol),
-         extrude(NEUTRAL, [(-0.07, 0.0), (-0.17, 0.27), (0.0, 0.33), (0.17, 0.27), (0.07, 0.0), (0.05, -0.09), (-0.05, -0.09)], 0.07, (0.55, 0, 0), outline=ol, bevel=0.02))
-    held("mace", tube(WOOD, (0.22, 0, 0), 0.04, 0.72, (0, 90, 0), outline=ol),
-         box(NEUTRAL, (0.60, 0, 0), (0.24, 0.23, 0.36), outline=ol, bevel=0.05), box(DARK, (0.60, 0, 0), (0.09, 0.25, 0.385), outline=0.012, bevel=0.02))
-    held("spear", tube(WOOD, (0.18, 0, 0), 0.032, 1.25, (0, 90, 0), outline=ol),
-         extrude(NEUTRAL, [(0, -0.075), (0.28, 0), (0, 0.075), (-0.05, 0)], 0.05, (0.82, 0, 0), outline=ol, bevel=0.015))
-    held("wand", tube("6e4a5a", (0.13, 0, 0), 0.028, 0.44, (0, 90, 0), outline=ol),
-         ball(NEUTRAL, (0.40, 0, 0), 0.10, outline=ol), torus("f2c14b", (0.40, 0, 0), 0.135, 0.022, (90, 0, 0), outline=0.012))
-    held("staff", tube(WOOD, (0.14, 0, 0), 0.034, 1.15, (0, 90, 0), outline=ol),
-         curve(WOOD, [(0.68, 0, 0), (0.82, 0, 0.17), (1.0, 0, 0.10), (0.98, 0, -0.06)], 0.04, [1, 1, 0.8, 0.3], outline=ol), ball(NEUTRAL, (0.86, 0, 0.02), 0.095, outline=ol))
-    held("dagger", extrude(NEUTRAL, blade(0.30, 0.055, 0.12), 0.045, (0.08, 0, 0), outline=ol, bevel=0.015),
-         box("f2c14b", (0.07, 0, 0), (0.05, 0.08, 0.17), outline=ol, bevel=0.015), tube("4a3a5a", (-0.02, 0, 0), 0.032, 0.16, (0, 90, 0), outline=ol))
-    claw = [ball(DARK, (0.0, 0, 0.0), 0.118, outline=ol), tube(DARK, (-0.09, 0, 0.03), 0.09, 0.10, (0, 90, 0), outline=ol)]
-    claw += [curve(NEUTRAL, [(0.08, y, 0.02), (0.22, y, 0.04), (0.33, y, -0.03)], 0.032, [1, 0.9, 0.1], outline=ol) for y in (-0.07, 0, 0.07)]
-    held("claw", *claw)
-    # Bows are held upright: the fist points down when the arm is level, so build along local X/Z.
-    limb = lambda sign: curve(NEUTRAL, [(sign * 0.02, 0, -0.06), (sign * 0.26, 0, -0.08), (sign * 0.44, 0, 0.04), (sign * 0.50, 0, 0.12)], 0.04, [1.1, 1, 0.8, 0.4], parent=hand, outline=ol)
-    string = curve("fff6e0", [(-0.49, 0, 0.11), (0, 0, 0.10), (0.49, 0, 0.11)], 0.009, parent=hand, outline=0.006, flat=True)
-    rig.add("bow", limb(1), limb(-1), tube("6e4a32", (0, 0, -0.06), 0.05, 0.15, (0, 90, 0), parent=hand, outline=ol), string)
-    rig.add("crossbow", box(NEUTRAL, (0, 0, -0.12), (0.10, 0.10, 0.50), parent=hand, outline=ol, bevel=0.03),
-            curve(DARK, [(-0.33, 0, -0.18), (-0.18, 0, -0.32), (0, 0, -0.36), (0.18, 0, -0.32), (0.33, 0, -0.18)], 0.035, [0.6, 1, 1.1, 1, 0.6], parent=hand, outline=ol),
-            curve("fff6e0", [(-0.32, 0, -0.18), (0, 0, -0.14), (0.32, 0, -0.18)], 0.01, parent=hand, outline=0.006, flat=True))
-    rig.add("shield", tube(NEUTRAL, (0.06, 0.12, 0.02), 0.27, 0.06, (90, 0, 0), parent=rig.fore["l"], outline=ol, bevel=0.02),
-            torus(DARK, (0.06, 0.12, 0.02), 0.27, 0.035, (90, 0, 0), parent=rig.fore["l"], outline=ol),
-            ball("f2c14b", (0.06, 0.16, 0.02), (0.08, 0.05, 0.08), parent=rig.fore["l"], outline=ol))
-
-
 def main():
     out = sys.argv[1]
     wanted = sys.argv[2:]
@@ -415,7 +308,7 @@ def main():
                     for obj in other:
                         obj.hide_render = True
                 for obj in body:
-                    obj.hide_render = part == "shield"
+                    obj.hide_render = False
                     obj.is_holdout = part != "body"
                 for obj in objects:
                     obj.hide_render = not obj.get("shown", True)
@@ -426,6 +319,8 @@ def main():
                 with Image.open(path) as image:
                     sheet.paste(image, ((index % COLUMNS) * FRAME, (index // COLUMNS) * FRAME))
             os.makedirs(out, exist_ok=True)
+            if part in gear_wear.CLOTHES:
+                pack(sheet)
             sheet.save(os.path.join(out, part + ".png"), optimize=True)
             print("rendered", part, flush=True)
     del scene
