@@ -54,7 +54,7 @@ godot --headless --import
 godot --path .
 ```
 
-The import is needed once after cloning, and again after pulling new art or scripts.
+Use the standard edition of Godot, not the .NET one. The import is needed once after cloning, and again after pulling new art or scripts.
 
 Run the tests (Linux, macOS, or Git Bash on Windows):
 
