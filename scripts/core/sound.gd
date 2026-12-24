@@ -71,9 +71,9 @@ func music(track: String) -> void:
 		_fade.kill()
 	_fade = create_tween().set_parallel()
 	_fade.tween_property(old, "volume_linear", 0.0, FADE)
-	_fade.chain().tween_callback(old.stop)
 	fresh.stream = stream
 	if stream != null:
 		fresh.volume_linear = 0.0
 		fresh.play()
-		_fade.parallel().tween_property(fresh, "volume_linear", 1.0, FADE)
+		_fade.tween_property(fresh, "volume_linear", 1.0, FADE)
+	_fade.chain().tween_callback(old.stop)

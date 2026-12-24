@@ -1,0 +1,50 @@
+# Architecture
+
+## Layers
+
+| Layer | Folder | Notes |
+| --- | --- | --- |
+| Rules | `scripts/stats`, `scripts/items`, `scripts/skills/scaling.gd` | Pure logic with no nodes, so unit tests can call it directly |
+| State | `CharacterData` | One hero. Everything in it is saved |
+| World | `scripts/world`, `scripts/ai`, `scripts/player`, `scripts/combat` | Nodes that move, collide and draw |
+| Interface | `scripts/ui` | Built in code. Reads `Game.hero` and listens to `Events` |
+| Services | `scripts/core` | Autoloads: `Events`, `DB`, `Settings`, `Sound`, `Game` |
+
+`Main` swaps between `TitleScreen` and a `World` with a `GameUi`. Systems talk through signals on `Events`, so the rules
+never reference the interface. An open window pauses the scene tree.
+
+## Data
+
+`DB` loads every file in `data/` at start. To add content, edit JSON:
+
+- **Item**: add an entry in `data/items/`. Its `look` picks the paper-doll layer and `icon` the inventory picture.
+- **Monster**: add it to `monsters.json` and `drops.json`, then to a map's `spawns`. `ai` selects the behaviour.
+- **Skill**: add it to `data/skills/<class>.json`. Arrays such as `mpCost` hold one value per skill level.
+- **Quest**: add it to `quests.json` with its giver, objectives and rewards.
+- **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on.
+
+`tests/unit/test_content.gd` catches broken references, missing art, unreachable platforms or portals, and level ranges
+where fights would be too long or too deadly.
+
+Maps use a small JSON format of rectangles, platforms and ropes instead of Tiled's `.tmj`. It is easy to write by hand and
+to check for reachability.
+
+## Combat
+
+Attacks are rectangle checks against `Game.world.monsters()`, not physics overlaps, so results are the same on every
+platform. `Formulas` turns stats into damage, hit chance and critical chance. `SkillCaster` reads a skill's data and runs
+it. All rolls use `Game.rng`, which tests seed.
+
+Ground monsters stay on the surface they spawned on. States run idle, chase, wind-up, attack, hurt, dead. `BossOak` adds
+phases and `Hazard` draws the warning before each area attack.
+
+## Saves
+
+`SaveManager` writes JSON to `user://` with a version number. It writes a temporary file first, keeps the previous save as
+a backup, and falls back to it if the main file is damaged. Old versions pass through migrations. In browsers `user://` is
+IndexedDB.
+
+## Tests
+
+`tools/test.sh` runs each test file in its own headless Godot process, in parallel and faster than real time.
+Integration tests play the real game with simulated input: movement, every map, every skill, the boss, every window.
