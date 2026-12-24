@@ -1,0 +1,19 @@
+extends Node
+## Global signal bus. Systems talk through here instead of holding references.
+@warning_ignore_start("unused_signal")
+
+signal stats_changed
+signal inventory_changed
+signal skills_changed
+signal hotkeys_changed
+signal quests_changed
+signal settings_changed
+signal toast(text: String, color: Color)
+signal level_up(level: int)
+signal exp_gained(amount: int)
+signal monster_killed(monster_id: String)
+signal map_changed(map_id: String)
+signal player_died(lost_exp: int, lost_item: String)
+signal boss_started(monster: Node)
+signal boss_ended
+signal input_device_changed(gamepad: bool)

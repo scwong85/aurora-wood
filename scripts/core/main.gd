@@ -1,0 +1,40 @@
+class_name Main
+extends Node
+## Switches between the title screen and a running world.
+
+var _title: TitleScreen = null
+var _world: World = null
+var _ui: GameUi = null
+
+
+func _ready() -> void:
+	show_title()
+
+
+func show_title() -> void:
+	get_tree().paused = false
+	for node: Node in [_ui, _world, _title]:
+		if node != null:
+			node.queue_free()
+	_ui = null
+	_world = null
+	Game.hero = null
+	Game.slot = -1
+	_title = TitleScreen.new()
+	_title.start_requested.connect(start_game)
+	add_child(_title)
+	Sound.music("title")
+
+
+func start_game(hero: CharacterData, slot: int) -> void:
+	if _title != null:
+		_title.queue_free()
+		_title = null
+	Game.begin(hero, slot)
+	_world = World.new()
+	add_child(_world)
+	_ui = GameUi.new()
+	_ui.world = _world
+	_ui.quit_requested.connect(show_title)
+	add_child(_ui)
+	Game.save()
