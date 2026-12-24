@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: "Save and quit to title" could close the game instead. The hero was saved first, so no progress was lost
 - GitHub Actions also builds a test APK on every push
 - An Android preset, and [steps to build an APK](docs/building.md#android-apk). On a phone, Back closes a window or pauses instead
   of quitting, and the game saves when it goes to the background

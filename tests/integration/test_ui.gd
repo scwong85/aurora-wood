@@ -271,3 +271,25 @@ func test_every_skill_tree_shows_all_its_skills() -> void:
 		await wait_process_frames(2)
 		_assert_fits(class_id)
 		ui.close_all()
+
+
+## Leaving one world step to run after its hero was gone crashed release builds.
+func test_quitting_to_the_title_takes_the_world_away_at_once() -> void:
+	var root: String = SaveManager.root
+	SaveManager.root = "user://test_saves_ui"
+	var main: Main = Main.new()
+	add_child(main)
+	var hero: CharacterData = CharacterData.create("Quitter", "relaxed")
+	TestBench.rebuild(hero, "wildheart", 95, true, true)
+	hero.map_id = "orchard_path"
+	main.start_game(hero, -1)
+	await wait_physics_frames(20)
+	main._ui._open_pause()
+	main._ui.quit_requested.emit()
+	await wait_physics_frames(5)
+	assert_null(Game.world)
+	assert_null(Game.player)
+	assert_null(Game.hero)
+	assert_not_null(main._title)
+	main.free()
+	SaveManager.root = root

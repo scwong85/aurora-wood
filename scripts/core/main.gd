@@ -18,8 +18,10 @@ func _ready() -> void:
 
 func show_title() -> void:
 	get_tree().paused = false
+	# Out of the tree at once: a world that ran one more step without its hero crashed the release build.
 	for node: Node in [_ui, _world, _title]:
 		if node != null:
+			remove_child(node)
 			node.queue_free()
 	_ui = null
 	_world = null
@@ -41,6 +43,6 @@ func start_game(hero: CharacterData, slot: int) -> void:
 	add_child(_world)
 	_ui = GameUi.new()
 	_ui.world = _world
-	_ui.quit_requested.connect(show_title)
+	_ui.quit_requested.connect(show_title, CONNECT_DEFERRED)
 	add_child(_ui)
 	Game.save()
