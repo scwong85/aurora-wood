@@ -1,0 +1,32 @@
+{
+  "capshroom": {
+    "world": 62
+  },
+  "clay_golem": {
+    "world": 75
+  },
+  "coal_mite": {
+    "world": 58
+  },
+  "grandmother_oak": {
+    "world": 300
+  },
+  "honey_wasp": {
+    "world": 61
+  },
+  "lantern_wisp": {
+    "world": 64
+  },
+  "mossling": {
+    "world": 56
+  },
+  "old_tusker": {
+    "world": 150
+  },
+  "pip_boar": {
+    "world": 64
+  },
+  "reed_wraith": {
+    "world": 80
+  }
+}
