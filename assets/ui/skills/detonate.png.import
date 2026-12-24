@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wampm1rfoaj6"
-path="res://.godot/imported/powder_trap.png-717cca6d8440840d9d65e61578ecb373.ctex"
+uid="uid://c0qg50qqkk67o"
+path="res://.godot/imported/detonate.png-0f435eeef82657f4acd1f5f75164ccfc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/powder_trap.png"
-dest_files=["res://.godot/imported/powder_trap.png-717cca6d8440840d9d65e61578ecb373.ctex"]
+source_file="res://assets/ui/skills/detonate.png"
+dest_files=["res://.godot/imported/detonate.png-0f435eeef82657f4acd1f5f75164ccfc.ctex"]
 
 [params]
 

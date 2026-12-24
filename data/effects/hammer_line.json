@@ -9,16 +9,12 @@
     ],
     "impact": [
       {"shape": "burst", "n": 6, "r": 40, "w": 10, "angle": -90, "arc": 140, "life": 0.22, "c": "ffd89a"}
-    ]
-  },
-  "stone_skin": {
-    "gesture": "cross", "sound": "stone",
-    "cast": [
-      {"shape": "spikes", "on": "feet", "kind": "rock", "n": 6, "w": 110, "h": 54, "life": 0.7, "c": "b9a07a", "edge": "5a4a34", "core": "efe0c0"},
-      {"shape": "orbit", "follow": true, "kind": "rock", "n": 7, "r": 50, "len": 20, "spin": 200, "sq": 0.6, "speed": -300, "life": 0.7, "c": "c9b08a", "edge": "5a4a34", "core": "efe0c0"}
     ],
-    "aura": [
-      {"shape": "orbit", "kind": "rock", "n": 4, "r": 25, "len": 10, "spin": 60, "sq": 0.5, "speed": -60, "y": -26, "c": "c9b08a", "edge": "5a4a34", "core": "efe0c0"}
+    "gather": [
+      {"shape": "glow", "r": 74, "life": 0.35, "c": "ffd89a", "add": true},
+      {"shape": "ring", "r": 66, "w": 13, "life": 0.32, "c": "ffd89a"},
+      {"shape": "orbit", "kind": "rock", "n": 6, "r": 48, "len": 17, "spin": 200, "sq": 0.55, "speed": 260, "life": 0.5, "c": "c9985a", "edge": "5a3a26", "core": "f0d8a8"},
+      {"shape": "debris", "n": 9, "sw": 90, "speed": 260, "size": 8, "y": 26, "life": 0.5, "c": "c9985a", "edge": "5a3a26"}
     ]
   },
   "bull_rush": {
@@ -48,6 +44,12 @@
     ],
     "impact": [
       {"shape": "flames", "w": 46, "h": 54, "n": 3, "y": 20, "life": 0.4, "c": "ff8a4c", "edge": "8a1f1c", "core": "fff0b0"}
+    ],
+    "gather": [
+      {"shape": "glow", "r": 74, "life": 0.35, "c": "ff9a5c", "add": true},
+      {"shape": "ring", "r": 66, "w": 13, "life": 0.32, "c": "ff9a5c"},
+      {"shape": "orbit", "kind": "rock", "n": 6, "r": 48, "len": 17, "spin": 200, "sq": 0.55, "speed": 260, "life": 0.5, "c": "c9985a", "edge": "5a3a26", "core": "f0d8a8"},
+      {"shape": "debris", "n": 9, "sw": 90, "speed": 260, "size": 8, "y": 26, "life": 0.5, "c": "c9985a", "edge": "5a3a26"}
     ]
   },
   "frost_charge": {
@@ -59,6 +61,12 @@
     ],
     "impact": [
       {"shape": "spikes", "kind": "ice", "n": 3, "w": 40, "h": 36, "y": 20, "life": 0.4, "c": "9fe4ff", "edge": "2f6a9a"}
+    ],
+    "gather": [
+      {"shape": "glow", "r": 74, "life": 0.35, "c": "9fe4ff", "add": true},
+      {"shape": "ring", "r": 66, "w": 13, "life": 0.32, "c": "9fe4ff"},
+      {"shape": "orbit", "kind": "rock", "n": 6, "r": 48, "len": 17, "spin": 200, "sq": 0.55, "speed": 260, "life": 0.5, "c": "c9985a", "edge": "5a3a26", "core": "f0d8a8"},
+      {"shape": "debris", "n": 9, "sw": 90, "speed": 260, "size": 8, "y": 26, "life": 0.5, "c": "c9985a", "edge": "5a3a26"}
     ]
   },
   "fault_line": {
@@ -71,6 +79,12 @@
     "impact": [
       {"shape": "burst", "n": 6, "r": 46, "w": 11, "angle": -90, "arc": 90, "life": 0.24, "c": "ffcf8a"},
       {"shape": "debris", "n": 4, "speed": 230, "size": 6, "life": 0.35, "c": "c99a62"}
+    ],
+    "gather": [
+      {"shape": "glow", "r": 74, "life": 0.35, "c": "ffb45e", "add": true},
+      {"shape": "ring", "r": 66, "w": 13, "life": 0.32, "c": "ffb45e"},
+      {"shape": "orbit", "kind": "rock", "n": 6, "r": 48, "len": 17, "spin": 200, "sq": 0.55, "speed": 260, "life": 0.5, "c": "c9985a", "edge": "5a3a26", "core": "f0d8a8"},
+      {"shape": "debris", "n": 9, "sw": 90, "speed": 260, "size": 8, "y": 26, "life": 0.5, "c": "c9985a", "edge": "5a3a26"}
     ]
   },
   "mountain_stance": {
@@ -104,25 +118,36 @@
     "impact": [
       {"shape": "ring", "r": 52, "w": 16, "life": 0.25, "c": "ffcf6b"},
       {"shape": "debris", "n": 5, "speed": 280, "size": 8, "life": 0.4, "c": "b98a5a"}
+    ],
+    "gather": [
+      {"shape": "glow", "r": 74, "life": 0.35, "c": "ffe07a", "add": true},
+      {"shape": "ring", "r": 66, "w": 13, "life": 0.32, "c": "ffe07a"},
+      {"shape": "orbit", "kind": "rock", "n": 6, "r": 48, "len": 17, "spin": 200, "sq": 0.55, "speed": 260, "life": 0.5, "c": "c9985a", "edge": "5a3a26", "core": "f0d8a8"},
+      {"shape": "debris", "n": 9, "sw": 90, "speed": 260, "size": 8, "y": 26, "life": 0.5, "c": "c9985a", "edge": "5a3a26"}
     ]
   },
-  "magma_pool": {
-    "gesture": "pound", "sound": "fire_big", "shake": 6, "tick_sound": "fire", "impact_sound": "impact_fire",
+  "stone_garden": {
+    "gesture": "pound", "sound": "quake", "shake": 7, "impact_sound": "impact_heavy",
     "strike": [
-      {"shape": "cracks", "on": "feet", "x": 110, "n": 8, "r": 130, "w": 12, "life": 0.8, "c": "ff7a3c", "edge": "4a1a10"},
-      {"shape": "debris", "on": "feet", "x": 110, "n": 10, "sw": 180, "speed": 320, "size": 9, "life": 0.7, "c": "6a4038", "edge": "2a1614"},
-      {"shape": "flames", "on": "feet", "x": 110, "w": 240, "h": 90, "n": 8, "life": 0.5, "c": "ff7a3c", "edge": "8a1f1c", "core": "fff0a0"}
+      {"shape": "cracks", "on": "feet", "x": 170, "n": 9, "r": 150, "w": 9, "life": 0.8, "c": "d9a86a", "edge": "5a3a20"},
+      {"shape": "dust", "on": "feet", "x": 170, "r": 150, "size": 13, "n": 12, "life": 0.6, "c": "e9d9b8"}
     ],
-    "field": [
-      {"shape": "halo", "r": 128, "sq": 0.13, "w": 16, "c": "ff5a2c", "edge": "4a1a10", "core": "ffd86b"},
-      {"shape": "halo", "r": 80, "sq": 0.13, "w": 18, "c": "ff8a3c", "edge": "8a2a14", "core": "fff0a0"},
-      {"shape": "motes", "kind": "bubble", "n": 9, "w": 230, "h": 40, "y": -14, "size": 11, "speed": 0.8, "c": "ff8a3c", "edge": "6a1f10", "core": "fff0b0"}
+    "stand": [
+      {"shape": "stones", "w": 46, "h": 92, "c": "b98a5a", "edge": "4a3024", "core": "ecd0a0"}
     ],
-    "tick": [
-      {"shape": "flames", "w": 60, "h": 70, "n": 3, "y": 30, "life": 0.4, "c": "ff7a3c", "edge": "8a1f1c", "core": "fff0a0"}
+    "rise": [
+      {"shape": "debris", "n": 8, "sw": 60, "speed": 260, "size": 7, "life": 0.5, "c": "b98a5a", "edge": "5a3a26"},
+      {"shape": "dust", "r": 54, "size": 11, "n": 7, "life": 0.5, "c": "e9d9b8"}
+    ],
+    "burst": [
+      {"shape": "debris", "y": -40, "n": 18, "sw": 90, "speed": 430, "size": 11, "life": 0.75, "c": "c9985a", "edge": "5a3a26"},
+      {"shape": "burst", "y": -40, "n": 10, "r": 100, "w": 16, "life": 0.3, "c": "ffe0a8", "edge": "8a5a2c"},
+      {"shape": "ring", "r": 130, "sq": 0.3, "w": 18, "life": 0.36, "c": "ffd89a"},
+      {"shape": "dust", "r": 110, "size": 14, "n": 10, "life": 0.6, "c": "e9d9b8"}
     ],
     "impact": [
-      {"shape": "flames", "w": 30, "h": 40, "n": 3, "y": 18, "life": 0.3, "c": "ff7a3c", "edge": "8a1f1c", "core": "fff0a0"}
+      {"shape": "debris", "n": 6, "sw": 30, "speed": 260, "size": 7, "life": 0.4, "c": "b98a5a", "edge": "5a3a26"},
+      {"shape": "star_flash", "r": 40, "life": 0.2, "c": "fff0d0"}
     ]
   }
 }

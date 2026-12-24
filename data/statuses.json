@@ -29,6 +29,16 @@
     "color": "ff9d7a",
     "desc": "Deals 30% less damage."
   },
+  "chill": {
+    "name": "Chill",
+    "color": "b9e6ff",
+    "desc": "Slower with every layer. Five layers freeze."
+  },
+  "frozen": {
+    "name": "Frozen",
+    "color": "6fc4ff",
+    "desc": "Lightning shatters it."
+  },
   "burn": {
     "name": "Burn",
     "color": "ff9a5c",

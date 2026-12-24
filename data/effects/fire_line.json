@@ -75,11 +75,15 @@
     ]
   },
   "flash_step": {
-    "gesture": "cross", "sound": "fire", "ghosts": 5,
+    "gesture": "cross", "sound": "burst", "ghosts": 4, "shake": 4, "impact_sound": "impact_fire",
     "cast": [
-      {"shape": "flames", "on": "feet", "w": 60, "h": 76, "n": 4, "life": 0.45, "c": "ffb36b", "edge": "a8381c", "core": "fff3c0"},
-      {"shape": "motes", "kind": "ember", "n": 14, "w": 120, "h": 80, "x": 30, "size": 8, "life": 0.6, "c": "ff9a4d"},
-      {"shape": "ribbon", "follow": true, "len": 150, "w": 12, "wave": 8, "life": 0.35, "c": "ffb36b", "edge": "a8381c"}
+      {"shape": "burst", "n": 12, "r": 96, "w": 14, "life": 0.3, "c": "ffb36b", "edge": "8a1f1c"},
+      {"shape": "ring", "r": 96, "w": 18, "life": 0.34, "c": "ff8a4c"},
+      {"shape": "flames", "on": "feet", "w": 170, "h": 90, "n": 9, "life": 0.5, "c": "ff8a4c", "edge": "8a1f1c", "core": "fff0b0"},
+      {"shape": "smoke", "n": 7, "w": 120, "h": 50, "size": 15, "life": 0.7, "c": "c9a08a", "edge": "5a3a34", "extra": true}
+    ],
+    "impact": [
+      {"shape": "burst", "n": 6, "r": 36, "w": 9, "life": 0.2, "c": "ffb36b"}
     ]
   },
   "meteor": {
@@ -101,26 +105,6 @@
       {"shape": "burst", "n": 7, "r": 52, "w": 12, "life": 0.26, "c": "ff7a3c"}
     ]
   },
-  "ember_veil": {
-    "gesture": "cross", "sound": "fire",
-    "cast": [
-      {"shape": "ribbon", "n": 2, "len": 130, "w": 13, "wave": 16, "x": 60, "y": -10, "life": 0.6, "c": "ffcf9f", "edge": "a8582c"},
-      {"shape": "orbit", "follow": true, "kind": "orb", "n": 6, "r": 56, "len": 16, "sq": 0.4, "speed": 300, "life": 0.9, "c": "ffb36b", "edge": "a8381c"}
-    ],
-    "aura": [
-      {"shape": "orbit", "kind": "orb", "n": 2, "r": 28, "len": 8, "sq": 0.4, "speed": 130, "y": -28, "c": "ffb36b", "edge": "a8381c", "core": "fff3c0"}
-    ]
-  },
-  "poison_mist": {
-    "gesture": "blast", "sound": "poison", "impact_sound": "impact_poison",
-    "strike": [
-      {"shape": "smoke", "w": 290, "h": 120, "n": 14, "size": 32, "a": 0.75, "life": 1.1, "c": "a6e05a", "edge": "4a7a2a"},
-      {"shape": "motes", "kind": "bubble", "n": 12, "w": 260, "h": 110, "size": 9, "life": 1.1, "c": "c9f07a", "edge": "4a7a2a"}
-    ],
-    "impact": [
-      {"shape": "motes", "kind": "bubble", "n": 5, "w": 34, "h": 44, "size": 8, "life": 0.5, "c": "c9f07a", "edge": "4a7a2a"}
-    ]
-  },
   "fire_lance": {
     "gesture": "blast", "sound": "fire_big", "speed": 820, "spread": 0.06, "shake": 4, "impact_sound": "impact_fire",
     "cast": [
@@ -137,18 +121,6 @@
     "impact": [
       {"shape": "thrust", "len": 110, "w": 16, "x": -46, "life": 0.24, "c": "ff8a3c", "edge": "a8281c"},
       {"shape": "flames", "w": 40, "h": 60, "n": 3, "y": 20, "life": 0.36, "c": "ff8a3c", "edge": "a8281c", "core": "fff0a0"}
-    ]
-  },
-  "burning_heart": {
-    "gesture": "raise", "sound": "fire_big",
-    "cast": [
-      {"shape": "sun", "follow": true, "r": 20, "y": -62, "life": 0.85, "c": "ff7a5c", "edge": "8a1f2a", "core": "ffe0b0"},
-      {"shape": "ring", "follow": true, "r": 100, "w": 14, "delay": 0.2, "life": 0.45, "c": "ff9a7a"},
-      {"shape": "ring", "follow": true, "r": 70, "w": 10, "delay": 0.42, "life": 0.4, "c": "ff9a7a"},
-      {"shape": "motes", "follow": true, "kind": "ember", "n": 12, "w": 110, "h": 120, "size": 8, "life": 0.9, "c": "ffb04a"}
-    ],
-    "aura": [
-      {"shape": "motes", "kind": "ember", "n": 6, "w": 44, "h": 60, "size": 7, "speed": 0.9, "c": "ff7a5c", "core": "ffe9b0"}
     ]
   },
   "supernova": {
@@ -174,40 +146,57 @@
       {"shape": "glow", "r": 46, "life": 0.22, "c": "fff0c0"}
     ]
   },
-  "sea_of_embers": {
-    "gesture": "blast", "sound": "fire_big", "shake": 4, "tick_sound": "fire", "impact_sound": "impact_fire",
-    "strike": [
-      {"shape": "wind", "x": 300, "n": 10, "w": 280, "h": 60, "len": 80, "size": 7, "life": 0.45, "c": "ff9a4d"},
-      {"shape": "ring", "on": "feet", "x": 150, "r": 170, "sq": 0.2, "w": 18, "life": 0.45, "c": "ffb04a"}
-    ],
-    "field": [
-      {"shape": "flames", "w": 310, "h": 58, "n": 14, "c": "ff7a3c", "edge": "8a1f1c", "core": "ffe98a"},
-      {"shape": "motes", "kind": "ember", "n": 14, "w": 310, "h": 100, "y": -40, "size": 7, "speed": 0.7, "c": "ffb04a"}
-    ],
-    "tick": [
-      {"shape": "flames", "w": 80, "h": 90, "n": 3, "y": 24, "life": 0.4, "c": "ffb04a", "edge": "a8281c", "core": "fffbd0"},
-      {"shape": "sparks", "n": 7, "speed": 240, "angle": -90, "arc": 90, "size": 4, "life": 0.4, "c": "ffd86b"}
-    ],
-    "impact": [
-      {"shape": "motes", "kind": "ember", "n": 5, "w": 30, "h": 44, "size": 7, "life": 0.35, "c": "ffb04a"}
-    ]
-  },
   "phoenix": {
-    "gesture": "raise", "sound": "phoenix", "speed": 520, "impact_sound": "impact_fire",
+    "gesture": "raise", "sound": "phoenix", "speed": 700, "impact_sound": "impact_fire", "shake": 4,
     "cast": [
       {"shape": "wings", "follow": true, "r": 120, "y": -30, "delay": 0.1, "life": 1.0, "c": "ff9a4d", "edge": "a8281c", "core": "fff3b0"},
       {"shape": "flames", "on": "feet", "w": 150, "h": 100, "n": 9, "life": 0.8, "c": "ff9a4d", "edge": "a8281c", "core": "fff3b0"},
       {"shape": "motes", "follow": true, "kind": "feather", "n": 12, "w": 170, "h": 140, "size": 9, "sink": true, "life": 1.2, "c": "ffb36b", "edge": "a8281c"}
     ],
     "shot": [
-      {"shape": "missile", "kind": "feather", "len": 30, "trail": 40, "c": "ff9a4d", "edge": "a8281c", "core": "fff3b0"}
+      {"shape": "beast", "kind": "owl", "size": 74, "reach": 0, "life": 60, "c": "ff9a3c", "edge": "c83a1c", "core": "ffe9a0"},
+      {"shape": "ribbon", "n": 3, "len": 170, "w": 16, "wave": 12, "gap": 20, "c": "ff8a3c", "edge": "b82c1c", "core": "ffe07a"},
+      {"shape": "motes", "kind": "glint", "n": 8, "w": 120, "h": 60, "x": -40, "size": 8, "c": "ffcf6b"}
     ],
     "impact": [
       {"shape": "motes", "kind": "feather", "n": 3, "w": 34, "h": 40, "size": 7, "life": 0.4, "c": "ffb36b", "edge": "a8281c"},
       {"shape": "flames", "w": 30, "h": 36, "n": 2, "y": 16, "life": 0.3, "c": "ff9a4d", "edge": "a8281c", "core": "fff3b0"}
     ],
-    "aura": [
-      {"shape": "motes", "kind": "feather", "n": 2, "w": 60, "h": 80, "size": 6, "speed": 0.4, "sink": true, "c": "ffb36b", "edge": "a8281c"}
+    "charged": [
+      {"shape": "wings", "r": 110, "life": 0.6, "y": -10, "c": "ff9a3c", "edge": "c83a1c", "core": "ffe9a0", "follow": true}
+    ]
+  },
+  "vent": {
+    "gesture": "smash", "sound": "fire_big", "shake": 6, "impact_sound": "impact_fire",
+    "strike": [
+      {"shape": "ring", "r": 150, "sq": 0.62, "w": 26, "life": 0.42, "c": "ffb04a", "edge": "8a1f1c"},
+      {"shape": "ring", "r": 110, "sq": 0.62, "w": 16, "delay": 0.07, "life": 0.4, "c": "fff0b0"},
+      {"shape": "twister", "on": "feet", "w": 130, "h": 170, "n": 8, "life": 0.6, "c": "ff8a4c", "edge": "8a1f1c", "core": "fff0b0"},
+      {"shape": "smoke", "n": 10, "w": 220, "h": 80, "size": 17, "y": -30, "life": 0.9, "c": "f4e6dc", "edge": "b89a8a"}
+    ],
+    "charged": [
+      {"shape": "sun", "r": 44, "life": 0.4, "c": "ffb03c", "edge": "d8482c", "core": "fff6d0", "follow": true},
+      {"shape": "rays", "r": 120, "n": 12, "life": 0.4, "c": "ffe07a", "follow": true}
+    ],
+    "impact": [
+      {"shape": "flames", "w": 60, "h": 54, "n": 5, "y": 18, "life": 0.3, "c": "ff8a4c", "edge": "8a1f1c"}
+    ]
+  },
+  "detonate": {
+    "gesture": "back", "sound": "fuse", "impact_sound": "impact_fire",
+    "cast": [
+      {"shape": "sparks", "x": 18, "y": -34, "n": 12, "speed": 240, "size": 4, "life": 0.35, "c": "ffe07a", "follow": true},
+      {"shape": "star_flash", "x": 18, "y": -34, "r": 34, "life": 0.25, "c": "fff0b0", "follow": true}
+    ],
+    "land": [
+      {"shape": "glow", "r": 120, "life": 0.25, "c": "ffb04a", "add": true},
+      {"shape": "burst", "n": 11, "r": 84, "w": 16, "life": 0.3, "c": "ff8a3c", "edge": "8a1f1c"},
+      {"shape": "ring", "r": 78, "w": 15, "life": 0.3, "c": "ffe07a"},
+      {"shape": "debris", "n": 7, "sw": 50, "speed": 320, "size": 6, "life": 0.5, "c": "d8583c", "edge": "5a1f1c", "extra": true},
+      {"shape": "smoke", "n": 6, "w": 80, "h": 50, "size": 14, "life": 0.6, "c": "8a6a64", "edge": "3a2a2c", "extra": true}
+    ],
+    "impact": [
+      {"shape": "star_flash", "r": 48, "life": 0.22, "c": "ffe9a0"}
     ]
   }
 }

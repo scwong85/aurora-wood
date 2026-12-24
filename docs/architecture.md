@@ -21,7 +21,7 @@ never reference the interface. An open window pauses the scene tree.
   See "Gear looks" below for the other art fields.
 - **Monster**: add it to `monsters.json` and `drops.json`, then to a map's `spawns`. `ai` selects the behaviour.
 - **Skill**: add it to `data/skills/<class>.json`. Arrays such as `mpCost` hold one value per skill level. `kind: "field"`
-  leaves a `SkillField` that strikes every `every` seconds, and a buff with a `companion` block calls a `Companion`.
+  leaves a `SkillField` that strikes every `every` seconds.
   See "Playstyles" below for parries, gauges and pets.
 - **Skill look**: add an entry with the skill's id in `data/effects/`. See "Skill looks" below.
 - **Gear set**: list its pieces and the bonus for each number of pieces in `sets.json`.
@@ -53,6 +53,11 @@ A job line gets its own way of playing from a few parts, all driven by data:
 - **Pack** (`scripts/skills/pack.gd`): every learned skill with a `pet` block keeps one `Pet` beside the hero. `PetWolf` runs and
   leaps on the ground, `PetOwl` flies, shoots and fetches loot. A skill of type `order` switches between hunt and guard, a
   `mark` block names the pack's target, and the kinds `pounce` and `howl` are carried out by the wolf (`land` in the look).
+- **Playstyle** (`scripts/styles/`): the `style` key in `classes.json` picks a `Playstyle` subclass, one file per line. The
+  player keeps it in `style` and makes a new one when the job changes. `SkillCaster`, `Player` and `Projectile` call its
+  hooks: `press` and `allows` before a cast, `prepare` to change the attack, `strike`, `act` and `move` for skill kinds and
+  types only that line has, `damage_mult` and `landed` for each hit, `soften` and `overheal` for damage taken and healing.
+  The base class changes nothing. A gauge with `fade` 0 is kept up to date by its style, and `icon` picks its picture.
 - `mobile` in `classes.json` lets a job walk while it shoots.
 
 ## Combat

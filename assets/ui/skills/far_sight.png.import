@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5uxuroqq31c0"
-path="res://.godot/imported/poison_mist.png-e58a84bf107c71cf12c7dea394204aee.ctex"
+uid="uid://gw6hsxdfnqai"
+path="res://.godot/imported/far_sight.png-2ef162ae6d7313ee7fe07f70c9bfad9f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/poison_mist.png"
-dest_files=["res://.godot/imported/poison_mist.png-e58a84bf107c71cf12c7dea394204aee.ctex"]
+source_file="res://assets/ui/skills/far_sight.png"
+dest_files=["res://.godot/imported/far_sight.png-2ef162ae6d7313ee7fe07f70c9bfad9f.ctex"]
 
 [params]
 

@@ -123,7 +123,9 @@ static func describe(skill: Dictionary, level: int) -> String:
 		"def_pct": "Defense %", "hp_pct": "Max HP %", "mp_pct": "Max MP %", "hp_regen": "HP every 4s",
 		"mp_regen": "MP every 4s", "mastery": "Mastery %", "barrier": "% damage taken as MP", "attack_speed": "Attack Speed %",
 		"final_attack": "% chance of an extra hit", "coin_find": "% coins from monsters",
-		"edge_power": "% damage for each Edge held", "parry_heal": "% HP on a parry", "pet_damage": "% pet damage",
+		"edge_power": "%% damage for each %s" % _pip(skill), "pillar_power": "% shattered pillar damage",
+		"shatter_power": "% shatter damage", "far_power": "% damage to far enemies", "shadow_power": "% shadow strength", "back_power": "% backstab damage",
+	 "parry_heal": "% HP on a parry", "pet_damage": "% pet damage",
 	}
 	for key: String in stats:
 		parts.append(("%+d %s" % [int(stats[key]), names.get(key, ItemFactory.STAT_NAMES.get(key, key))]).replace(" % ", "% "))
@@ -137,7 +139,11 @@ static func describe(skill: Dictionary, level: int) -> String:
 				kinds.append(label)
 		parts.append("only with a " + " or ".join(kinds))
 	if skill.has("spends"):
-		parts.append("+%d%% for each Edge spent" % int(skill["spends"]["percent"]))
+		parts.append("+%d%% for each %s spent" % [int(skill["spends"]["percent"]), _pip(skill)])
+	if skill.has("charge"):
+		parts.append("+%d%% for each stage held" % int(skill["charge"]))
+	if skill.has("returns"):
+		parts.append("%d%% on the way back" % int(float(skill["returns"]) * 100.0))
 	if skill.has("window"):
 		parts.append("sword up for %.2fs" % Scaling.value(skill["window"], level))
 	if skill.has("mark"):
@@ -155,3 +161,9 @@ static func describe(skill: Dictionary, level: int) -> String:
 	if Scaling.value(skill.get("cooldown"), level) > 0.0:
 		parts.append("%.1fs cooldown" % Scaling.value(skill["cooldown"], level))
 	return ", ".join(parts)
+
+
+## What one step of this skill's gauge is called.
+static func _pip(skill: Dictionary) -> String:
+	var gauge: Dictionary = DB.classes[skill["class"]].get("gauge", {})
+	return str(gauge.get("one", gauge.get("name", "Edge")))

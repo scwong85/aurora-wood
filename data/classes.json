@@ -93,7 +93,7 @@
     "gain_hp": 28,
     "base_mp": 100,
     "gain_mp": 12,
-    "desc": "Polearms that pierce whole rows of enemies.",
+    "desc": "Fights from the air. The higher the dive, the harder it lands.", "style": "sky", "gauge": {"name": "Height", "one": "step of height", "max": 5, "fade": 0, "icon": "rise", "c": "8fd8ff"},
     "starter": "fen_spear"
   },
   "crusher": {
@@ -107,7 +107,7 @@
     "gain_hp": 28,
     "base_mp": 100,
     "gain_mp": 12,
-    "desc": "Blunt weapons, stuns and elemental charges.",
+    "desc": "Holds each blow until it is ready, and lets the hits rain down meanwhile.", "style": "earth", "gauge": {"name": "Force", "one": "Force", "max": 2, "fade": 0, "icon": "rock", "c": "ffb45e"},
     "starter": "fen_mace"
   },
   "pyromancer": {
@@ -121,7 +121,7 @@
     "gain_hp": 16,
     "base_mp": 100,
     "gain_mp": 22,
-    "desc": "Fire and poison that burn over time.",
+    "desc": "Builds Heat with every spell, sets everything alight, and blows it up.", "style": "heat", "gauge": {"name": "Heat", "one": "Heat", "max": 5, "fade": 4, "icon": "flame", "c": "ff8a3c"},
     "starter": "fen_staff"
   },
   "frostcaller": {
@@ -135,7 +135,7 @@
     "gain_hp": 16,
     "base_mp": 100,
     "gain_mp": 22,
-    "desc": "Ice that slows, lightning that leaps.",
+    "desc": "Freezes enemies with ice, then shatters them with lightning.", "style": "frost", "gauge": {"name": "Storm", "one": "Storm", "max": 3, "fade": 20, "icon": "bolt", "c": "ffe66b", "aura": {"shape": "orbit", "kind": "shard", "r": 38, "sq": 0.3, "len": 16, "speed": 130, "angle": -90, "y": -34, "c": "ffe66b", "edge": "8a6a1c"}},
     "starter": "fen_staff"
   },
   "cleric": {
@@ -149,7 +149,7 @@
     "gain_hp": 16,
     "base_mp": 100,
     "gain_mp": 22,
-    "desc": "Holy light, healing and blessings.",
+    "desc": "Heals by striking, and turns extra healing into a shield. Holds holy ground.", "style": "light", "gauge": {"name": "Light", "one": "Light", "max": 5, "fade": 0, "icon": "sun", "c": "ffe58a"},
     "starter": "fen_wand"
   },
   "hunter": {
@@ -177,7 +177,7 @@
     "gain_hp": 22,
     "base_mp": 100,
     "gain_mp": 17,
-    "desc": "Crossbows, long range and critical hits.",
+    "desc": "Stands still, takes aim, and makes every one of five bolts count.", "style": "aim", "gauge": {"name": "Bolts", "one": "bolt", "max": 5, "fade": 0, "icon": "bolt_ammo", "c": "ffd86b"},
     "starter": "fen_crossbow"
   },
   "nightblade": {
@@ -191,7 +191,7 @@
     "gain_hp": 22,
     "base_mp": 100,
     "gain_mp": 17,
-    "desc": "A blizzard of throwing stars.",
+    "desc": "Stars that return, and a shadow that changes places.", "style": "moon", "gauge": {"name": "Moons", "one": "Moon", "max": 3, "fade": 15, "icon": "moon", "c": "d9c9ff", "aura": {"shape": "orbit", "kind": "star", "spin": 300, "r": 36, "sq": 0.3, "len": 17, "speed": -120, "y": -34, "c": "d9c9ff", "edge": "4a3a78"}},
     "starter": "fen_claw"
   },
   "duelist": {
@@ -205,7 +205,7 @@
     "gain_hp": 22,
     "base_mp": 100,
     "gain_mp": 17,
-    "desc": "Dagger bursts and sleight of hand.",
+    "desc": "Blinks behind the enemy, builds a combo, and finishes it.", "style": "ghost", "gauge": {"name": "Combo", "one": "combo point", "max": 4, "fade": 10, "icon": "cut", "c": "ff9fc0"},
     "starter": "fen_dagger"
   },
   "sword_saint": {
@@ -233,7 +233,7 @@
     "gain_hp": 45,
     "base_mp": 250,
     "gain_mp": 17,
-    "desc": "Fights beside a wyvern and falls from the sky.",
+    "desc": "Never touches the ground for long. Vault, strike, dive, bounce, and dive again.", "style": "sky", "gauge": {"name": "Height", "one": "step of height", "max": 8, "fade": 0, "icon": "rise", "c": "8fd8ff"},
     "starter": "sunweave_spear"
   },
   "earthbreaker": {
@@ -247,7 +247,7 @@
     "gain_hp": 45,
     "base_mp": 250,
     "gain_mp": 17,
-    "desc": "Splits the ground and shrugs off the rest.",
+    "desc": "Raises pillars of rock to hold the line, then shatters them all.", "style": "earth", "gauge": {"name": "Force", "one": "Force", "max": 3, "fade": 0, "icon": "rock", "c": "ffb45e"},
     "starter": "sunweave_mace"
   },
   "emberlord": {
@@ -261,7 +261,7 @@
     "gain_hp": 26,
     "base_mp": 250,
     "gain_mp": 31,
-    "desc": "Commands a phoenix, burning ground and a second sun.",
+    "desc": "Lives on the edge of burning up, and lets it out all at once.", "style": "heat", "gauge": {"name": "Heat", "one": "Heat", "max": 8, "fade": 4, "icon": "flame", "c": "ff8a3c"},
     "starter": "sunweave_staff"
   },
   "stormsage": {
@@ -275,7 +275,7 @@
     "gain_hp": 26,
     "base_mp": 250,
     "gain_mp": 31,
-    "desc": "Webs of lightning and rings of deep winter.",
+    "desc": "Freezes whole crowds, and shatters them with one flash.", "style": "frost", "gauge": {"name": "Storm", "one": "Storm", "max": 5, "fade": 20, "icon": "bolt", "c": "ffe66b", "aura": {"shape": "orbit", "kind": "shard", "r": 38, "sq": 0.3, "len": 16, "speed": 130, "angle": -90, "y": -34, "c": "ffe66b", "edge": "8a6a1c"}},
     "starter": "sunweave_staff"
   },
   "lightbringer": {
@@ -289,7 +289,7 @@
     "gain_hp": 26,
     "base_mp": 250,
     "gain_mp": 31,
-    "desc": "Holy ground that heals, and a choir that does not.",
+    "desc": "Stands on holy ground behind a great shield of Light, or throws it at the wicked.", "style": "light", "gauge": {"name": "Light", "one": "Light", "max": 5, "fade": 0, "icon": "sun", "c": "ffe58a"},
     "starter": "sunweave_wand"
   },
   "wildwarden": {
@@ -317,7 +317,7 @@
     "gain_hp": 35,
     "base_mp": 250,
     "gain_mp": 24,
-    "desc": "Heavy bolts at very long range, and burning traps.",
+    "desc": "One breath, one bolt, from farther away than anyone can see.", "style": "aim", "gauge": {"name": "Bolts", "one": "bolt", "max": 5, "fade": 0, "icon": "bolt_ammo", "c": "ffd86b"},
     "starter": "sunweave_crossbow"
   },
   "moonshade": {
@@ -331,7 +331,7 @@
     "gain_hp": 35,
     "base_mp": 250,
     "gain_mp": 24,
-    "desc": "Throws the stars while the shadow throws more.",
+    "desc": "In two places at once, with stars flying between them.", "style": "moon", "gauge": {"name": "Moons", "one": "Moon", "max": 5, "fade": 15, "icon": "moon", "c": "d9c9ff", "aura": {"shape": "orbit", "kind": "star", "spin": 300, "r": 36, "sq": 0.3, "len": 17, "speed": -120, "y": -34, "c": "d9c9ff", "edge": "4a3a78"}},
     "starter": "sunweave_claw"
   },
   "phantom": {
@@ -345,7 +345,7 @@
     "gain_hp": 35,
     "base_mp": 250,
     "gain_mp": 24,
-    "desc": "Six stabs, a cloud of smoke, and nobody there.",
+    "desc": "Vanishes, strikes from behind, and ends the dance with one waltz.", "style": "ghost", "gauge": {"name": "Combo", "one": "combo point", "max": 5, "fade": 10, "icon": "cut", "c": "ff9fc0"},
     "starter": "sunweave_dagger"
   }
 }

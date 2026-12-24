@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chd5t5j76mlg1"
-path="res://.godot/imported/winter_circle.png-d491da73102ae6c8420ed4bd9c1f2bdc.ctex"
+uid="uid://c5knalgoqqasm"
+path="res://.godot/imported/stone_garden.png-093e444b59addc68651bc21430db23d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/winter_circle.png"
-dest_files=["res://.godot/imported/winter_circle.png-d491da73102ae6c8420ed4bd9c1f2bdc.ctex"]
+source_file="res://assets/ui/skills/stone_garden.png"
+dest_files=["res://.godot/imported/stone_garden.png-093e444b59addc68651bc21430db23d4.ctex"]
 
 [params]
 

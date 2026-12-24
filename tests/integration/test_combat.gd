@@ -67,10 +67,14 @@ func test_every_skill_of_every_class() -> void:
 				var monster: Monster = await _target("clay_golem", 45.0)
 				monster.def = monster.def.duplicate()
 				monster.def["avoid"] = 0
+				player.style.clear()
+				if skill.get("kind", "") == "detonate":
+					monster.inflict("burn", 5.0, 1.0)
+				var before: int = monster.hp
 				assert_true(SkillCaster.cast(player, skill["id"]), skill["id"])
-				await wait_physics_frames(50)
+				await wait_physics_frames(90 if skill.get("kind", "") == "dive" else 50)
 				match str(skill["type"]):
-					"active": assert_lt(monster.hp, int(monster.def["hp"]), "%s deals damage" % skill["id"])
+					"active": assert_lt(monster.hp, before, "%s deals damage" % skill["id"])
 					"buff": assert_true(Game.hero.buffs.has(skill["id"]), skill["id"])
 				monster.free()
 		await after_each()

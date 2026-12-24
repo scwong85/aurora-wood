@@ -41,7 +41,7 @@ func _show_gauge() -> void:
 	if _gauge != null:
 		_gauge.queue_free()
 		_gauge = null
-	if _level == 0:
+	if _level == 0 or not gauge.rules().has("aura"):
 		return
 	var recipe: Dictionary = gauge.rules()["aura"]
 	_gauge = Fx.new()

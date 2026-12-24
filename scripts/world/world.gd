@@ -24,7 +24,8 @@ var _travelling: bool = false
 var _input_block: float = 0.0
 var _shake: float = 0.0
 var _fade: ColorRect = ColorRect.new()
-var _companion: Companion = null
+## Rock pillars standing on this map. They look after this list themselves.
+var pillars: Array[RockPillar] = []
 var _dim: Tween = null
 var _frozen: int = 0
 
@@ -134,8 +135,6 @@ func _gather_art() -> void:
 		for drop: Dictionary in DB.drops.get(kind, {}).get("items", []):
 			paths["res://assets/ui/icons/%s.png" % DB.item(str(drop["id"]))["icon"]] = true
 	for id: String in Game.hero.skills:
-		if DB.skills[id].has("companion"):
-			paths[Monster.DIR + str(DB.skills[id]["companion"]["sprite"]) + ".png"] = true
 		if DB.skills[id].has("pet"):
 			paths[Monster.DIR + str(Pet.SHEETS[DB.skills[id]["pet"]["kind"]]) + ".png"] = true
 	var art: Array[Resource] = []
@@ -326,7 +325,7 @@ func shoot_from_player(player: Player, spec: Dictionary) -> void:
 	_fx.add_child(shot)
 
 
-## Companions aim for themselves. Their shots carry the hero's own strength.
+## Pets and shadows aim for themselves. Their shots carry the hero's own strength.
 func shoot_from_companion(player: Player, from: Vector2, direction: Vector2, spec: Dictionary) -> void:
 	var shot: Projectile = Projectile.new()
 	shot.direction = direction
@@ -343,23 +342,24 @@ func throw_back(player: Player, shot: Projectile, spec: Dictionary) -> void:
 	shoot_from_companion(player, player.center(), -shot.direction, spec)
 
 
-## Only one companion at a time: calling another sends the first one home.
-func call_companion(player: Player, id: String, spec: Dictionary, every: float) -> void:
-	if is_instance_valid(_companion):
-		if _companion.id != id:
-			Game.hero.buffs.erase(_companion.id)
-		_companion.queue_free()
-	_companion = Companion.new()
-	_companion.id = id
-	_companion.player = player
-	spec["follow_up"] = false
-	_companion.spec = spec
-	_companion.every = every
-	_companion.z_index = 4
-	add_child(_companion)
+## The pillar a shot runs into, if any.
+func pillar_in(path: Rect2) -> RockPillar:
+	for pillar: RockPillar in pillars:
+		if pillar.body().intersects(path):
+			return pillar
+	return null
 
 
-func leave_field(player: Player, area: Rect2, spec: Dictionary) -> void:
+## How far something on the ground gets from `from` to `to` before a pillar stops it.
+func walk_until_pillar(from: float, to: float, y: float, half: float) -> float:
+	for pillar: RockPillar in pillars:
+		var gap: float = RockPillar.SIZE.x * 0.4 + half
+		if absf(pillar.global_position.y - y) < 60.0 and absf(from - pillar.global_position.x) >= gap - 0.5 and absf(to - pillar.global_position.x) < gap:
+			to = pillar.global_position.x + signf(from - pillar.global_position.x) * gap
+	return to
+
+
+func leave_field(player: Player, area: Rect2, spec: Dictionary) -> SkillField:
 	var field: SkillField = SkillField.new()
 	field.player = player
 	field.area = area
@@ -367,6 +367,7 @@ func leave_field(player: Player, area: Rect2, spec: Dictionary) -> void:
 	field.life = float(spec["life"])
 	field.every = float(spec["every"])
 	_fx.add_child(field)
+	return field
 
 
 func shoot_from_monster(monster: Monster, direction: Vector2, shot_def: Dictionary) -> void:

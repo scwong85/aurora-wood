@@ -55,9 +55,6 @@
       {"shape": "smoke", "follow": true, "x": -34, "n": 9, "w": 50, "h": 70, "size": 16, "life": 0.8, "c": "6a5ab0", "edge": "241c4a"},
       {"shape": "moon", "follow": true, "r": 40, "y": -60, "life": 0.8, "c": "8f7fd6", "edge": "2a2058"},
       {"shape": "ring", "on": "feet", "r": 70, "sq": 0.28, "w": 10, "life": 0.45, "c": "8f7fd6"}
-    ],
-    "aura": [
-      {"shape": "smoke", "n": 5, "w": 34, "h": 44, "x": -16, "y": -24, "size": 10, "a": 0.45, "c": "6a5ab0", "edge": "241c4a", "behind": true}
     ]
   },
   "shadow_leap": {
@@ -147,25 +144,9 @@
     "impact": [
       {"shape": "cuts", "n": 2, "stagger": 0.03, "len": 80, "w": 7, "sh": 20, "tilt": 80, "life": 0.2, "c": "c9b0ff"},
       {"shape": "crescent", "r": 34, "w": 10, "from": -160, "to": 20, "life": 0.18, "c": "e6dcff", "edge": "3a2a7a"}
-    ]
-  },
-  "living_shadow": {
-    "gesture": "pound", "sound": "shadow_big", "speed": 640, "impact_sound": "impact_shadow",
-    "cast": [
-      {"shape": "smoke", "on": "feet", "x": -50, "y": -30, "n": 14, "w": 70, "h": 100, "size": 22, "a": 0.9, "life": 1.0, "c": "5a4a94", "edge": "180f34"},
-      {"shape": "sigil", "on": "feet", "r": 70, "points": 7, "speed": -90, "life": 1.0, "c": "8f7fd0", "edge": "241848"},
-      {"shape": "wings", "follow": true, "x": -40, "r": 60, "y": -20, "delay": 0.25, "life": 0.7, "c": "5a4a94", "edge": "180f34", "core": "c9b0ff"}
     ],
-    "shot": [
-      {"shape": "missile", "kind": "star", "len": 24, "spin": 1400, "trail": 44, "c": "8f7fd0", "edge": "180f34"},
-      {"shape": "smoke", "n": 3, "w": 40, "h": 12, "x": -24, "size": 8, "c": "5a4a94", "edge": "180f34"}
-    ],
-    "impact": [
-      {"shape": "smoke", "n": 4, "w": 30, "h": 30, "size": 11, "life": 0.35, "c": "5a4a94", "edge": "180f34"},
-      {"shape": "cuts", "len": 50, "w": 5, "angle": -60, "life": 0.15, "c": "c9b0ff"}
-    ],
-    "aura": [
-      {"shape": "halo", "r": 22, "sq": 0.3, "y": 0, "w": 4, "c": "8f7fd0", "edge": "180f34"}
+    "charged": [
+      {"shape": "orbit", "kind": "star", "spin": 500, "n": 8, "r": 120, "sq": 0.45, "len": 30, "speed": 420, "life": 0.6, "c": "e6dcff", "edge": "4a3a78", "follow": true}
     ]
   }
 }

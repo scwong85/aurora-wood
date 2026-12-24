@@ -1,7 +1,8 @@
 extends GutTest
 ## Skill looks are data, so this checks that the data is complete and that no two skills look alike.
 
-const PARTS: Array = ["cast", "strike", "impact", "shot", "field", "tick", "aura", "finish", "answer", "charged", "land"]
+const PARTS: Array = ["cast", "strike", "impact", "shot", "field", "tick", "aura", "finish", "answer", "charged", "land",
+	"gather", "stand", "rise", "burst", "frozen", "shatter", "shield"]
 
 
 func _entries() -> Dictionary:
@@ -24,7 +25,7 @@ func test_every_name_in_a_recipe_exists() -> void:
 		var look: Dictionary = entries[id]
 		if look.has("gesture"):
 			assert_true(PaperDoll.ANIMS.has(look["gesture"]), id + " gesture")
-		for key: String in ["sound", "impact_sound", "finish_sound", "tick_sound"]:
+		for key: String in ["sound", "impact_sound", "finish_sound", "tick_sound", "land_sound"]:
 			if look.has(key):
 				assert_true(ResourceLoader.exists("res://assets/audio/sfx/%s.wav" % look[key]), "%s %s" % [id, key])
 		if look.has("finish"):

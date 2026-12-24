@@ -16,6 +16,7 @@ var attack: float = 0.0
 var _travelled: float = 0.0
 var _seen: Array[Monster] = []
 var _spin: bool = false
+var _returning: bool = false
 
 
 func setup(art: String, tint: Color) -> void:
@@ -42,13 +43,49 @@ func _physics_process(delta: float) -> void:
 	_travelled += step
 	if _spin:
 		rotation += delta * 22.0
+	if _returning:
+		_fly_home()
 	var path: Rect2 = Rect2(from, Vector2.ZERO).expand(global_position).grow(7.0)
 	if shooter != null:
 		_check_monsters(path)
 	elif Game.player != null and path.intersects(Game.player.hurt_rect()):
 		Game.player.hurt(source, attack, from.x - direction.x * 40.0, true, self)
 		queue_free()
-	if _travelled >= reach or Game.world.map.is_solid(Vector2i((global_position / MapData.TILE).floor())):
+	elif not Game.world.pillars.is_empty() and Game.world.pillar_in(path) != null:
+		Game.world.vfx("hit", global_position, Color("d9a86a"), 1, 0.7)
+		queue_free()
+	if _returning:
+		if _travelled > reach * 3.0:
+			queue_free()
+	elif _travelled >= reach or Game.world.map.is_solid(Vector2i((global_position / MapData.TILE).floor())):
+		_done()
+
+
+## A star that is made to come back turns round here; every other shot ends.
+func _done() -> void:
+	if shooter == null or not (spec.get("skill", {}) as Dictionary).get("returns", false):
+		queue_free()
+		return
+	_returning = true
+	_seen.clear()
+	_travelled = 0.0
+	spec = spec.duplicate()
+	spec["percent"] = float(spec["percent"]) * float(spec["skill"]["returns"])
+	spec["follow_up"] = false
+
+
+func _fly_home() -> void:
+	if not is_instance_valid(shooter) or shooter.dead:
+		queue_free()
+		return
+	direction = global_position.direction_to(shooter.center())
+	speed += 14.0
+	if not _spin:
+		rotation = direction.angle()
+		scale.y = 1.0 if direction.x >= 0.0 else -1.0
+	if global_position.distance_to(shooter.center()) < 24.0:
+		if shooter.style is MoonStyle:
+			(shooter.style as MoonStyle).caught(spec)
 		queue_free()
 
 
@@ -60,8 +97,8 @@ func _check_monsters(path: Rect2) -> void:
 		if not (spec.get("fx", {}) as Dictionary).has("impact"):
 			Game.world.vfx(str(spec["vfx"]), monster.center(), modulate, 1 if direction.x > 0.0 else -1, 0.8)
 		SkillCaster.hit_monster(shooter, monster, spec)
-		if _seen.size() >= int(spec["targets"]):
-			queue_free()
+		if _seen.size() >= int(spec["targets"]) and not _returning:
+			_done()
 			return
 
 

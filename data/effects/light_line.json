@@ -22,6 +22,9 @@
       {"shape": "motes", "follow": true, "kind": "plus", "n": 12, "w": 90, "h": 110, "size": 9, "speed": 1.2, "life": 1.0, "c": "9ff0a0", "edge": "2f7a4a"},
       {"shape": "ring", "on": "feet", "r": 70, "sq": 0.3, "w": 9, "life": 0.5, "c": "c9ffc9"},
       {"shape": "motes", "follow": true, "kind": "leaf", "n": 6, "w": 90, "h": 90, "size": 8, "life": 1.0, "c": "c9f0a0", "edge": "4a8a3a"}
+    ],
+    "shield": [
+      {"shape": "shield", "r": 44, "life": 0.35, "c": "fff0b8", "edge": "c9943c"}
     ]
   },
   "blessing": {
@@ -44,7 +47,7 @@
     ]
   },
   "sanctuary": {
-    "gesture": "pound", "sound": "holy_big", "impact_sound": "impact_holy", "shake": 3,
+    "gesture": "pound", "sound": "holy_big", "impact_sound": "impact_holy", "shake": 3, "tick_sound": "chime",
     "strike": [
       {"shape": "sigil", "on": "feet", "r": 165, "points": 8, "speed": 40, "life": 0.8, "c": "ffe9a0", "edge": "b98a3c"},
       {"shape": "pillar", "on": "feet", "x": -110, "w": 36, "h": 170, "life": 0.6, "c": "fff2b0", "core": "ffffff"},
@@ -55,17 +58,13 @@
     "impact": [
       {"shape": "pillar", "w": 26, "h": 90, "y": 22, "life": 0.3, "c": "fff2b0", "core": "ffffff"},
       {"shape": "motes", "kind": "glint", "n": 4, "w": 30, "h": 40, "size": 8, "life": 0.3, "c": "ffe9a0"}
-    ]
-  },
-  "guardian_light": {
-    "gesture": "raise", "sound": "guard",
-    "cast": [
-      {"shape": "shield", "follow": true, "r": 56, "life": 0.9, "c": "fff0b8", "core": "ffffff", "a": 0.45},
-      {"shape": "ring", "follow": true, "r": 86, "w": 10, "delay": 0.25, "life": 0.45, "c": "fff0b8"},
-      {"shape": "motes", "follow": true, "kind": "plus", "n": 8, "w": 90, "h": 100, "size": 6, "life": 0.9, "c": "fff0b8", "edge": "b98a3c"}
     ],
-    "aura": [
-      {"shape": "orbit", "kind": "star", "n": 3, "r": 28, "len": 12, "spin": 120, "sq": 0.45, "speed": 100, "y": -28, "c": "fff0b8", "edge": "b98a3c"}
+    "field": [
+      {"shape": "sigil", "r": 128, "sq": 0.24, "points": 4, "speed": 20, "c": "ffe58a", "edge": "a87a2c"},
+      {"shape": "motes", "n": 10, "w": 240, "h": 90, "y": -46, "size": 7, "kind": "glint", "c": "fff6d0"}
+    ],
+    "tick": [
+      {"shape": "pillar", "w": 34, "h": 130, "life": 0.4, "c": "ffe58a"}
     ]
   },
   "judgement": {
@@ -81,6 +80,10 @@
     "impact": [
       {"shape": "burst", "n": 8, "r": 70, "w": 12, "life": 0.28, "c": "ffe07a"},
       {"shape": "ring", "r": 50, "w": 12, "life": 0.26, "c": "fff3c9"}
+    ],
+    "charged": [
+      {"shape": "wings", "r": 84, "life": 0.5, "c": "fff0b8", "edge": "c9943c", "follow": true},
+      {"shape": "halo", "r": 26, "y": -62, "w": 4, "life": 0.5, "c": "ffe58a", "follow": true}
     ]
   },
   "dawn_lance": {
@@ -100,17 +103,6 @@
     "impact": [
       {"shape": "thrust", "len": 130, "w": 16, "x": -56, "life": 0.26, "c": "fff0a0", "edge": "b98a3c"},
       {"shape": "rays", "n": 8, "r": 56, "life": 0.3, "c": "fff0a0"}
-    ]
-  },
-  "dawn_blessing": {
-    "gesture": "raise", "sound": "choir",
-    "cast": [
-      {"shape": "wings", "follow": true, "r": 112, "y": -16, "delay": 0.12, "life": 1.1, "c": "fff6d0", "edge": "c9a04a", "core": "ffffff"},
-      {"shape": "pillar", "on": "feet", "w": 100, "h": 280, "delay": 0.1, "life": 0.9, "c": "ffe9a0", "core": "ffffff"},
-      {"shape": "motes", "follow": true, "kind": "feather", "n": 12, "w": 170, "h": 150, "size": 10, "sink": true, "life": 1.3, "c": "ffffff", "edge": "c9a04a"}
-    ],
-    "aura": [
-      {"shape": "wings", "r": 26, "y": -36, "c": "fff6d0", "edge": "c9a04a", "behind": true}
     ]
   },
   "choir_of_dawn": {

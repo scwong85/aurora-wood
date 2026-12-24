@@ -1,6 +1,7 @@
 class_name StatusSet
 extends RefCounted
-## Timed status effects on the player or a monster: stun, slow, poison, burn, seal, darkness, weakness.
+## Timed status effects on the player or a monster: stun, slow, poison, burn, seal, darkness, weakness,
+## chill (its power is the number of layers) and frozen.
 
 var active: Dictionary = {}  # id -> {"time": float, "power": float, "tick": float}
 
@@ -44,7 +45,8 @@ func tick(delta: float) -> int:
 func speed_mult() -> float:
 	if has("stun"):
 		return 0.0
-	return 0.5 if has("slow") else 1.0
+	var chill: float = 1.0 - 0.12 * float(active["chill"]["power"]) if has("chill") else 1.0
+	return minf(chill, 0.5 if has("slow") else 1.0)
 
 
 func accuracy_mult() -> float:

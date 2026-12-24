@@ -1,5 +1,5 @@
 extends WorldTest
-## Fields, companions, the mount and gear sets.
+## Fields, the mount and gear sets.
 
 
 func test_field_keeps_striking_and_heals_the_hero() -> void:
@@ -24,31 +24,6 @@ func test_field_keeps_striking_and_heals_the_hero() -> void:
 	assert_lt(monster.hp, early, "it struck again")
 	await wait_physics_frames(700)
 	assert_eq(world._fx.get_children().filter(func(n: Node) -> bool: return n is SkillField).size(), 0, "it ends")
-
-
-func test_companion_fights_follows_and_leaves() -> void:
-	await start("orchard_path", "vanguard", 60)
-	clear_monsters()
-	Game.hero.advance_job("lancer")
-	Game.hero.advance_job("dragoon")
-	Game.hero.stats["dex"] = 400
-	Game.hero.skills["call_wyvern"] = 1
-	Game.hero.mp = 900
-	Events.stats_changed.emit()
-	assert_true(SkillCaster.cast(player, "call_wyvern"))
-	var wyvern: Companion = world._companion
-	assert_not_null(wyvern)
-	var monster: Monster = await _target("clay_golem", 200.0)
-	monster.hp = 100000000
-	await wait_physics_frames(200)
-	assert_lt(monster.hp, 100000000, "the wyvern shot it")
-	world._load("hearthwick", "")
-	await wait_physics_frames(60)
-	assert_true(is_instance_valid(wyvern), "it comes along to the next map")
-	assert_lt(wyvern.position.distance_to(player.global_position), 160.0)
-	Game.hero.buffs.erase("call_wyvern")
-	await wait_physics_frames(3)
-	assert_false(is_instance_valid(wyvern))
 
 
 func test_mount_is_faster_and_never_fights() -> void:

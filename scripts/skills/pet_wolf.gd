@@ -4,9 +4,13 @@ extends Pet
 
 const STEP: float = 20.0  # height difference it can simply walk over
 const BITE_RANGE: float = 62.0
+const TROT: float = 13.0  # pictures per second at full speed
 
 var _air: Dictionary = {}
 var _still: float = 0.0
+var _speed: float = 0.0
+var _legs: float = 0.0
+var _following: bool = false
 
 
 func _home() -> Vector2:
@@ -33,8 +37,18 @@ func _live(delta: float) -> void:
 		elif position.distance_to(goal) < BITE_RANGE and _wait <= 0.0:
 			_bite(prey)
 			return
-	elif player.is_on_floor() and (absf(player.global_position.x - position.x) > 78.0 or absf(player.global_position.y - position.y) > STEP):
-		goal = _home()
+		_following = false
+	elif player.is_on_floor():
+		# Sets off when the hero has gone some way, then keeps going until it is back at the hero's heel. Stopping and
+		# starting at one and the same distance would make it stutter.
+		if absf(player.global_position.x - position.x) > 78.0 or absf(player.global_position.y - position.y) > STEP:
+			_following = true
+		if _following:
+			goal = _home()
+			if absf(player.velocity.x) < 10.0 and position.distance_to(goal) < 5.0:
+				_following = false
+	else:
+		goal.x += _speed * 0.2  # the hero is in the air: carry on, and slow down gently
 	_run_to(goal, delta)
 	_still = _still + delta if goal == position and prey == null else 0.0
 	if _pose_time <= 0.0 and (player.dead or _still > 6.0):
@@ -43,8 +57,11 @@ func _live(delta: float) -> void:
 
 func _run_to(goal: Vector2, delta: float) -> void:
 	var gap: float = goal.x - position.x
-	var hurry: float = RUN * (1.3 if absf(gap) > 220.0 else 1.0)
-	var next: Vector2 = Vector2(move_toward(position.x, goal.x, hurry * delta), position.y)
+	# Slower as it closes in, so it settles into the hero's own pace.
+	var hurry: float = minf(RUN * (1.3 if absf(gap) > 220.0 else 1.0), absf(gap) * 7.0)
+	_speed = move_toward(_speed, signf(gap) * hurry, 1500.0 * delta)
+	var step: float = clampf(_speed * delta, minf(gap, 0.0), maxf(gap, 0.0))
+	var next: Vector2 = Vector2(position.x + step, position.y)
 	next.y = _floor(next)
 	var blocked: bool = Game.world.map.is_solid(Vector2i(((next + Vector2(signf(gap) * 10.0, -14.0)) / MapData.TILE).floor()))
 	if absf(goal.y - position.y) > STEP and absf(gap) < 260.0 or absf(next.y - position.y) > STEP or blocked:
@@ -53,7 +70,8 @@ func _run_to(goal: Vector2, delta: float) -> void:
 		if far > 4.0:
 			leap(goal, 34.0 + maxf(0.0, position.y - goal.y) * 0.35, clampf(far / 620.0, 0.24, 0.6))
 		return
-	if absf(gap) > 2.0:
+	var running: bool = absf(_speed) > 24.0 and absf(gap) > 0.5
+	if running:
 		facing = 1 if gap > 0.0 else -1
 	elif _prey() == null:
 		facing = player.facing
@@ -61,7 +79,8 @@ func _run_to(goal: Vector2, delta: float) -> void:
 	if _pose_time > 0.0:
 		_sprite.frame = _pose
 	else:
-		_sprite.frame = 4 + floori(_clock * 13.0) % 4 if absf(gap) > 2.0 else floori(_clock * 3.0) % 4
+		_legs += delta * TROT * clampf(absf(_speed) / RUN, 0.45, 1.3)
+		_sprite.frame = 4 + floori(_legs) % 4 if running else floori(_clock * 3.0) % 4
 
 
 func _bite(prey: Monster) -> void:

@@ -10,17 +10,6 @@
       {"shape": "thrust", "len": 74, "w": 10, "x": -34, "life": 0.2, "c": "9fd8ff", "edge": "2f6a9a"}
     ]
   },
-  "iron_will": {
-    "gesture": "pound", "sound": "guard",
-    "cast": [
-      {"shape": "ring", "on": "feet", "r": 80, "sq": 0.28, "w": 14, "delay": 0.2, "life": 0.4, "c": "dfe8f2"},
-      {"shape": "orbit", "follow": true, "kind": "rock", "n": 5, "r": 44, "len": 16, "spin": 160, "sq": 0.35, "speed": 240, "life": 0.8, "c": "b9c6d6", "edge": "4a5466", "core": "f0f5fa"},
-      {"shape": "shield", "follow": true, "r": 36, "life": 0.8, "c": "b9c6d6", "core": "ffffff", "a": 0.35}
-    ],
-    "aura": [
-      {"shape": "orbit", "kind": "rock", "n": 3, "r": 27, "len": 8, "spin": 90, "sq": 0.32, "speed": 70, "y": -22, "c": "b9c6d6", "edge": "4a5466", "core": "f0f5fa"}
-    ]
-  },
   "vault": {
     "gesture": "dive", "sound": "wing", "ghosts": 5,
     "cast": [
@@ -54,15 +43,18 @@
     ]
   },
   "piercing_dive": {
-    "gesture": "dive", "sound": "blade_heavy", "impact_sound": "impact_heavy", "shake": 6,
-    "strike": [
+    "gesture": "dive", "sound": "blade_heavy", "impact_sound": "impact_heavy", "land_shake": 6, "land_sound": "impact_heavy",
+    "impact": [
+      {"shape": "burst", "n": 8, "r": 52, "w": 11, "angle": -90, "arc": 200, "life": 0.24, "c": "ffd86b"}
+    ],
+    "land": [
       {"shape": "thrust", "x": 20, "y": -90, "len": 130, "w": 26, "angle": 58, "life": 0.28, "c": "ffd86b", "edge": "8a5a1c"},
       {"shape": "cracks", "on": "feet", "x": 74, "n": 5, "r": 54, "w": 8, "life": 0.6, "c": "ffd86b", "edge": "5a4020"},
       {"shape": "ring", "on": "feet", "x": 74, "r": 62, "sq": 0.3, "w": 12, "life": 0.35, "c": "fff0c0"},
       {"shape": "dust", "on": "feet", "x": 74, "r": 60, "size": 10, "n": 8, "life": 0.45, "c": "efe3c4"}
     ],
-    "impact": [
-      {"shape": "burst", "n": 8, "r": 52, "w": 11, "angle": -90, "arc": 200, "life": 0.24, "c": "ffd86b"}
+    "cast": [
+      {"shape": "ribbon", "follow": true, "n": 1, "len": 120, "w": 14, "wave": 6, "life": 0.4, "c": "ffe9b0", "edge": "a8641c"}
     ]
   },
   "wyrm_thrust": {
@@ -80,53 +72,33 @@
       {"shape": "sparks", "n": 5, "speed": 200, "size": 4, "life": 0.3, "c": "d9f2ff"}
     ]
   },
-  "dragon_blood": {
-    "gesture": "raise", "sound": "dragon",
-    "cast": [
-      {"shape": "wings", "follow": true, "r": 96, "y": -10, "delay": 0.12, "life": 0.9, "c": "ff7a6b", "edge": "7a1f2a", "core": "ffd0c0"},
-      {"shape": "flames", "on": "feet", "w": 130, "h": 60, "n": 9, "life": 0.8, "c": "ff7a6b", "edge": "7a1f2a", "core": "ffe0c0"},
-      {"shape": "beast", "kind": "dragon", "size": 40, "reach": 60, "angle": -90, "y": -40, "delay": 0.2, "life": 0.7, "c": "ff7a6b", "edge": "7a1f2a", "core": "ffe9e0"}
-    ],
-    "aura": [
-      {"shape": "wings", "r": 26, "y": -34, "c": "ff7a6b", "edge": "7a1f2a", "core": "ffb0a0", "behind": true}
-    ]
-  },
   "heavenfall": {
-    "gesture": "dive", "sound": "wing", "ghosts": 8, "darken": 1.3, "linger": 0.38, "spread": 0.06, "finish_at": 0.4, "finish_sound": "quake_big", "finish_shake": 15, "freeze": 0.04, "impact_sound": "impact_heavy",
+    "gesture": "dive", "sound": "wing", "ghosts": 8, "darken": 1.6, "spread": 0.06, "freeze": 0.04, "impact_sound": "impact_heavy", "land_sound": "quake_big", "land_shake": 15,
     "cast": [
       {"shape": "ribbon", "follow": true, "n": 2, "len": 120, "w": 14, "wave": 10, "life": 0.6, "c": "9fe0ff", "edge": "1f4a8a"},
       {"shape": "dust", "on": "feet", "r": 80, "size": 13, "n": 10, "life": 0.5, "c": "e6f4ff"}
     ],
     "strike": [
-      {"shape": "beast", "kind": "dragon", "size": 80, "reach": 200, "angle": 76, "y": -190, "x": 40, "life": 0.55, "c": "9fe0ff", "edge": "1f4a8a", "core": "ffffff"},
-      {"shape": "fall", "on": "ground", "kind": "spear", "n": 7, "w": 380, "len": 70, "slope": 0.3, "stagger": 0.04, "life": 0.75, "stay": 0.3, "c": "9fe0ff", "edge": "1f4a8a"}
+      {"shape": "beast", "kind": "dragon", "size": 80, "reach": 200, "angle": 70, "y": -190, "x": 40, "life": 0.55, "c": "9fe0ff", "edge": "1f4a8a", "core": "ffffff", "follow": true}
     ],
-    "finish": [
+    "impact": [
+      {"shape": "burst", "n": 8, "r": 60, "w": 11, "angle": -90, "arc": 160, "life": 0.25, "c": "9fe0ff"}
+    ],
+    "land": [
       {"shape": "glow", "r": 220, "sq": 0.5, "y": -20, "life": 0.35, "a": 1.0, "add": true, "c": "d9f2ff"},
       {"shape": "cracks", "n": 10, "r": 210, "w": 14, "life": 0.9, "c": "9fe0ff", "edge": "1f3a6a"},
       {"shape": "ring", "r": 235, "sq": 0.3, "w": 28, "life": 0.5, "c": "bfe9ff"},
       {"shape": "flames", "w": 400, "h": 80, "n": 14, "life": 0.7, "c": "7fc8ff", "edge": "1f4a8a", "core": "f0faff"},
       {"shape": "debris", "n": 16, "sw": 300, "speed": 420, "size": 12, "life": 0.9, "c": "a9c0d4", "edge": "3a4a60"}
-    ],
-    "impact": [
-      {"shape": "burst", "n": 8, "r": 60, "w": 11, "angle": -90, "arc": 160, "life": 0.25, "c": "9fe0ff"}
     ]
   },
   "call_wyvern": {
-    "gesture": "raise", "sound": "dragon", "speed": 520, "impact_sound": "impact_fire",
+    "gesture": "rise", "sound": "dragon",
     "cast": [
-      {"shape": "sigil", "on": "feet", "r": 74, "points": 6, "life": 1.0, "c": "ffb06b", "edge": "8a3a1c"},
-      {"shape": "twister", "on": "feet", "w": 70, "h": 130, "n": 7, "life": 0.7, "c": "ffb06b", "edge": "8a3a1c", "core": "fff0c0"},
-      {"shape": "motes", "follow": true, "kind": "ember", "n": 10, "w": 100, "h": 100, "size": 8, "life": 0.9, "c": "ff8a4c"}
-    ],
-    "shot": [
-      {"shape": "missile", "kind": "orb", "len": 20, "c": "ff9a4d", "edge": "8a2f1c", "core": "fff0b0"}
-    ],
-    "impact": [
-      {"shape": "flames", "w": 34, "h": 34, "n": 3, "y": 16, "life": 0.3, "c": "ff9a4d", "edge": "8a2f1c", "core": "fff0b0"}
-    ],
-    "aura": [
-      {"shape": "halo", "r": 20, "y": -60, "c": "ffb06b", "edge": "8a3a1c"}
+      {"shape": "wings", "r": 130, "y": -40, "life": 0.8, "c": "ff9a5c", "edge": "8a2f1c", "core": "ffe0b0", "follow": true},
+      {"shape": "beast", "kind": "dragon", "size": 60, "reach": 60, "angle": -70, "y": -50, "life": 0.7, "c": "ff9a5c", "edge": "8a2f1c", "core": "ffe0b0", "follow": true},
+      {"shape": "twister", "on": "feet", "w": 110, "h": 150, "n": 7, "life": 0.6, "c": "ffd0a0", "edge": "a85a3c"},
+      {"shape": "dust", "on": "feet", "r": 90, "size": 13, "n": 9, "life": 0.6, "c": "e9d9b8"}
     ]
   }
 }

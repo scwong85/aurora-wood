@@ -32,6 +32,7 @@ var swings: int = 0
 var gauge: Gauge = Gauge.new()
 var guard: Guard = Guard.new()
 var pack: Pack = Pack.new()
+var style: Playstyle = Playstyle.new()
 var _combo: int = 0
 var _combo_time: float = 0.0
 var mounted: bool = false
@@ -59,6 +60,7 @@ func _ready() -> void:
 	refresh_look()
 	add_child(BuffAuras.new())
 	guard.player = self
+	style = Playstyle.create(self)
 	pack.player = self
 	add_child(pack)
 	Events.inventory_changed.connect(refresh_look)
@@ -142,6 +144,13 @@ func _tick_timers(delta: float) -> void:
 	doll.modulate.a = 0.45 if invulnerable > 0.0 and not dead and fmod(invulnerable, 0.16) > 0.08 else 1.0
 	if dead:
 		return
+	if style.job != Game.hero.class_id:
+		style.clear()
+		gauge.spend()
+		style = Playstyle.create(self)
+	style.tick(delta)
+	if style.hidden():
+		doll.modulate.a = 0.35
 	_tick_buffs(delta)
 	var poison: int = status.tick(delta)
 	if poison > 0:
@@ -198,7 +207,7 @@ func _handle_actions(vertical: float) -> void:
 	for i: int in CharacterData.ITEM_SLOTS:
 		if Input.is_action_just_pressed("item_%d" % (i + 1)) and Game.hero.item_keys[i] != "":
 			Game.use_item(Game.hero.item_keys[i])
-	if is_climbing() or _raise_guard() or attack_lock > 0.0:
+	if is_climbing() or style.busy() or _raise_guard() or attack_lock > 0.0:
 		return
 	if Input.is_action_pressed("attack"):
 		dismount()
@@ -208,6 +217,8 @@ func _handle_actions(vertical: float) -> void:
 		var id: String = Game.hero.skill_keys[i]
 		if id != "" and Input.is_action_pressed("skill_%d" % (i + 1)):
 			dismount()
+			if style.press(id, "skill_%d" % (i + 1)):
+				return
 			SkillCaster.cast(self, id, Input.is_action_just_pressed("skill_%d" % (i + 1)))
 			return
 
@@ -235,7 +246,7 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 			_safe_spot = global_position
 	else:
 		_coyote = maxf(0.0, _coyote - delta)
-		velocity.y = minf(velocity.y + GRAVITY * delta, MAX_FALL)
+		velocity.y = minf(velocity.y + GRAVITY * delta, maxf(MAX_FALL, velocity.y))
 	if direction != 0.0 and attack_lock <= 0.0:
 		facing = 1 if direction > 0.0 else -1
 	var crouching: bool = grounded and vertical > 0.5 and act
@@ -315,6 +326,11 @@ func _release_rope() -> void:
 	_rope = {}
 	_rope_block = 0.25
 	set_collision_mask_value(LAYER_ONE_WAY, true)
+
+
+## Lets the hero drop past wooden platforms, for a dive.
+func fall_through(on: bool) -> void:
+	set_collision_mask_value(LAYER_ONE_WAY, not on)
 
 
 ## Quick horizontal burst used by movement skills. `lift` turns it into a leap.
@@ -431,6 +447,8 @@ func swing(anim: String, duration: float) -> void:
 func restore(hp_gain: int, mp_gain: int, show_numbers: bool = true) -> void:
 	var total: Dictionary = Game.stats()
 	var hp_before: int = Game.hero.hp
+	if hp_before + hp_gain > int(total["max_hp"]):
+		style.overheal(hp_before + hp_gain - int(total["max_hp"]))
 	Game.hero.hp = clampi(Game.hero.hp + hp_gain, 0, int(total["max_hp"]))
 	Game.hero.mp = clampi(Game.hero.mp + mp_gain, 0, int(total["max_mp"]))
 	if show_numbers and Game.hero.hp > hp_before:
@@ -438,7 +456,7 @@ func restore(hp_gain: int, mp_gain: int, show_numbers: bool = true) -> void:
 
 
 func _check_contact() -> void:
-	if guard.safe > 0.0 or (invulnerable > 0.0 and not guard.is_up()):
+	if style.hidden() or guard.safe > 0.0 or (invulnerable > 0.0 and not guard.is_up()):
 		return
 	var mine: Rect2 = hurt_rect()
 	for monster: Monster in Game.world.monsters():
@@ -450,7 +468,7 @@ func _check_contact() -> void:
 ## Resolves an incoming hit from a monster, projectile or hazard. Returns true if it connected.
 ## `attacker` is the monster or shot itself; hazards have none.
 func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = false, attacker: Node2D = null) -> bool:
-	if dead or guard.safe > 0.0 or Game.world.input_locked():
+	if dead or guard.safe > 0.0 or style.hidden() or Game.world.input_locked():
 		return false
 	if guard.is_up():
 		guard.parry(from_x, attacker)
@@ -469,12 +487,15 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 		Game.hero.mp -= absorbed
 		damage -= absorbed
 	damage = ceili(damage * (1.0 - clampf(pack.order_bonus(Pack.GUARD), 0.0, 60.0) / 100.0))
+	damage = style.soften(damage, attacker)
 	invulnerable = HURT_INVULNERABLE
-	_hurt = 0.22
-	attack_lock = 0.0
-	if is_climbing():
-		_hurt = 0.0
+	if style.steady():
+		pass
+	elif is_climbing():
+		attack_lock = 0.0
 	else:
+		_hurt = 0.22
+		attack_lock = 0.0
 		velocity = Vector2(120.0 if global_position.x >= from_x else -120.0, -180.0)
 	Sound.play("hurt")
 	dismount()
@@ -486,6 +507,11 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 			status.apply(str(inflict["id"]), float(inflict["duration"]), float(inflict.get("power", 0)))
 			Game.toast(str(DB.statuses[inflict["id"]]["name"]) + "!", Color(str(DB.statuses[inflict["id"]]["color"])))
 	return true
+
+
+## The price of a spell; it never knocks the hero out.
+func scorch(amount: int) -> void:
+	_lose_hp(mini(amount, Game.hero.hp - 1), Color("ff9a5c"))
 
 
 func _lose_hp(amount: int, color: Color) -> void:
@@ -502,6 +528,7 @@ func _die() -> void:
 	dead = true
 	guard.drop()
 	gauge.spend()
+	style.clear()
 	status.clear()
 	dismount()
 	_release_rope()

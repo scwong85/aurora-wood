@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://seah67qirquu"
-path="res://.godot/imported/magma_pool.png-3ecfdb6582bf6c158bac9b2d6d838c14.ctex"
+uid="uid://dbdywmdrnteix"
+path="res://.godot/imported/winter_breath.png-19261d74b84ff4954d371d1a56350272.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/magma_pool.png"
-dest_files=["res://.godot/imported/magma_pool.png-3ecfdb6582bf6c158bac9b2d6d838c14.ctex"]
+source_file="res://assets/ui/skills/winter_breath.png"
+dest_files=["res://.godot/imported/winter_breath.png-19261d74b84ff4954d371d1a56350272.ctex"]
 
 [params]
 

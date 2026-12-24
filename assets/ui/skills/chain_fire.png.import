@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bolqjd0g3b7jk"
-path="res://.godot/imported/sea_of_embers.png-79d346e1fe4cab2549f881f34cfaf0af.ctex"
+uid="uid://bl28kfrkdcf16"
+path="res://.godot/imported/chain_fire.png-b59cfb7a324db22396260ce69b379f92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/sea_of_embers.png"
-dest_files=["res://.godot/imported/sea_of_embers.png-79d346e1fe4cab2549f881f34cfaf0af.ctex"]
+source_file="res://assets/ui/skills/chain_fire.png"
+dest_files=["res://.godot/imported/chain_fire.png-b59cfb7a324db22396260ce69b379f92.ctex"]
 
 [params]
 

@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.7.0
+
+The other eight job lines now have a playstyle of their own too. Every line has its own gauge under the health bar, and at
+most one buff to renew; the other buffs are now always on.
+
+- **Lancer and Dragoon: fight in the air.** Attacks keep you aloft and reach what is below. Dives hit harder the further
+  you fall and bounce you back up. Call Wyvern is now Wyvern Lift, which throws you high above the fight
+- **Crusher and Earthbreaker: hold and shatter.** Hold a skill to charge it while you shrug off hits. A full charge raises a
+  pillar of rock that blocks monsters and shots, and heavy blows shatter it. New: Stone Garden
+- **Pyromancer and Emberlord: burn and blow up.** Fire builds Heat, which helps you until it burns you. New: Detonate, Vent
+  and Chain Fire. Flash Step throws you backwards, and Phoenix is a firebird that carries your Heat away
+- **Frostcaller and Stormsage: freeze and shatter.** Five layers of Chill freeze an enemy, lightning shatters it, and every
+  shatter feeds Skybreak. New: Winter Breath
+- **Cleric and Lightbringer: shield and holy ground.** Extra healing becomes a shield of Light that Judgement can throw.
+  Sanctuary is now holy ground, and Light Step takes you back to it
+- **Marksman and Hawkshot: aim and reload.** Stand still to aim, make five bolts count, and Tumble to reload. New: Far Sight
+- **Nightblade and Moonshade: returning stars and a shadow.** Stars cut again on their way back. Shadow Twin leaves a shadow
+  that copies your throws and changes places with you
+- **Duelist and Phantom: from behind.** Slip Through lands behind the enemy, hits from behind are stronger, and finishers
+  spend combo points. New: Vanish
+- Gone: Magma Pool, Poison Mist, Ember Veil, Sea of Embers, Winter Circle, Powder Trap and Smoke Garden. Heroes keep their
+  level and gear, and get those points back
+- The Wildwarden's wolf no longer stutters when it follows close behind
+
 ## 0.6.0
 
 Two job lines now have a playstyle of their own, as samples for the rest.

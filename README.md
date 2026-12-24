@@ -54,15 +54,28 @@ far left of the village. At level 60 Isolde has a third trial, behind the portal
 | Shade | Nightblade | Moonshade |
 | Shade | Duelist | Phantom |
 
-Each third job adds six skills, one of them a signature skill. Some leave a field that keeps striking, and some call a
-companion that fights beside you.
-
-Two lines already have a playstyle of their own; the others will follow:
+Each third job adds six skills, one of them a signature skill. Every line has its own way of fighting, and its own gauge
+under the health bar:
 
 - **Blademaster, Sword Saint**: use Parry just before a hit lands. You take no damage, strike back and gain Edge, shown as
   swords under the health bar. Then spend it with Edge Cut or Perfect Draw.
 - **Hunter, Wildwarden**: a wolf, and later an owl, fight at your side. Hold the attack key and walk back while you shoot.
   Pack Order switches the animals between hunting and guarding, and Mark Prey tells them whom to attack first.
+- **Lancer, Dragoon**: fight in the air. Leap with Vault, then use Piercing Dive: the further you fall, the harder it hits,
+  and hitting an enemy throws you back up with Vault ready again.
+- **Crusher, Earthbreaker**: hold a skill key to charge the blow while you shrug off hits. A full charge raises a pillar of
+  rock that stops monsters and their shots. Fault Line and Bull Rush shatter pillars for more damage.
+- **Pyromancer, Emberlord**: every fire spell builds Heat and makes you stronger, but at full Heat casting burns you. Set
+  enemies alight, blow them all up with Detonate, and let the Heat out with Vent, Phoenix or Supernova.
+- **Frostcaller, Stormsage**: ice piles Chill on enemies, and five layers freeze them. Lightning then shatters them, and
+  the shards hit everyone near. Bosses do not stop, but turn brittle.
+- **Cleric, Lightbringer**: healing beyond full health becomes a shield of Light that makes you stronger. Fight on your holy
+  ground, jump back to it with Light Step, or throw the whole shield at one enemy with Judgement.
+- **Marksman, Hawkshot**: stand still to take aim. You have five bolts and the last one is heavy; Tumble reloads at once.
+- **Nightblade, Moonshade**: stars come back and cut again, and catching them gathers Moons. Shadow Twin leaves a shadow
+  that throws what you throw. Press it again to change places.
+- **Duelist, Phantom**: Slip Through puts you behind the enemy ahead. Hits from behind are stronger and give two combo
+  points; finishers spend them. Vanish hides you until your next strike.
 
 ## Getting around
 

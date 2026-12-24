@@ -91,6 +91,22 @@ func _shape_spikes(_p: float) -> void:
 			_fan([foot.lerp(tip, 0.3) - Vector2(half * 0.5, 0), tip, foot.lerp(tip, 0.4) + Vector2(half * 0.1, 0)], Color(core, 0.5 * grow))
 
 
+## A weathered pillar of stacked rock standing on the ground. w, h.
+func _shape_stones(_p: float) -> void:
+	var grow: float = _out(_time / 0.18) * _fade
+	var half: float = _n("w", 46.0) * 0.5
+	var tall: float = _n("h", 92.0) * grow
+	for i: int in 4:
+		var low: float = -tall * i / 4.0 + (5.0 if i == 0 else 1.0)
+		var high: float = -tall * (i + 1) / 4.0
+		var wide: float = half * (1.12 - 0.17 * i + 0.1 * (_r(i) - 0.5))
+		var shift: float = (_r(i + 9) - 0.5) * 7.0
+		_solid([Vector2(shift - wide, low), Vector2(shift - wide * 0.92, lerpf(low, high, 0.75)), Vector2(shift - wide * 0.62, high),
+			Vector2(shift + wide * 0.7, high), Vector2(shift + wide, lerpf(low, high, 0.6)), Vector2(shift + wide * 0.94, low)], tint, _fade)
+		_fan([Vector2(shift - wide * 0.78, lerpf(low, high, 0.25)), Vector2(shift - wide * 0.74, lerpf(low, high, 0.8)), Vector2(shift - wide * 0.5, high + 2.0),
+			Vector2(shift + wide * 0.1, high + 2.0), Vector2(shift - wide * 0.3, lerpf(low, high, 0.4))], Color(core, 0.55 * _fade))
+
+
 ## Forked lightning striking down onto a strip w wide, or along `angle`. n, h.
 func _shape_lightning(p: float) -> void:
 	var beat: int = floori(_time / 0.05)

@@ -33,6 +33,8 @@ var _clock: float = 0.0
 var _flash: float = 0.0
 var _knock: float = 0.0
 var _bar_time: float = 0.0
+var _daze: float = 0.0
+var _daze_facing: int = 1
 var sprite: Sprite2D = Sprite2D.new()
 
 
@@ -121,12 +123,15 @@ func _physics_process(delta: float) -> void:
 		_knock = move_toward(_knock, 0.0, 500.0 * delta)
 	if status.speed_mult() > 0.0:
 		_think(delta * status.speed_mult())
+	if _daze > 0.0 and state != State.CHARGE:
+		_daze -= delta
+		facing = _daze_facing
 	_show()
 
 
 func _think(delta: float) -> void:
 	var player: Player = Game.player
-	var alive: bool = player != null and not player.dead
+	var alive: bool = player != null and not player.dead and not player.style.hidden()
 	if alive and def.has("aggro") and global_position.distance_to(player.global_position) < float(def["aggro"]):
 		aggro = maxf(aggro, 2.0)
 	if state == State.HIT:
@@ -164,7 +169,10 @@ func set_state(next: State) -> void:
 
 func _shift(dx: float) -> void:
 	var half: float = minf(size().x * 0.5, (span.y - span.x) * 0.5)
-	position.x = clampf(position.x + dx, span.x + half, span.y - half)
+	var next: float = clampf(position.x + dx, span.x + half, span.y - half)
+	if not Game.world.pillars.is_empty() and not def.has("boss"):
+		next = Game.world.walk_until_pillar(position.x, next, position.y, size().x * 0.4)
+	position.x = next
 
 
 func _roam(delta: float) -> void:
@@ -278,6 +286,15 @@ func take_hit(result: Dictionary, direction: int, index: int = 0) -> void:
 		_knock = direction * 110.0
 		if state != State.CHARGE:
 			set_state(State.HIT)
+
+
+## Loses sight of the hero, and looks the given way for a moment.
+func daze(seconds: float, way: int) -> void:
+	if state == State.DEAD:
+		return
+	_daze = seconds
+	_daze_facing = way
+	facing = way
 
 
 ## Pushes it away; it slides to a stop. Bosses stand firm.

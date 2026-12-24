@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kyix4jjxximh"
-path="res://.godot/imported/smoke_garden.png-00dc54ef7fdb2575ac323de5b1b0feac.ctex"
+uid="uid://7oaksrshlnpj"
+path="res://.godot/imported/vanish.png-db32ba872cf44aa6472ab88b9d845e39.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/smoke_garden.png"
-dest_files=["res://.godot/imported/smoke_garden.png-00dc54ef7fdb2575ac323de5b1b0feac.ctex"]
+source_file="res://assets/ui/skills/vanish.png"
+dest_files=["res://.godot/imported/vanish.png-db32ba872cf44aa6472ab88b9d845e39.ctex"]
 
 [params]
 

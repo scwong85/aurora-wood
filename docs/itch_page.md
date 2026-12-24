@@ -14,9 +14,10 @@ the orchard to the bottom of the old mine, across the misty Mirefen, over the Au
 on to a desert, a harbor in the clouds and a city that counted stars.
 
 - Choose one of four classes at level 10, then one of ten second jobs at level 30, and master it at level 60
+- Ten lines that each play their own way: parry, dive, charge, burn, shatter, shield, hunt, aim, swap or backstab
 - Explore 45 hand-laid maps with ropes, ladders and hidden ledges
 - Find gear that shows on your hero, and risk upgrade scrolls on it
-- Wear gear sets, call a companion and ride a sand strider
+- Wear gear sets, and ride a sand strider
 - Face Grandmother Oak, the Aurora King, the Weather Whale and four more bosses in three-phase fights
 - Play Relaxed, Classic or Hardcore
 

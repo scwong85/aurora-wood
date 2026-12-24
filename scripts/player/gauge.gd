@@ -1,7 +1,8 @@
 class_name Gauge
 extends RefCounted
 ## A small resource that belongs to one job line, such as the Edge of the sword line. The job's `gauge` entry in
-## classes.json names it and sets its limit. It fills through play, not over time, and fades when nothing happens.
+## classes.json names it and sets its limit. It fills through play and fades
+## when nothing happens, unless `fade` is 0 because the job's Playstyle keeps it up to date.
 
 var value: int = 0
 var _idle: float = 0.0
@@ -29,6 +30,8 @@ func spend() -> int:
 
 func tick(delta: float) -> void:
 	value = mini(value, most())
+	if float(rules().get("fade", 12.0)) <= 0.0:
+		return
 	_idle += delta
 	if value > 0 and _idle > float(rules().get("fade", 12.0)):
 		value -= 1

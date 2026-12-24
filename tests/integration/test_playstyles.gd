@@ -1,28 +1,5 @@
-extends WorldTest
-## The mechanics that make job lines play differently: parrying and Edge, and the hunter's pack.
-
-
-func _hero(job: String, level: int = 90) -> void:
-	await start("orchard_path")
-	clear_monsters()
-	TestBench.rebuild(Game.hero, job, level, true, true)
-	Game.hero.stats["dex"] = 9999
-	Events.stats_changed.emit()
-	await wait_physics_frames(2)
-	player.place(MapData.feet(20, 20))
-	player.invulnerable = 0.0
-	await wait_physics_frames(5)
-
-
-func _dummy(offset: float) -> Monster:
-	var monster: Monster = world.spawn_monster("clay_golem", player.global_position + Vector2(offset, 0))
-	monster.def = monster.def.duplicate()
-	monster.def["avoid"] = 0
-	monster.def["accuracy"] = 99999
-	monster.modulate.a = 1.0
-	monster.hp = 100000000
-	monster.set_physics_process(false)
-	return monster
+extends PlaystyleTest
+## What makes the first two job lines play differently: parrying and Edge, and the hunter's pack.
 
 
 func _parry() -> void:
@@ -31,10 +8,6 @@ func _parry() -> void:
 	player.guard.safe = 0.0
 	Game.hero.mp = 999
 	assert_true(SkillCaster.cast(player, "parry"))
-
-
-func _loss(monster: Monster) -> int:
-	return 100000000 - monster.hp
 
 
 # --- Sword line -------------------------------------------------------------------------------
@@ -299,3 +272,27 @@ func test_archers_with_a_pack_walk_while_shooting() -> void:
 	await wait_physics_frames(60)
 	assert_lt(player.global_position.x, from - 50.0)
 	assert_eq(player.doll.scale.x, 1.0, "still facing the enemy")
+
+
+func test_wolf_trots_smoothly_behind_a_walking_hero() -> void:
+	await _hero("wildwarden")
+	await wait_physics_frames(20)
+	var wolf: PetWolf = player.pack.pet("wolf")
+	player.place(MapData.feet(5, 20))
+	wolf.position = player.global_position - Vector2(50, 0)
+	Input.action_press("move_right")
+	await wait_physics_frames(45)
+	var changes: int = 0
+	var was: bool = wolf._sprite.frame >= 4
+	var slowest: float = INF
+	for i: int in 90:
+		await wait_physics_frames(1)
+		var runs: bool = wolf._sprite.frame >= 4
+		changes += int(runs != was)
+		was = runs
+		slowest = minf(slowest, wolf._speed)
+	assert_eq(changes, 0, "it never stops and starts")
+	assert_gt(slowest, 80.0, "it keeps the hero's pace")
+	Input.action_release("move_right")
+	await wait_physics_frames(90)
+	assert_lt(wolf._sprite.frame, 4, "it stands once the hero stands")

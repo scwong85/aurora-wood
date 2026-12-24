@@ -15,6 +15,7 @@ const ITEM_SLOTS: int = 4
 const RETIRED: Dictionary = {
 	"lunge": 2, "counter_stance": 2, "sword_garden": 3,
 	"wild_heart": 2, "arrow_rain": 2, "ember_arrow": 2, "nimble_draw": 2, "thorn_snare": 3,
+	"poison_mist": 2, "ember_veil": 2, "sea_of_embers": 3, "winter_circle": 3, "powder_trap": 3, "smoke_garden": 3, "magma_pool": 3,
 }
 
 var name: String = "Hero"
@@ -288,6 +289,7 @@ func derived() -> Dictionary:
 		"hp": 0.0, "mp": 0.0, "crit_rate": 5.0, "crit_damage": 50.0, "mastery": 50.0, "hp_pct": 0.0,
 		"mp_pct": 0.0, "def_pct": 0.0, "hp_regen": 0.0, "mp_regen": 0.0, "barrier": 0.0, "attack_speed": 0.0,
 		"final_attack": 0.0, "coin_find": 0.0, "edge_power": 0.0, "parry_heal": 0.0, "pet_damage": 0.0,
+		"pillar_power": 0.0, "shatter_power": 0.0, "far_power": 0.0, "shadow_power": 0.0, "back_power": 0.0,
 	}
 	for stat: String in STATS:
 		total[stat] = float(stats[stat])
