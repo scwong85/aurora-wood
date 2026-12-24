@@ -60,7 +60,7 @@
     "targets": 3,
     "range": 130,
     "cooldown": "3 - 0.1*lvl",
-    "dash": 170,
+    "dash": 120,
     "iframes": 0.25,
     "anim": "stab",
     "vfx": "impact",

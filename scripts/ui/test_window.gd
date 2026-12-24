@@ -13,7 +13,7 @@ var _tools_box: VBoxContainer = UiTheme.column(6)
 
 
 func _build() -> void:
-	set_title("Test Tools")
+	set_title("Test Tools  ·  version %s, levels 1 to %d" % [ProjectSettings.get_setting("application/config/version"), DB.level_cap()])
 	_class = Game.hero.class_id
 	_level = Game.hero.level
 	var columns: HBoxContainer = UiTheme.row(16)
@@ -30,7 +30,11 @@ func refresh() -> void:
 # --- Build ----------------------------------------------------------------------------------
 
 func _fill_build() -> void:
-	_build_box.add_child(UiTheme.label("Now: level %d %s" % [Game.hero.level, Game.hero.class_def()["name"]], 16, UiTheme.INK_SOFT))
+	var now: String = "Now: level %d %s" % [Game.hero.level, Game.hero.class_def()["name"]]
+	if _level != Game.hero.level or _class != Game.hero.class_id:
+		_build_box.add_child(UiTheme.label(now + ".  Not changed yet: press Become at the bottom.", 16, Color("b0432f")))
+	else:
+		_build_box.add_child(UiTheme.label(now, 16, UiTheme.INK_SOFT))
 	var line: HBoxContainer = UiTheme.row(6)
 	for step: int in [-10, -1]:
 		line.add_child(UiTheme.button(str(step), _set_level.bind(_level + step), 52))

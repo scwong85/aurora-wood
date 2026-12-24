@@ -105,3 +105,16 @@ func test_player_cannot_leave_the_map() -> void:
 	player.global_position.y = 5000.0
 	await wait_physics_frames(3)
 	assert_lt(player.global_position.y, 1000.0)
+
+
+func test_dashes_stop_where_they_should() -> void:
+	await start("orchard_path")
+	clear_monsters()
+	player.place(player.global_position + Vector2(300, 0))
+	player.facing = 1
+	await wait_physics_frames(20)
+	for distance: float in [120.0, 190.0]:
+		var from: float = player.global_position.x
+		player.dash(distance, 0.0)
+		await wait_physics_frames(60)
+		assert_almost_eq(player.global_position.x - from, distance, 15.0)

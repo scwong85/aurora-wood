@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
 
 - First part of the skill revamp: the whole Novice, Vanguard, Blademaster and Sword Saint line has its own gestures, effects,
   sounds and icons
 - Thirteen new hero gestures, and basic attack combos for swords, greatswords and axes
 - Multi-hit skills of that line land their hits one after another; damage and cooldowns are unchanged
+- Dash skills stop where they should instead of sliding on for up to three times the distance, and Lunge is shorter
+- Test Tools shows the game version and highest level, and says when a picked level or class is not applied yet
 - New setting "Full skill effects": turn it off for fewer particles and no dimming or hit pauses
 
 ## 0.3.0

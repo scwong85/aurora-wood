@@ -35,6 +35,7 @@ var _buffer: float = 0.0
 var _drop: float = 0.0
 var _hurt: float = 0.0
 var _dash: float = 0.0
+var _dashed: bool = false
 var _regen: float = REGEN_INTERVAL
 var _auto_potion: float = 0.0
 var _safe_spot: Vector2 = Vector2.ZERO
@@ -212,7 +213,11 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 		facing = 1 if direction > 0.0 else -1
 	var crouching: bool = grounded and vertical > 0.5 and act
 	if _dash > 0.0:
-		pass
+		_dashed = true
+	elif _dashed:
+		# The push ends with the dash. Without this its speed carries on as a long slide.
+		_dashed = false
+		velocity.x = clampf(velocity.x, -60.0, 60.0)
 	elif grounded and (attack_lock > 0.0 or crouching):
 		velocity.x = move_toward(velocity.x, 0.0, GROUND_ACCEL * delta)
 	elif _hurt <= 0.0:
