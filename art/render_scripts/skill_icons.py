@@ -14,6 +14,27 @@ JOBS = {  # frame, background light, background dark
     "vanguard": ("#d9683f", "#b8584a", "#4a1f2c"),
     "blademaster": ("#7fb4dc", "#4a7fb0", "#1a2b52"),
     "sword_saint": ("#ffd24a", "#8a5fb8", "#2a1648"),
+    "lancer": ("#8fc6e8", "#4f8fa8", "#173848"),
+    "dragoon": ("#5fb8ff", "#3a5fc0", "#121c50"),
+    "crusher": ("#c99a62", "#a87a4a", "#40281c"),
+    "earthbreaker": ("#ff9a3c", "#8a4a34", "#2a1410"),
+    "spellweaver": ("#a98bff", "#7a68c0", "#2c2458"),
+    "pyromancer": ("#ff8a4c", "#b0503a", "#481820"),
+    "emberlord": ("#ffc23c", "#c03a2c", "#3a0c1c"),
+    "frostcaller": ("#8fd8ff", "#4a90b8", "#163a5a"),
+    "stormsage": ("#fff08a", "#5a5ab0", "#1c1a4a"),
+    "cleric": ("#ffe9b0", "#a89a68", "#4a4030"),
+    "lightbringer": ("#fff6d0", "#d0a050", "#5a3820"),
+    "ranger": ("#a8d86a", "#6a9a58", "#28442c"),
+    "hunter": ("#7ac05a", "#4a8a50", "#143a2c"),
+    "wildwarden": ("#d8f08a", "#2f7a5a", "#0c2c28"),
+    "marksman": ("#e0b05a", "#8a7a5a", "#383028"),
+    "hawkshot": ("#ffe08a", "#4a6a8a", "#182438"),
+    "shade": ("#a98fd8", "#6a5a90", "#28203c"),
+    "nightblade": ("#8f6fe0", "#4a3a88", "#181034"),
+    "moonshade": ("#d9c9ff", "#3a2f80", "#0c0a28"),
+    "duelist": ("#ff8fb0", "#a84a70", "#401830"),
+    "phantom": ("#bfe9ff", "#5a7a9a", "#1c2838"),
 }
 OUT = "#241a2c"
 
@@ -45,6 +66,9 @@ class Pen:
 
     def disc(self, x, y, r, fill, line=3.0):
         self.shape(skia.Path().addCircle(x, y, r), fill, line)
+
+    def shape_oval(self, left, top, right, bottom, fill, line=3.0):
+        self.shape(skia.Path().addOval(skia.Rect(left, top, right, bottom)), fill, line)
 
     def glow(self, x, y, r, color, alpha=0.9):
         shader = skia.GradientShader.MakeRadial((x, y), r, [col(color, alpha), col(color, 0)])
@@ -105,6 +129,238 @@ class Pen:
 
     def chevron(self, x, y, s, fill, line=3.0):
         self.poly([(x, y - s * .7), (x + s, y + s * .3), (x + s, y + s * .9), (x, y), (x - s, y + s * .9), (x - s, y + s * .3)], fill, line)
+
+    def path(self, moves, fill, line=3.0):
+        """moves: start point, then (control, end) curves or plain points."""
+        q = skia.Path(); q.moveTo(*moves[0])
+        for m in moves[1:]:
+            q.quadTo(*m[0], *m[1]) if isinstance(m[0], tuple) else q.lineTo(*m)
+        q.close(); self.shape(q, fill, line)
+
+    def arrow(self, x, y, angle, length=64, head="#e8eef6", shaft="#a8764a", vane="#e8584a", width=4):
+        """(x, y) is the tip."""
+        self.at(x, y, angle)
+        self.line([(-length, 0), (-10, 0)], shaft, width)
+        for k in (0, 7):
+            self.poly([(-length + k + 8, 0), (-length + k, -8), (-length + k - 7, -8), (-length + k, 0), (-length + k - 7, 8), (-length + k, 8)], vane, 2)
+        self.poly([(0, 0), (-18, -9), (-13, 0), (-18, 9)], head)
+        self.back()
+
+    def bow(self, x, y, angle, s=34, wood="#b8783c"):
+        self.at(x, y, angle)
+        self.line([(-s * .28, -s), (-s * .28, s)], "#f4ead0", 2, 2)
+        for color, width in ((OUT, 13), (wood, 7)):
+            q = skia.Path(); q.moveTo(-s * .3, -s); q.quadTo(s * .2, -s * .85, s * .22, -s * .3); q.quadTo(s * .1, 0, s * .22, s * .3); q.quadTo(s * .2, s * .85, -s * .3, s)
+            self.c.drawPath(q, skia.Paint(Color=col(color), Style=skia.Paint.kStroke_Style, StrokeWidth=width, StrokeCap=skia.Paint.kRound_Cap, AntiAlias=True))
+        self.line([(s * .15, -5), (s * .15, 5)], "#f2d08a", 7, 1)
+        self.back()
+
+    def crossbow(self, x, y, angle, s=1.0, metal="#c8d2e0", wood="#96603a"):
+        self.at(x, y, angle, s)
+        self.line([(-34, 0), (16, 0)], wood, 9); self.poly([(-34, -4), (-42, 12), (-30, 14), (-20, 4)], wood)
+        self.line([(6, -32), (-10, 0), (6, 32)], "#f4ead0", 2, 1.5)
+        for color, width in ((OUT, 13), (metal, 7)):
+            q = skia.Path(); q.moveTo(6, -32); q.quadTo(26, -14, 16, 0); q.quadTo(26, 14, 6, 32)
+            self.c.drawPath(q, skia.Paint(Color=col(color), Style=skia.Paint.kStroke_Style, StrokeWidth=width, StrokeCap=skia.Paint.kRound_Cap, AntiAlias=True))
+        self.poly([(40, 0), (26, -6), (-6, -3), (-6, 3), (26, 6)], "#ffe9b0", 2.5)
+        self.back()
+
+    def spear(self, x, y, angle, length=88, metal="#eaf4ff", pole="#7a5a8a", trim="#ffd24a"):
+        self.at(x, y, angle)
+        self.line([(-length, 0), (-22, 0)], pole, 5); self.poly([(0, 0), (-15, -10), (-31, 0), (-15, 10)], metal)
+        self.poly([(0, 0), (-15, 10), (-31, 0)], "#a9bcd6", 0); self.poly([(-31, -7), (-26, -4), (-26, 4), (-31, 7)], trim)
+        self.back()
+
+    def hammer(self, x, y, angle, s=1.0, head="#aab4c4", trim="#ffb45e", pole="#8a5a3a"):
+        """(x, y) is the middle of the head, the handle runs back."""
+        self.at(x, y, angle, s)
+        self.line([(-56, 0), (0, 0)], pole, 6); self.poly([(-14, -26), (14, -26), (14, 26), (-14, 26)], head)
+        for k in (-26, 18):
+            self.poly([(-17, k), (17, k), (17, k + 8), (-17, k + 8)], trim)
+        self.back()
+
+    def dagger(self, x, y, angle, length=46, blade="#f4eef6", shade="#c0aec8", hilt="#e0608a"):
+        self.sword(x, y, angle, length, blade, shade, hilt, 5)
+
+    def flame(self, x, y, s, outer="#ff6a2c", mid="#ffb03c", heart="#fff3b0"):
+        """(x, y) is the foot."""
+        for k, c, l in ((1, outer, 3), (.68, mid, 0), (.36, heart, 0)):
+            a = s * k
+            self.path([(x, y), ((x - a * .75, y - a * .05), (x - a * .6, y - a * .6)), ((x - a * .5, y - a * .95), (x - a * .2, y - a * 1.05)),
+                       ((x - a * .25, y - a * 1.4), (x + a * .1, y - a * 1.75)), ((x + a * .1, y - a * 1.3), (x + a * .42, y - a * 1.05)),
+                       ((x + a * .8, y - a * .6), (x + a * .55, y - a * .2)), ((x + a * .35, y), (x, y))], c, l)
+
+    def flake(self, x, y, s, color="#ffffff", width=3.5):
+        for tone, extra in ((OUT, 5), (color, 0)):
+            for i in range(3):
+                a = math.radians(30 + i * 60)
+                for d in (1, -1):
+                    ex, ey = x + math.cos(a) * s * d, y + math.sin(a) * s * d
+                    self.line([(x, y), (ex, ey)], tone, width + extra, 0)
+                    for t in (-.6, .6):
+                        bx, by = x + math.cos(a) * s * .6 * d, y + math.sin(a) * s * .6 * d
+                        self.line([(bx, by), (bx + math.cos(a + t) * s * .36 * d, by + math.sin(a + t) * s * .36 * d)], tone, width * .8 + extra, 0)
+
+    def bolt(self, x, y, s, color="#ffe04a", angle=0, line=3):
+        self.at(x, y, angle)
+        self.poly([(s * .25, -s), (-s * .5, s * .15), (-s * .05, s * .12), (-s * .3, s), (s * .5, -s * .2), (s * .08, -s * .16)], color, line)
+        self.back()
+
+    def leaf(self, x, y, angle, s=20, fill="#8fd05a", vein="#4a8a3a"):
+        self.at(x, y, angle)
+        self.path([(-s, 0), ((0, -s * .8), (s, 0)), ((0, s * .8), (-s, 0))], fill); self.line([(-s * 1.3, 0), (s * .6, 0)], vein, 2, 0)
+        self.back()
+
+    def feather(self, x, y, angle, s=30, fill="#ffffff", quill="#c9b08a"):
+        self.at(x, y, angle)
+        self.path([(-s * .7, 0), ((-s * .5, -s * .42), (s * .3, -s * .36)), ((s * .9, -s * .25), (s, 0)), ((s * .5, s * .3), (-s * .7, 0))], fill)
+        self.line([(-s * 1.2, 0), (s * .7, -2)], quill, 2.5, 1)
+        self.back()
+
+    def drop(self, x, y, s, fill="#5f9cff", shine="#d9eaff"):
+        self.path([(x, y - s * 1.3), ((x + s * .9, y - s * .1), (x + s * .8, y + s * .35)), ((x + s * .6, y + s), (x, y + s)),
+                   ((x - s * .6, y + s), (x - s * .8, y + s * .35)), ((x - s * .9, y - s * .1), (x, y - s * 1.3))], fill)
+        self.disc(x - s * .3, y + s * .3, s * .2, shine, 0)
+
+    def moon(self, x, y, r, fill="#e6dcff", angle=0, line=3):
+        self.at(x, y, angle)
+        q = skia.Op(skia.Path().addCircle(0, 0, r), skia.Path().addCircle(r * .5, -r * .12, r * .82), skia.kDifference_PathOp)
+        self.shape(q, fill, line); self.back()
+
+    def eye(self, x, y, s, iris="#ffb03c", white="#fff9ec", slit=False):
+        self.path([(x - s, y), ((x, y - s * .95), (x + s, y)), ((x, y + s * .95), (x - s, y))], white)
+        self.disc(x, y, s * .4, iris, 2)
+        if slit:
+            self.poly([(x, y - s * .36), (x + s * .1, y), (x, y + s * .36), (x - s * .1, y)], OUT, 0)
+        else:
+            self.disc(x, y, s * .18, OUT, 0)
+        self.disc(x - s * .14, y - s * .14, s * .09, "#ffffff", 0)
+
+    def cloud(self, x, y, s, fill="#dfe8f6", shade="#a8b8d8"):
+        parts = ((-.62, .1, .42), (-.12, -.22, .52), (.42, -.04, .44), (.8, .18, .28))
+        for grow, color in ((3, OUT), (0, shade)):
+            for a, b, r in parts:
+                self.disc(x + a * s, y + b * s, r * s + grow, color, 0)
+            self.c.drawRect(skia.Rect(x - .62 * s, y + .1 * s, x + .8 * s, y + .5 * s + grow), skia.Paint(Color=col(color)))
+        for a, b, r in parts:
+            self.disc(x + a * s - 1, y + b * s - 3, r * s * .84, fill, 0)
+
+    def smoke(self, x, y, s, fill, shade):
+        for a, b, r in ((-.6, .25, .4), (.55, .3, .42), (-.1, -.1, .55), (.35, -.45, .34), (-.45, -.5, .28)):
+            self.disc(x + a * s, y + b * s, r * s, shade); self.disc(x + a * s - 2, y + b * s - 3, r * s * .75, fill, 0)
+
+    def boot(self, x, y, s=1.0, leather="#b8683c", cuff="#f6e6c4", sole="#5a3826"):
+        self.at(x, y, 0, s)
+        self.shape(skia.Path().addRoundRect(skia.Rect(-16, -26, 4, 8), 5, 5), leather); self.shape(skia.Path().addRoundRect(skia.Rect(-16, -2, 26, 18), 9, 9), leather)
+        self.poly([(-18, 16), (28, 16), (28, 23), (-18, 23)], sole); self.poly([(-19, -30), (7, -30), (7, -20), (-19, -20)], cuff)
+        self.back()
+
+    def coin(self, x, y, r, face="#ffd24a", rim="#c98a2c"):
+        self.disc(x, y, r, rim); self.disc(x, y, r * .76, face, 0); self.star(x, y, r * .5, rim, 4, .4, 0)
+
+    def rock(self, x, y, s, fill="#b08a62", light="#d9b88a"):
+        self.poly([(x - s, y + s * .5), (x - s * .75, y - s * .35), (x - s * .1, y - s * .8), (x + s * .7, y - s * .5), (x + s, y + s * .3), (x + s * .5, y + s * .75), (x - s * .5, y + s * .8)], fill)
+        self.poly([(x - s * .6, y - s * .25), (x - s * .1, y - s * .65), (x + s * .4, y - s * .45), (x - s * .1, y - s * .1)], light, 0)
+
+    def crystal(self, x, y, angle, length=50, w=11, fill="#8fdcff", light="#eafaff"):
+        """(x, y) is the foot."""
+        self.at(x, y, angle)
+        self.poly([(0, -w * .7), (length * .7, -w), (length, 0), (length * .7, w), (0, w * .7)], fill)
+        self.poly([(0, -w * .7), (length * .7, -w), (length, 0), (0, 0)], light, 0)
+        self.back()
+
+    def wing(self, x, y, s, side=1, fill="#ffffff", shade="#d9d0e8"):
+        self.c.save(); self.c.translate(x, y); self.c.scale(side, 1)
+        for i in (3, 2, 1, 0):
+            a = math.radians(-68 + i * 27); r = s * (1 - i * .13)
+            tip = (math.cos(a) * r, math.sin(a) * r); n = (-math.sin(a) * s * .2, math.cos(a) * s * .2)
+            self.path([(0, 0), ((tip[0] * .6 - n[0], tip[1] * .6 - n[1]), tip), ((tip[0] * .5 + n[0] * 1.4, tip[1] * .5 + n[1] * 1.4), (0, 0))], fill if i % 2 == 0 else shade)
+        self.c.restore()
+
+    def sun(self, x, y, r, outer="#ff8a2c", face="#ffe04a", heart="#fffbe0", points=12):
+        self.star(x, y, r * 1.55, outer, points, .68); self.disc(x, y, r, face, 0); self.disc(x, y, r * .62, heart, 0)
+
+    def target(self, x, y, r, a="#e8503c", b="#fff3e0"):
+        for i, k in enumerate((1, .7, .4)):
+            self.disc(x, y, r * k, a if i % 2 == 0 else b, 3 if i == 0 else 0)
+
+    def reticle(self, x, y, r, color="#ffd24a", width=4):
+        q = skia.Path().addCircle(x, y, r)
+        for c, w in ((OUT, width + 5), (color, width)):
+            self.c.drawPath(q, skia.Paint(Color=col(c), Style=skia.Paint.kStroke_Style, StrokeWidth=w, AntiAlias=True))
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            self.line([(x + dx * r * .6, y + dy * r * .6), (x + dx * r * 1.35, y + dy * r * 1.35)], color, width, 2.5)
+
+    def ghost(self, x, y, s, fill, eyes="#ffffff"):
+        """The hero's outline: head and shoulders."""
+        self.path([(x - s * .75, y + s), ((x - s * .8, y + s * .1), (x, y + s * .05)), ((x + s * .8, y + s * .1), (x + s * .75, y + s))], fill)
+        self.disc(x, y - s * .35, s * .5, fill)
+        for d in (-1, 1):
+            self.disc(x + d * s * .18, y - s * .32, s * .08, eyes, 0)
+
+    def dragon(self, x, y, s, fill="#5fb0f0", light="#d9f2ff", eye="#ffd24a"):
+        k = s / 40
+        q = lambda pts: [(x + a * k, y + b * k) for a, b in pts]
+        self.poly(q([(-6, -20), (-34, -42), (-16, -12)]), light); self.poly(q([(2, -22), (-14, -46), (-6, -16)]), light)
+        self.poly(q([(-36, 34), (-26, -6), (-8, -22), (14, -20), (40, -4), (40, 6), (14, 8), (36, 14), (30, 22), (6, 22), (-4, 34)]), fill)
+        for a in (18, 27, 35):
+            self.poly(q([(a - 3, 6), (a + 4, 5), (a + 1, 13)]), "#ffffff", 0)
+        self.disc(x + 8 * k, y - 8 * k, 4.5 * k, eye, 1.5); self.disc(x + 34 * k, y - 1 * k, 1.8 * k, OUT, 0)
+
+    def wolf(self, x, y, s, fill="#9bc08a", light="#eaf5de"):
+        k = s / 40
+        q = lambda pts: [(x + a * k, y + b * k) for a, b in pts]
+        self.poly(q([(-30, -8), (-28, -40), (-10, -24), (10, -24), (28, -40), (30, -8), (22, 12), (8, 30), (-8, 30), (-22, 12)]), fill)
+        self.poly(q([(-12, 2), (0, -8), (12, 2), (8, 26), (-8, 26)]), light, 0)
+        for d in (-1, 1):
+            self.poly(q([(d * 20, -8), (d * 8, -2), (d * 11, -9)]), "#ffd24a", 1.5)
+        self.poly(q([(-6, 14), (6, 14), (0, 21)]), OUT, 0)
+
+    def owl(self, x, y, s, fill="#b8885a", light="#f6e4c4"):
+        k = s / 40
+        q = lambda pts: [(x + a * k, y + b * k) for a, b in pts]
+        self.poly(q([(-28, -12), (-30, -38), (-12, -28), (12, -28), (30, -38), (28, -12), (26, 20), (0, 36), (-26, 20)]), fill)
+        self.poly(q([(-14, 12), (14, 12), (12, 26), (0, 32), (-12, 26)]), light, 0)
+        for d in (-1, 1):
+            self.disc(x + d * 12 * k, y - 8 * k, 12 * k, light, 2); self.disc(x + d * 12 * k, y - 8 * k, 6 * k, "#ffb03c", 1.5); self.disc(x + d * 12 * k, y - 8 * k, 2.8 * k, OUT, 0)
+        self.poly(q([(-5, 0), (5, 0), (0, 10)]), "#ffd24a", 2)
+
+    def bubble(self, x, y, r, fill="#a6e05a", shine="#e9ffc0"):
+        self.disc(x, y, r, fill); self.disc(x - r * .3, y - r * .3, r * .28, shine, 0)
+
+    def claw(self, x, y, angle, s=1.0, metal="#dcd6ee", base="#5a4a80"):
+        self.at(x, y, angle, s)
+        for d in (-14, 0, 14):
+            self.path([(-4, d - 5), ((24, d - 9), (42, d + 2)), ((22, d + 5), (-4, d + 5))], metal)
+        self.shape(skia.Path().addRoundRect(skia.Rect(-24, -22, 2, 22), 6, 6), base)
+        self.back()
+
+    def burst(self, x, y, r, outer="#ff7a3c", heart="#fff0b0", points=9):
+        self.star(x, y, r, outer, points, .52); self.star(x, y, r * .6, heart, points, .55, 0)
+
+    def cut(self, x1, y1, x2, y2, w=8, color="#ffffff", rim=None):
+        dx, dy = x2 - x1, y2 - y1; n = math.hypot(dx, dy); ox, oy = -dy / n * w / 2, dx / n * w / 2
+        self.poly([(x1, y1), (x1 + dx * .5 + ox, y1 + dy * .5 + oy), (x2, y2), (x1 + dx * .5 - ox, y1 + dy * .5 - oy)], color, 3)
+
+    def wind(self, points, color="#e8f4ff", width=4):
+        for x, y, length in points:
+            self.line([(x, y), (x + length, y)], color, width)
+
+    def crack(self, x, y, s, color="#ffb03c"):
+        for pts in ([(-1, .1), (-.55, -.12), (-.2, .1), (0, 0)], [(1, .05), (.6, .2), (.25, -.05), (0, 0)], [(-.3, .75), (-.12, .4), (0, 0)], [(.5, .75), (.2, .45), (0, 0)]):
+            self.line([(x + a * s, y + b * s) for a, b in pts], color, 5, 3)
+
+    def note(self, x, y, s, fill="#fff3c0"):
+        self.line([(x + s * .32, y), (x + s * .32, y - s * 1.3), (x + s * .95, y - s)], fill, s * .2, 2.5); self.disc(x, y, s * .4, fill, 2.5)
+
+    def halo(self, x, y, r, color="#ffe07a", width=5):
+        q = skia.Path().addOval(skia.Rect(x - r, y - r * .34, x + r, y + r * .34))
+        for c, w in ((OUT, width + 6), (color, width)):
+            self.c.drawPath(q, skia.Paint(Color=col(c), Style=skia.Paint.kStroke_Style, StrokeWidth=w, AntiAlias=True))
+
+    def person_dash(self, x, y, s, fills):
+        for i, f in enumerate(fills):
+            self.ghost(x + i * s * .62, y, s, f)
 
     def rays(self, x, y, r, color, count=10, alpha=.55):
         for i in range(count):
@@ -268,6 +524,8 @@ def draw(skill, job, out):
 
 
 if __name__ == "__main__":
+    from skill_icons_jobs import ICONS
+    globals().update(ICONS)
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     jobs = {}
     for file in sorted((DATA.parent / "classes").glob("*.json")) if (DATA.parent / "classes").is_dir() else [DATA.parent / "classes.json"]:

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0
+
+- The skill revamp now covers every job: all 92 remaining active skills have their own effect, gesture and sound
+- Each line has its own style: dragons and lances, rock and lava, fire and suns, ice and lightning, light and wings, leaves
+  and beasts, sights and bolts, stars and moons, mirrors and petals
+- Ten third-job signature skills darken the scenery and end in a big finish
+- All 167 skills, passive ones too, have their own icon. The frame's colour shows the job, and its shape shows the kind of
+  skill: square for attacks, eight-sided for buffs, notched for movement, round for passive skills
+- Every weapon type has its own three-step basic attack
+- 55 new sounds
+- Damage, range and cooldowns are unchanged
+
 ## 0.3.1
 
 - First part of the skill revamp: the whole Novice, Vanguard, Blademaster and Sword Saint line has its own gestures, effects,

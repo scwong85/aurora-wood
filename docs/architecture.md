@@ -47,8 +47,8 @@ what they shout. `Hazard` draws the warning before each area attack.
 
 ### Skill looks
 
-`data/effects/` says how each skill looks and sounds. It never changes damage, range or cooldown. A skill without an entry
-falls back to the plain tinted effect. An entry can hold:
+`data/effects/` says how each skill looks and sounds. It never changes damage, range or cooldown. Every skill that
+can be used needs an entry. An entry can hold:
 
 - `gesture`: an animation from `PaperDoll.ANIMS`, and `ghosts` for after-images.
 - `cast`, `strike`, `impact`: layers played when the button is pressed, when the blow lands, and on each monster hit.
@@ -57,9 +57,10 @@ falls back to the plain tinted effect. An entry can hold:
 - `spread`: seconds between hits. `linger`: seconds before the first one.
 - `sound`, `impact_sound`, `tick_sound`, `finish_sound`.
 
-Each layer is an `Fx` node. Its `shape` names a `_shape_...` function in `scripts/combat/fx.gd`, and the other keys set
+Each layer is an `Fx` node. Its `shape` names a `_shape_...` function in `scripts/combat/fx.gd` or `fx_shapes.gd`, and the other keys set
 colour (`c`, `core`, `edge`), size, place, `delay` and `life`. Entries named `weapon:<type>` list the steps of a basic
-attack `combo`. `tests/unit/test_effects.gd` fails if two skills share a picture or the same mix of shapes.
+attack `combo`. `tests/unit/test_effects.gd` fails if two skills share a picture or the same mix of shapes,
+if any skill has no icon, or if a skill that can be used has no look.
 
 ## Saves
 

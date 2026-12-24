@@ -1,0 +1,139 @@
+{
+  "chain_lightning": {
+    "gesture": "blast", "sound": "zap", "impact_sound": "impact_zap", "arc": 1.9,
+    "strike": [
+      {"shape": "ring", "x": 26, "r": 26, "w": 7, "sq": 1.6, "life": 0.2, "c": "ffe66b"},
+      {"shape": "sparks", "x": 24, "n": 9, "speed": 260, "size": 4, "life": 0.3, "c": "fff0a0"}
+    ],
+    "impact": [
+      {"shape": "lightning", "h": 130, "jag": 34, "size": 5, "y": 20, "life": 0.3, "c": "ffe66b", "edge": "8a6a1c"},
+      {"shape": "ring", "r": 34, "w": 8, "life": 0.26, "c": "fff0a0"},
+      {"shape": "sparks", "n": 6, "speed": 220, "size": 4, "life": 0.3, "c": "fff0a0"}
+    ]
+  },
+  "frost_armor": {
+    "gesture": "cross", "sound": "ice",
+    "cast": [
+      {"shape": "spikes", "on": "feet", "kind": "ice", "n": 7, "w": 120, "h": 84, "life": 0.7, "c": "9fe4ff", "edge": "2f6a9a"},
+      {"shape": "shield", "follow": true, "r": 48, "delay": 0.2, "life": 0.7, "c": "9fe4ff", "core": "ffffff"},
+      {"shape": "motes", "follow": true, "kind": "snow", "n": 10, "w": 110, "h": 100, "size": 8, "life": 0.9, "c": "dff6ff"}
+    ],
+    "aura": [
+      {"shape": "orbit", "kind": "shard", "n": 4, "r": 26, "len": 15, "angle": -90, "sq": 0.4, "speed": 80, "y": -26, "c": "9fe4ff", "edge": "3f7faa"}
+    ]
+  },
+  "ice_slide": {
+    "gesture": "draw", "sound": "ice", "ghosts": 4,
+    "cast": [
+      {"shape": "ribbon", "follow": true, "on": "feet", "n": 1, "len": 230, "w": 20, "wave": 4, "y": -4, "life": 0.6, "c": "bfeaff", "edge": "3f7faa"},
+      {"shape": "spikes", "on": "feet", "x": 60, "kind": "ice", "n": 8, "w": 200, "h": 26, "run": 0.02, "life": 0.6, "c": "bfeaff", "edge": "3f7faa"},
+      {"shape": "motes", "kind": "snow", "n": 8, "w": 140, "h": 50, "x": 40, "size": 6, "life": 0.5, "c": "ffffff"}
+    ]
+  },
+  "blizzard": {
+    "gesture": "raise", "sound": "blizzard", "spread": 0.14, "shake": 3, "impact_sound": "impact_ice",
+    "strike": [
+      {"shape": "smoke", "x": 150, "y": -120, "n": 9, "w": 290, "h": 40, "size": 34, "a": 0.8, "life": 0.95, "c": "c9dcf0", "edge": "5a7a9a"},
+      {"shape": "fall", "on": "feet", "x": 150, "kind": "shard", "n": 16, "w": 290, "len": 34, "h": 190, "slope": -0.35, "stagger": 0.035, "life": 0.95, "c": "8fd6ff", "edge": "2f6a9a"},
+      {"shape": "motes", "x": 150, "kind": "snow", "n": 18, "w": 300, "h": 180, "size": 8, "speed": 1.2, "sink": true, "life": 1.0, "c": "ffffff"},
+      {"shape": "wind", "x": 300, "n": 8, "w": 300, "h": 150, "len": 90, "size": 5, "life": 0.7, "c": "dff4ff"}
+    ],
+    "impact": [
+      {"shape": "spikes", "kind": "ice", "n": 3, "w": 44, "h": 32, "y": 20, "life": 0.4, "c": "8fd6ff", "edge": "2f6a9a"},
+      {"shape": "motes", "kind": "snow", "n": 4, "w": 36, "h": 36, "size": 7, "life": 0.4, "c": "ffffff"}
+    ]
+  },
+  "clear_mind": {
+    "gesture": "raise", "sound": "chime",
+    "cast": [
+      {"shape": "halo", "on": "feet", "r": 80, "sq": 0.28, "w": 4, "life": 0.9, "c": "7fb8ff", "edge": "2f5a9a"},
+      {"shape": "ring", "on": "feet", "r": 110, "sq": 0.28, "w": 7, "life": 0.7, "c": "9fd0ff"},
+      {"shape": "ring", "on": "feet", "r": 80, "sq": 0.28, "w": 6, "delay": 0.2, "life": 0.7, "c": "9fd0ff"},
+      {"shape": "ring", "on": "feet", "r": 50, "sq": 0.28, "w": 5, "delay": 0.4, "life": 0.6, "c": "9fd0ff"},
+      {"shape": "motes", "follow": true, "kind": "bubble", "n": 8, "w": 80, "h": 100, "size": 8, "speed": 0.7, "life": 1.0, "c": "9fd0ff", "edge": "2f5a9a"}
+    ],
+    "aura": [
+      {"shape": "halo", "r": 17, "y": -68, "w": 2, "c": "7fb8ff", "edge": "2f5a9a"}
+    ]
+  },
+  "deep_freeze": {
+    "gesture": "kneel", "sound": "ice_big", "impact_sound": "impact_ice",
+    "cast": [
+      {"shape": "motes", "follow": true, "kind": "snow", "n": 8, "w": 60, "h": 60, "x": 14, "size": 8, "life": 0.35, "c": "dff6ff"}
+    ],
+    "shot": [
+      {"shape": "missile", "kind": "shard", "len": 54, "trail": 80, "c": "bfeaff", "edge": "2f6a9a"},
+      {"shape": "motes", "kind": "snow", "n": 5, "w": 60, "h": 26, "x": -26, "size": 6, "c": "ffffff"}
+    ],
+    "impact": [
+      {"shape": "spikes", "kind": "ice", "n": 5, "w": 76, "h": 88, "y": 28, "life": 0.9, "c": "9fe4ff", "edge": "2f6a9a"},
+      {"shape": "ring", "r": 50, "w": 12, "life": 0.3, "c": "dff6ff"},
+      {"shape": "burst", "n": 8, "r": 52, "w": 9, "life": 0.24, "c": "ffffff"}
+    ]
+  },
+  "thunder_web": {
+    "gesture": "raise", "sound": "thunder", "impact_sound": "impact_zap", "arc": 2.2, "spread": 0.09, "shake": 5,
+    "cast": [
+      {"shape": "orbit", "follow": true, "kind": "orb", "n": 4, "r": 44, "len": 14, "sq": 0.5, "speed": 520, "life": 0.45, "c": "ffe66b", "edge": "8a6a1c"}
+    ],
+    "strike": [
+      {"shape": "lightning", "on": "feet", "x": 0, "h": 230, "jag": 60, "size": 9, "life": 0.3, "c": "ffe66b", "edge": "6a5a9a"},
+      {"shape": "ring", "r": 70, "sq": 0.5, "w": 13, "life": 0.3, "c": "fff0a0"}
+    ],
+    "impact": [
+      {"shape": "lightning", "h": 210, "jag": 54, "size": 7, "y": 26, "life": 0.28, "c": "ffe66b", "edge": "6a5a9a"},
+      {"shape": "sparks", "n": 7, "speed": 260, "size": 4, "life": 0.3, "c": "fff0a0"}
+    ]
+  },
+  "storm_mantle": {
+    "gesture": "pound", "sound": "thunder",
+    "cast": [
+      {"shape": "smoke", "follow": true, "y": -60, "n": 9, "w": 140, "h": 30, "size": 24, "a": 0.85, "life": 1.0, "c": "8fa8d0", "edge": "3a4a70"},
+      {"shape": "lightning", "on": "feet", "h": 170, "w": 130, "n": 3, "stagger": 0.1, "jag": 36, "size": 5, "life": 0.6, "c": "9fc8ff", "edge": "3a4a8a"},
+      {"shape": "wind", "follow": true, "n": 8, "w": 130, "h": 80, "len": 50, "size": 5, "life": 0.6, "c": "d0e4ff"}
+    ],
+    "aura": [
+      {"shape": "smoke", "n": 4, "w": 44, "h": 10, "y": -70, "size": 9, "a": 0.6, "c": "a9bede", "edge": "4a5a80"}
+    ]
+  },
+  "skybreak": {
+    "gesture": "raise", "sound": "thunder", "darken": 1.8, "linger": 0.35, "spread": 0.09, "finish_at": 0.75, "finish_sound": "sky_split", "finish_shake": 16, "freeze": 0.1, "impact_sound": "impact_zap",
+    "cast": [
+      {"shape": "smoke", "x": 130, "y": -190, "n": 14, "w": 500, "h": 40, "size": 46, "a": 0.9, "life": 1.7, "c": "6a78a8", "edge": "2a2f58"},
+      {"shape": "sigil", "on": "feet", "x": 130, "r": 150, "points": 6, "speed": 120, "life": 1.0, "c": "fff6a0", "edge": "6a5a9a"}
+    ],
+    "strike": [
+      {"shape": "lightning", "on": "feet", "x": 130, "n": 7, "w": 480, "h": 330, "stagger": 0.07, "jag": 64, "size": 8, "delay": 0.2, "life": 0.6, "c": "fff6a0", "edge": "6a5aba"},
+      {"shape": "glow", "x": 130, "y": -120, "r": 200, "sq": 0.5, "delay": 0.2, "life": 0.5, "add": true, "c": "c9c0ff"}
+    ],
+    "finish": [
+      {"shape": "lightning", "x": 130, "h": 420, "jag": 100, "size": 26, "life": 0.45, "c": "fff6a0", "edge": "6a5aba"},
+      {"shape": "glow", "x": 130, "y": -60, "r": 300, "life": 0.35, "a": 1.0, "add": true, "c": "fffbe0"},
+      {"shape": "ring", "x": 130, "r": 260, "sq": 0.24, "w": 30, "life": 0.45, "c": "fff6a0"},
+      {"shape": "cracks", "x": 130, "n": 9, "r": 180, "w": 11, "life": 0.8, "c": "fff6a0", "edge": "3a2f5a"},
+      {"shape": "sparks", "x": 130, "n": 26, "speed": 480, "angle": -90, "arc": 180, "size": 6, "life": 0.7, "c": "fff6a0"}
+    ],
+    "impact": [
+      {"shape": "burst", "n": 7, "r": 54, "w": 9, "life": 0.22, "c": "fff6a0"},
+      {"shape": "lightning", "angle": -120, "h": 54, "jag": 30, "size": 4, "life": 0.2, "c": "fff6a0", "edge": "6a5a9a"}
+    ]
+  },
+  "winter_circle": {
+    "gesture": "pound", "sound": "ice_big", "shake": 3, "tick_sound": "ice", "impact_sound": "impact_ice",
+    "strike": [
+      {"shape": "ring", "on": "feet", "x": 120, "r": 175, "sq": 0.2, "w": 18, "life": 0.5, "c": "bfeaff"},
+      {"shape": "motes", "x": 120, "kind": "snow", "n": 16, "w": 300, "h": 130, "size": 8, "life": 0.8, "c": "ffffff"}
+    ],
+    "field": [
+      {"shape": "sigil", "r": 165, "points": 6, "speed": 16, "sq": 0.16, "c": "9fe4ff", "edge": "2f6a9a"},
+      {"shape": "spikes", "kind": "ice", "n": 11, "w": 320, "h": 34, "c": "9fe4ff", "edge": "2f6a9a"},
+      {"shape": "motes", "kind": "snow", "n": 10, "w": 300, "h": 110, "y": -50, "size": 7, "speed": 0.5, "sink": true, "c": "ffffff"}
+    ],
+    "tick": [
+      {"shape": "spikes", "kind": "ice", "n": 3, "w": 54, "h": 64, "y": 30, "life": 0.45, "c": "dff6ff", "edge": "2f6a9a"}
+    ],
+    "impact": [
+      {"shape": "motes", "kind": "snow", "n": 5, "w": 34, "h": 36, "size": 8, "life": 0.35, "c": "dff6ff"}
+    ]
+  }
+}

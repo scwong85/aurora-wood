@@ -150,7 +150,7 @@ static func _strike(player: Player, spec: Dictionary) -> void:
 
 ## The last beat of a showpiece, `finish_at` seconds after the strike.
 static func _finish_later(player: Player, look: Dictionary, tint: Color) -> void:
-	var spot: Vector2 = player.global_position
+	var spot: Vector2 = Game.world.ground_below(player.global_position)
 	var facing: int = player.facing
 	var tween: Tween = player.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_interval(float(look["finish_at"]))
@@ -189,8 +189,9 @@ static func _chain(player: Player, spec: Dictionary, tint: Color) -> void:
 		if next == null:
 			break
 		hit.append(next)
-		Game.world.arc(from, next.center(), tint)
-		Game.world.vfx(str(spec["vfx"]), next.center(), tint, 1, 0.9)
+		Game.world.arc(from, next.center(), tint, float((spec.get("fx", {}) as Dictionary).get("arc", 1.0)))
+		if not (spec.get("fx", {}) as Dictionary).has("impact"):
+			Game.world.vfx(str(spec["vfx"]), next.center(), tint, 1, 0.9)
 		from = next.center()
 		reach = CHAIN_LEAP
 		hit_monster(player, next, spec)

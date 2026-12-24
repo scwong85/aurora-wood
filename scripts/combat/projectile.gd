@@ -31,7 +31,7 @@ func setup(art: String, tint: Color) -> void:
 	else:
 		texture = load(DIR + art + ".png")
 		modulate = tint
-	_spin = art == "star"
+	_spin = art == "star" and not look.has("shot")
 	rotation = direction.angle()
 
 

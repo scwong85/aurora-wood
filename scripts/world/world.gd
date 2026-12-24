@@ -364,7 +364,7 @@ func vfx(id: String, point: Vector2, tint: Color, direction: int = 1, size: floa
 
 
 ## Plays the layers of an effect recipe. Each layer says where it belongs with `on`: the hero's
-## `center` (default) or `feet`; targets pass their own point. x and y are offsets.
+## `center` (default), `feet` or the `ground` below; targets pass their own point. x and y are offsets.
 func fx(layers: Array, point: Vector2, tint: Color, direction: int = 1, follow: Node2D = null) -> void:
 	for data: Dictionary in layers:
 		if data.get("extra", false) and not Fx.full():
@@ -373,13 +373,22 @@ func fx(layers: Array, point: Vector2, tint: Color, direction: int = 1, follow: 
 		layer.setup(data, tint)
 		var offset: Vector2 = Vector2(float(data.get("x", 0)) * direction, float(data.get("y", 0)))
 		if follow != null:
-			offset += Vector2(0, 0 if data.get("on", "center") == "feet" else -30)
+			match str(data.get("on", "center")):
+				"center": offset.y -= 30.0
+				"ground": offset.y += ground_below(follow.global_position).y - follow.global_position.y
 		layer.scale.x = direction
 		_fx.add_child(layer)
 		if follow != null and data.get("follow", false):
 			layer.attach(follow, offset)
 		else:
 			layer.position = (follow.global_position if follow != null else point) + offset
+
+
+## The floor under a point, or the point itself when there is none near.
+func ground_below(point: Vector2) -> Vector2:
+	var ray: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(point - Vector2(0, 4), point + Vector2(0, 420), 0b11)
+	var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(ray)
+	return hit.get("position", point)
 
 
 ## After-images of the hero, `count` of them, a moment apart.
@@ -421,18 +430,18 @@ func freeze(seconds: float) -> void:
 
 
 ## A short jagged flash between two points, used by leaping lightning.
-func arc(from: Vector2, to: Vector2, tint: Color) -> void:
+func arc(from: Vector2, to: Vector2, tint: Color, size: float = 1.0) -> void:
 	for width: float in [7.0, 2.5]:
 		var line: Line2D = Line2D.new()
-		line.width = width
+		line.width = width * size
 		line.default_color = Color(tint, 0.5) if width > 3.0 else Color("fffbe0")
 		line.joint_mode = Line2D.LINE_JOINT_ROUND
 		for i: int in 7:
-			var bend: float = 0.0 if i in [0, 6] else 9.0 * (1.0 if i % 2 == 0 else -1.0)
+			var bend: float = 0.0 if i in [0, 6] else 9.0 * size * (1.0 if i % 2 == 0 else -1.0)
 			line.add_point(from.lerp(to, i / 6.0) + from.direction_to(to).orthogonal() * bend)
 		_fx.add_child(line)
 		var tween: Tween = line.create_tween()
-		tween.tween_property(line, "modulate:a", 0.0, 0.25)
+		tween.tween_property(line, "modulate:a", 0.0, 0.3).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		tween.tween_callback(line.queue_free)
 
 

@@ -48,16 +48,20 @@ func test_no_two_skills_look_alike() -> void:
 		seen[key] = id
 
 
-func test_skills_with_a_look_have_their_own_icon() -> void:
+func test_every_skill_has_its_own_icon() -> void:
 	var seen: Dictionary = {}
 	for id: String in DB.skills:
 		var path: String = "res://assets/ui/skills/%s.png" % id
-		if DB.effects.has(id):
-			assert_true(ResourceLoader.exists(path), id + " has an icon")
-		if ResourceLoader.exists(path):
-			var hash_value: int = hash((load(path) as Texture2D).get_image().get_data())
-			assert_false(seen.has(hash_value), "%s shares its icon with %s" % [id, seen.get(hash_value, "")])
-			seen[hash_value] = id
+		assert_true(ResourceLoader.exists(path), id + " has an icon")
+		var hash_value: int = hash((load(path) as Texture2D).get_image().get_data())
+		assert_false(seen.has(hash_value), "%s shares its icon with %s" % [id, seen.get(hash_value, "")])
+		seen[hash_value] = id
+
+
+func test_every_usable_skill_has_a_look() -> void:
+	for id: String in DB.skills:
+		if DB.skills[id]["type"] != "passive":
+			assert_true(DB.effects.has(id), id + " has a look")
 
 
 func test_gesture_beats_match_their_frames() -> void:

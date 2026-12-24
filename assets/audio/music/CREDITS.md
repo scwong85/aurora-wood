@@ -17,4 +17,4 @@ was read from each page on 2026-12-24. Credit is not required, but it is deserve
 | `ruins.ogg` | Starfall Ruins maps and the Mirror Halls | Ancient Temple | Umplix | https://opengameart.org/content/ancient-temple-1 |
 | `sovereign.ogg` | Aurora Throne, Sunback's Hollow and the Observatory | Medieval: Battle | RandomMind | https://opengameart.org/content/medieval-battle |
 
-Changes: silence was trimmed from the ends of `sovereign.ogg` and the region tracks added after the first release, `swamp.ogg`, `snow.ogg`, `desert.ogg`, `sky.ogg` and `ruins.ogg` were cut to under two minutes, the village loop has a 4 ms fade at the seam, the volume was matched between tracks, and the files were converted to Ogg Vorbis.
+Changes: `boss.ogg` repeats its tune twice instead of five times, silence was trimmed from the ends of `sovereign.ogg` and the region tracks added after the first release, `swamp.ogg`, `snow.ogg`, `desert.ogg`, `sky.ogg` and `ruins.ogg` were cut to under two minutes, the village loop has a 4 ms fade at the seam, the volume was matched between tracks, and the files were converted to Ogg Vorbis.

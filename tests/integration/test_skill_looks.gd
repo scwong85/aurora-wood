@@ -22,24 +22,48 @@ func _dummy(offset: float) -> Monster:
 	return monster
 
 
+## Every skill whose hits are delayed or spread out, for every third job and the jobs before it.
 func test_spread_hits_all_land() -> void:
 	await _sword_saint()
-	for id: String in ["rising_arc", "sword_storm", "perfect_draw"]:
-		var monster: Monster = _dummy(50.0)
-		var numbers: Array = []
-		var count: Callable = func(from: int) -> int: return from - monster.hp
-		player.attack_lock = 0.0
-		Game.hero.mp = 9999
-		Game.hero.stats["dex"] = 9999
-		assert_true(SkillCaster.cast(player, id, true), id)
-		var last: int = monster.hp
-		for i: int in 130:
-			await wait_physics_frames(1)
-			if monster.hp < last:
-				numbers.append(count.call(last))
-				last = monster.hp
-		assert_gte(numbers.size(), int(DB.skills[id]["hits"]), id + " lands every hit, one after another")
-		monster.free()
+	var done: Dictionary = {}
+	for job: String in DB.classes:
+		if int(DB.classes[job]["tier"]) != 3:
+			continue
+		TestBench.rebuild(Game.hero, job, 75, true, true)
+		for id: String in Game.hero.skills:
+			var look: Dictionary = DB.effects.get(id, {})
+			if done.has(id) or not (look.has("spread") or look.has("linger")) or not DB.skills[id].has("hits"):
+				continue
+			done[id] = true
+			await _count_hits(id, float(look.get("spread", 0.0)) > 0.0)
+	assert_gt(done.size(), 20)
+
+
+func _count_hits(id: String, apart: bool) -> void:
+	player.place(MapData.feet(20, 20))
+	player.facing = 1
+	player.attack_lock = 0.0
+	await wait_physics_frames(2)
+	var monster: Monster = _dummy(60.0)
+	var numbers: int = 0
+	Game.hero.mp = 9999
+	Game.hero.stats["dex"] = 9999
+	assert_true(SkillCaster.cast(player, id, true), id)
+	var last: int = monster.hp
+	for i: int in 130:
+		await wait_physics_frames(1)
+		if monster.hp < last:
+			numbers += 1
+			last = monster.hp
+	assert_gte(numbers, int(DB.skills[id]["hits"]) if apart else 1, id + " lands every hit")
+	monster.free()
+
+
+func test_ground_effects_use_the_ledge_the_hero_stands_on() -> void:
+	await _sword_saint()
+	var ledge: Vector2 = Vector2(MapData.feet(12, 20).x, 18.0 * 32.0)
+	assert_almost_eq(world.ground_below(ledge).y, ledge.y, 1.0, "on a ledge")
+	assert_almost_eq(world.ground_below(ledge - Vector2(0, 60)).y, ledge.y, 1.0, "in the air above it")
 
 
 func test_monster_dying_mid_combo_is_safe() -> void:

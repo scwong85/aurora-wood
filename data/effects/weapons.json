@@ -7,30 +7,326 @@
   },
   "weapon:sword": {
     "combo": [
-      {"gesture": "swing", "sound": "blade", "strike": [{"shape": "crescent", "r": 58, "w": 15, "from": -115, "to": 46, "x": 10, "life": 0.24, "c": "e6eef6", "edge": "6f86a8"}],
-        "impact": [{"shape": "cuts", "len": 58, "w": 5, "angle": 50, "life": 0.16, "c": "cfe0f2"}]},
-      {"gesture": "back", "sound": "blade", "strike": [{"shape": "crescent", "r": 58, "w": 14, "from": 46, "to": -85, "x": 10, "life": 0.24, "c": "e6eef6", "edge": "6f86a8"}],
-        "impact": [{"shape": "cuts", "len": 58, "w": 5, "angle": -40, "life": 0.16, "c": "cfe0f2"}]},
-      {"gesture": "stab", "sound": "blade", "strike": [{"shape": "thrust", "len": 84, "w": 15, "x": 6, "y": 2, "life": 0.22, "c": "e6eef6", "edge": "6f86a8"}],
-        "impact": [{"shape": "burst", "n": 6, "r": 28, "w": 6, "life": 0.18, "c": "cfe0f2"}]}
+      {
+        "gesture": "swing", "sound": "blade",
+        "strike": [
+          {"shape": "crescent", "r": 58, "w": 15, "from": -115, "to": 46, "x": 10, "life": 0.24, "c": "e6eef6", "edge": "6f86a8"}
+        ],
+        "impact": [
+          {"shape": "cuts", "len": 58, "w": 5, "angle": 50, "life": 0.16, "c": "cfe0f2"}
+        ]
+      },
+      {
+        "gesture": "back", "sound": "blade",
+        "strike": [
+          {"shape": "crescent", "r": 58, "w": 14, "from": 46, "to": -85, "x": 10, "life": 0.24, "c": "e6eef6", "edge": "6f86a8"}
+        ],
+        "impact": [
+          {"shape": "cuts", "len": 58, "w": 5, "angle": -40, "life": 0.16, "c": "cfe0f2"}
+        ]
+      },
+      {
+        "gesture": "stab", "sound": "blade",
+        "strike": [
+          {"shape": "thrust", "len": 84, "w": 15, "x": 6, "y": 2, "life": 0.22, "c": "e6eef6", "edge": "6f86a8"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 6, "r": 28, "w": 6, "life": 0.18, "c": "cfe0f2"}
+        ]
+      }
     ]
   },
   "weapon:greatsword": {
     "combo": [
-      {"gesture": "swing", "sound": "blade_heavy", "strike": [{"shape": "crescent", "r": 74, "w": 27, "from": -130, "to": 40, "x": 8, "life": 0.3, "c": "e3e9f4", "edge": "56658c"}],
-        "impact": [{"shape": "cuts", "len": 84, "w": 9, "angle": 55, "life": 0.18, "c": "cfd9ee"}]},
-      {"gesture": "back", "sound": "blade_heavy", "strike": [{"shape": "crescent", "r": 80, "w": 25, "from": 36, "to": -100, "x": 6, "sq": 0.72, "life": 0.3, "c": "e3e9f4", "edge": "56658c"}],
-        "impact": [{"shape": "cuts", "len": 84, "w": 9, "angle": -24, "life": 0.18, "c": "cfd9ee"}]},
-      {"gesture": "smash", "sound": "blade_heavy", "strike": [{"shape": "crescent", "r": 80, "w": 32, "from": -105, "to": 40, "x": 10, "life": 0.3, "c": "e3e9f4", "edge": "56658c"}, {"shape": "dust", "on": "feet", "x": 66, "r": 40, "size": 8, "n": 6, "life": 0.4, "c": "e9dfcd"}],
-        "impact": [{"shape": "burst", "n": 8, "r": 40, "w": 9, "life": 0.2, "c": "cfd9ee"}]}
+      {
+        "gesture": "swing", "sound": "blade_heavy",
+        "strike": [
+          {"shape": "crescent", "r": 74, "w": 27, "from": -130, "to": 40, "x": 8, "life": 0.3, "c": "e3e9f4", "edge": "56658c"}
+        ],
+        "impact": [
+          {"shape": "cuts", "len": 84, "w": 9, "angle": 55, "life": 0.18, "c": "cfd9ee"}
+        ]
+      },
+      {
+        "gesture": "back", "sound": "blade_heavy",
+        "strike": [
+          {"shape": "crescent", "r": 80, "w": 25, "from": 36, "to": -100, "x": 6, "sq": 0.72, "life": 0.3, "c": "e3e9f4", "edge": "56658c"}
+        ],
+        "impact": [
+          {"shape": "cuts", "len": 84, "w": 9, "angle": -24, "life": 0.18, "c": "cfd9ee"}
+        ]
+      },
+      {
+        "gesture": "smash", "sound": "blade_heavy",
+        "strike": [
+          {"shape": "crescent", "r": 80, "w": 32, "from": -105, "to": 40, "x": 10, "life": 0.3, "c": "e3e9f4", "edge": "56658c"},
+          {"shape": "dust", "on": "feet", "x": 66, "r": 40, "size": 8, "n": 6, "life": 0.4, "c": "e9dfcd"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 8, "r": 40, "w": 9, "life": 0.2, "c": "cfd9ee"}
+        ]
+      }
     ]
   },
   "weapon:axe": {
     "combo": [
-      {"gesture": "swing", "sound": "blade_heavy", "strike": [{"shape": "crescent", "r": 58, "w": 30, "from": -110, "to": 46, "x": 8, "life": 0.26, "c": "f0d9b8", "edge": "7a4a2a"}],
-        "impact": [{"shape": "debris", "n": 4, "size": 5, "speed": 170, "life": 0.3, "c": "f0d9b8"}, {"shape": "cuts", "len": 50, "w": 10, "angle": 60, "life": 0.16, "c": "f0d9b8"}]},
-      {"gesture": "smash", "sound": "blade_heavy", "strike": [{"shape": "crescent", "r": 64, "w": 34, "from": -95, "to": 48, "x": 10, "life": 0.28, "c": "f0d9b8", "edge": "7a4a2a"}, {"shape": "dust", "on": "feet", "x": 56, "r": 34, "size": 8, "n": 6, "life": 0.36, "c": "e0cba8"}],
-        "impact": [{"shape": "debris", "n": 6, "size": 6, "speed": 210, "life": 0.36, "c": "f0d9b8"}]}
+      {
+        "gesture": "swing", "sound": "blade_heavy",
+        "strike": [
+          {"shape": "crescent", "r": 58, "w": 30, "from": -110, "to": 46, "x": 8, "life": 0.26, "c": "f0d9b8", "edge": "7a4a2a"}
+        ],
+        "impact": [
+          {"shape": "debris", "n": 4, "size": 5, "speed": 170, "life": 0.3, "c": "f0d9b8"},
+          {"shape": "cuts", "len": 50, "w": 10, "angle": 60, "life": 0.16, "c": "f0d9b8"}
+        ]
+      },
+      {
+        "gesture": "smash", "sound": "blade_heavy",
+        "strike": [
+          {"shape": "crescent", "r": 64, "w": 34, "from": -95, "to": 48, "x": 10, "life": 0.28, "c": "f0d9b8", "edge": "7a4a2a"},
+          {"shape": "dust", "on": "feet", "x": 56, "r": 34, "size": 8, "n": 6, "life": 0.36, "c": "e0cba8"}
+        ],
+        "impact": [
+          {"shape": "debris", "n": 6, "size": 6, "speed": 210, "life": 0.36, "c": "f0d9b8"}
+        ]
+      }
+    ]
+  },
+  "weapon:fist": {
+    "combo": [
+      {
+        "gesture": "stab", "sound": "swing",
+        "strike": [
+          {"shape": "burst", "n": 6, "r": 24, "w": 8, "x": 34, "life": 0.18, "c": "fff0d0"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 5, "r": 20, "w": 7, "life": 0.16, "c": "ffe0a0"}
+        ]
+      },
+      {
+        "gesture": "blast", "sound": "swing",
+        "strike": [
+          {"shape": "ring", "r": 26, "w": 9, "x": 36, "life": 0.2, "c": "fff0d0"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 7, "r": 26, "w": 8, "life": 0.16, "c": "ffe0a0"}
+        ]
+      }
+    ]
+  },
+  "weapon:mace": {
+    "combo": [
+      {
+        "gesture": "swing", "sound": "blade_heavy",
+        "strike": [
+          {"shape": "crescent", "r": 56, "w": 34, "from": -105, "to": 40, "x": 8, "life": 0.26, "c": "d9d2c4", "edge": "5a5048"}
+        ],
+        "impact": [
+          {"shape": "ring", "r": 30, "w": 11, "life": 0.2, "c": "fff0d0"},
+          {"shape": "burst", "n": 6, "r": 30, "w": 9, "life": 0.18, "c": "e8dcc0"}
+        ]
+      },
+      {
+        "gesture": "smash", "sound": "blade_heavy",
+        "strike": [
+          {"shape": "crescent", "r": 60, "w": 38, "from": -100, "to": 36, "x": 10, "life": 0.26, "c": "d9d2c4", "edge": "5a5048"},
+          {"shape": "dust", "on": "feet", "x": 58, "r": 44, "size": 9, "n": 8, "life": 0.4, "c": "e0d4bc"}
+        ],
+        "impact": [
+          {"shape": "ring", "r": 40, "w": 14, "life": 0.22, "c": "fff0d0"},
+          {"shape": "debris", "n": 4, "size": 6, "speed": 190, "life": 0.3, "c": "c9b08a"}
+        ]
+      }
+    ]
+  },
+  "weapon:spear": {
+    "combo": [
+      {
+        "gesture": "stab", "sound": "blade_thrust",
+        "strike": [
+          {"shape": "thrust", "len": 118, "w": 12, "x": 2, "life": 0.22, "c": "dcecf8", "edge": "4f7396"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 5, "r": 30, "w": 6, "arc": 100, "life": 0.16, "c": "dcecf8"}
+        ]
+      },
+      {
+        "gesture": "back", "sound": "blade_wide",
+        "strike": [
+          {"shape": "crescent", "r": 100, "w": 14, "from": 50, "to": -70, "sq": 0.5, "x": 0, "life": 0.26, "c": "dcecf8", "edge": "4f7396"}
+        ],
+        "impact": [
+          {"shape": "cuts", "len": 70, "w": 5, "angle": -14, "life": 0.16, "c": "dcecf8"}
+        ]
+      },
+      {
+        "gesture": "flurry", "sound": "blade_thrust",
+        "strike": [
+          {"shape": "thrust", "len": 100, "w": 9, "y": -10, "life": 0.18, "c": "dcecf8", "edge": "4f7396"},
+          {"shape": "thrust", "len": 122, "w": 11, "y": 6, "delay": 0.05, "life": 0.2, "c": "dcecf8", "edge": "4f7396"}
+        ],
+        "impact": [
+          {"shape": "thrust", "len": 56, "w": 9, "x": -26, "life": 0.16, "c": "dcecf8", "edge": "4f7396"}
+        ]
+      }
+    ]
+  },
+  "weapon:wand": {
+    "combo": [
+      {
+        "gesture": "cast", "sound": "cast",
+        "shot": [
+          {"shape": "missile", "kind": "star", "len": 22, "spin": 500, "trail": 34, "c": "ffd0f0", "edge": "9a5a9a"},
+          {"shape": "motes", "kind": "glint", "n": 3, "w": 20, "h": 20, "size": 5, "c": "fff0c0"}
+        ],
+        "impact": [
+          {"shape": "motes", "kind": "glint", "n": 5, "w": 30, "h": 30, "size": 8, "life": 0.25, "c": "ffd0f0"},
+          {"shape": "ring", "r": 20, "w": 5, "life": 0.18, "c": "ffd0f0"}
+        ]
+      },
+      {
+        "gesture": "raise", "sound": "cast",
+        "shot": [
+          {"shape": "missile", "kind": "star", "n": 2, "gap": 9, "wave": 5, "len": 17, "spin": -500, "trail": 26, "c": "c9e0ff", "edge": "5a6a9a"}
+        ],
+        "impact": [
+          {"shape": "motes", "kind": "glint", "n": 6, "w": 34, "h": 30, "size": 8, "life": 0.25, "c": "c9e0ff"}
+        ]
+      }
+    ]
+  },
+  "weapon:staff": {
+    "combo": [
+      {
+        "gesture": "blast", "sound": "cast",
+        "strike": [
+          {"shape": "ring", "r": 26, "w": 7, "sq": 1.7, "x": 26, "life": 0.2, "c": "c9b0ff"}
+        ],
+        "shot": [
+          {"shape": "missile", "kind": "orb", "len": 24, "c": "b79cff", "edge": "5a3f9a"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 6, "r": 30, "w": 8, "life": 0.2, "c": "c9b0ff"},
+          {"shape": "glow", "r": 26, "life": 0.2, "c": "b79cff"}
+        ]
+      },
+      {
+        "gesture": "raise", "sound": "cast",
+        "strike": [
+          {"shape": "motes", "kind": "glint", "n": 5, "w": 30, "h": 40, "size": 7, "x": 14, "y": -20, "life": 0.25, "c": "c9b0ff"}
+        ],
+        "shot": [
+          {"shape": "missile", "kind": "orb", "n": 2, "gap": 10, "wave": 7, "len": 17, "c": "b79cff", "edge": "5a3f9a"}
+        ],
+        "impact": [
+          {"shape": "ring", "r": 28, "w": 8, "life": 0.2, "c": "c9b0ff"},
+          {"shape": "glow", "r": 20, "life": 0.2, "c": "b79cff"}
+        ]
+      }
+    ]
+  },
+  "weapon:bow": {
+    "combo": [
+      {
+        "gesture": "shoot", "sound": "bow",
+        "shot": [
+          {"shape": "missile", "kind": "arrow", "len": 36, "trail": 40, "c": "d8c49a", "edge": "5a4630"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 4, "r": 22, "w": 6, "arc": 120, "life": 0.16, "c": "fff0d0"}
+        ]
+      },
+      {
+        "gesture": "rapid", "sound": "bow",
+        "shot": [
+          {"shape": "missile", "kind": "arrow", "len": 34, "trail": 56, "tw": 0.16, "c": "c9e0a0", "edge": "4a5630"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 5, "r": 24, "w": 5, "arc": 80, "life": 0.16, "c": "f0ffd0"}
+        ]
+      }
+    ]
+  },
+  "weapon:crossbow": {
+    "combo": [
+      {
+        "gesture": "blast", "sound": "crossbow", "speed": 760,
+        "strike": [
+          {"shape": "burst", "n": 5, "r": 24, "w": 7, "arc": 80, "x": 28, "life": 0.14, "c": "fff0c0"}
+        ],
+        "shot": [
+          {"shape": "missile", "kind": "dart", "len": 30, "trail": 70, "tw": 0.18, "c": "d0d6e0", "edge": "4a5060"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 6, "r": 28, "w": 7, "arc": 140, "life": 0.18, "c": "e8eef8"}
+        ]
+      },
+      {
+        "gesture": "kneel", "sound": "crossbow", "speed": 820,
+        "strike": [
+          {"shape": "ring", "r": 20, "w": 6, "sq": 1.8, "x": 30, "life": 0.16, "c": "fff0c0"}
+        ],
+        "shot": [
+          {"shape": "missile", "kind": "dart", "len": 34, "trail": 90, "tw": 0.2, "c": "e0cfa0", "edge": "5a4a30"}
+        ],
+        "impact": [
+          {"shape": "burst", "n": 8, "r": 32, "w": 7, "life": 0.18, "c": "fff0c0"}
+        ]
+      }
+    ]
+  },
+  "weapon:claw": {
+    "combo": [
+      {
+        "gesture": "stab", "sound": "throw",
+        "shot": [
+          {"shape": "missile", "kind": "star", "len": 24, "spin": 1300, "c": "d8d0f0", "edge": "4a4068"}
+        ],
+        "impact": [
+          {"shape": "cuts", "len": 44, "w": 5, "angle": 40, "life": 0.14, "c": "d8d0f0"}
+        ]
+      },
+      {
+        "gesture": "back", "sound": "throw",
+        "shot": [
+          {"shape": "missile", "kind": "star", "len": 24, "spin": -1300, "trail": 30, "c": "e8e0ff", "edge": "4a4068"}
+        ],
+        "impact": [
+          {"shape": "cuts", "len": 44, "w": 5, "angle": -40, "life": 0.14, "c": "d8d0f0"}
+        ]
+      }
+    ]
+  },
+  "weapon:dagger": {
+    "combo": [
+      {
+        "gesture": "stab", "sound": "dagger",
+        "strike": [
+          {"shape": "thrust", "len": 62, "w": 9, "x": 8, "life": 0.15, "c": "f4e8f0", "edge": "8a5a78"}
+        ],
+        "impact": [
+          {"shape": "cuts", "len": 40, "w": 4, "angle": 20, "life": 0.13, "c": "ffe0f0"}
+        ]
+      },
+      {
+        "gesture": "back", "sound": "dagger",
+        "strike": [
+          {"shape": "crescent", "r": 46, "w": 8, "from": 40, "to": -80, "x": 12, "life": 0.18, "c": "f4e8f0", "edge": "8a5a78"}
+        ],
+        "impact": [
+          {"shape": "cuts", "len": 44, "w": 4, "angle": -50, "life": 0.13, "c": "ffe0f0"}
+        ]
+      },
+      {
+        "gesture": "flurry", "sound": "dagger",
+        "strike": [
+          {"shape": "thrust", "len": 52, "w": 7, "y": -8, "x": 8, "life": 0.14, "c": "f4e8f0", "edge": "8a5a78"},
+          {"shape": "thrust", "len": 58, "w": 7, "y": 5, "x": 8, "delay": 0.05, "life": 0.14, "c": "f4e8f0", "edge": "8a5a78"}
+        ],
+        "impact": [
+          {"shape": "cuts", "n": 2, "len": 44, "w": 4, "sh": 16, "stagger": 0.03, "life": 0.16, "c": "ffe0f0"}
+        ]
+      }
     ]
   }
 }
