@@ -8,6 +8,7 @@ config/description="A cozy single-player side-scrolling action RPG."
 config/version="0.11.1"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+config/quit_on_go_back=false
 config/icon="res://assets/ui/icon.png"
 boot_splash/bg_color=Color(0.14, 0.2, 0.22, 1)
 boot_splash/show_image=false
@@ -28,6 +29,7 @@ gdscript/warnings/exclude_addons=true
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/handheld/orientation=4
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

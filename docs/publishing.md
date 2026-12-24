@@ -2,7 +2,7 @@
 
 Both hosts serve the contents of `build/web`: `index.html` and the files next to it. To get that folder, download
 `aurora-wood-web` from a green run on the **Actions** tab, or export it yourself as the
-[README](../README.md#run-the-web-version-locally) shows.
+[build guide](building.md#web) shows.
 
 A published site is public. Anyone with the address can play, even if the repository is private.
 

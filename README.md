@@ -163,8 +163,8 @@ Dialogue typing can be skipped, and potions can be used automatically at a healt
 
 ## Run it
 
-[Build and run locally](docs/building.md) has full steps for Linux and Windows, from installing Godot to making a
-standalone game. The short version, with [Godot 4.8](https://github.com/godotengine/godot/releases/tag/4.8-stable)
+[Build and run locally](docs/building.md) has full steps, from installing Godot to building for
+Linux, Windows, the web and Android. The short version, with [Godot 4.8](https://github.com/godotengine/godot/releases/tag/4.8-stable)
 installed as `godot`:
 
 ```bash
@@ -183,24 +183,22 @@ Run the tests (Linux, macOS, or Git Bash on Windows):
 tools/test.sh
 ```
 
-## Run the web version locally
+## Build it for the web, Android, Windows or Linux
 
-Get a web build in one of two ways:
+| For | Command, after installing the export templates | Steps |
+| --- | --- | --- |
+| Web | `godot --headless --export-release Web build/web/index.html` | [Web](docs/building.md#web) |
+| Android | `godot --headless --export-debug Android build/android/AuroraWood-debug.apk` | [Android (APK)](docs/building.md#android-apk) |
+| Windows | `godot --headless --export-release Windows build/windows/AuroraWood.exe` | [Windows](docs/building.md#build-a-standalone-game-1) |
+| Linux | `godot --headless --export-release Linux build/linux/AuroraWood.x86_64` | [Linux](docs/building.md#build-a-standalone-game) |
 
-- **Download:** open the latest green run on the repository's **Actions** tab, download `aurora-wood-web`, and unzip it
-  into `build/web`.
-- **Export:** install the 4.8 export templates (in Godot: **Editor > Manage Export Templates**), import once as above,
-  then run:
-
-```bash
-mkdir -p build/web && godot --headless --export-release Web build/web/index.html
-```
-
-Serve the folder, then open http://localhost:8000. Opening `index.html` directly does not work.
+Create the output folder first. Android also needs the Android SDK. The web build has to be served, not opened as a file:
 
 ```bash
 python3 -m http.server 8000 --directory build/web
 ```
+
+Then open http://localhost:8000. A ready-made web build, `aurora-wood-web`, is on the latest green run on the **Actions** tab.
 
 ## Publish it
 

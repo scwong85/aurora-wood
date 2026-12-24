@@ -68,6 +68,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		_back.call()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if _back.is_valid():
+			_back.call()
+		else:
+			get_tree().quit()
+
+
 func _page() -> VBoxContainer:
 	UiTheme.clear(_center)
 	_back = _show_slots

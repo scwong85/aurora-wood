@@ -7,6 +7,8 @@ edition only finds its own templates.
 
 - [Linux](#linux)
 - [Windows](#windows)
+- [Web](#web)
+- [Android (APK)](#android-apk)
 - [Update to the latest version](#update-to-the-latest-version)
 - [Debug or release](#debug-or-release)
 - [If it is not smooth](#if-it-is-not-smooth)
@@ -116,6 +118,177 @@ Play:
 The game is a single file that you can copy anywhere. It is not code-signed, so on another computer Windows may show a
 SmartScreen box: choose **More info**, then **Run anyway**.
 
+## Web
+
+Works on Linux and Windows. You need the export templates (see "Build a standalone game" above) and Python 3 for a small local
+server. If you only want to play or publish it, download `aurora-wood-web` from the latest green run on the repository's
+**Actions** tab instead, and unzip it into `build/web`.
+
+### Build
+
+Import once after cloning or pulling, then export. On Linux:
+
+```bash
+godot --headless --import
+```
+
+```bash
+mkdir -p build/web && godot --headless --export-release Web build/web/index.html
+```
+
+On Windows, with `$godot` set as above:
+
+```powershell
+& $godot --headless --import
+```
+
+```powershell
+New-Item -ItemType Directory -Force build\web
+```
+
+```powershell
+& $godot --headless --export-release Web build\web\index.html
+```
+
+### Play it on this computer
+
+Opening `index.html` directly does not work, so serve the folder. On Linux:
+
+```bash
+python3 -m http.server 8000 --directory build/web
+```
+
+On Windows:
+
+```powershell
+py -m http.server 8000 --directory build\web
+```
+
+Open http://localhost:8000. After a new export, reload with Ctrl + Shift + R, or the browser may show the old version. Stop the
+server with Ctrl + C.
+
+### Play it on a phone
+
+With the phone on the same Wi-Fi as the computer, start the server as above. Find the computer's address with `hostname -I` on Linux
+or `ipconfig` on Windows (the IPv4 address), then open it on the phone with the port, for example `http://192.168.1.20:8000`, and
+hold the phone sideways. If it does not load, allow Python through the computer's firewall for private networks.
+
+To play away from home, [publish it](publishing.md) or build an APK, as below. Heroes are saved per address, so use **Export** and
+**Import save** on the title screen to take them along.
+
+## Android (APK)
+
+An APK installs the game on an Android phone or tablet. It runs on Android 7 and later with a 64-bit ARM processor, which is
+nearly every phone since 2017. It is about 57 MB.
+
+### Set up once
+
+1. Install the Godot 4.8 export templates, as above. They include Android.
+2. Install [Android Studio](https://developer.android.com/studio) and start it once, so it downloads the Android SDK. It also
+   brings the Java that Godot needs.
+3. In Android Studio, open **More Actions > SDK Manager**. Tick **Show Package Details**, choose these, and press **Apply**:
+
+| Tab | Package |
+| --- | --- |
+| SDK Platforms | Android 16: Android SDK Platform 36 |
+| SDK Tools | Android SDK Build-Tools: 36.1.0 |
+| SDK Tools | Android SDK Command-line Tools: latest |
+| SDK Tools | Android SDK Platform-Tools |
+
+4. In Godot, open **Editor > Editor Settings > Export > Android** and check both paths. These are the usual ones:
+
+| Setting | Linux | Windows |
+| --- | --- | --- |
+| Java SDK Path | The `jbr` folder inside `android-studio` | `C:/Program Files/Android/Android Studio/jbr` |
+| Android SDK Path | `/home/YOU/Android/Sdk` | `C:/Users/YOU/AppData/Local/Android/Sdk` |
+
+Then close Godot, so it saves them. The commands below use the same settings.
+
+### Build an APK to try
+
+A debug APK needs no key of your own. Import once after cloning or pulling, then export. On Linux:
+
+```bash
+mkdir -p build/android && godot --headless --export-debug Android build/android/AuroraWood-debug.apk
+```
+
+On Windows:
+
+```powershell
+New-Item -ItemType Directory -Force build\android
+```
+
+```powershell
+& $godot --headless --export-debug Android build\android\AuroraWood-debug.apk
+```
+
+### Put it on your phone
+
+Copy the APK to the phone, for example by USB or a cloud drive, and tap it. Android asks once to allow installs from that app.
+
+With a cable it is quicker: turn on **USB debugging** in the phone's developer options, connect it, and run this. `adb` is in the
+SDK's `platform-tools` folder:
+
+```bash
+adb install -r build/android/AuroraWood-debug.apk
+```
+
+### Build an APK to share
+
+A release APK is faster and has to be signed with your own key. Make the key once, and keep it **outside** the repository.
+`keytool` is in the `bin` folder of the Java path above. It asks you to choose a password:
+
+```bash
+keytool -genkeypair -keystore aurorawood.keystore -alias aurorawood -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Keep a backup of this file and its password. Android only installs an update that is signed with the same key, so without it
+players would have to uninstall first and lose their heroes.
+
+Tell Godot about the key, then export. On Linux:
+
+```bash
+export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$HOME/keys/aurorawood.keystore" GODOT_ANDROID_KEYSTORE_RELEASE_USER=aurorawood
+```
+
+```bash
+read -rsp "Key password: " GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD && export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
+```
+
+```bash
+mkdir -p build/android && godot --headless --export-release Android build/android/AuroraWood.apk
+```
+
+On Windows:
+
+```powershell
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH = "C:\keys\aurorawood.keystore"
+```
+
+```powershell
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_USER = "aurorawood"
+```
+
+```powershell
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = Read-Host "Key password"
+```
+
+```powershell
+& $godot --headless --export-release Android build\android\AuroraWood.apk
+```
+
+These settings last until you close the window. Share only the `.apk`, not the `.idsig` file beside it.
+
+### Good to know
+
+- Before you share an update, raise `version/code` under `[preset.4.options]` in `export_presets.cfg`. Android refuses a lower
+  number. The version players see comes from `project.godot`.
+- Keep `package/unique_name` (`com.aurorawood.game`) as it is once people have the game. Android treats another name as another game.
+- The debug and the release APK have different keys, so one cannot replace the other. Uninstall the old one first. That deletes its
+  heroes, so use **Export** on the title screen before.
+- An APK from outside a store makes Android show a warning. Google Play wants an `.aab` file, which this preset does not make.
+- For the Android emulator on a PC, turn on `architectures/x86_64` in the preset.
+
 ## Update to the latest version
 
 Godot sometimes edits its own `.import` files, which can stop `git pull`. The first command undoes only those edits. The
@@ -136,7 +309,8 @@ Then run the import step again, and rebuild if you use a standalone game.
 On either system, open Godot, choose **Import**, pick `project.godot`, and press F5 to play. For a standalone game use
 **Project > Export**.
 
-Either system can build for the other: use the `Windows` or `Linux` preset with the matching file name.
+Either system can build for the other, and for the web and Android: use the `Windows`, `Linux`, `Web` or `Android` preset with the
+matching file name.
 
 ## Debug or release
 
@@ -165,4 +339,8 @@ Turn on **Settings > Frame rate** in the game. It should match your screen, usua
 | `No export template found` | Install the export templates for exactly 4.8 |
 | `No export template found` with `4.8.stable.mono` in the path | That is the .NET edition of Godot. Use the standard edition, whose file name has no `mono`, and install its templates |
 | `Your local changes to the following files would be overwritten by merge`, listing `.import` files | Run `git restore '*.import'`, then pull again |
+| `Unable to find Android SDK package ...` | Install the package it names in Android Studio's SDK Manager, in exactly that version |
+| `A valid Java SDK path is required` or similar | Set the Java SDK Path in Godot's Editor Settings |
+| `App not installed` on the phone | An older copy with another key is installed, or the version code is lower. Export your heroes, then uninstall it |
+| Blank page or an error about a file in the browser | Start the local server, and open the `http://` address instead of the file |
 | `godot: command not found` | Add Godot's folder to `PATH`, or on Windows set `$godot` again |

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- An Android preset, and [steps to build an APK](docs/building.md#android-apk). On a phone, Back closes a window or pauses instead
+  of quitting, and the game saves when it goes to the background
+
 ## 0.11.1
 
 - **The whole game can be played with a controller.** Before, a controller could move through menus but not press anything

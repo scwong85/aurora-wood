@@ -231,3 +231,16 @@ func test_an_upright_phone_pauses_the_fight() -> void:
 	ui._toggle("menu_inventory")
 	ui.pause_if_playing()
 	assert_eq(ui._kind, "menu_inventory", "an open window already holds the game")
+
+
+func test_the_phones_back_button() -> void:
+	await _open()
+	ui.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	assert_eq(ui._kind, "pause", "back pauses, it does not quit")
+	ui.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	assert_null(ui._window)
+	var title: TitleScreen = TitleScreen.new()
+	add_child_autofree(title)
+	title._show_credits()
+	title.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	assert_false(title._back.is_valid(), "back on the page with the heroes")

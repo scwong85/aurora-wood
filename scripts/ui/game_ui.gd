@@ -101,6 +101,18 @@ func _unhandled_input(event: InputEvent) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and not OS.has_feature("movie"):
 		pause_if_playing()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		go_back()
+	elif what == NOTIFICATION_APPLICATION_PAUSED and is_inside_tree() and Game.hero != null and _kind != "death":
+		Game.save()  # Android may end the app while it is in the background
+
+
+## The Back button or gesture of a phone.
+func go_back() -> void:
+	if _window == null:
+		pause_if_playing()
+	elif _kind != "death":
+		close_all()
 
 
 ## For when the player cannot see or reach the game: another window has the focus, or the phone is upright.
