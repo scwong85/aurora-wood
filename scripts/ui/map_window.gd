@@ -1,0 +1,40 @@
+class_name MapWindow
+extends GameWindow
+## World map drawn from each map's world_pos and portals.
+
+const CELL: Vector2 = Vector2(104, 96)
+
+
+func _build() -> void:
+	set_title("World Map")
+	var board: MapBoard = MapBoard.new()
+	board.custom_minimum_size = Vector2(CELL.x * 10, CELL.y * 2 + 10)
+	body.add_child(board)
+
+
+class MapBoard:
+	extends Control
+
+	const REGION_COLORS: Dictionary = {
+		"Starter Village": Color("8fcf7a"), "Meadow": Color("ffc857"), "Old Mine": Color("8f9fd6"),
+	}
+
+	func _spot(map: Dictionary) -> Vector2:
+		return (Vector2(float(map["world_pos"][0]), float(map["world_pos"][1]) - 1.0) + Vector2(0.5, 0.35)) * CELL
+
+	func _draw() -> void:
+		for map: Dictionary in DB.maps.values():
+			for portal: Dictionary in map["portals"]:
+				draw_line(_spot(map), _spot(DB.maps[portal["map"]]), UiTheme.INK_SOFT, 4.0, true)
+		var font: Font = get_theme_default_font()
+		for map: Dictionary in DB.maps.values():
+			var spot: Vector2 = _spot(map)
+			var here: bool = map["id"] == Game.hero.map_id
+			draw_circle(spot, 20.0 if here else 16.0, UiTheme.INK, true, -1.0, true)
+			draw_circle(spot, 16.0 if here else 13.0, REGION_COLORS[map["region"]], true, -1.0, true)
+			if here:
+				draw_circle(spot, 7.0, Color("e2574c"), true, -1.0, true)
+			var lines: PackedStringArray = str(map["name"]).split(" ")
+			for i: int in lines.size():
+				draw_string_outline(font, spot + Vector2(-CELL.x * 0.5, 34 + i * 15), lines[i], HORIZONTAL_ALIGNMENT_CENTER, CELL.x, 13, 8, Color("fbf0d0"))
+				draw_string(font, spot + Vector2(-CELL.x * 0.5, 34 + i * 15), lines[i], HORIZONTAL_ALIGNMENT_CENTER, CELL.x, 13, UiTheme.INK)

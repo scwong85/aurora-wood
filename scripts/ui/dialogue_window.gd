@@ -1,0 +1,129 @@
+class_name DialogueWindow
+extends PanelContainer
+## Portrait, typed text and choice buttons for one NPC.
+
+signal closed
+
+const TYPE_SPEED: float = 55.0
+
+var ui: GameUi = null
+var npc_id: String = ""
+var _text: Label = UiTheme.wrapped("", 620, 18)
+var _choices: HBoxContainer = UiTheme.row(8)
+var _shown: float = 0.0
+
+
+func _ready() -> void:
+	var npc: Dictionary = DB.npcs[npc_id]
+	var line: HBoxContainer = UiTheme.row(18)
+	add_child(line)
+	var frame: PanelContainer = UiTheme.card()
+	var holder: Control = Control.new()
+	holder.custom_minimum_size = Vector2(130, 150)
+	holder.clip_contents = true
+	var doll: PaperDoll = PaperDoll.new()
+	doll.dress(npc["look"], npc["look"])
+	doll.scale = Vector2(2.7, 2.7)
+	doll.position = Vector2(60, 200)
+	holder.add_child(doll)
+	frame.add_child(holder)
+	line.add_child(frame)
+	var side: VBoxContainer = UiTheme.column(8)
+	side.add_child(UiTheme.label("%s  ·  %s" % [npc["name"], npc["role"]], 20))
+	_text.custom_minimum_size.y = 84
+	_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	side.add_child(_text)
+	side.add_child(_choices)
+	line.add_child(side)
+	_main_menu()
+	set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM, PRESET_MODE_MINSIZE, 24)
+	grow_horizontal = GROW_DIRECTION_BOTH
+	grow_vertical = GROW_DIRECTION_BEGIN
+
+
+func refresh() -> void:
+	pass
+
+
+func _process(delta: float) -> void:
+	_shown += delta * TYPE_SPEED
+	_text.visible_characters = -1 if Settings.get_value("instant_dialogue") else int(_shown)
+
+
+func _say(text: String, options: Array) -> void:
+	_text.text = text
+	_shown = 0.0
+	UiTheme.clear(_choices)
+	for option: Array in options:
+		_choices.add_child(UiTheme.button(str(option[0]), option[1]))
+	UiTheme.focus_first(_choices)
+
+
+func _main_menu() -> void:
+	var npc: Dictionary = DB.npcs[npc_id]
+	var hero: CharacterData = Game.hero
+	var options: Array = []
+	for id: String in DB.quests:
+		var quest: Dictionary = DB.quests[id]
+		if quest["turn_in"] == npc_id and QuestLog.is_complete(hero, id):
+			options.append(["? " + str(quest["name"]), _finish_quest.bind(id)])
+		elif quest["giver"] == npc_id and QuestLog.is_available(hero, id):
+			options.append(["! " + str(quest["name"]), _offer_quest.bind(id)])
+	if npc.has("shop"):
+		options.append(["Shop", func() -> void: ui.open_shop(npc_id)])
+	for service: String in npc.get("services", []):
+		if service == "job":
+			if hero.tier() == 0 and QuestLog.state(hero, "first_trial") == "done":
+				options.append(["Choose a class", ui.open_job])
+			elif hero.tier() == 1:
+				options.append(["Second job", ui.open_job])
+		elif service == "respec":
+			options.append(["Start over", _offer_respec])
+	options.append(["Goodbye", func() -> void: closed.emit()])
+	var lines: Array = npc["lines"]
+	var text: String = str(lines[Game.rng.randi_range(0, lines.size() - 1)])
+	if hero.quests.is_empty() and npc_id == "elder_maren":
+		text = str(lines[0]) + " " + str(lines[1])
+	_say(text, options)
+
+
+func _offer_quest(id: String) -> void:
+	var quest: Dictionary = DB.quests[id]
+	var rewards: Dictionary = quest["rewards"]
+	_say("%s\n(%d EXP, %d coins)" % [quest["desc"], int(rewards["exp"]), int(rewards["coins"])], [
+		["Accept", func() -> void:
+			QuestLog.accept(Game.hero, id)
+			Sound.play("quest")
+			Game.toast("New quest: " + str(quest["name"]), Color("ffe07a"))
+			if quest["objectives"][0]["type"] == "visit" and quest["objectives"][0]["target"] == Game.hero.map_id:
+				QuestLog.record(Game.hero, "visit", Game.hero.map_id)
+			Events.quests_changed.emit()
+			_main_menu()],
+		["Not now", _main_menu],
+	])
+
+
+func _finish_quest(id: String) -> void:
+	if Game.turn_in_quest(id):
+		_say(str(DB.quests[id]["done_text"]), [["Thank you", _main_menu]])
+
+
+func _offer_respec() -> void:
+	match Game.rules.respec:
+		"npc":
+			var cost: int = Game.respec_cost()
+			_say("I can untangle every point you have spent, for %d coins. Shall we begin again?" % cost, [
+				["Pay %d coins" % cost, func() -> void:
+					if Game.hero.coins < cost:
+						_say("You are a little short. Come back when your purse is heavier.", [["All right", _main_menu]])
+						return
+					Game.hero.coins -= cost
+					Game.respec()
+					Events.inventory_changed.emit()
+					_main_menu()],
+				["Not today", _main_menu],
+			])
+		"tonic":
+			_say("In this life, only a Mirror Tonic can undo your choices. Pim sells them, if you can bear the price.", [["I see", _main_menu]])
+		_:
+			_say("The path you chose is carved in stone. Walk it proudly.", [["I will", _main_menu]])

@@ -1,0 +1,127 @@
+class_name SkillsWindow
+extends GameWindow
+## Skill tree for each class the hero has been, laid out by prerequisite depth.
+
+var _tab: String = ""
+var _picked: String = ""
+var _tabs: HBoxContainer = UiTheme.row(6)
+var _tree: SkillTreeView = SkillTreeView.new()
+var _detail: VBoxContainer = UiTheme.column(6)
+
+
+func _build() -> void:
+	set_title("Skills")
+	_tab = Game.hero.class_id
+	body.add_child(_tabs)
+	body.add_child(_tree)
+	_tree.picked.connect(_pick)
+	var frame: PanelContainer = UiTheme.card()
+	frame.custom_minimum_size = Vector2(560, 196)
+	frame.add_child(_detail)
+	body.add_child(frame)
+
+
+func _pick(id: String) -> void:
+	_picked = id
+	Sound.play("click")
+	refresh()
+
+
+func refresh() -> void:
+	rebuild(_tabs, _fill_tabs)
+	_tree.show_class(_tab, _picked)
+	rebuild(_detail, _fill_detail)
+
+
+func _fill_tabs() -> void:
+	var chain: Array[String] = Game.hero.class_chain()
+	chain.reverse()
+	for id: String in chain:
+		var tier: String = str(int(DB.classes[id]["tier"]))
+		var button: Button = UiTheme.button("%s (%d SP)" % [DB.classes[id]["name"], int(Game.hero.sp.get(tier, 0))], _open_tab.bind(id))
+		button.toggle_mode = true
+		button.set_pressed_no_signal(id == _tab)
+		_tabs.add_child(button)
+
+
+func _open_tab(id: String) -> void:
+	_tab = id
+	_picked = ""
+	refresh()
+
+
+func _fill_detail() -> void:
+	if _picked == "":
+		_detail.add_child(UiTheme.wrapped("Select a skill to read about it. Drag a learned skill onto the hotbar, or assign it with the buttons here.", 520, 15, UiTheme.INK_SOFT))
+		return
+	var skill: Dictionary = DB.skills[_picked]
+	var level: int = Game.hero.skill_level(_picked)
+	_detail.add_child(UiTheme.label("%s  %d/%d" % [skill["name"], level, int(skill["maxLevel"])], 19))
+	_detail.add_child(UiTheme.wrapped(str(skill["desc"]), 520, 14))
+	if level > 0:
+		_detail.add_child(UiTheme.wrapped("Now: " + describe(skill, level), 520, 14))
+	if level < int(skill["maxLevel"]):
+		_detail.add_child(UiTheme.wrapped("Next: " + describe(skill, level + 1), 520, 14, UiTheme.GOOD))
+	if skill.has("requires") and Game.hero.skill_level(skill["requires"]["skill"]) < int(skill["requires"]["level"]):
+		_detail.add_child(UiTheme.label("Needs %s level %d" % [DB.skills[skill["requires"]["skill"]]["name"], int(skill["requires"]["level"])], 14, UiTheme.BAD))
+	var actions: HBoxContainer = UiTheme.row(4)
+	var learn: Button = UiTheme.button("Learn", _learn)
+	learn.disabled = not Game.hero.can_learn(_picked)
+	actions.add_child(learn)
+	if level > 0 and skill["type"] != "passive":
+		for i: int in CharacterData.SKILL_SLOTS:
+			var hint: String = Settings.glyph("skill_%d" % (i + 1))
+			var assign: Button = UiTheme.button(hint if hint != "" else str(i + 1), _assign.bind(i))
+			assign.toggle_mode = true
+			assign.set_pressed_no_signal(Game.hero.skill_keys[i] == _picked)
+			assign.tooltip_text = "Put on hotbar slot %d" % (i + 1)
+			actions.add_child(assign)
+	_detail.add_child(actions)
+
+
+func _learn() -> void:
+	if Game.hero.learn(_picked):
+		Sound.play("buff")
+		Events.stats_changed.emit()
+		Events.skills_changed.emit()
+		Events.hotkeys_changed.emit()
+
+
+func _assign(slot: int) -> void:
+	assign_skill(slot, _picked)
+
+
+## Puts a skill on one slot, clearing any other slot it was on.
+static func assign_skill(slot: int, id: String) -> void:
+	for i: int in Game.hero.skill_keys.size():
+		if Game.hero.skill_keys[i] == id:
+			Game.hero.skill_keys[i] = ""
+	Game.hero.skill_keys[slot] = id
+	Events.hotkeys_changed.emit()
+
+
+static func describe(skill: Dictionary, level: int) -> String:
+	var parts: PackedStringArray = []
+	if skill.has("damagePercent"):
+		var hits: int = int(Scaling.value(skill["hits"], level))
+		parts.append("%d%% damage%s" % [int(Scaling.value(skill["damagePercent"], level)), "" if hits == 1 else " x%d" % hits])
+	if int(Scaling.value(skill.get("targets"), level)) > 1:
+		parts.append("%d targets" % int(Scaling.value(skill["targets"], level)))
+	if skill.has("heal"):
+		parts.append("restores %d HP" % int(Scaling.value(skill["heal"], level)))
+	var stats: Dictionary = CharacterData.scaled_stats(skill, level)
+	var names: Dictionary = {
+		"def_pct": "Defense %", "hp_pct": "Max HP %", "mp_pct": "Max MP %", "hp_regen": "HP every 4s",
+		"mp_regen": "MP every 4s", "mastery": "Mastery %", "barrier": "% damage taken as MP", "attack_speed": "Attack Speed %",
+	}
+	for key: String in stats:
+		parts.append("%+d %s" % [int(stats[key]), names.get(key, ItemFactory.STAT_NAMES.get(key, key))])
+	if skill.has("status"):
+		parts.append("%d%% chance to %s" % [int(Scaling.value(skill["status"]["chance"], level)), str(skill["status"]["id"])])
+	if skill.has("duration"):
+		parts.append("%ds" % int(Scaling.value(skill["duration"], level)))
+	if skill.has("mpCost"):
+		parts.append("%d MP" % int(Scaling.value(skill["mpCost"], level)))
+	if Scaling.value(skill.get("cooldown"), level) > 0.0:
+		parts.append("%.1fs cooldown" % Scaling.value(skill["cooldown"], level))
+	return ", ".join(parts)

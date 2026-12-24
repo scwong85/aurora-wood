@@ -1,0 +1,249 @@
+class_name Hud
+extends Control
+## Always-visible overlay: vitals, hotbar, minimap, quest tracker, boss bar and toasts.
+
+const TOAST_LIMIT: int = 6
+
+var ui: GameUi = null
+var _hp: StatBar = StatBar.new(Color("e8574a"), Vector2(240, 24))
+var _mp: StatBar = StatBar.new(Color("4f8fe8"), Vector2(240, 24))
+var _exp: StatBar = StatBar.new(Color("f2c14b"), Vector2(400, 16))
+var _name: Label = UiTheme.label("", 18, UiTheme.CREAM, true)
+var _status: HBoxContainer = UiTheme.row(4)
+var _skills: Array[SlotButton] = []
+var _items: Array[SlotButton] = []
+var _toasts: VBoxContainer = UiTheme.column(2)
+var _tracker: VBoxContainer = UiTheme.column(2)
+var _map_frame: PanelContainer = UiTheme.card()
+var _map_name: Label = UiTheme.label("", 15)
+var _boss: VBoxContainer = UiTheme.column(2)
+var _boss_name: Label = UiTheme.label("", 20, UiTheme.CREAM, true)
+var _boss_bar: StatBar = StatBar.new(Color("c0392b"), Vector2(560, 22))
+var _prompt: Label = UiTheme.label("", 16, UiTheme.CREAM, true)
+var _alerts: VBoxContainer = UiTheme.column(4)
+var _status_key: String = ""
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_IGNORE
+	_build_vitals()
+	_build_hotbar()
+	_build_corner()
+	_build_boss()
+	_toasts.set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT, PRESET_MODE_MINSIZE, 16)
+	_toasts.offset_bottom = -128
+	_toasts.grow_horizontal = GROW_DIRECTION_BEGIN
+	_toasts.grow_vertical = GROW_DIRECTION_BEGIN
+	add_child(_toasts)
+	_prompt.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM)
+	_prompt.offset_top = -160
+	_prompt.offset_bottom = -136
+	_prompt.grow_horizontal = GROW_DIRECTION_BOTH
+	add_child(_prompt)
+	Events.toast.connect(_toast)
+	Events.exp_gained.connect(func(amount: int) -> void: _toast("+%d EXP" % amount, Color("ffe58a")))
+	Events.map_changed.connect(func(_id: String) -> void: _refresh_map())
+	for signal_ref: Signal in [Events.quests_changed, Events.inventory_changed, Events.hotkeys_changed, Events.skills_changed, Events.stats_changed, Events.settings_changed]:
+		signal_ref.connect(refresh)
+	Events.input_device_changed.connect(func(_pad: bool) -> void: refresh())
+	_refresh_map()
+	refresh()
+
+
+func _build_vitals() -> void:
+	var column: VBoxContainer = UiTheme.column(4)
+	column.set_anchors_and_offsets_preset(PRESET_TOP_LEFT, PRESET_MODE_MINSIZE, 16)
+	column.mouse_filter = MOUSE_FILTER_IGNORE
+	for node: Control in [_name, _hp, _mp, _status, _alerts]:
+		column.add_child(node)
+	add_child(column)
+
+
+func _build_hotbar() -> void:
+	var column: VBoxContainer = UiTheme.column(5)
+	column.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM, PRESET_MODE_MINSIZE, 10)
+	column.grow_horizontal = GROW_DIRECTION_BOTH
+	column.grow_vertical = GROW_DIRECTION_BEGIN
+	var line: HBoxContainer = UiTheme.row(5)
+	column.add_child(line)
+	for i: int in CharacterData.SKILL_SLOTS:
+		var slot: SlotButton = _hot_slot("skill", func(id: String) -> void: SkillsWindow.assign_skill(i, id))
+		_skills.append(slot)
+		line.add_child(slot)
+	var gap: Control = Control.new()
+	gap.custom_minimum_size.x = 14
+	line.add_child(gap)
+	for i: int in CharacterData.ITEM_SLOTS:
+		var slot: SlotButton = _hot_slot("item", func(id: String) -> void:
+			Game.hero.item_keys[i] = id
+			Events.hotkeys_changed.emit())
+		slot.pressed.connect(func() -> void:
+			if Game.hero.item_keys[i] != "":
+				Game.use_item(Game.hero.item_keys[i]))
+		_items.append(slot)
+		line.add_child(slot)
+	_exp.trails = false
+	_exp.size_flags_horizontal = SIZE_EXPAND_FILL
+	column.add_child(_exp)
+	add_child(column)
+
+
+func _hot_slot(kind: String, on_drop: Callable) -> SlotButton:
+	var slot: SlotButton = SlotButton.new(50)
+	slot.focus_mode = FOCUS_NONE
+	slot.accepts = kind
+	slot.on_drop = on_drop
+	return slot
+
+
+func _build_corner() -> void:
+	var column: VBoxContainer = UiTheme.column(6)
+	column.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT, PRESET_MODE_MINSIZE, 14)
+	column.grow_horizontal = GROW_DIRECTION_BEGIN
+	column.mouse_filter = MOUSE_FILTER_IGNORE
+	var inner: VBoxContainer = UiTheme.column(2)
+	inner.add_child(_map_name)
+	inner.add_child(Minimap.new())
+	_map_frame.add_child(inner)
+	column.add_child(_map_frame)
+	column.add_child(_tracker)
+	add_child(column)
+
+
+func _build_boss() -> void:
+	_boss.set_anchors_and_offsets_preset(PRESET_CENTER_TOP, PRESET_MODE_MINSIZE, 14)
+	_boss.grow_horizontal = GROW_DIRECTION_BOTH
+	_boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_boss.add_child(_boss_name)
+	_boss.add_child(_boss_bar)
+	_boss.visible = false
+	add_child(_boss)
+
+
+func _refresh_map() -> void:
+	_map_name.text = str(DB.maps[Game.hero.map_id]["name"])
+
+
+func refresh() -> void:
+	if Game.hero == null:
+		return
+	var hero: CharacterData = Game.hero
+	_map_frame.visible = Settings.get_value("minimap")
+	_name.text = "Lv %d  %s" % [hero.level, hero.name]
+	for i: int in _skills.size():
+		var id: String = hero.skill_keys[i]
+		if id == "":
+			_skills[i].show_icon("", Color.WHITE)
+			_skills[i].tooltip_text = "Empty skill slot"
+		else:
+			_skills[i].show_icon(str(DB.skills[id]["icon"]), Color(str(DB.skills[id]["tint"])))
+			_skills[i].tooltip_text = str(DB.skills[id]["name"])
+		_skills[i].set_hint(Settings.glyph("skill_%d" % (i + 1)))
+	for i: int in _items.size():
+		var id: String = hero.item_keys[i]
+		if id == "":
+			_items[i].show_icon("", Color.WHITE)
+		else:
+			var count: int = hero.inventory.count(id)
+			_items[i].show_icon(str(DB.item(id)["icon"]), Color(str(DB.item(id)["tint"])), str(count))
+			_items[i].modulate.a = 1.0 if count > 0 else 0.5
+		_items[i].tooltip_text = "Empty item slot" if id == "" else DB.item_name(id)
+		_items[i].set_hint(Settings.glyph("item_%d" % (i + 1)))
+	_refresh_tracker()
+	_refresh_alerts()
+
+
+func _refresh_tracker() -> void:
+	UiTheme.clear(_tracker)
+	for id: String in QuestLog.active(Game.hero).slice(0, 4):
+		var quest: Dictionary = DB.quests[id]
+		_tracker.add_child(_right(UiTheme.label(str(quest["name"]), 15, Color("ffe58a"), true)))
+		if QuestLog.is_complete(Game.hero, id):
+			_tracker.add_child(_right(UiTheme.label("Return to " + str(DB.npcs[quest["turn_in"]]["name"]), 14, Color("a8f09a"), true)))
+			continue
+		for i: int in (quest["objectives"] as Array).size():
+			var line: Label = QuestWindow.objective_label(Game.hero, id, i, 14)
+			line.add_theme_color_override("font_color", UiTheme.CREAM)
+			line.add_theme_color_override("font_outline_color", Color("3a2a22"))
+			line.add_theme_constant_override("outline_size", 6)
+			_tracker.add_child(_right(line))
+
+
+static func _right(node: Label) -> Label:
+	node.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	return node
+
+
+## Reminders for unspent points, so new players find the stat and skill windows.
+func _refresh_alerts() -> void:
+	UiTheme.clear(_alerts)
+	var lines: PackedStringArray = []
+	if Game.hero.ap > 0:
+		lines.append("%d ability points  [%s]" % [Game.hero.ap, Settings.glyph("menu_stats")] if Settings.glyph("menu_stats") != "" else "%d ability points" % Game.hero.ap)
+	var points: int = 0
+	for skill: Dictionary in DB.skills_for(Game.hero.class_id):
+		if Game.hero.can_learn(skill["id"]):
+			points = Game.hero.skill_points_for(skill)
+	if points > 0:
+		lines.append("%d skill points  [%s]" % [points, Settings.glyph("menu_skills")] if Settings.glyph("menu_skills") != "" else "%d skill points" % points)
+	for line: String in lines:
+		_alerts.add_child(UiTheme.label(line, 15, Color("c9f0a8"), true))
+
+
+func _process(_delta: float) -> void:
+	if Game.hero == null or Game.player == null or Game.world == null:
+		return
+	var hero: CharacterData = Game.hero
+	var total: Dictionary = Game.stats()
+	_hp.set_value(hero.hp, float(total["max_hp"]), "%d / %d" % [hero.hp, int(total["max_hp"])])
+	_mp.set_value(hero.mp, float(total["max_mp"]), "%d / %d" % [hero.mp, int(total["max_mp"])])
+	if hero.level >= DB.level_cap():
+		_exp.set_value(1, 1, "MAX LEVEL")
+	else:
+		_exp.set_value(hero.exp_points, hero.exp_needed(), "EXP %.1f%%" % (100.0 * hero.exp_points / hero.exp_needed()))
+	for i: int in _skills.size():
+		var id: String = hero.skill_keys[i]
+		var left: float = float(Game.player.cooldowns.get(id, 0.0))
+		var whole: float = Scaling.value(DB.skills[id].get("cooldown"), maxi(1, hero.skill_level(id))) if id != "" else 1.0
+		_skills[i].dim(clampf(left / maxf(0.1, whole), 0.0, 1.0))
+	_update_status()
+	var boss: Monster = Game.world.boss()
+	_boss.visible = boss != null
+	if boss != null:
+		_boss_name.text = "%s, %s" % [boss.def["name"], boss.def["title"]]
+		_boss_bar.set_value(boss.hp, float(boss.def["hp"]), "%d%%" % ceili(100.0 * boss.hp / float(boss.def["hp"])))
+	var near: Node2D = Game.world.interactable_near(Game.player.global_position)
+	_prompt.text = "" if near == null or Game.world.input_locked() or Game.player.is_climbing() else "[%s] %s" % [
+		Settings.glyph("move_up"), "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Enter"]
+
+
+func _update_status() -> void:
+	var entries: Array[Array] = []
+	for id: String in Game.player.status.active:
+		entries.append([str(DB.statuses[id]["name"]), float(Game.player.status.active[id]["time"]), Color(str(DB.statuses[id]["color"]))])
+	for id: String in Game.hero.buffs:
+		var def: Dictionary = DB.skills[id] if DB.skills.has(id) else DB.item(id)
+		entries.append([str(def["name"]), float(Game.hero.buffs[id]["time"]), Color(str(def["tint"]))])
+	var key: String = ""
+	for entry: Array in entries:
+		key += "%s %d;" % [entry[0], ceili(entry[1])]
+	if key == _status_key:
+		return
+	_status_key = key
+	UiTheme.clear(_status)
+	for entry: Array in entries:
+		_status.add_child(UiTheme.label("%s %ds" % [entry[0], ceili(entry[1])], 14, entry[2], true))
+
+
+func _toast(text: String, color: Color) -> void:
+	while _toasts.get_child_count() >= TOAST_LIMIT:
+		var oldest: Node = _toasts.get_child(0)
+		_toasts.remove_child(oldest)
+		oldest.queue_free()
+	var line: Label = _right(UiTheme.label(text, 16, color, true))
+	_toasts.add_child(line)
+	var tween: Tween = line.create_tween()
+	tween.tween_interval(3.0)
+	tween.tween_property(line, "modulate:a", 0.0, 0.6)
+	tween.tween_callback(line.queue_free)

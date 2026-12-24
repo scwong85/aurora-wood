@@ -1,0 +1,63 @@
+class_name EquipmentWindow
+extends GameWindow
+## Worn gear around a live paper-doll preview. Press a slot to take the item off.
+
+const LEFT: Array[String] = ["hat", "earring", "pendant", "top", "bottom", "shoes"]
+const RIGHT: Array[String] = ["weapon", "shield", "gloves", "cape", "ring1", "ring2"]
+
+var _content: HBoxContainer = UiTheme.row(18)
+
+
+func _build() -> void:
+	set_title("Equipment")
+	body.add_child(_content)
+	body.add_child(UiTheme.label("Press a slot to take that item off.", 14, UiTheme.INK_SOFT))
+
+
+func refresh() -> void:
+	rebuild(_content, _fill)
+
+
+func _fill() -> void:
+	_content.add_child(_slots(LEFT))
+	var frame: PanelContainer = UiTheme.card()
+	frame.custom_minimum_size = Vector2(190, 300)
+	var holder: Control = Control.new()
+	frame.add_child(holder)
+	var doll: PaperDoll = PaperDoll.new()
+	doll.dress_hero(Game.hero)
+	doll.scale = Vector2(2.6, 2.6)
+	doll.position = Vector2(85, 230)
+	holder.add_child(doll)
+	_content.add_child(frame)
+	_content.add_child(_slots(RIGHT))
+
+
+func _slots(names: Array[String]) -> VBoxContainer:
+	var column: VBoxContainer = UiTheme.column(6)
+	for slot_name: String in names:
+		var line: HBoxContainer = UiTheme.row()
+		var slot: SlotButton = SlotButton.new()
+		var item: Dictionary = Game.hero.equipment.get(slot_name, {})
+		slot.show_item(item)
+		slot.pressed.connect(_take_off.bind(slot_name))
+		line.add_child(slot)
+		var text: VBoxContainer = UiTheme.column(0)
+		text.custom_minimum_size.x = 150
+		text.add_child(UiTheme.label(slot_name.capitalize(), 13, UiTheme.INK_SOFT))
+		text.add_child(UiTheme.label("Empty" if item.is_empty() else ItemFactory.display_name(item), 15,
+			UiTheme.INK_SOFT if item.is_empty() else UiTheme.INK))
+		line.add_child(text)
+		column.add_child(line)
+	return column
+
+
+func _take_off(slot_name: String) -> void:
+	if not Game.hero.equipment.has(slot_name):
+		return
+	if Game.hero.unequip(slot_name):
+		Sound.play("equip")
+		Events.stats_changed.emit()
+		Events.inventory_changed.emit()
+	else:
+		Game.toast("Your bag is full")

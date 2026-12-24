@@ -1,0 +1,198 @@
+class_name GameUi
+extends CanvasLayer
+## Owns the HUD and one open window at a time. The world pauses while a window is open.
+
+signal quit_requested
+
+const MENUS: Dictionary = {
+	"menu_inventory": "Bag", "menu_equipment": "Equipment", "menu_stats": "Stats",
+	"menu_skills": "Skills", "menu_quests": "Quests", "menu_map": "Map",
+}
+
+var world: World = null
+var _hud: Hud = Hud.new()
+var _window: Control = null
+var _kind: String = ""
+var _menu_bar: HBoxContainer = UiTheme.row(6)
+var _dimmer: ColorRect = ColorRect.new()
+
+
+func _ready() -> void:
+	layer = 10
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Themes do not pass through a CanvasLayer, so each root control gets it directly.
+	_hud.theme = UiTheme.shared()
+	_menu_bar.theme = UiTheme.shared()
+	_hud.ui = self
+	add_child(_hud)
+	_dimmer.color = Color(0.1, 0.12, 0.12, 0.35)
+	_dimmer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_dimmer.visible = false
+	add_child(_dimmer)
+	_menu_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 10)
+	_menu_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	for action: String in MENUS:
+		var button: Button = UiTheme.button(MENUS[action], _toggle.bind(action))
+		button.focus_mode = Control.FOCUS_NONE
+		button.toggle_mode = true
+		button.set_meta("action", action)
+		_menu_bar.add_child(button)
+	_menu_bar.visible = false
+	add_child(_menu_bar)
+	world.talk_requested.connect(_open_dialogue)
+	Events.player_died.connect(_on_died)
+	for signal_ref: Signal in [Events.stats_changed, Events.inventory_changed, Events.skills_changed, Events.quests_changed, Events.hotkeys_changed]:
+		signal_ref.connect(_refresh_window)
+
+
+func _refresh_window() -> void:
+	if _window != null and _window.has_method("refresh"):
+		_window.call("refresh")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _kind == "death" or world.is_queued_for_deletion():
+		return
+	for action: String in MENUS:
+		if event.is_action_pressed(action) and _kind not in ["dialogue", "pause"]:
+			get_viewport().set_input_as_handled()
+			_toggle(action)
+			return
+	if _window != null and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+		get_viewport().set_input_as_handled()
+		close_all()
+	elif _window == null and event.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+		_open_pause()
+	elif _window != null and event is InputEventJoypadButton and event.is_pressed() and MENUS.has(_kind):
+		var step: int = {JOY_BUTTON_LEFT_SHOULDER: -1, JOY_BUTTON_RIGHT_SHOULDER: 1}.get((event as InputEventJoypadButton).button_index, 0)
+		if step != 0:
+			get_viewport().set_input_as_handled()
+			var names: Array = MENUS.keys()
+			_toggle(names[posmod(names.find(_kind) + step, names.size())])
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and _window == null and is_inside_tree() \
+			and Game.player != null and not Game.player.dead and not OS.has_feature("movie"):
+		_open_pause()
+
+
+# --- Window management ------------------------------------------------------------------------
+
+func _show(kind: String, window: Control) -> void:
+	_drop_window()
+	_kind = kind
+	_window = window
+	window.theme = UiTheme.shared()
+	if "ui" in window:
+		window.set("ui", self)
+	if window.has_signal("closed"):
+		window.connect("closed", close_all)
+	add_child(window)
+	_menu_bar.visible = MENUS.has(kind)
+	for button: Button in _menu_bar.get_children():
+		button.set_pressed_no_signal(button.get_meta("action") == kind)
+	_dimmer.visible = kind != "dialogue"
+	world.ui_open = true
+	get_tree().paused = true
+
+
+func _drop_window() -> void:
+	if _window != null:
+		remove_child(_window)
+		_window.queue_free()
+		_window = null
+
+
+func close_all() -> void:
+	_drop_window()
+	_kind = ""
+	_menu_bar.visible = false
+	_dimmer.visible = false
+	world.ui_open = false
+	world.block_input(0.12)
+	get_tree().paused = false
+
+
+func _toggle(action: String) -> void:
+	if _kind == action:
+		close_all()
+		return
+	var window: GameWindow = null
+	match action:
+		"menu_inventory": window = InventoryWindow.new()
+		"menu_equipment": window = EquipmentWindow.new()
+		"menu_stats": window = StatsWindow.new()
+		"menu_skills": window = SkillsWindow.new()
+		"menu_quests": window = QuestWindow.new()
+		"menu_map": window = MapWindow.new()
+	Sound.play("click")
+	_show(action, window)
+
+
+func _open_dialogue(npc_id: String) -> void:
+	var window: DialogueWindow = DialogueWindow.new()
+	window.npc_id = npc_id
+	_show("dialogue", window)
+
+
+func open_shop(npc_id: String) -> void:
+	var window: ShopWindow = ShopWindow.new()
+	window.npc_id = npc_id
+	_show("shop", window)
+
+
+func open_job() -> void:
+	_show("job", JobWindow.new())
+
+
+func open_upgrade(scroll_id: String) -> void:
+	var window: UpgradeWindow = UpgradeWindow.new()
+	window.scroll_id = scroll_id
+	_show("upgrade", window)
+
+
+func _panel(heading: String, text: String, options: Array) -> PanelContainer:
+	var panel: PanelContainer = PanelContainer.new()
+	var column: VBoxContainer = UiTheme.column(10)
+	panel.add_child(column)
+	column.add_child(UiTheme.label(heading, 28))
+	if text != "":
+		column.add_child(UiTheme.wrapped(text, 340, 16))
+	for option: Array in options:
+		column.add_child(UiTheme.button(option[0], option[1], 240))
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	panel.ready.connect(func() -> void: UiTheme.focus_first(column))
+	return panel
+
+
+func _open_pause() -> void:
+	_show("pause", _panel("Paused", "", [
+		["Resume", close_all],
+		["Settings", func() -> void: _show("settings", SettingsWindow.new())],
+		["Save and quit to title", func() -> void:
+			Game.save()
+			quit_requested.emit()],
+	]))
+
+
+func _on_died(lost_exp: int, lost_item: String) -> void:
+	var text: String = "You wake to the sound of someone calling your name."
+	if Game.hero.permadeath:
+		text = "%s's story ends here, at level %d." % [Game.hero.name, Game.hero.level]
+	elif lost_exp > 0:
+		text += "\nYou lost %d EXP." % lost_exp
+	if lost_item != "" and not Game.hero.permadeath:
+		text += "\nYou dropped your %s." % lost_item
+	await get_tree().create_timer(1.2).timeout
+	if not is_inside_tree():
+		return
+	if Game.hero.permadeath:
+		_show("death", _panel("Fallen", text, [["Return to title", func() -> void: quit_requested.emit()]]))
+		return
+	_show("death", _panel("You fainted", text, [["Return to town", func() -> void:
+		close_all()
+		world.revive()]]))

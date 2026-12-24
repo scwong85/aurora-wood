@@ -1,0 +1,270 @@
+class_name TitleScreen
+extends CanvasLayer
+## Save-slot select and character creation.
+
+signal start_requested(hero: CharacterData, slot: int)
+
+const NAME_LENGTH: int = 14
+
+var _root: Control = Control.new()
+var _center: CenterContainer = CenterContainer.new()
+var _slot: int = 0
+var _draft: Dictionary = {}
+var _time: float = 0.0
+var _clouds: Array[TextureRect] = []
+
+
+func _ready() -> void:
+	add_child(_root)
+	_root.theme = UiTheme.shared()
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for art: String in ["village_sky", "village_far", "village_mid", "village_near"]:
+		var layer: TextureRect = TextureRect.new()
+		layer.texture = load("res://assets/backgrounds/%s.png" % art)
+		layer.stretch_mode = TextureRect.STRETCH_TILE if art != "village_sky" else TextureRect.STRETCH_SCALE
+		layer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		if art != "village_sky":
+			layer.anchor_top = 1.0
+			layer.offset_top = -layer.texture.get_height()
+			layer.offset_right = layer.texture.get_width()
+			_clouds.append(layer)
+		_root.add_child(layer)
+	var banner: VBoxContainer = UiTheme.column(0)
+	banner.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	banner.offset_top = 34
+	var logo: Label = UiTheme.label("Aurora Wood", 76, Color("fff3d6"), true)
+	logo.add_theme_constant_override("outline_size", 20)
+	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	banner.add_child(logo)
+	_root.add_child(banner)
+	_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_center.offset_top = 120
+	_root.add_child(_center)
+	_show_slots()
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	for i: int in _clouds.size():
+		_clouds[i].position.x = -fmod(_time * (6.0 + i * 9.0), _clouds[i].texture.get_width())
+
+
+func _page() -> VBoxContainer:
+	UiTheme.clear(_center)
+	var panel: PanelContainer = PanelContainer.new()
+	var column: VBoxContainer = UiTheme.column(10)
+	panel.add_child(column)
+	_center.add_child(panel)
+	return column
+
+
+# --- Slots ----------------------------------------------------------------------------------
+
+func _show_slots() -> void:
+	var page: VBoxContainer = _page()
+	page.add_child(UiTheme.label("Choose a hero", 24))
+	var cards: HBoxContainer = UiTheme.row(14)
+	for slot: int in SaveManager.SLOTS:
+		cards.add_child(_slot_card(slot))
+	page.add_child(cards)
+	var tools: HBoxContainer = UiTheme.row()
+	tools.alignment = BoxContainer.ALIGNMENT_CENTER
+	tools.add_child(UiTheme.button("Settings", _open_settings, 130))
+	tools.add_child(UiTheme.button("Credits", _show_credits, 130))
+	if not OS.has_feature("web"):
+		tools.add_child(UiTheme.button("Quit", func() -> void: get_tree().quit(), 130))
+	page.add_child(tools)
+	UiTheme.focus_first(cards)
+
+
+func _slot_card(slot: int) -> PanelContainer:
+	var frame: PanelContainer = UiTheme.card()
+	var card: VBoxContainer = UiTheme.column(6)
+	card.custom_minimum_size = Vector2(230, 300)
+	frame.add_child(card)
+	var hero: CharacterData = SaveManager.load_slot(slot) if SaveManager.exists(slot) else null
+	if hero == null:
+		var text: Label = UiTheme.label("Unreadable save" if SaveManager.exists(slot) else "Empty slot", 18, UiTheme.INK_SOFT)
+		text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		card.add_child(text)
+		card.add_child(UiTheme.button("New hero", _begin_creation.bind(slot)))
+		card.add_child(UiTheme.button("Import save", _import.bind(slot)))
+		return frame
+	var holder: Control = Control.new()
+	holder.custom_minimum_size = Vector2(230, 130)
+	var doll: PaperDoll = PaperDoll.new()
+	doll.dress_hero(hero)
+	doll.scale = Vector2(1.7, 1.7)
+	doll.position = Vector2(110, 124)
+	holder.add_child(doll)
+	card.add_child(holder)
+	card.add_child(UiTheme.label(hero.name, 20))
+	card.add_child(UiTheme.label("Level %d %s" % [hero.level, hero.class_def()["name"]], 15))
+	card.add_child(UiTheme.label("%s  ·  %s" % [DifficultyRules.load_mode(hero.difficulty).display_name, DB.maps[hero.map_id]["name"]], 13, UiTheme.INK_SOFT))
+	card.add_child(UiTheme.button("Play", func() -> void: start_requested.emit(hero, slot)))
+	var tools: HBoxContainer = UiTheme.row(6)
+	tools.add_child(UiTheme.button("Export", SaveTransfer.export_slot.bind(self, slot)))
+	tools.add_child(UiTheme.button("Delete", _confirm_delete.bind(slot, hero.name)))
+	card.add_child(tools)
+	return frame
+
+
+func _import(slot: int) -> void:
+	SaveTransfer.import_slot(self, slot, func(worked: bool) -> void:
+		if worked:
+			_show_slots()
+		else:
+			_message("That file is not an Aurora Wood save, or it was made by a newer version."))
+
+
+func _message(text: String) -> void:
+	var page: VBoxContainer = _page()
+	page.add_child(UiTheme.wrapped(text, 420, 16))
+	page.add_child(UiTheme.button("Back", _show_slots))
+	UiTheme.focus_first(page)
+
+
+func _confirm_delete(slot: int, hero_name: String) -> void:
+	var page: VBoxContainer = _page()
+	page.add_child(UiTheme.wrapped("Delete %s for good? This cannot be undone." % hero_name, 420, 17))
+	var line: HBoxContainer = UiTheme.row()
+	line.add_child(UiTheme.button("Keep", _show_slots, 120))
+	line.add_child(UiTheme.button("Delete " + hero_name, func() -> void:
+		SaveManager.delete(slot)
+		_show_slots()))
+	page.add_child(line)
+	UiTheme.focus_first(line)
+
+
+func _show_credits() -> void:
+	var page: VBoxContainer = _page()
+	page.add_child(UiTheme.label("Credits", 24))
+	page.add_child(UiTheme.scroll(UiTheme.wrapped(FileAccess.get_file_as_string("res://data/credits.txt"), 600, 15), Vector2(620, 300)))
+	page.add_child(UiTheme.button("Back", _show_slots))
+	UiTheme.focus_first(page)
+
+
+func _open_settings() -> void:
+	UiTheme.clear(_center)
+	var window: SettingsWindow = SettingsWindow.new()
+	window.closed.connect(_show_slots)
+	_center.add_child(window)
+
+
+# --- Creation ----------------------------------------------------------------------------------
+
+func _begin_creation(slot: int) -> void:
+	_slot = slot
+	_draft = {"name": "", "skin": 0, "hair": 0, "hair_color": 0, "mode": "relaxed", "permadeath": false,
+		"stats": {"str": 4, "dex": 4, "int": 4, "luk": 4}, "ap": 9}
+	_show_creation()
+
+
+func _show_creation() -> void:
+	var page: VBoxContainer = _page()
+	page.add_child(UiTheme.label("New hero", 24))
+	var columns: HBoxContainer = UiTheme.row(20)
+	page.add_child(columns)
+
+	var looks: VBoxContainer = UiTheme.column(6)
+	columns.add_child(looks)
+	var frame: PanelContainer = UiTheme.card()
+	var holder: Control = Control.new()
+	holder.custom_minimum_size = Vector2(220, 150)
+	var doll: PaperDoll = PaperDoll.new()
+	doll.scale = Vector2(2.0, 2.0)
+	doll.position = Vector2(105, 144)
+	var redress: Callable = func() -> void:
+		doll.dress(_draft, {"top": "linen_shirt", "bottom": "linen_trousers", "shoes": "plain_shoes", "weapon": "wooden_sword"})
+	redress.call()
+	holder.add_child(doll)
+	frame.add_child(holder)
+	looks.add_child(frame)
+	for option: Array in [["Skin", "skin", PaperDoll.SKINS.size()], ["Hair", "hair", PaperDoll.HAIR_STYLES], ["Hair colour", "hair_color", PaperDoll.HAIR_COLORS.size()]]:
+		looks.add_child(UiTheme.button("Change " + str(option[0]).to_lower(), func() -> void:
+			_draft[option[1]] = (int(_draft[option[1]]) + 1) % int(option[2])
+			redress.call()))
+
+	var details: VBoxContainer = UiTheme.column(6)
+	columns.add_child(details)
+	var name_edit: LineEdit = LineEdit.new()
+	name_edit.placeholder_text = "Name your hero"
+	name_edit.max_length = NAME_LENGTH
+	name_edit.text = _draft["name"]
+	name_edit.custom_minimum_size = Vector2(300, 40)
+	name_edit.text_changed.connect(func(text: String) -> void: _draft["name"] = text)
+	details.add_child(name_edit)
+	var points: Label = UiTheme.label("", 15)
+	details.add_child(points)
+	var stat_labels: Dictionary = {}
+	var show_stats: Callable = func() -> void:
+		points.text = "Points to spend: %d (or keep them for later)" % int(_draft["ap"])
+		for stat: String in stat_labels:
+			stat_labels[stat].text = "%s  %d" % [stat.to_upper(), int(_draft["stats"][stat])]
+	for stat: String in CharacterData.STATS:
+		var line: HBoxContainer = UiTheme.row()
+		var text: Label = UiTheme.label("", 16)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		stat_labels[stat] = text
+		line.add_child(text)
+		for amount: int in [-1, 1]:
+			line.add_child(UiTheme.button("-" if amount < 0 else "+", func() -> void:
+				var next: int = int(_draft["stats"][stat]) + amount
+				if next >= 4 and int(_draft["ap"]) - amount >= 0:
+					_draft["stats"][stat] = next
+					_draft["ap"] = int(_draft["ap"]) - amount
+					show_stats.call(), 44))
+		details.add_child(line)
+	show_stats.call()
+
+	var modes: VBoxContainer = UiTheme.column(6)
+	columns.add_child(modes)
+	modes.add_child(UiTheme.label("Difficulty", 18))
+	var about: Label = UiTheme.wrapped("", 300, 14, UiTheme.INK_SOFT)
+	about.custom_minimum_size.y = 84
+	var perma: CheckButton = CheckButton.new()
+	perma.text = "Permadeath"
+	perma.toggled.connect(func(on: bool) -> void: _draft["permadeath"] = on)
+	var buttons: Dictionary = {}
+	var show_mode: Callable = func() -> void:
+		var rules: DifficultyRules = DifficultyRules.load_mode(_draft["mode"])
+		about.text = rules.description
+		perma.visible = rules.allows_permadeath
+		for mode: String in buttons:
+			buttons[mode].set_pressed_no_signal(mode == _draft["mode"])
+	var taken: bool = SaveManager.hardcore_slot() >= 0
+	for mode: String in DifficultyRules.IDS:
+		var rules: DifficultyRules = DifficultyRules.load_mode(mode)
+		var button: Button = UiTheme.button(rules.display_name, func() -> void:
+			_draft["mode"] = mode
+			show_mode.call())
+		button.toggle_mode = true
+		if rules.single_slot and taken:
+			button.disabled = true
+			button.text += " (one hero at a time)"
+		buttons[mode] = button
+		modes.add_child(button)
+	modes.add_child(about)
+	modes.add_child(perma)
+	show_mode.call()
+
+	var actions: HBoxContainer = UiTheme.row()
+	actions.alignment = BoxContainer.ALIGNMENT_END
+	actions.add_child(UiTheme.button("Back", _show_slots, 120))
+	actions.add_child(UiTheme.button("Begin", _create, 160))
+	page.add_child(actions)
+	name_edit.grab_focus()
+
+
+func _create() -> void:
+	var hero_name: String = str(_draft["name"]).strip_edges()
+	var hero: CharacterData = CharacterData.create(hero_name if hero_name != "" else "Hero", _draft["mode"],
+		{"skin": _draft["skin"], "hair": _draft["hair"], "hair_color": _draft["hair_color"]})
+	hero.stats = _draft["stats"]
+	hero.ap = _draft["ap"]
+	hero.permadeath = _draft["permadeath"] and DifficultyRules.load_mode(_draft["mode"]).allows_permadeath
+	hero.full_heal()
+	start_requested.emit(hero, _slot)
