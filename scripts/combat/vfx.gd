@@ -8,6 +8,7 @@ var _time: float = 0.0
 
 
 func setup(id: String, tint: Color, direction: int, size: float) -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	texture = load("res://assets/sprites/fx/%s.png" % id)
 	hframes = FRAMES
 	modulate = tint

@@ -1,6 +1,17 @@
 extends WorldTest
 
 
+## The body moves at 60 Hz, so frames between ticks must be interpolated or the view judders on
+## other refresh rates. Parts animated per frame opt out, and travel must not smear across the map.
+func test_motion_is_interpolated_between_physics_ticks() -> void:
+	await start("orchard_path")
+	assert_true(get_tree().physics_interpolation)
+	assert_true(player.is_physics_interpolated_and_enabled())
+	assert_false(player.doll.is_physics_interpolated_and_enabled())
+	assert_false(world.view.is_physics_interpolated_and_enabled())
+	assert_eq(player.camera.process_callback, Camera2D.CAMERA2D_PROCESS_PHYSICS)
+
+
 func test_walk_speed_and_jump_height_match_spec() -> void:
 	await start("hearthwick")
 	var from: float = player.global_position.x

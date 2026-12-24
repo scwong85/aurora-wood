@@ -62,6 +62,7 @@ func place(point: Vector2) -> void:
 	_rope = {}
 	_safe_spot = point
 	camera.reset_smoothing()
+	reset_physics_interpolation()
 
 
 func is_climbing() -> bool:

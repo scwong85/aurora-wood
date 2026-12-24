@@ -21,6 +21,7 @@ var _boss_name: Label = UiTheme.label("", 20, UiTheme.CREAM, true)
 var _boss_bar: StatBar = StatBar.new(Color("c0392b"), Vector2(560, 22))
 var _prompt: Label = UiTheme.label("", 16, UiTheme.CREAM, true)
 var _alerts: VBoxContainer = UiTheme.column(4)
+var _fps: Label = UiTheme.label("", 14, UiTheme.CREAM, true)
 var _status_key: String = ""
 
 
@@ -55,7 +56,7 @@ func _build_vitals() -> void:
 	var column: VBoxContainer = UiTheme.column(4)
 	column.set_anchors_and_offsets_preset(PRESET_TOP_LEFT, PRESET_MODE_MINSIZE, 16)
 	column.mouse_filter = MOUSE_FILTER_IGNORE
-	for node: Control in [_name, _hp, _mp, _status, _alerts]:
+	for node: Control in [_name, _hp, _mp, _status, _alerts, _fps]:
 		column.add_child(node)
 	add_child(column)
 
@@ -208,6 +209,8 @@ func _process(_delta: float) -> void:
 		var whole: float = Scaling.value(DB.skills[id].get("cooldown"), maxi(1, hero.skill_level(id))) if id != "" else 1.0
 		_skills[i].dim(clampf(left / maxf(0.1, whole), 0.0, 1.0))
 	_update_status()
+	_fps.visible = Settings.get_value("show_fps")
+	_fps.text = "%d FPS" % Engine.get_frames_per_second()
 	var boss: Monster = Game.world.boss()
 	_boss.visible = boss != null
 	if boss != null:

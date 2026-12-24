@@ -12,7 +12,7 @@ const PAD_NAMES: Dictionary = {
 
 var values: Dictionary = {
 	"music": 0.7, "sfx": 0.8, "auto_pickup": true, "auto_hp": 0.0, "auto_mp": 0.0, "damage_numbers": true,
-	"minimap": true, "instant_dialogue": false, "screen_shake": true, "fullscreen": false,
+	"minimap": true, "show_fps": false, "instant_dialogue": false, "screen_shake": true, "fullscreen": false,
 }
 var bindings: Dictionary = {}  # action -> {"keys": [names], "pad": [codes]}
 var using_gamepad: bool = false

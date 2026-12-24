@@ -15,6 +15,7 @@ var _layers: Array[Sprite2D] = []
 
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	if _props.is_empty():
 		_props = DB.read_json("res://assets/sprites/props/manifest.json")
 	var theme: String = str(map.def["theme"])

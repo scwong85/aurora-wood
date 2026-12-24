@@ -10,6 +10,7 @@ var _big: bool = false
 
 func setup(text: String, color: Color, big: bool) -> void:
 	_big = big
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_label.text = text
 	_label.add_theme_font_size_override("font_size", 26 if big else 18)
 	_label.add_theme_color_override("font_color", color)

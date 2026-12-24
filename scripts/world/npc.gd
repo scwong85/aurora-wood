@@ -9,6 +9,7 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	z_index = -1
 	var def: Dictionary = DB.npcs[id]
 	add_child(_doll)

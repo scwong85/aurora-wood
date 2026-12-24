@@ -40,37 +40,21 @@ Everything can be rebound in Settings, for keyboard and gamepad.
 | Bag, Equipment, Stats, Skills, Quests, Map | I U C K L M | Back, then LB and RB to switch |
 | Pause | Esc | Start |
 
-## Play it
+## Run it
 
-After cloning or pulling, the ready-made games are in [`downloads/`](downloads).
-
-**Windows:** unzip `downloads/AuroraWood-windows.zip` and double-click `AuroraWood.exe`. The game is not code-signed, so
-Windows may show a blue SmartScreen box: choose **More info**, then **Run anyway**.
-
-**Linux:** unpack and run:
-
-```bash
-mkdir -p build/play && tar -xzf downloads/AuroraWood-linux.tar.gz -C build/play && build/play/AuroraWood.x86_64
-```
-
-Both are for 64-bit Intel or AMD computers and need OpenGL 3.3 graphics.
-
-## Run it from source
-
-Install [Godot 4.6.2](https://github.com/godotengine/godot/releases/tag/4.6.2-stable) and make sure `godot` is on your
-path. In a fresh clone, import the project once:
+[Build and run locally](docs/building.md) has full steps for Linux and Windows, from installing Godot to making a
+standalone game. The short version, with [Godot 4.6.2](https://github.com/godotengine/godot/releases/tag/4.6.2-stable)
+installed as `godot`:
 
 ```bash
 godot --headless --import
 ```
 
-Then start the game:
-
 ```bash
 godot --path .
 ```
 
-Or open Godot, choose **Import**, pick `project.godot` and press F5. Opening the editor does the import for you.
+The import is needed once after cloning, and again after pulling new art or scripts.
 
 Run the tests (Linux, macOS, or Git Bash on Windows):
 
@@ -102,21 +86,17 @@ python3 -m http.server 8000 --directory build/web
 See [Publishing](docs/publishing.md) for Netlify and GitHub Pages. The web build is single-threaded, so any static host
 works without special headers.
 
-## Rebuild the downloads
+## Ready-made archives
 
-GitHub Actions tests every push and attaches fresh web, Windows, Linux and macOS builds to the run. The archives in
-`downloads/` do not update by themselves. To refresh them (needs the export templates and `zip`):
-
-```bash
-tools/package.sh
-```
-
-They add about 80 MB to the repository's history each time, so refresh them for releases, not for every change.
+`downloads/` holds packed Windows and Linux games. They do not update by themselves and can be older than the code, so
+building locally is the better choice. `tools/package.sh` rebuilds them on Linux. Each rebuild adds about 80 MB to the
+repository's history. GitHub Actions also tests every push and attaches fresh builds to the run.
 
 Saves live in the browser or in Godot's user folder. Use Export and Import on the title screen to move or back up a hero.
 
 ## Read more
 
+- [Build and run locally](docs/building.md)
 - [Publishing to Netlify and GitHub Pages](docs/publishing.md)
 - [Architecture](docs/architecture.md)
 - [Art style guide and pipeline](art/style_guide.md)

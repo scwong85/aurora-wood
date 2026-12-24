@@ -17,11 +17,13 @@ position = Vector2(0, -24)
 shape = SubResource("body")
 
 [node name="Doll" type="Node2D" parent="."]
+physics_interpolation_mode = 2
 script = ExtResource("2")
 
 [node name="Camera" type="Camera2D" parent="."]
 position = Vector2(0, -56)
 zoom = Vector2(1.5, 1.5)
+process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 drag_horizontal_enabled = true
