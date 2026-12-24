@@ -48,8 +48,8 @@ func _refresh() -> void:
 			_mark("!", Color("ffd84d"))
 		elif _marker.text == "" and quest["turn_in"] == id and QuestLog.state(Game.hero, quest_id) == "active":
 			_mark("?", Color("b8b8b8"))
-	if _marker.text == "" and "job" in DB.npcs[id].get("services", []) and Game.hero.tier() == 0 \
-			and QuestLog.state(Game.hero, "first_trial") == "done":
+	if _marker.text == "" and "job" in DB.npcs[id].get("services", []) \
+			and Game.hero.tier() < 2 and JobWindow.locked_reason() == "":
 		_mark("!", Color("8fe0ff"))
 
 

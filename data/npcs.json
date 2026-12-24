@@ -31,7 +31,8 @@
     },
     "lines": [
       "Four paths leave this village: Vanguard, Spellweaver, Ranger and Shade.",
-      "Come to me at level 10 and we will talk about your future."
+      "Come to me at level 10 and we will talk about your future.",
+      "At level 30 the Hall of Echoes opens, at the west end of the village. It shows you who you have been."
     ],
     "services": ["job"]
   },
@@ -153,5 +154,142 @@
     },
     "lines": ["Everything a miner needs, and a few things they do not."],
     "shop": "camp"
+  },
+  "wagoner_pell": {
+    "name": "Pell",
+    "role": "Wagoner",
+    "look": {
+      "skin": 1,
+      "hair": 0,
+      "hair_color": 3,
+      "top": "padded_coat",
+      "bottom": "leather_trousers",
+      "shoes": "quarry_boots",
+      "hat": "straw_hat"
+    },
+    "lines": [
+      "Hearthwick to the high peaks, rain or snow. The mule knows the way.",
+      "I go where you have been. Finding new places is your job."
+    ],
+    "services": ["travel"]
+  },
+  "reedkeeper_nessa": {
+    "name": "Nessa",
+    "role": "Reedkeeper",
+    "look": {
+      "skin": 3,
+      "hair": 2,
+      "hair_color": 1,
+      "top": "fen_light_top",
+      "bottom": "fen_trousers",
+      "shoes": "fen_boots",
+      "weapon": "fen_spear"
+    },
+    "lines": ["Mind the boards. The ones that creak are the good ones.", "The mire used to sing at night. Now it only hums."]
+  },
+  "old_tam": {
+    "name": "Old Tam",
+    "role": "Fen Goods",
+    "look": {
+      "skin": 0,
+      "hair": 1,
+      "hair_color": 5,
+      "top": "fen_cloth_top",
+      "bottom": "fen_trousers",
+      "shoes": "fen_boots",
+      "hat": "straw_hat"
+    },
+    "lines": ["Dry socks, hot chowder, and gossip for free.", "If it came out of the water, wash it before you sell it to me."],
+    "shop": "fen_goods"
+  },
+  "ivo": {
+    "name": "Ivo",
+    "role": "Fen Outfitter",
+    "look": {
+      "skin": 2,
+      "hair": 3,
+      "hair_color": 0,
+      "top": "fen_heavy_top",
+      "bottom": "fen_trousers",
+      "shoes": "fen_boots",
+      "weapon": "fen_mace"
+    },
+    "lines": ["Fen steel never rusts. It is too stubborn."],
+    "shop": "fen_smith"
+  },
+  "innkeeper_hilde": {
+    "name": "Hilde",
+    "role": "Lodge Keeper",
+    "look": {
+      "skin": 0,
+      "hair": 2,
+      "hair_color": 3,
+      "top": "frost_cloth_top",
+      "bottom": "frost_trousers",
+      "shoes": "frost_boots"
+    },
+    "lines": [
+      "Boots off, coat by the fire, stories at the table.",
+      "The lights have been brighter this year. Too bright, if you ask me."
+    ]
+  },
+  "captain_eirik": {
+    "name": "Captain Eirik",
+    "role": "Mountain Watch",
+    "look": {
+      "skin": 1,
+      "hair": 0,
+      "hair_color": 2,
+      "top": "frost_heavy_top",
+      "bottom": "frost_trousers",
+      "shoes": "frost_boots",
+      "hat": "frost_heavy_hat",
+      "weapon": "frost_spear"
+    },
+    "lines": ["We used to guard the king's stair. Now we guard everyone else from it."]
+  },
+  "runa": {
+    "name": "Runa",
+    "role": "Lodge Goods",
+    "look": {
+      "skin": 3,
+      "hair": 1,
+      "hair_color": 1,
+      "top": "frost_light_top",
+      "bottom": "frost_trousers",
+      "shoes": "frost_boots",
+      "hat": "frost_light_hat"
+    },
+    "lines": ["Cocoa first, haggling after."],
+    "shop": "lodge_goods"
+  },
+  "smith_torvald": {
+    "name": "Torvald",
+    "role": "Frostforge Smith",
+    "look": {
+      "skin": 2,
+      "hair": 3,
+      "hair_color": 4,
+      "top": "frost_heavy_top",
+      "bottom": "frost_trousers",
+      "shoes": "frost_boots",
+      "weapon": "frost_mace"
+    },
+    "lines": ["Ice for the edge, fire for the heart."],
+    "shop": "lodge_smith"
+  },
+  "brannoc": {
+    "name": "Brannoc",
+    "role": "Hermit of the Spire",
+    "look": {
+      "skin": 2,
+      "hair": 3,
+      "hair_color": 5,
+      "top": "aurora_cloth_top",
+      "bottom": "aurora_trousers",
+      "shoes": "aurora_boots",
+      "weapon": "aurora_staff"
+    },
+    "lines": ["You climbed that? For fun? I like you.", "He was a kind king, once. He only wanted the lights to stay."]
   }
 }

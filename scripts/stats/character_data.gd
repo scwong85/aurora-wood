@@ -99,8 +99,11 @@ func gain_exp(amount: int) -> int:
 		level += 1
 		gained += 1
 		ap += AP_PER_LEVEL
-		var pool: String = str(tier())
-		sp[pool] = int(sp.get(pool, 0)) + (1 if tier() == 0 else SP_PER_LEVEL)
+		# Past level 30 a first-job hero's points belong to the second job, which pays them on advancing.
+		if tier() == 0:
+			sp["0"] = int(sp["0"]) + 1
+		elif not _next_job_open(level - 1):
+			sp[str(tier())] = int(sp.get(str(tier()), 0)) + SP_PER_LEVEL
 	if level >= DB.level_cap():
 		exp_points = 0
 	if gained > 0:
@@ -134,10 +137,18 @@ func reset_ap() -> void:
 
 # --- Jobs and skills ---------------------------------------------------------------
 
+## True when a hero of `at_level` already meets the level of their next job.
+func _next_job_open(at_level: int) -> bool:
+	for id: String in DB.classes:
+		if DB.classes[id]["from"] == class_id and at_level >= int(DB.classes[id]["level"]):
+			return true
+	return false
+
+
 func can_advance(target: String) -> bool:
 	var def: Dictionary = DB.classes.get(target, {})
 	return not def.is_empty() and def.get("from", "") == class_id \
-		and level >= int(def["level"]) and not def.get("locked", false)
+		and level >= int(def["level"])
 
 
 ## Advancing refunds AP once, so novice points are never wasted on the wrong stat.
@@ -271,14 +282,16 @@ func derived() -> Dictionary:
 		"wa": 0.0, "ma": 0.0, "def": 0.0, "mdef": 0.0, "acc": 0.0, "avd": 0.0, "speed": 0.0, "jump": 0.0,
 		"hp": 0.0, "mp": 0.0, "crit_rate": 5.0, "crit_damage": 50.0, "mastery": 50.0, "hp_pct": 0.0,
 		"mp_pct": 0.0, "def_pct": 0.0, "hp_regen": 0.0, "mp_regen": 0.0, "barrier": 0.0, "attack_speed": 0.0,
+		"final_attack": 0.0, "coin_find": 0.0,
 	}
 	for stat: String in STATS:
 		total[stat] = float(stats[stat])
 	for slot: String in equipment:
 		_add(total, ItemFactory.total_stats(equipment[slot]))
+	var held: String = str(DB.item(str(equipment["weapon"]["id"])).get("weapon_type", "fist")) if equipment.has("weapon") else "fist"
 	for id: String in skills:
 		var skill: Dictionary = DB.skills[id]
-		if skill["type"] == "passive":
+		if skill["type"] == "passive" and (not skill.has("weapon") or held in skill["weapon"]):
 			_add(total, scaled_stats(skill, skill_level(id)))
 	for id: String in buffs:
 		_add(total, buffs[id]["stats"])
@@ -341,6 +354,14 @@ func clamp_vitals() -> void:
 	var total: Dictionary = derived()
 	hp = clampi(hp, 0, int(total["max_hp"]))
 	mp = clampi(mp, 0, int(total["max_mp"]))
+
+
+## Towns the hero has visited, for the wagon service.
+func remember_town(id: String) -> void:
+	var towns: Array = flags.get("towns", ["hearthwick"])
+	if not (id in towns):
+		towns.append(id)
+	flags["towns"] = towns
 
 
 # --- Death -----------------------------------------------------------------------------

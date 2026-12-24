@@ -3,6 +3,7 @@ extends Node
 
 const AUTOSAVE_SECONDS: float = 60.0
 const RESPEC_COST_PER_LEVEL: int = 50
+const TRAVEL_COST_PER_LEVEL: int = 8
 
 var hero: CharacterData = null
 var rules: DifficultyRules = null
@@ -93,14 +94,23 @@ func turn_in_quest(id: String) -> bool:
 
 
 func advance_job(class_id: String) -> bool:
+	var gift: String = str(DB.classes[class_id]["starter"])
+	if not hero.inventory.can_add(gift, 1):
+		toast("Make room in your bag first")
+		return false
 	if not hero.advance_job(class_id):
 		return false
-	hero.inventory.add_id(str(DB.classes[class_id]["starter"]))
+	hero.inventory.add_id(gift)
 	for signal_ref: Signal in [Events.stats_changed, Events.skills_changed, Events.inventory_changed, Events.hotkeys_changed]:
 		signal_ref.emit()
 	Sound.play("level_up")
 	save()
 	return true
+
+
+## Coins for a wagon ride between towns.
+func travel_cost() -> int:
+	return hero.level * TRAVEL_COST_PER_LEVEL
 
 
 func respec_cost() -> int:

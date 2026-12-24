@@ -1,6 +1,6 @@
 class_name StatusSet
 extends RefCounted
-## Timed status effects on the player or a monster: stun, slow, poison, seal, darkness, weakness.
+## Timed status effects on the player or a monster: stun, slow, poison, burn, seal, darkness, weakness.
 
 var active: Dictionary = {}  # id -> {"time": float, "power": float, "tick": float}
 
@@ -25,13 +25,13 @@ func clear() -> void:
 	active.clear()
 
 
-## Advances timers and returns poison damage due this step.
+## Advances timers and returns poison and burn damage due this step.
 func tick(delta: float) -> int:
 	var damage: int = 0
 	for id: String in active.keys():
 		var state: Dictionary = active[id]
 		state["time"] = float(state["time"]) - delta
-		if id == "poison":
+		if id == "poison" or id == "burn":
 			state["tick"] = float(state["tick"]) - delta
 			if float(state["tick"]) <= 0.001:  # tolerate float drift so the last tick lands
 				state["tick"] = float(state["tick"]) + 1.0

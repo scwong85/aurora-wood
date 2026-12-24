@@ -80,7 +80,7 @@
     "base_mp": 100,
     "gain_mp": 12,
     "desc": "Sword and axe combos with rallying buffs.",
-    "locked": true
+    "starter": "fen_greatsword"
   },
   "lancer": {
     "name": "Lancer",
@@ -94,7 +94,7 @@
     "base_mp": 100,
     "gain_mp": 12,
     "desc": "Polearms that pierce whole rows of enemies.",
-    "locked": true
+    "starter": "fen_spear"
   },
   "crusher": {
     "name": "Crusher",
@@ -108,7 +108,7 @@
     "base_mp": 100,
     "gain_mp": 12,
     "desc": "Blunt weapons, stuns and elemental charges.",
-    "locked": true
+    "starter": "fen_mace"
   },
   "pyromancer": {
     "name": "Pyromancer",
@@ -122,7 +122,7 @@
     "base_mp": 100,
     "gain_mp": 22,
     "desc": "Fire and poison that burn over time.",
-    "locked": true
+    "starter": "fen_staff"
   },
   "frostcaller": {
     "name": "Frostcaller",
@@ -136,7 +136,7 @@
     "base_mp": 100,
     "gain_mp": 22,
     "desc": "Ice that slows, lightning that leaps.",
-    "locked": true
+    "starter": "fen_staff"
   },
   "cleric": {
     "name": "Cleric",
@@ -150,7 +150,7 @@
     "base_mp": 100,
     "gain_mp": 22,
     "desc": "Holy light, healing and blessings.",
-    "locked": true
+    "starter": "fen_wand"
   },
   "hunter": {
     "name": "Hunter",
@@ -164,7 +164,7 @@
     "base_mp": 100,
     "gain_mp": 17,
     "desc": "Bows and piercing arrow storms.",
-    "locked": true
+    "starter": "fen_bow"
   },
   "marksman": {
     "name": "Marksman",
@@ -178,7 +178,7 @@
     "base_mp": 100,
     "gain_mp": 17,
     "desc": "Crossbows, long range and critical hits.",
-    "locked": true
+    "starter": "fen_crossbow"
   },
   "nightblade": {
     "name": "Nightblade",
@@ -192,7 +192,7 @@
     "base_mp": 100,
     "gain_mp": 17,
     "desc": "A blizzard of throwing stars.",
-    "locked": true
+    "starter": "fen_claw"
   },
   "duelist": {
     "name": "Duelist",
@@ -206,6 +206,6 @@
     "base_mp": 100,
     "gain_mp": 17,
     "desc": "Dagger bursts and sleight of hand.",
-    "locked": true
+    "starter": "fen_dagger"
   }
 }

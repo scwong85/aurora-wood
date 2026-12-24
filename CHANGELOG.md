@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
+
+- Level cap raised from 30 to 60
+- Ten second jobs at level 30, each with eight new skills, opened by a trial in the Hall of Echoes
+- Two regions with 13 maps: the Mirefen (levels 30 to 45) and the Aurora Peaks (levels 45 to 60)
+- Ten new kinds of monster, including two three-phase bosses: the Tidemother and the Aurora King
+- 86 new pieces of equipment, stronger potions and 14 new quests
+- A wagon between the towns you have visited
+- Three new pieces of music
 
 - 12 save slots, up from 3, shown four to a page
 - Moved from Godot 4.6.2 to 4.8

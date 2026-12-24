@@ -107,17 +107,27 @@ static func describe(skill: Dictionary, level: int) -> String:
 		parts.append("%d%% damage%s" % [int(Scaling.value(skill["damagePercent"], level)), "" if hits == 1 else " x%d" % hits])
 	if int(Scaling.value(skill.get("targets"), level)) > 1:
 		parts.append("%d targets" % int(Scaling.value(skill["targets"], level)))
-	if skill.has("heal"):
+	if skill.has("heal_pct"):
+		parts.append("restores %d%% HP" % int(Scaling.value(skill["heal_pct"], level)))
+	elif skill.has("heal"):
 		parts.append("restores %d HP" % int(Scaling.value(skill["heal"], level)))
 	var stats: Dictionary = CharacterData.scaled_stats(skill, level)
 	var names: Dictionary = {
 		"def_pct": "Defense %", "hp_pct": "Max HP %", "mp_pct": "Max MP %", "hp_regen": "HP every 4s",
 		"mp_regen": "MP every 4s", "mastery": "Mastery %", "barrier": "% damage taken as MP", "attack_speed": "Attack Speed %",
+		"final_attack": "% chance of an extra hit", "coin_find": "% coins from monsters",
 	}
 	for key: String in stats:
 		parts.append("%+d %s" % [int(stats[key]), names.get(key, ItemFactory.STAT_NAMES.get(key, key))])
 	if skill.has("status"):
 		parts.append("%d%% chance to %s" % [int(Scaling.value(skill["status"]["chance"], level)), str(skill["status"]["id"])])
+	if skill.has("weapon"):
+		var kinds: PackedStringArray = []
+		for kind: String in skill["weapon"]:
+			var label: String = str(DB.weapon_types[kind]["name"]).to_lower().trim_prefix("one-handed ").trim_prefix("two-handed ")
+			if not (label in kinds):
+				kinds.append(label)
+		parts.append("only with a " + " or ".join(kinds))
 	if skill.has("duration"):
 		parts.append("%ds" % int(Scaling.value(skill["duration"], level)))
 	if skill.has("mpCost"):

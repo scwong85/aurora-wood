@@ -264,10 +264,10 @@ func _release_rope() -> void:
 	set_collision_mask_value(LAYER_ONE_WAY, true)
 
 
-## Quick horizontal burst used by movement skills.
-func dash(distance: float, iframes: float) -> void:
+## Quick horizontal burst used by movement skills. `lift` turns it into a leap.
+func dash(distance: float, iframes: float, lift: float = 0.0) -> void:
 	_dash = 0.18
-	velocity = Vector2(facing * distance / 0.18, minf(velocity.y, 0.0))
+	velocity = Vector2(facing * distance / 0.18, minf(velocity.y, -lift))
 	invulnerable = maxf(invulnerable, iframes)
 
 

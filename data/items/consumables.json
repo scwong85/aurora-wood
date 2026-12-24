@@ -67,7 +67,7 @@
     "icon": "potion",
     "tint": "f4f4ff",
     "desc": "Cures every ailment.",
-    "use": {"cure": ["stun", "slow", "poison", "seal", "darkness", "weakness"]}
+    "use": {"cure": ["stun", "slow", "poison", "seal", "darkness", "weakness", "burn"]}
   },
   "hearty_stew": {
     "name": "Hearty Stew",
@@ -116,5 +116,45 @@
     "icon": "charm",
     "tint": "8fd6ff",
     "desc": "Used up when a failed scroll would destroy your item."
+  },
+  "golden_potion": {
+    "name": "Golden Potion",
+    "tab": "use",
+    "rarity": "common",
+    "price": 420,
+    "icon": "potion",
+    "tint": "ffd24d",
+    "desc": "Restores 600 HP.",
+    "use": {"hp": 600}
+  },
+  "violet_potion": {
+    "name": "Violet Potion",
+    "tab": "use",
+    "rarity": "common",
+    "price": 480,
+    "icon": "potion",
+    "tint": "b48bff",
+    "desc": "Restores 450 MP.",
+    "use": {"mp": 450}
+  },
+  "fen_chowder": {
+    "name": "Fen Chowder",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 1800,
+    "icon": "stew",
+    "tint": "8fcf9a",
+    "desc": "+16 Weapon and Magic Attack for 3 minutes.",
+    "use": {"buff": {"wa": 16, "ma": 16}, "duration": 180}
+  },
+  "hot_cocoa": {
+    "name": "Hot Cocoa",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 2600,
+    "icon": "stew",
+    "tint": "a8683f",
+    "desc": "+40 Defense and Magic Defense for 5 minutes.",
+    "use": {"buff": {"def": 40, "mdef": 40}, "duration": 300}
   }
 }

@@ -8,12 +8,18 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 | --- | --- |
 | ![A spellweaver fighting in the mine](docs/media/mine.gif) | ![The boss fight](docs/media/boss.gif) |
 
+| Witchlight Fen | Aurora Throne |
+| --- | --- |
+| ![A hunter above the misty fen](docs/media/fen.png) | ![The Aurora King raising ice](docs/media/throne.png) |
+
 ## What is in it
 
-- Levels 1 to 30: start as a Novice and become a Vanguard, Spellweaver, Ranger or Shade at level 10. Second jobs are shown but locked.
-- 13 maps across a village, a meadow and an old mine, with ropes, ladders, one-way platforms and portals.
-- 12 monsters, including a mini-boss that calls for help and a three-phase boss with telegraphed attacks.
-- 51 pieces of equipment that show on your hero, 10 upgrade scrolls, shops, 13 quests and random item stats.
+- Levels 1 to 60: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, and pick one of ten
+  second jobs at level 30, each with eight skills.
+- 27 maps across a village, a meadow, an old mine, a misty fen and snowy peaks, with ropes, ladders, one-way platforms and portals.
+- 28 monsters, including three bosses that fight in three phases with telegraphed attacks.
+- 137 pieces of equipment that show on your hero, 10 upgrade scrolls, shops, 27 quests and random item stats.
+- 12 save slots.
 - Three difficulties, chosen once per hero:
 
 | | Relaxed | Classic | Hardcore |
@@ -22,6 +28,21 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 | Failed scroll | Uses a slot | May destroy the item | May destroy the item |
 | Respec | Costs coins | Needs a rare Mirror Tonic | Not possible |
 | Heroes | Any | Any | One at a time, optional permadeath |
+
+## Second jobs
+
+Reach level 30, then talk to Isolde in Hearthwick. The trial sends you through the Hall of Echoes, the portal at the
+far left of the village.
+
+| First job | Second jobs |
+| --- | --- |
+| Vanguard | Blademaster, Lancer, Crusher |
+| Spellweaver | Pyromancer, Frostcaller, Cleric |
+| Ranger | Hunter, Marksman |
+| Shade | Nightblade, Duelist |
+
+The fen starts behind a portal at the end of the Wraith Tunnels. Once you have visited a town, the wagoner there takes you
+back to it for a few coins.
 
 ## Controls
 
@@ -91,7 +112,7 @@ works without special headers.
 Unzip `downloads/AuroraWood-windows.zip` and double-click `AuroraWood.exe`. The game is not code-signed, so Windows may
 show a SmartScreen box: choose **More info**, then **Run anyway**. On Linux, [build it locally](docs/building.md#linux).
 
-The archive does not update by itself. `tools/package.sh` rebuilds it on Linux. Each rebuild adds about 45 MB to the
+The archive does not update by itself. `tools/package.sh` rebuilds it on Linux. Each rebuild adds about 50 MB to the
 repository's history, so save it for releases. GitHub Actions also attaches fresh builds for every system to each run.
 
 Saves live in the browser or in Godot's user folder. Use Export and Import on the title screen to move or back up a hero.

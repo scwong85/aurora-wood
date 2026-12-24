@@ -26,8 +26,8 @@ func test_level_up_gives_points_and_carries_exp() -> void:
 	assert_eq(hero.gain_exp(16), 1)
 	assert_eq(hero.exp_points, 1)
 	assert_eq(hero.ap, 14)
-	assert_eq(hero.gain_exp(100000000), 28)
-	assert_eq(hero.level, 30)
+	assert_eq(hero.gain_exp(100000000), 58)
+	assert_eq(hero.level, 60)
 	assert_eq(hero.exp_points, 0)
 	assert_eq(hero.gain_exp(5000), 0)
 
@@ -44,7 +44,7 @@ func test_allocate_and_reset() -> void:
 	assert_eq(hero.stats["dex"], 5)
 
 
-func test_job_needs_level_and_second_job_is_locked() -> void:
+func test_both_job_advancements() -> void:
 	assert_false(hero.advance_job("vanguard"))
 	_level_to(10)
 	assert_true(hero.advance_job("ranger"))
@@ -53,7 +53,34 @@ func test_job_needs_level_and_second_job_is_locked() -> void:
 	assert_eq(hero.ap, 9 + 45)
 	_level_to(30)
 	assert_eq(hero.sp["1"], 61)
-	assert_false(hero.advance_job("hunter"), "second job is a stub in the MVP")
+	assert_false(hero.advance_job("blademaster"), "branch of another class")
+	assert_true(hero.advance_job("hunter"))
+	assert_eq(hero.class_chain(), ["hunter", "ranger", "novice"] as Array[String])
+	assert_eq(hero.sp["2"], 1)
+	assert_eq(hero.sp["1"], 61, "first-job points stay in their own pool")
+	assert_true(hero.learn("piercing_arrow"))
+	assert_true(hero.learn("double_shot"), "first-job skills can still be learned")
+	_level_to(60)
+	assert_eq(hero.sp["2"], 90)
+
+
+func test_waiting_past_level_30_pays_second_job_points_once() -> void:
+	_level_to(10)
+	hero.advance_job("ranger")
+	_level_to(35)
+	assert_eq(hero.sp["1"], 61, "nothing extra for the first job")
+	hero.advance_job("marksman")
+	assert_eq(hero.sp["2"], 1 + 15)
+
+
+func test_mastery_needs_its_weapon() -> void:
+	_level_to(30)
+	hero.class_id = "lancer"
+	hero.skills["spear_mastery"] = 10
+	hero.equipment["weapon"] = ItemFactory.create("fen_sword")
+	var without: float = hero.derived()["mastery"]
+	hero.equipment["weapon"] = ItemFactory.create("fen_spear")
+	assert_eq(float(hero.derived()["mastery"]), without + 20.0)
 
 
 func test_late_advancement_keeps_skill_points() -> void:

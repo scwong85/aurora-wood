@@ -87,7 +87,46 @@ func test_job_advancement_window() -> void:
 	assert_false(get_tree().paused)
 	ui.open_job()
 	await wait_process_frames(2)
-	assert_true(_button("Coming soon").disabled, "second job is visible but locked")
+	assert_true(_button("Opens at level 30").disabled, "second jobs can be previewed early")
+
+
+func test_second_job_window() -> void:
+	for first: String in ["vanguard", "spellweaver", "ranger", "shade"]:
+		await _open(30, first)
+		ui.open_job()
+		await wait_process_frames(2)
+		assert_true(_button("Finish the trial").disabled)
+		Game.hero.quests["second_trial"] = {"state": "done", "progress": [15, 1]}
+		ui._open_dialogue("mentor_isolde")
+		_button("Choose a second job").pressed.emit()
+		await wait_process_frames(2)
+		_assert_fits(ui._kind)
+		var branch: String = DB.classes.keys().filter(func(id: String) -> bool: return DB.classes[id]["from"] == first)[0]
+		_button("Become a " + str(DB.classes[branch]["name"])).pressed.emit()
+		assert_eq(Game.hero.class_id, branch)
+		assert_eq(Game.hero.inventory.count(DB.classes[branch]["starter"]), 1)
+		Game.hero.auto_assign()
+		assert_eq(Game.hero.equip_problem(DB.classes[branch]["starter"]), "", "can use the gift after spending points")
+		ui._toggle("menu_skills")
+		await wait_process_frames(2)
+		_assert_fits("skills " + branch)
+		await after_each()
+
+
+func test_wagon_only_goes_to_visited_towns() -> void:
+	await _open()
+	Game.hero.coins = 5000
+	ui._open_dialogue("wagoner_pell")
+	_button("Take the wagon").pressed.emit()
+	assert_null(_button("Stiltwater"))
+	Game.hero.remember_town("stiltwater")
+	ui._open_dialogue("wagoner_pell")
+	_button("Take the wagon").pressed.emit()
+	_button("Stiltwater").pressed.emit()
+	await wait_physics_frames(45)
+	assert_eq(Game.hero.map_id, "stiltwater")
+	assert_eq(Game.hero.coins, 5000 - Game.travel_cost())
+	assert_false(get_tree().paused)
 
 
 func test_upgrade_window_uses_scrolls() -> void:

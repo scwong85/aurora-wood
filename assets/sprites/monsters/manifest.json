@@ -1,4 +1,10 @@
 {
+  "aurora_king": {
+    "world": 205
+  },
+  "bog_toad": {
+    "world": 62
+  },
   "capshroom": {
     "world": 62
   },
@@ -8,6 +14,18 @@
   "coal_mite": {
     "world": 58
   },
+  "drift_yeti": {
+    "world": 83
+  },
+  "frost_hare": {
+    "world": 64
+  },
+  "glacier_owl": {
+    "world": 70
+  },
+  "gloom_moth": {
+    "world": 70
+  },
   "grandmother_oak": {
     "world": 300
   },
@@ -16,6 +34,12 @@
   },
   "lantern_wisp": {
     "world": 64
+  },
+  "mire_shaman": {
+    "world": 78
+  },
+  "mire_snapper": {
+    "world": 69
   },
   "mossling": {
     "world": 56
@@ -28,5 +52,11 @@
   },
   "reed_wraith": {
     "world": 80
+  },
+  "rime_sentinel": {
+    "world": 93
+  },
+  "tidemother": {
+    "world": 250
   }
 }

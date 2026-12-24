@@ -1,6 +1,6 @@
 """Paints everything that is not a 3D render: tilesets, parallax layers, effects and UI frames.
 
-Usage: python paint.py ASSETS_DIR [tiles] [backgrounds] [fx] [ui]
+Usage: python paint.py ASSETS_DIR [tiles] [backgrounds] [fx] [ui] [region ...]
 Shapes are drawn at 4x and reduced, colours come from the region palettes below.
 """
 import math
@@ -21,7 +21,12 @@ THEMES = {
                    grass=("c4dc5a", "a3c243", "7b9c34"), dirt=("c48a58", "a87049", "8d5b3b"), wood=("c99659", "a27242")),
     "mine": dict(sky=("1f2540", "39406b"), far=("353c62", "2d3356"), mid=("2c3150", "252a45"), near=("20243b", "1a1d31"),
                  grass=("8b93b5", "6f7799", "565d7c"), dirt=("5d6382", "4c5270", "3e435e"), wood=("8f6a4a", "6e4e36")),
+    "swamp": dict(sky=("86b8ad", "e9edc4"), far=("a3c4ae", "88b09c"), mid=("6f9f84", "578a72"), near=("3f6e60", "32594f"),
+                  grass=("a5c95a", "7fa845", "567f3a"), dirt=("7d6a58", "675547", "524338"), wood=("9a8060", "766048")),
+    "snow": dict(sky=("1d2c5c", "86b5dc"), far=("7f9fd0", "6787bd"), mid=("7fa3cf", "5f84b6"), near=("41649a", "334f80"),
+                 grass=("ffffff", "e3f1fb", "b5d2ea"), dirt=("7d93b8", "667ca4", "52668c"), wood=("a87c56", "85603f")),
 }
+BARE = {"mine", "snow"}  # regions without grass tufts
 
 
 def rgb(text, alpha=255):
@@ -139,8 +144,8 @@ def tileset(theme):
         sheet.paste(reduce(image), (column * t, 3 * t))
     for column in (3, 4, 5):  # tufts rising above the surface
         image, draw = canvas(t, t)
-        if theme != "mine" or column == 4:
-            for _ in range(7 if theme != "mine" else 3):
+        if theme not in BARE or column == 4:
+            for _ in range(7 if theme not in BARE else 3):
                 x, h, lean = rnd.uniform(6, 58), rnd.uniform(6, 15), rnd.uniform(-4, 4)
                 draw.polygon(sc(x - 3.4, t, x + lean, t - h - 2, x + 3.4, t), fill=grass[2])
                 draw.polygon(sc(x - 2, t, x + lean, t - h, x + 2, t), fill=grass[rnd.randint(0, 1)])
@@ -212,6 +217,37 @@ def pine(size, leaf, shade, trunk):
     return reduce(image)
 
 
+def willow(size, leaf, shade, trunk):
+    image, draw = canvas(size, int(size * 1.35))
+    s, rnd = size, random.Random(size)
+    draw.polygon(sc(s * 0.42, s * 1.35, s * 0.47, s * 0.5, s * 0.55, s * 0.5, s * 0.6, s * 1.35), fill=trunk)
+    for tone, reach in ((shade, 1.0), (leaf, 0.8)):
+        for x, y, r in ((0.5, 0.32, 0.3), (0.26, 0.42, 0.2), (0.74, 0.42, 0.2)):
+            blob(draw, x * s, y * s, r * s * reach, r * s * 0.8 * reach, tone)
+        for i in range(13):
+            x = s * (0.1 + 0.8 * i / 12)
+            drop = s * reach * (0.62 + 0.3 * rnd.random() + 0.2 * abs(i / 6 - 1))
+            draw.rounded_rectangle(sc(x - s * 0.035, s * 0.4, x + s * 0.035, drop), radius=s * 0.03 * SS, fill=tone)
+    return reduce(image)
+
+
+def aurora(sky, rnd):
+    """Soft vertical curtains of light over a starry sky."""
+    draw = ImageDraw.Draw(sky)
+    for _ in range(150):
+        x, y, r = rnd.uniform(0, BW), rnd.uniform(0, BH * 0.45), rnd.uniform(0.8, 2.2)
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=(235, 244, 255, 255))
+    light = np.asarray(sky).astype(np.float32)
+    yy = np.arange(BH)[:, None]
+    for i, (color, base) in enumerate((("4fe0a8", 300), ("7ff0d8", 390), ("a98cff", 210))):
+        line = base + wave("aurora%d" % i, BW, (1, 2, 3), 70)
+        strands = 0.72 + 0.28 * np.sin(np.arange(BW) / BW * math.tau * (40 + i * 13) + wave("s%d" % i, BW, (1, 2, 5), 9))
+        above = (line[None, :] - yy) / 210
+        glow = np.where(above >= 0, np.clip(1 - above, 0, 1) ** 1.6, np.clip(1 + above * 7, 0, 1)) * strands[None, :] * 0.62
+        light[..., :3] += (np.array(rgb(color)[:3]) - light[..., :3]) * glow[..., None]
+    return Image.fromarray(np.uint8(np.clip(light, 0, 255)), "RGBA")
+
+
 def cloud(width, color, shade):
     image, draw = canvas(width, width // 2)
     w = width
@@ -234,6 +270,8 @@ def backgrounds(theme):
         for _ in range(90):
             x, y, r = rnd.uniform(0, BW), rnd.uniform(0, BH * 0.8), rnd.uniform(1, 2.6)
             draw.ellipse((x - r, y - r, x + r, y + r), fill=mix(tone["sky"][1], rgb("9fe3ff"), rnd.uniform(0.3, 0.9)))
+    elif theme == "snow":
+        sky = aurora(sky, rnd)
     else:
         glow = Image.new("RGBA", sky.size)
         draw = ImageDraw.Draw(glow)
@@ -253,18 +291,25 @@ def backgrounds(theme):
     for i in range(26):
         x = rnd.uniform(0, BW)
         size = rnd.randint(34, 58)
+        if theme == "swamp":
+            stamp(front, willow(size * 2, mix(tone["far"][1], pale, 0.1), mix(tone["far"][1], tone["mid"][1], 0.35), tone["far"][1]), x, line[int(x) % BW] + 12)
+            continue
         stamp(front, pine(size, mix(tone["far"][1], pale, 0.1), mix(tone["far"][1], tone["mid"][1], 0.35), tone["far"][1]), x, line[int(x) % BW] + 12)
     far.alpha_composite(front)
+    if theme == "swamp":
+        haze(far, 640, 0.75)
     save(far, "backgrounds", theme + "_far.png")
 
     mid, line = ridge(theme + "m", 730, 46, (1, 2, 3, 5), tone["mid"][0], tone["mid"][1], mix(tone["mid"][0], pale, 0.3))
     for i in range(20):
         x = rnd.uniform(0, BW)
-        make = round_tree if rnd.random() < 0.7 else pine
-        art = make(rnd.randint(80, 130), mix(tone["mid"][0], pale, 0.12), mix(tone["mid"][1], tone["near"][1], 0.3), mix(tone["near"][1], INK + (255,), 0.3))
+        make = {"swamp": willow, "snow": pine}.get(theme) or (round_tree if rnd.random() < 0.7 else pine)
+        art = make(rnd.randint(80, 130) + (40 if theme == "swamp" else 0), mix(tone["mid"][0], pale, 0.6 if theme == "snow" else 0.12), mix(tone["mid"][1], tone["near"][1], 0.3), mix(tone["near"][1], INK + (255,), 0.3))
         stamp(mid, art, x, line[int(x) % BW] + 16)
     hills, _ = ridge(theme + "m2", 800, 26, (1, 3, 4), mix(tone["mid"][0], tone["mid"][1], 0.4), tone["mid"][1], mix(tone["mid"][0], pale, 0.2))
     mid.alpha_composite(hills)
+    if theme == "swamp":
+        haze(mid, 800, 0.6)
     save(mid, "backgrounds", theme + "_mid.png")
 
     near = Image.new("RGBA", (BW, BH))
@@ -272,11 +317,21 @@ def backgrounds(theme):
     for i in range(34):
         x = i * BW / 34 + rnd.uniform(-12, 12)
         size = rnd.randint(90, 150)
-        art = round_tree(size, tone["near"][0], tone["near"][1], tone["near"][1])
-        stamp(near, art, x, line[int(x) % BW] + size * 0.75)
+        make = pine if theme == "snow" else round_tree
+        art = make(size, mix(tone["near"][0], pale, 0.35 if theme == "snow" else 0), tone["near"][1], tone["near"][1])
+        stamp(near, art, x, line[int(x) % BW] + size * (1.0 if theme == "snow" else 0.75))
     ground, _ = ridge(theme + "n", 905, 18, (1, 2, 5), tone["near"][0], tone["near"][1])
     near.alpha_composite(ground)
     save(near, "backgrounds", theme + "_near.png")
+
+
+def haze(layer, center, strength):
+    """A band of mist that only covers what is already painted."""
+    data = np.asarray(layer).astype(np.float32).copy()
+    yy = np.arange(BH)[:, None] - (center + wave("haze%d" % center, BW, (1, 2, 3), 26))[None, :]
+    amount = np.exp(-(yy / 90) ** 2)[..., None] * strength
+    data[..., :3] += (np.array((236, 243, 220)) - data[..., :3]) * amount
+    layer.paste(Image.fromarray(np.uint8(np.clip(data, 0, 255)), "RGBA"))
 
 
 def cave(tone, rnd):
@@ -529,6 +584,57 @@ def fx():
     single("hazard_acorn", 48, 50, acorn)
     single("hazard_wave", 104, 54, shock)
 
+    def geyser(d):
+        for inset, color in ((0, ink), (3.5, (86, 178, 200, 255)), (12, (150, 220, 232, 255))):
+            d.polygon(sc(6 + inset, 160, 26 + inset * 0.6, 50, 22 + inset * 0.6, 22, 74 - inset * 0.6, 22, 70 - inset * 0.6, 50, 90 - inset, 160), fill=color)
+        for x, y, r in ((22, 22, 17), (48, 15, 14), (74, 22, 17), (10, 38, 8), (86, 36, 8), (30, 150, 14), (66, 150, 14)):
+            blob(d, x, y, r, r * 0.86, ink)
+        for x, y, r in ((22, 22, 14), (48, 15, 11), (74, 22, 14), (10, 38, 5.5), (86, 36, 5.5), (30, 150, 11), (66, 150, 11)):
+            blob(d, x, y, r, r * 0.84, (228, 248, 250, 255))
+        for x in (40, 54):
+            d.line(sc(x, 50, x - 3, 128), fill=(232, 250, 252, 255), width=4 * SS)
+
+    def bubble(d):
+        blob(d, 24, 25, 22, 22, ink)
+        blob(d, 24, 25, 19, 19, (112, 196, 216, 255))
+        blob(d, 24, 27, 14, 13, (158, 224, 236, 255))
+        blob(d, 17, 17, 6, 4.5, (255, 255, 255, 255))
+        blob(d, 32, 34, 2.6, 2.6, (255, 255, 255, 255))
+
+    def tide(d):
+        d.polygon(sc(2, 52, 8, 24, 26, 6, 52, 3, 74, 14, 102, 52), fill=ink)
+        d.polygon(sc(6, 52, 12, 26, 28, 10, 51, 7, 71, 17, 95, 52), fill=(86, 178, 200, 255))
+        d.polygon(sc(26, 52, 24, 34, 36, 22, 52, 21, 66, 30, 80, 52), fill=(150, 220, 232, 255))
+        for x, y, r in ((12, 24, 9), (24, 12, 9), (40, 8, 9), (56, 9, 8), (20, 34, 6)):
+            blob(d, x, y, r, r * 0.85, ink)
+        for x, y, r in ((12, 24, 6.4), (24, 12, 6.4), (40, 8, 6.4), (56, 9, 5.6), (20, 34, 4)):
+            blob(d, x, y, r, r * 0.84, (236, 250, 252, 255))
+
+    def ice(d):
+        for x, w, h in ((22, 17, 92), (74, 17, 104), (48, 24, 156)):
+            d.polygon(sc(x - w, 160, x - w * 0.8, 160 - h * 0.72, x, 160 - h, x + w * 0.8, 160 - h * 0.72, x + w, 160), fill=ink)
+            d.polygon(sc(x - w + 4, 160, x - w * 0.8 + 4, 163 - h * 0.72, x, 166 - h, x + w * 0.8 - 4, 163 - h * 0.72, x + w - 4, 160), fill=(140, 200, 240, 255))
+            d.polygon(sc(x - w + 4, 160, x - w * 0.8 + 4, 163 - h * 0.72, x, 166 - h, x - 2, 160), fill=(222, 244, 255, 255))
+
+    def icicle(d):
+        d.polygon(sc(8, 4, 40, 4, 25, 49, 22, 49), fill=ink)
+        d.polygon(sc(12, 7, 36, 7, 23.5, 43), fill=(140, 200, 240, 255))
+        d.polygon(sc(12, 7, 24, 7, 23, 41), fill=(226, 246, 255, 255))
+
+    def frostwave(d):
+        for x, h in ((12, 24), (30, 40), (54, 50), (78, 38), (94, 20)):
+            d.polygon(sc(x - 14, 54, x - 10, 54 - h, x + 13, 54), fill=ink)
+        for x, h in ((12, 24), (30, 40), (54, 50), (78, 38), (94, 20)):
+            d.polygon(sc(x - 10, 54, x - 8, 61 - h, x + 9, 54), fill=(150, 208, 244, 255))
+            d.polygon(sc(x - 10, 54, x - 8, 61 - h, x - 2, 54), fill=(232, 248, 255, 255))
+
+    single("hazard_geyser", 96, 160, geyser)
+    single("hazard_bubble", 48, 48, bubble)
+    single("hazard_tide", 104, 54, tide)
+    single("hazard_ice", 96, 160, ice)
+    single("hazard_icicle", 48, 52, icicle)
+    single("hazard_frostwave", 104, 54, frostwave)
+
     y, x = np.mgrid[-1:1:128j, -1:1:128j]
     falloff = np.clip(1 - np.hypot(x, y), 0, 1) ** 1.8
     save(Image.fromarray(np.uint8(np.dstack([np.full((128, 128, 3), 255), falloff * 255])), "RGBA"), "sprites", "fx", "glow.png")
@@ -590,11 +696,12 @@ def ui():
 if __name__ == "__main__":
     ROOT = sys.argv[1]
     parts = sys.argv[2:] or ["tiles", "backgrounds", "fx", "ui"]
+    regions = [part for part in parts if part in THEMES] or list(THEMES)
     if "tiles" in parts:
-        for region in THEMES:
+        for region in regions:
             tileset(region)
     if "backgrounds" in parts:
-        for region in THEMES:
+        for region in regions:
             backgrounds(region)
     if "fx" in parts:
         fx()

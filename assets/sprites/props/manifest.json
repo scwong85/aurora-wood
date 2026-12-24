@@ -90,5 +90,49 @@
   "house_blue": {
     "world": 144.0,
     "anchor": 0.88
+  },
+  "willow": {
+    "world": 150.4,
+    "anchor": 0.88
+  },
+  "lilypads": {
+    "world": 92.8,
+    "anchor": 0.88
+  },
+  "cattails": {
+    "world": 73.6,
+    "anchor": 0.88
+  },
+  "stilt_hut": {
+    "world": 140.8,
+    "anchor": 0.88
+  },
+  "glowcap": {
+    "world": 67.2,
+    "anchor": 0.88
+  },
+  "snow_pine": {
+    "world": 134.4,
+    "anchor": 0.88
+  },
+  "snowdrift": {
+    "world": 96.0,
+    "anchor": 0.88
+  },
+  "snowman": {
+    "world": 76.8,
+    "anchor": 0.88
+  },
+  "lodge": {
+    "world": 169.6,
+    "anchor": 0.88
+  },
+  "ice_spires": {
+    "world": 83.2,
+    "anchor": 0.88
+  },
+  "cart": {
+    "world": 134.4,
+    "anchor": 0.88
   }
 }

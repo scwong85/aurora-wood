@@ -24,7 +24,8 @@
   "ropes": [[20, 24, 28, "rope"], [32, 22, 26, "ladder"], [50, 22, 26, "rope"], [70, 20, 24, "rope"], [80, 22, 30, "rope"]],
   "portals": [
     {"id": "west", "x": 2, "y": 30, "map": "crystal_gallery", "portal": "east"},
-    {"id": "east", "x": 85, "y": 30, "map": "rootbound_heart", "portal": "west", "requires": {"level": 25}}
+    {"id": "east", "x": 85, "y": 30, "map": "rootbound_heart", "portal": "west", "requires": {"level": 25}},
+    {"id": "fen", "x": 82, "y": 22, "map": "stiltwater", "portal": "east", "requires": {"level": 30}}
   ],
   "spawns": [
     {"monster": "reed_wraith", "x": 11, "y": 26, "max": 1},
@@ -37,7 +38,7 @@
     {"monster": "reed_wraith", "x": 64, "y": 26, "max": 1},
     {"monster": "reed_wraith", "x": 71, "y": 24, "max": 1},
     {"monster": "reed_wraith", "x": 67, "y": 20, "max": 1},
-    {"monster": "reed_wraith", "x": 79, "y": 22, "max": 1},
+    {"monster": "reed_wraith", "x": 66, "y": 30, "max": 1},
     {"monster": "reed_wraith", "x": 34, "y": 30, "max": 1},
     {"monster": "lantern_wisp", "x": 34, "y": 26, "max": 1},
     {"monster": "lantern_wisp", "x": 62, "y": 30, "max": 1},
@@ -58,6 +59,7 @@
     {"id": "bones", "x": 50, "y": 26},
     {"id": "bones", "x": 68, "y": 30},
     {"id": "rock", "x": 27, "y": 30},
-    {"id": "sign", "x": 84, "y": 30}
+    {"id": "sign", "x": 84, "y": 30},
+    {"id": "sign", "x": 78, "y": 22}
   ]
 }

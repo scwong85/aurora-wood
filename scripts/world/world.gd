@@ -66,6 +66,8 @@ func _load(id: String, portal_id: String) -> void:
 	for node: Node in _actors.get_children() + _fx.get_children():
 		node.queue_free()
 	if view != null:
+		# Out of the tree at once, so its ground cannot push the hero around on the new map.
+		remove_child(view)
 		view.queue_free()
 	_monsters.clear()
 	_slots.clear()
@@ -104,6 +106,7 @@ func _load(id: String, portal_id: String) -> void:
 	Game.hero.map_id = id
 	if is_town():
 		Game.hero.town_id = id
+	Game.hero.remember_town(Game.hero.town_id)
 	Game.record_quest("visit", id)
 	Sound.music(str(map.def["bgm"]))
 	Events.map_changed.emit(id)
@@ -207,7 +210,8 @@ func _on_monster_died(monster: Monster) -> void:
 	var loot: Dictionary = Loot.roll(DB.drops[monster.id], Game.rng, Game.rules.charm_drop_multiplier)
 	var items: Array = (loot["items"] as Array).duplicate()
 	if int(loot["coins"]) > 0:
-		items.push_front({"id": "", "qty": loot["coins"]})
+		var coins: float = float(loot["coins"]) * (1.0 + float(Game.stats()["coin_find"]) / 100.0)
+		items.push_front({"id": "", "qty": roundi(coins)})
 	for i: int in items.size():
 		var drop: Drop = Drop.new()
 		drop.item_id = str(items[i]["id"])
@@ -302,6 +306,7 @@ func add_hazard(kind: String, area: Rect2, delay: float, owner_monster: Monster,
 	hazard.delay = delay
 	hazard.source = owner_monster.def
 	hazard.attack = attack
+	hazard.direction = owner_monster.facing
 	owner_monster.died.connect(hazard.queue_free.unbind(1))
 	_fx.add_child(hazard)
 
@@ -311,6 +316,22 @@ func vfx(id: String, point: Vector2, tint: Color, direction: int = 1, size: floa
 	effect.setup(id, tint, direction, size)
 	effect.position = point
 	_fx.add_child(effect)
+
+
+## A short jagged flash between two points, used by leaping lightning.
+func arc(from: Vector2, to: Vector2, tint: Color) -> void:
+	for width: float in [7.0, 2.5]:
+		var line: Line2D = Line2D.new()
+		line.width = width
+		line.default_color = Color(tint, 0.5) if width > 3.0 else Color("fffbe0")
+		line.joint_mode = Line2D.LINE_JOINT_ROUND
+		for i: int in 7:
+			var bend: float = 0.0 if i in [0, 6] else 9.0 * (1.0 if i % 2 == 0 else -1.0)
+			line.add_point(from.lerp(to, i / 6.0) + from.direction_to(to).orthogonal() * bend)
+		_fx.add_child(line)
+		var tween: Tween = line.create_tween()
+		tween.tween_property(line, "modulate:a", 0.0, 0.25)
+		tween.tween_callback(line.queue_free)
 
 
 func number(point: Vector2, text: String, color: Color, big: bool = false) -> void:

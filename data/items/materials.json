@@ -88,5 +88,104 @@
     "icon": "gear",
     "tint": "c9b08a",
     "desc": "The miller will want this back."
+  },
+  "toad_pearl": {
+    "name": "Toad Pearl",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 360,
+    "icon": "gem",
+    "tint": "cfeec0",
+    "desc": "Polished by years of croaking."
+  },
+  "snapper_shell": {
+    "name": "Snapper Shell",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 430,
+    "icon": "shell",
+    "tint": "6fb8a0",
+    "desc": "A chip off a stubborn block."
+  },
+  "gloom_dust": {
+    "name": "Gloom Dust",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 500,
+    "icon": "clump",
+    "tint": "a58fe0",
+    "desc": "Moth dust that glows a little."
+  },
+  "hex_bead": {
+    "name": "Hex Bead",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 600,
+    "icon": "gem",
+    "tint": "c78bff",
+    "desc": "Warm, and slightly rude."
+  },
+  "frost_tuft": {
+    "name": "Frost Tuft",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 700,
+    "icon": "clump",
+    "tint": "e8f3fb",
+    "desc": "Softer than snow."
+  },
+  "glacier_feather": {
+    "name": "Glacier Feather",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 780,
+    "icon": "feather",
+    "tint": "a9c4e6",
+    "desc": "Too cold to write with."
+  },
+  "yeti_fang": {
+    "name": "Yeti Fang",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 900,
+    "icon": "fang",
+    "tint": "ffffff",
+    "desc": "Lost in a snowball fight."
+  },
+  "rime_core": {
+    "name": "Rime Core",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 1050,
+    "icon": "gem",
+    "tint": "8feaff",
+    "desc": "The cold heart of a sentinel."
+  },
+  "tide_pearl": {
+    "name": "Tide Pearl",
+    "tab": "misc",
+    "rarity": "rare",
+    "price": 9000,
+    "icon": "gem",
+    "tint": "6fd0e0",
+    "desc": "A pearl the size of an apple."
+  },
+  "aurora_shard": {
+    "name": "Aurora Shard",
+    "tab": "misc",
+    "rarity": "rare",
+    "price": 16000,
+    "icon": "gem",
+    "tint": "8ff5cf",
+    "desc": "A piece of the sky."
+  },
+  "memory_shard": {
+    "name": "Memory Shard",
+    "tab": "quest",
+    "rarity": "common",
+    "price": 0,
+    "icon": "gem",
+    "tint": "d9c3ff",
+    "desc": "You can almost see yourself in it."
   }
 }

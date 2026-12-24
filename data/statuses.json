@@ -1,8 +1,37 @@
 {
-  "stun": {"name": "Stun", "color": "ffe36e", "desc": "Cannot move or act."},
-  "slow": {"name": "Slow", "color": "8fd6ff", "desc": "Moves at half speed."},
-  "poison": {"name": "Poison", "color": "a6e05a", "desc": "Loses health every second."},
-  "seal": {"name": "Seal", "color": "c58bff", "desc": "Cannot use skills."},
-  "darkness": {"name": "Darkness", "color": "7a6d9c", "desc": "Accuracy is halved."},
-  "weakness": {"name": "Weakness", "color": "ff9d7a", "desc": "Deals 30% less damage."}
+  "stun": {
+    "name": "Stun",
+    "color": "ffe36e",
+    "desc": "Cannot move or act."
+  },
+  "slow": {
+    "name": "Slow",
+    "color": "8fd6ff",
+    "desc": "Moves at half speed."
+  },
+  "poison": {
+    "name": "Poison",
+    "color": "a6e05a",
+    "desc": "Loses health every second."
+  },
+  "seal": {
+    "name": "Seal",
+    "color": "c58bff",
+    "desc": "Cannot use skills."
+  },
+  "darkness": {
+    "name": "Darkness",
+    "color": "7a6d9c",
+    "desc": "Accuracy is halved."
+  },
+  "weakness": {
+    "name": "Weakness",
+    "color": "ff9d7a",
+    "desc": "Deals 30% less damage."
+  },
+  "burn": {
+    "name": "Burn",
+    "color": "ff9a5c",
+    "desc": "Loses health every second."
+  }
 }

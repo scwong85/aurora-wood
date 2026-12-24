@@ -70,6 +70,21 @@ func test_quests_and_npcs() -> void:
 		for goal: Dictionary in quest["objectives"]:
 			var tables: Dictionary = {"kill": DB.monsters, "collect": DB.items, "visit": DB.maps, "talk": DB.npcs}
 			assert_true(tables[goal["type"]].has(goal["target"]), id)
+			if goal["type"] == "kill":
+				assert_true(_spawns_somewhere(goal["target"]), "%s can be met for %s" % [goal["target"], id])
+			elif goal["type"] == "collect":
+				var sources: Array = DB.drops.keys().filter(func(monster: String) -> bool:
+					return _spawns_somewhere(monster) and (DB.drops[monster]["items"] as Array).any(
+						func(entry: Dictionary) -> bool: return entry["id"] == goal["target"]))
+				assert_gt(sources.size(), 0, "%s can be found for %s" % [goal["target"], id])
+
+
+func _spawns_somewhere(monster: String) -> bool:
+	for map: Dictionary in DB.maps.values():
+		for spawn: Dictionary in map["spawns"]:
+			if spawn["monster"] == monster:
+				return true
+	return false
 
 
 ## Flood fill over standable cells using conservative jump limits.
@@ -124,40 +139,113 @@ func test_balance_curve() -> void:
 		"ranger": {10: "hunting_bow", 15: "reed_bow", 20: "oak_crossbow", 25: "crystal_bow"},
 		"shade": {10: "iron_claw", 15: "bronze_dagger", 20: "dusk_claw", 25: "crystal_dagger"},
 	}
-	var main_skill: Dictionary = {
-		"vanguard": "slash_burst", "spellweaver": "arcane_bolt", "ranger": "double_shot", "shade": "triple_throw",
-	}
 	for class_id: String in weapons:
 		for monster_id: String in ["honey_wasp", "coal_mite", "clay_golem", "lantern_wisp", "reed_wraith"]:
-			var monster: Dictionary = DB.monsters[monster_id]
-			var hero: CharacterData = CharacterData.create("Sim", "relaxed")
-			while hero.level < int(monster["level"]):
-				hero.gain_exp(hero.exp_needed())
-				if hero.level == 10:
-					hero.advance_job(class_id)
-			hero.auto_assign()
-			for tier: int in weapons[class_id]:
-				if hero.level >= tier:
-					hero.equipment["weapon"] = ItemFactory.create(weapons[class_id][tier])
-			if hero.level >= 15:
-				hero.equipment["top"] = ItemFactory.create("padded_coat")
-				hero.equipment["hat"] = ItemFactory.create("miner_helmet")
-			while hero.skill_level(main_skill[class_id]) < 20 and hero.learn(main_skill[class_id]):
-				pass
-			var stats: Dictionary = hero.derived()
-			var skill: Dictionary = DB.skills[main_skill[class_id]]
-			var percent: float = Scaling.value(skill["damagePercent"], hero.skill_level(skill["id"]))
-			var average: float = (float(stats["dmg_min"]) + float(stats["dmg_max"])) / 2.0
-			var per_cast: float = Formulas.final_damage(average, percent, monster["defense"]) * float(skill["hits"])
-			var casts: float = float(monster["hp"]) / per_cast
-			var contact: float = Formulas.contact_damage(monster["attack"], stats["def"])
-			var survive: float = float(stats["max_hp"]) / contact
-			var kills: float = hero.exp_needed() / float(monster["exp"])
-			gut.p("%-12s L%d %-13s casts %.1f  survives %.1f  kills/level %.0f" % [class_id, hero.level, monster_id, casts, survive, kills])
-			assert_between(casts, 1.2, 6.5, class_id + " vs " + monster_id)
-			assert_between(survive, 4.0, 40.0, class_id + " vs " + monster_id)
-			assert_between(kills, 10.0, 60.0, monster_id)
-			assert_gte(Formulas.hit_chance(stats["acc"], monster["avoid"], hero.level, monster["level"]), 0.8)
+			_check_fight(class_id, class_id, weapons[class_id], monster_id)
+
+
+func test_second_job_balance_curve() -> void:
+	for branch: String in _branches():
+		var kind: String = str(DB.classes[branch]["starter"]).trim_prefix("fen_")
+		var weapons: Dictionary = {30: "fen_" + kind, 40: "frost_" + kind, 50: "aurora_" + kind}
+		for monster_id: String in ["bog_toad", "mire_snapper", "gloom_moth", "mire_shaman", "frost_hare", "glacier_owl", "drift_yeti", "rime_sentinel"]:
+			_check_fight(DB.classes[branch]["from"], branch, weapons, monster_id)
+
+
+func _branches() -> Array:
+	return DB.classes.keys().filter(func(id: String) -> bool: return int(DB.classes[id]["tier"]) == 2)
+
+
+func _first_attack(class_id: String) -> String:
+	for skill: Dictionary in DB.skills_for(class_id):
+		if skill["type"] == "active":
+			return skill["id"]
+	return ""
+
+
+func _check_fight(first: String, class_id: String, weapons: Dictionary, monster_id: String) -> void:
+	var monster: Dictionary = DB.monsters[monster_id]
+	var hero: CharacterData = CharacterData.create("Sim", "relaxed")
+	while hero.level < int(monster["level"]):
+		hero.gain_exp(hero.exp_needed())
+		if hero.level == 10:
+			hero.advance_job(first)
+		elif hero.level == 30 and class_id != first:
+			hero.advance_job(class_id)
+	hero.auto_assign()
+	for tier: int in weapons:
+		if hero.level >= tier:
+			hero.equipment["weapon"] = ItemFactory.create(weapons[tier])
+	if hero.level >= 15:
+		hero.equipment["top"] = ItemFactory.create("padded_coat")
+		hero.equipment["hat"] = ItemFactory.create("miner_helmet")
+	if class_id != first:
+		_dress(hero, first)
+	var skills: Array[String] = [_first_attack(class_id)]
+	if class_id != first:
+		skills.push_front(_first_attack(first))
+		for skill: Dictionary in DB.skills_for(class_id):
+			if skill["type"] == "passive" and str(skill["id"]).contains("mastery"):
+				skills.append(skill["id"])
+	for id: String in skills:
+		while hero.learn(id):
+			pass
+	var stats: Dictionary = hero.derived()
+	var per_cast: float = 0.0
+	var average: float = (float(stats["dmg_min"]) + float(stats["dmg_max"])) / 2.0
+	for id: String in skills:
+		var skill: Dictionary = DB.skills[id]
+		if skill["type"] == "active" and hero.skill_level(id) > 0:
+			var percent: float = Scaling.value(skill["damagePercent"], hero.skill_level(id))
+			per_cast = maxf(per_cast, Formulas.final_damage(average, percent, monster["defense"]) * float(skill["hits"]))
+	var casts: float = float(monster["hp"]) / per_cast
+	var contact: float = Formulas.contact_damage(monster["attack"], stats["def"])
+	var survive: float = float(stats["max_hp"]) / contact
+	var kills: float = hero.exp_needed() / float(monster["exp"])
+	gut.p("%-12s L%d %-13s casts %.1f  survives %.1f  kills/level %.0f" % [class_id, hero.level, monster_id, casts, survive, kills])
+	assert_between(casts, 1.2, 6.5, class_id + " vs " + monster_id)
+	assert_between(survive, 4.0, 40.0, class_id + " vs " + monster_id)
+	assert_between(kills, 10.0, 60.0, monster_id)
+	assert_gte(Formulas.hit_chance(stats["acc"], monster["avoid"], hero.level, monster["level"]), 0.8)
+
+
+## Shop gear of the hero's own level.
+func _dress(hero: CharacterData, first: String) -> void:
+	var line: String = {"vanguard": "heavy", "spellweaver": "cloth", "ranger": "light", "shade": "light"}[first]
+	var set_name: String = "aurora" if hero.level >= 50 else ("frost" if hero.level >= 40 else "fen")
+	for slot: String in ["hat", "top"]:
+		hero.equipment[slot] = ItemFactory.create("%s_%s_%s" % [set_name, line, slot])
+	for piece: Array in [["bottom", "trousers"], ["shoes", "boots"], ["gloves", "gloves"]]:
+		hero.equipment[piece[0]] = ItemFactory.create("%s_%s" % [set_name, piece[1]])
+
+
+## Every branch can find a usable weapon at every gear step, and it matches its mastery.
+func test_second_job_gear_and_skills() -> void:
+	assert_eq(_branches().size(), 10)
+	for branch: String in _branches():
+		assert_between(DB.skills_for(branch).size(), 8, 12, branch)
+		var kind: String = str(DB.classes[branch]["starter"]).trim_prefix("fen_")
+		for tier: String in ["fen", "frost", "aurora", "tide", "sovereign"]:
+			var weapon: Dictionary = DB.item("%s_%s" % [tier, kind])
+			assert_eq(weapon.get("weapon_type", ""), kind, tier + " " + kind)
+		var points: int = 0
+		for skill: Dictionary in DB.skills_for(branch):
+			points += int(skill["maxLevel"])
+			assert_true(ResourceLoader.exists("res://assets/ui/icons/%s.png" % skill["icon"]), skill["id"])
+			if skill.has("weapon"):
+				assert_true(kind in skill["weapon"], skill["id"])
+		assert_gt(points, 91, branch + " cannot max everything")
+
+
+func test_boss_scripts() -> void:
+	for id: String in DB.monsters:
+		var def: Dictionary = DB.monsters[id]
+		if def["behavior"] != "boss":
+			continue
+		assert_eq((def["script"]["patterns"] as Array).size(), (def["phases"] as Array).size(), id)
+		assert_eq((def["script"]["cries"] as Array).size(), (def["phases"] as Array).size() - 1, id)
+		for shape: String in ["pillar", "fall", "wave"]:
+			assert_eq(Hazard.SHAPES[def["script"][shape]], shape, id)
 
 
 func test_every_track_exists_and_is_credited() -> void:
@@ -168,3 +256,13 @@ func test_every_track_exists_and_is_credited() -> void:
 	for track: String in tracks:
 		assert_true(load(Sound.MUSIC_DIR + track + ".ogg") is AudioStreamOggVorbis, track)
 		assert_string_contains(credits, "`%s.ogg`" % track)
+
+
+func test_arrivals_are_out_of_sight_of_monsters() -> void:
+	for map: Dictionary in DB.maps.values():
+		for portal: Dictionary in map["portals"]:
+			for spawn: Dictionary in map["spawns"]:
+				var monster: Dictionary = DB.monsters[spawn["monster"]]
+				if int(spawn["y"]) == int(portal["y"]) and int(monster["level"]) >= 28 and monster["behavior"] != "boss":
+					assert_gt(absf(float(spawn["x"]) - float(portal["x"])) * 32.0, float(monster.get("aggro", 0)),
+						"%s portal %s is too close to %s" % [map["name"], portal["id"], spawn["monster"]])

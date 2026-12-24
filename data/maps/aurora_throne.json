@@ -1,0 +1,29 @@
+{
+  "id": "aurora_throne",
+  "name": "Aurora Throne",
+  "region": "Aurora Peaks",
+  "theme": "snow",
+  "bgm": "sovereign",
+  "town": false,
+  "size": [52, 24],
+  "world_pos": [1, 4],
+  "start": [3, 20],
+  "solids": [[0, 20, 52, 4]],
+  "platforms": [[6, 18, 5], [13, 16, 6], [22, 14, 7], [32, 16, 6], [40, 18, 5]],
+  "ropes": [],
+  "portals": [{"id": "west", "x": 2, "y": 20, "map": "sentinel_stair", "portal": "throne"}],
+  "spawns": [{"monster": "aurora_king", "x": 40, "y": 20, "max": 1, "respawn": 1200}],
+  "npcs": [],
+  "props": [
+    {"id": "ice_spires", "x": 5, "y": 20, "scale": 1.2},
+    {"id": "ice_spires", "x": 14, "y": 20},
+    {"id": "ice_spires", "x": 24, "y": 20, "scale": 1.5},
+    {"id": "ice_spires", "x": 35, "y": 20},
+    {"id": "ice_spires", "x": 47, "y": 20, "scale": 1.6},
+    {"id": "snowdrift", "x": 10, "y": 20},
+    {"id": "snowdrift", "x": 29, "y": 20},
+    {"id": "snowdrift", "x": 42, "y": 20},
+    {"id": "lamp", "x": 18, "y": 20},
+    {"id": "lamp", "x": 32, "y": 20}
+  ]
+}

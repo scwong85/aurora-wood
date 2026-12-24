@@ -37,7 +37,7 @@ var sprite: Sprite2D = Sprite2D.new()
 
 
 static func create(monster_id: String) -> Monster:
-	var monster: Monster = BossOak.new() if DB.monsters[monster_id]["behavior"] == "boss_oak" else Monster.new()
+	var monster: Monster = Boss.new() if DB.monsters[monster_id]["behavior"] == "boss" else Monster.new()
 	monster.id = monster_id
 	monster.def = DB.monsters[monster_id]
 	monster.hp = int(monster.def["hp"])
@@ -113,7 +113,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var poison: int = status.tick(delta)
 	if poison > 0:
-		_damage(poison, Color("a6e05a"))
+		_damage(poison, Color("a6e05a") if status.has("poison") else Color("ff9a5c"))
 		if state == State.DEAD:
 			return
 	if _knock != 0.0:
@@ -229,7 +229,8 @@ func _fly(delta: float, player: Player, hunting: bool) -> void:
 
 func _ranged(delta: float, player: Player, hunting: bool) -> void:
 	var shot: Dictionary = def["shot"]
-	position.y = home.y - float(def["altitude"]) + sin(_clock * 2.0) * 6.0
+	if is_flying():
+		position.y = home.y - float(def["altitude"]) + sin(_clock * 2.0) * 6.0
 	if state == State.WINDUP:
 		if state_time > 0.55:
 			Game.world.shoot_from_monster(self, center().direction_to(player.center()), shot)

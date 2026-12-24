@@ -20,6 +20,8 @@ never reference the interface. An open window pauses the scene tree.
 - **Item**: add an entry in `data/items/`. Its `look` picks the paper-doll layer and `icon` the inventory picture.
 - **Monster**: add it to `monsters.json` and `drops.json`, then to a map's `spawns`. `ai` selects the behaviour.
 - **Skill**: add it to `data/skills/<class>.json`. Arrays such as `mpCost` hold one value per skill level.
+- **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
+  weapon. A second job opens at level 30, after the quest in `JobWindow.TRIALS`.
 - **Quest**: add it to `quests.json` with its giver, objectives and rewards.
 - **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on.
 
@@ -35,8 +37,9 @@ Attacks are rectangle checks against `Game.world.monsters()`, not physics overla
 platform. `Formulas` turns stats into damage, hit chance and critical chance. `SkillCaster` reads a skill's data and runs
 it. All rolls use `Game.rng`, which tests seed.
 
-Ground monsters stay on the surface they spawned on. States run idle, chase, wind-up, attack, hurt, dead. `BossOak` adds
-phases and `Hazard` draws the warning before each area attack.
+Ground monsters stay on the surface they spawned on. States run idle, chase, wind-up, attack, hurt, dead. `Boss` runs the big
+fights from the `script` block in `monsters.json`: which attacks each phase uses, their art, the helpers they call and
+what they shout. `Hazard` draws the warning before each area attack.
 
 ## Saves
 

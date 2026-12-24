@@ -262,7 +262,153 @@ def bones():
     return 1.6, 0.9
 
 
-PROPS = {f.__name__: f for f in (tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones)}
+def willow():
+    curve("6b5a45", [(0.1, 0, -0.1), (-0.1, 0, 0.9), (0.12, 0, 1.9), (0.0, 0, 2.6)], 0.28, [1.5, 0.9, 0.8, 0.6], outline=0.05)
+    for x, y, z, r, c in ((0, 0.2, 3.1, 0.95, "5f8f4a"), (-0.95, 0, 2.75, 0.7, "6fa354"), (0.95, 0, 2.75, 0.7, "5f8f4a"), (0, -0.2, 3.5, 0.7, "85b85f")):
+        ball(c, (x, y, z), (r, r, r * 0.7), outline=0.055)
+    random.seed(8)
+    for i in range(13):
+        x = -1.6 + i * 0.267
+        top = 3.1 - abs(x) * 0.35
+        curve(("6fa354", "85b85f", "5f8f4a")[i % 3], [(x * 0.92, -0.45, top), (x * 1.03, -0.6, top - 0.8), (x * 1.0, -0.6, top - 1.35 - random.random() * 0.7)], 0.13, [1, 1, 0.1], outline=0.04)
+    return 4.0, 4.4
+
+
+def lilypads():
+    for x, y, r in ((-0.75, 0, 0.42), (0.1, -0.2, 0.5), (0.85, 0.05, 0.36)):
+        ball("6fae5a", (x, y, 0.05), (r, r, 0.055), outline=0.03)
+    for a in range(0, 360, 45):
+        t = math.radians(a)
+        ball("ffd3e2", (0.12 + math.cos(t) * 0.15, -0.2 + math.sin(t) * 0.12, 0.2), (0.1, 0.05, 0.15), (0, math.degrees(math.cos(t)) * 0.6, 0), outline=0.02)
+    ball("ffd257", (0.12, -0.24, 0.22), 0.09, outline=0.018)
+    return 2.6, 0.7
+
+
+def cattails():
+    for x, h, t in ((-0.5, 1.15, -8), (-0.2, 1.6, -3), (0.12, 1.3, 3), (0.42, 1.7, 6), (0.62, 1.0, 14)):
+        node = empty("i", (x, 0, -0.05))
+        node.rotation_euler = (0, math.radians(t), 0)
+        tube("7f9a55", (0, 0, h * 0.5), 0.032, h, parent=node, outline=0.024)
+        ball("8a5a3c", (0, 0, h), (0.08, 0.08, 0.22), parent=node, outline=0.03)
+        curve("8fb05f", [(0.03, 0, 0), (0.16, 0, h * 0.4), (0.3, 0, h * 0.62)], 0.05, [1, 0.8, 0.1], parent=node, outline=0.022)
+    return 2.0, 2.0
+
+
+def stilt_hut():
+    for x in (-1.2, -0.4, 0.4, 1.2):
+        tube("6b5442", (x, -0.4, 0.5), 0.09, 1.1, outline=0.04)
+    box("8a6f52", (0, 0, 1.06), (3.1, 1.5, 0.18), bevel=0.04, outline=0.045)
+    box("b89a72", (0, 0.05, 1.9), (2.3, 1.2, 1.6), bevel=0.05, outline=0.05)
+    for z in (1.45, 1.8, 2.15):
+        box("9a7f5c", (0, -0.57, z), (2.24, 0.03, 0.045), bevel=0, outline=0)
+    for i, (z, w) in enumerate(((2.65, 1.75), (3.0, 1.35), (3.35, 0.92), (3.65, 0.45))):
+        for k in range(7):
+            x = -w + (k + 0.5) * 2 * w / 7
+            ball(("c9a85a", "d9ba6c")[(i + k) % 2], (x, -0.55, z), (w / 5.2, 0.32, 0.27), outline=0.04)
+    box(DARK, (-0.45, -0.6, 1.72), (0.66, 0.08, 1.1), bevel=0.04, outline=0.035)
+    extrude("5f9a8a", [(-0.3, 0.52), (0.3, 0.52), (0.26, -0.3), (0.02, -0.18), (-0.24, -0.36)], 0.06, (-0.45, -0.68, 1.72), bevel=0.02, outline=0.025)
+    box("fff0a8", (0.58, -0.6, 1.9), (0.5, 0.08, 0.5), bevel=0.03, outline=0.04, flat=True)
+    curve("4f5563", [(1.35, -0.6, 2.5), (1.5, -0.6, 2.5), (1.5, -0.6, 2.25)], 0.025, outline=0.02)
+    tube("ffd98a", (1.5, -0.6, 2.1), 0.11, 0.24, outline=0.03, flat=True)
+    for i in range(4):
+        box("8a6f52", (-1.62 - i * 0.02, -0.5, 0.2 + i * 0.25), (0.42, 0.5, 0.07), bevel=0.02, outline=0.03)
+    return 4.1, 4.1
+
+
+def glowcap():
+    for x, h, r, tilt in ((-0.42, 0.75, 0.32, -10), (0.12, 1.25, 0.46, 4), (0.62, 0.55, 0.26, 14)):
+        node = empty("i", (x, 0, -0.03))
+        node.rotation_euler = (0, math.radians(tilt), 0)
+        cone("dff2e6", (0, 0, h / 2), r * 0.3, r * 0.2, h, parent=node, outline=0.035)
+        ball("5fe0c0", (0, 0, h), (r, r, r * 0.62), parent=node, outline=0.042)
+        ball("c9fff0", (0, 0, h - r * 0.12), (r * 0.84, r * 0.84, r * 0.2), parent=node, outline=0, flat=True)
+        for k in (-0.45, 0.05, 0.5):
+            ball("d6fff2", (k * r, -r * 0.8, h + r * 0.22), (r * 0.13, 0.03, r * 0.11), parent=node, outline=0, flat=True)
+    return 1.8, 1.8
+
+
+def snow_pine():
+    tube("7a5a46", (0, 0, 0.3), 0.17, 0.7, outline=0.045)
+    for i, (z, r) in enumerate(((0.95, 1.05), (1.65, 0.88), (2.3, 0.68), (2.9, 0.46))):
+        cone("4f8a86", (0, 0, z), r, r * 0.25, 0.95, outline=0.055, bevel=0.06)
+        cone("f4faff", (0, -0.02, z + 0.2), r * 0.82, r * 0.18, 0.66, outline=0.03, bevel=0.08)
+    ball("ffffff", (0, 0, 3.45), (0.16, 0.16, 0.2), outline=0.04)
+    return 2.8, 3.9
+
+
+def snowdrift():
+    for x, r in ((-0.75, 0.5), (0.05, 0.72), (0.85, 0.46)):
+        ball("f4faff", (x, 0, 0.0), (r * 1.15, 0.5, r * 0.62), outline=0.042)
+    return 2.7, 0.8
+
+
+def snowman():
+    ball("f4faff", (0, 0, 0.42), (0.52, 0.5, 0.46), outline=0.045)
+    ball("f4faff", (0, 0, 1.1), (0.38, 0.37, 0.35), outline=0.042)
+    for x in (-0.12, 0.14):
+        ball("3b2a3a", (x, -0.35, 1.18), 0.045, outline=0, flat=True)
+    cone("ff9a4d", (0.05, -0.45, 1.07), 0.06, 0.0, 0.3, (75, 0, 20), outline=0.022)
+    torus("d9604a", (0, 0, 0.82), 0.3, 0.09, outline=0.03)
+    box("d9604a", (0.22, -0.36, 0.62), (0.15, 0.07, 0.4), (0, -8, 0), outline=0.026, bevel=0.02)
+    tube("4a5a86", (0, 0, 1.42), 0.36, 0.07, outline=0.03)
+    tube("4a5a86", (0, 0, 1.58), 0.24, 0.32, outline=0.035, bevel=0.03)
+    for s in (-1, 1):
+        curve(DARK, [(s * 0.42, 0, 0.72), (s * 0.72, 0, 0.98), (s * 0.95, 0, 0.94)], 0.035, [1, 0.8, 0.5], outline=0.022)
+    return 2.1, 1.9
+
+
+def lodge():
+    for i in range(6):
+        for s in (0, 1):
+            tube("a87850" if (i + s) % 2 else "966843", (0, -0.75 + s * 0.0, 0.32 + i * 0.32), 0.17, 3.3, (0, 90, 0), outline=0.035, bevel=0.03) if s == 0 else None
+    for x in (-1.55, 1.55):
+        for i in range(6):
+            tube("d9b48a", (x, -0.86, 0.32 + i * 0.32), 0.13, 0.16, (90, 0, 0), outline=0.026)
+    extrude("7a5a46", [(-2.1, 0), (2.1, 0), (0, 1.75)], 1.5, (0, 0.1, 2.02), bevel=0.05, outline=0.055)
+    extrude("b88a5f", [(-1.5, 0), (1.5, 0), (0, 1.25)], 0.08, (0, -0.72, 2.06), bevel=0.02, outline=0.03)
+    for s in (-1, 1):
+        curve("ffffff", [(s * 2.2, -0.7, 2.06), (s * 1.1, -0.7, 2.98), (0, -0.7, 3.9)], 0.2, [0.9, 1.1, 1.2], outline=0.045)
+    for x, l in ((-1.8, 0.26), (-1.45, 0.4), (1.5, 0.36), (1.85, 0.24)):
+        cone("bfeaff", (x, -0.8, 2.2 + (2.1 - abs(x)) * 0.8 - 0.3 - l * 0.4), 0.06, 0.0, l, (180, 0, 0), outline=0.02)
+    box(DARK, (-0.65, -0.95, 0.84), (0.86, 0.1, 1.4), bevel=0.04, outline=0.04)
+    box("c98a4b", (-0.65, -1.01, 0.82), (0.68, 0.08, 1.24), bevel=0.04, outline=0.02)
+    ball("ffd257", (-0.43, -1.09, 0.8), 0.05, outline=0.015)
+    for x, z in ((0.75, 1.22), (0, 2.6)):
+        box(DARK, (x, -0.95 if z < 2 else -0.82, z), (0.8, 0.1, 0.72) if z < 2 else (0.5, 0.1, 0.5), bevel=0.04, outline=0.035)
+        box("ffe08a", (x, -1.01 if z < 2 else -0.88, z), (0.62, 0.06, 0.54) if z < 2 else (0.34, 0.06, 0.34), bevel=0.02, outline=0, flat=True)
+        box(DARK, (x, -1.05 if z < 2 else -0.92, z), (0.05, 0.05, 0.56 if z < 2 else 0.36), bevel=0, outline=0)
+    box("8a8f9f", (1.15, 0.3, 3.35), (0.46, 0.46, 1.2), bevel=0.04, outline=0.045)
+    ball("ffffff", (1.15, 0.2, 3.98), (0.34, 0.34, 0.16), outline=0.04)
+    ball("ffffff", (0, -0.9, 0.0), (1.9, 0.4, 0.17), outline=0.035)
+    return 5.0, 4.4
+
+
+def ice_spires():
+    for x, h, r, tilt, c in ((0, 1.7, 0.3, 0, "bfeaff"), (-0.45, 1.05, 0.22, -16, "9fd4f8"), (0.48, 1.2, 0.24, 14, "dff6ff"), (0.85, 0.55, 0.16, 28, "9fd4f8"), (-0.8, 0.5, 0.16, -30, "bfeaff")):
+        node = empty("c", (x * 0.7, 0, -0.05))
+        node.rotation_euler = (0, math.radians(tilt), math.radians(20))
+        cone(c, (0, 0, h * 0.5), r, 0.03, h, vertices=6, parent=node, outline=0.045, smooth=False)
+    ball("ffffff", (0, -0.25, 0.0), (1.0, 0.3, 0.16), outline=0.035)
+    return 2.3, 1.9
+
+
+def cart():
+    box("a8763f", (0, 0, 0.72), (1.9, 0.9, 0.5), bevel=0.04, outline=0.05)
+    for z in (0.62, 0.8):
+        box(DARK, (0, -0.47, z), (1.86, 0.03, 0.035), bevel=0, outline=0)
+    for r, c, o in ((0.42, DARK, 0.045), (0.31, "d9b48a", 0)):
+        tube(c, (-0.35, -0.54 - (0.06 if o == 0 else 0), 0.42), r, 0.1, (90, 0, 0), bevel=0.02, outline=o)
+    for a in (0, 60, 120):
+        box(DARK, (-0.35, -0.68, 0.42), (0.07, 0.04, 0.66), (0, a, 0), bevel=0, outline=0)
+    ball("ffd257", (-0.35, -0.72, 0.42), 0.09, outline=0.025)
+    box(DARK, (1.35, 0, 0.66), (1.0, 0.1, 0.1), (0, 14, 0), bevel=0.02, outline=0.035)
+    ball("f3e3c3", (-0.1, 0, 1.12), (0.86, 0.42, 0.36), outline=0.05)
+    curve("d9604a", [(-0.4, -0.4, 0.95), (-0.42, -0.36, 1.3), (-0.4, 0, 1.46)], 0.035, outline=0.02)
+    curve("d9604a", [(0.25, -0.4, 0.95), (0.27, -0.36, 1.28), (0.25, 0, 1.44)], 0.035, outline=0.02)
+    return 3.9, 1.7
+
+
+PROPS = {f.__name__: f for f in (willow, lilypads, cattails, stilt_hut, glowcap, snow_pine, snowdrift, snowman, lodge, ice_spires, cart, tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones)}
 PROPS["house_red"] = lambda: house("f7e7c8", "d9604a")
 PROPS["house_blue"] = lambda: house("fff3dc", "5f8fc9")
 
@@ -518,7 +664,45 @@ def i_coin():
     extrude("fff0a8", [(0, 0.38), (0.14, 0.0), (0, -0.38), (-0.14, 0)], 0.1, (0, -0.12, 0), outline=0, bevel=0.02)
 
 
+def i_feather():
+    node = empty("i")
+    node.rotation_euler = (0, math.radians(38), 0)
+    extrude(N, [(0, -0.5), (0.3, -0.25), (0.36, 0.3), (0.16, 0.8), (0, 1.0), (-0.24, 0.7), (-0.34, 0.2), (-0.26, -0.3)], 0.12, parent=node, outline=0.06, bevel=0.04)
+    curve(D, [(0, -0.12, -1.0), (0, -0.12, 0), (0.02, -0.12, 0.8)], 0.05, [1, 0.9, 0.3], parent=node, outline=0.035)
+
+
+def i_shell():
+    extrude(N, [(-0.25, -0.75), (0.25, -0.75), (0.85, 0.05), (0.72, 0.55), (0.36, 0.8), (0, 0.88), (-0.36, 0.8), (-0.72, 0.55), (-0.85, 0.05)], 0.22, outline=0.065, bevel=0.07)
+    for x in (-0.55, -0.28, 0, 0.28, 0.55):
+        curve(D, [(x * 0.25, -0.14, -0.6), (x, -0.14, 0.62 - abs(x) * 0.4)], 0.035, outline=0)
+
+
+def i_spear(): polearm(lambda n: (extrude(N, [(0, -0.26), (0.62, 0), (0, 0.26), (-0.12, 0)], 0.16, (0.62, 0, 0), parent=n, outline=0.06, bevel=0.04), box("d9604a", (0.5, 0, 0), (0.16, 0.2, 0.26), parent=n, outline=0.045, bevel=0.03)))
+
+
 # Skill glyphs
+def i_sun():
+    ball(N, (0, 0, 0), (0.5, 0.3, 0.5), outline=0.06)
+    for a in range(0, 360, 45):
+        t = math.radians(a)
+        extrude(N, [(-0.12, 0), (0.12, 0), (0, 0.32)], 0.14, (math.sin(t) * 0.64, 0, math.cos(t) * 0.64), (0, a, 0), outline=0.05, bevel=0.03)
+    ball("ffffff", (-0.16, -0.27, 0.18), (0.12, 0.05, 0.1), outline=0, flat=True)
+
+
+def i_wing():
+    for x, z, l, t in ((-0.35, 0.35, 1.25, 72), (-0.35, 0.08, 1.12, 88), (-0.35, -0.2, 0.92, 104), (-0.35, -0.44, 0.66, 120)):
+        node = empty("i", (x, 0, z))
+        node.rotation_euler = (0, math.radians(t), 0)
+        ball(N, (0, 0, l * 0.45), (0.17, 0.12, l * 0.5), parent=node, outline=0.05)
+    ball(N, (-0.46, -0.05, 0.0), (0.26, 0.18, 0.55), outline=0.055)
+
+
+def i_fang():
+    for s in (-1, 1):
+        curve(N, [(s * 0.4, 0, 0.62), (s * 0.46, 0, 0.0), (s * 0.3, 0, -0.72)], 0.24, [1.1, 0.9, 0.05], outline=0.06)
+    curve("e2574c", [(-0.75, 0, 0.7), (0, 0, 0.5), (0.75, 0, 0.7)], 0.16, [0.7, 1, 0.7], outline=0.055)
+
+
 def i_slash():
     for k, r in ((0, 0.95), (1, 0.62)):
         curve(N, [(-0.7 + k * 0.1, 0, 0.75 - k * 0.45), (0.35, 0, 0.55 - k * 0.45), (0.62, 0, -0.35 - k * 0.2), (0.2, 0, -0.85)], 0.16 * r, [0.05, 1, 1, 0.05], outline=0.05)

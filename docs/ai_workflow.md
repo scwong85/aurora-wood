@@ -19,6 +19,7 @@ layout, art approach and music style. The agent wrote the code, data, art script
 | Poison lost its last tick to rounding | A unit test |
 | Pending skill hits outlived the player who cast them | An integration test |
 | Windows showed the engine's default grey theme, and the hotbar and minimap were missing | Screenshots. All tests passed |
+| Dashing attacks carried the hero past the monster before the blow landed | A test that casts every skill of every class |
 | Test runs took minutes because physics ran in real time | A timeout. Fixed frame steps brought it to seconds |
 
 The screenshot row matters most: passing tests said nothing about a broken-looking interface.

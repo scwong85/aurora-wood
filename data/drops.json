@@ -66,7 +66,11 @@
       {"id": "armor_scroll_60", "chance": 0.01}
     ]
   },
-  "coal_pebble": {"coins": [8, 20], "coin_chance": 0.4, "items": [{"id": "coal_lump", "chance": 0.1}]},
+  "coal_pebble": {
+    "coins": [8, 20],
+    "coin_chance": 0.4,
+    "items": [{"id": "coal_lump", "chance": 0.1}]
+  },
   "clay_golem": {
     "coins": [75, 140],
     "coin_chance": 0.7,
@@ -148,5 +152,249 @@
       {"id": "honey_bun", "chance": 1, "qty": [3, 5]}
     ],
     "pools": [["root_cleaver", "oakheart_staff", "heartwood_bow", "thorn_claw"], ["crystal_mail", "crystal_ring", "dusk_cape"]]
+  },
+  "echo_golem": {
+    "coins": [120, 210],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "memory_shard", "chance": 0.5},
+      {"id": "orange_potion", "chance": 0.1},
+      {"id": "azure_potion", "chance": 0.08}
+    ]
+  },
+  "echo_wraith": {
+    "coins": [120, 210],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "memory_shard", "chance": 0.5},
+      {"id": "orange_potion", "chance": 0.1},
+      {"id": "azure_potion", "chance": 0.08}
+    ]
+  },
+  "echo_shade": {
+    "coins": [10, 30],
+    "coin_chance": 0.4,
+    "items": [{"id": "memory_shard", "chance": 0.25}]
+  },
+  "bog_toad": {
+    "coins": [170, 300],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "toad_pearl", "chance": 0.4},
+      {"id": "orange_potion", "chance": 0.12},
+      {"id": "azure_potion", "chance": 0.08},
+      {"id": "fen_boots", "chance": 0.008},
+      {"id": "fen_trousers", "chance": 0.008},
+      {"id": "pearl_ring", "chance": 0.006},
+      {"id": "fen_bow", "chance": 0.006},
+      {"id": "fen_claw", "chance": 0.006},
+      {"id": "fen_staff", "chance": 0.006},
+      {"id": "weapon_scroll_60", "chance": 0.01}
+    ]
+  },
+  "mire_snapper": {
+    "coins": [200, 350],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "snapper_shell", "chance": 0.4},
+      {"id": "golden_potion", "chance": 0.08},
+      {"id": "violet_potion", "chance": 0.07},
+      {"id": "snapper_shield", "chance": 0.01},
+      {"id": "fen_mace", "chance": 0.006},
+      {"id": "fen_spear", "chance": 0.006},
+      {"id": "fen_greatsword", "chance": 0.006},
+      {"id": "fen_heavy_hat", "chance": 0.008},
+      {"id": "fen_heavy_top", "chance": 0.006},
+      {"id": "armor_scroll_60", "chance": 0.012}
+    ]
+  },
+  "gloom_moth": {
+    "coins": [230, 400],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "gloom_dust", "chance": 0.4},
+      {"id": "golden_potion", "chance": 0.08},
+      {"id": "violet_potion", "chance": 0.07},
+      {"id": "moth_cape", "chance": 0.008},
+      {"id": "fen_dagger", "chance": 0.006},
+      {"id": "fen_crossbow", "chance": 0.006},
+      {"id": "fen_wand", "chance": 0.006},
+      {"id": "fen_light_hat", "chance": 0.007},
+      {"id": "fen_light_top", "chance": 0.006},
+      {"id": "fen_gloves", "chance": 0.007},
+      {"id": "shoe_scroll_60", "chance": 0.008}
+    ]
+  },
+  "mire_shaman": {
+    "coins": [280, 480],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "hex_bead", "chance": 0.4},
+      {"id": "golden_potion", "chance": 0.08},
+      {"id": "violet_potion", "chance": 0.07},
+      {"id": "hex_earring", "chance": 0.008},
+      {"id": "fen_cloth_hat", "chance": 0.008},
+      {"id": "fen_cloth_top", "chance": 0.007},
+      {"id": "frost_staff", "chance": 0.004},
+      {"id": "frost_wand", "chance": 0.004},
+      {"id": "weapon_scroll_10", "chance": 0.006},
+      {"id": "clean_slate_scroll", "chance": 0.005},
+      {"id": "protection_charm", "chance": 0.005}
+    ]
+  },
+  "tide_toad": {
+    "coins": [40, 80],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "toad_pearl", "chance": 0.4},
+      {"id": "golden_potion", "chance": 0.25},
+      {"id": "violet_potion", "chance": 0.2}
+    ]
+  },
+  "frost_hare": {
+    "coins": [320, 540],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "frost_tuft", "chance": 0.4},
+      {"id": "golden_potion", "chance": 0.08},
+      {"id": "violet_potion", "chance": 0.07},
+      {"id": "frost_boots", "chance": 0.008},
+      {"id": "frost_gloves", "chance": 0.007},
+      {"id": "frost_bow", "chance": 0.005},
+      {"id": "frost_claw", "chance": 0.005},
+      {"id": "frost_dagger", "chance": 0.005},
+      {"id": "frost_light_hat", "chance": 0.006},
+      {"id": "glove_scroll_60", "chance": 0.009}
+    ]
+  },
+  "glacier_owl": {
+    "coins": [350, 590],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "glacier_feather", "chance": 0.4},
+      {"id": "golden_potion", "chance": 0.08},
+      {"id": "violet_potion", "chance": 0.07},
+      {"id": "owl_cape", "chance": 0.006},
+      {"id": "frost_light_top", "chance": 0.006},
+      {"id": "frost_cloth_hat", "chance": 0.006},
+      {"id": "frost_crossbow", "chance": 0.005},
+      {"id": "frost_staff", "chance": 0.005},
+      {"id": "frost_wand", "chance": 0.005},
+      {"id": "accessory_scroll_60", "chance": 0.008}
+    ]
+  },
+  "drift_yeti": {
+    "coins": [420, 700],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "yeti_fang", "chance": 0.4},
+      {"id": "golden_potion", "chance": 0.08},
+      {"id": "violet_potion", "chance": 0.07},
+      {"id": "frost_heavy_hat", "chance": 0.006},
+      {"id": "frost_heavy_top", "chance": 0.006},
+      {"id": "frost_trousers", "chance": 0.007},
+      {"id": "glacier_shield", "chance": 0.006},
+      {"id": "frost_greatsword", "chance": 0.005},
+      {"id": "frost_spear", "chance": 0.005},
+      {"id": "frost_mace", "chance": 0.005},
+      {"id": "armor_scroll_10", "chance": 0.007},
+      {"id": "hot_cocoa", "chance": 0.03}
+    ]
+  },
+  "rime_sentinel": {
+    "coins": [480, 820],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "rime_core", "chance": 0.4},
+      {"id": "golden_potion", "chance": 0.08},
+      {"id": "violet_potion", "chance": 0.07},
+      {"id": "rime_earring", "chance": 0.006},
+      {"id": "aurora_ring", "chance": 0.004},
+      {"id": "aurora_boots", "chance": 0.004},
+      {"id": "aurora_trousers", "chance": 0.004},
+      {"id": "aurora_greatsword", "chance": 0.0025},
+      {"id": "aurora_spear", "chance": 0.0025},
+      {"id": "aurora_mace", "chance": 0.0025},
+      {"id": "aurora_staff", "chance": 0.0025},
+      {"id": "aurora_bow", "chance": 0.0025},
+      {"id": "aurora_crossbow", "chance": 0.0025},
+      {"id": "aurora_claw", "chance": 0.0025},
+      {"id": "aurora_dagger", "chance": 0.0025},
+      {"id": "weapon_scroll_10", "chance": 0.007},
+      {"id": "clean_slate_scroll", "chance": 0.006},
+      {"id": "mirror_tonic", "chance": 0.002},
+      {"id": "protection_charm", "chance": 0.006}
+    ]
+  },
+  "lesser_sentinel": {
+    "coins": [60, 120],
+    "coin_chance": 0.7,
+    "items": [{"id": "golden_potion", "chance": 0.3}, {"id": "violet_potion", "chance": 0.25}]
+  },
+  "echo_warden": {
+    "coins": [4000, 6000],
+    "coin_chance": 1,
+    "items": [
+      {"id": "memory_shard", "chance": 1, "qty": [4, 6]},
+      {"id": "golden_potion", "chance": 1, "qty": [5, 8]},
+      {"id": "weapon_scroll_60", "chance": 0.6},
+      {"id": "armor_scroll_60", "chance": 0.6}
+    ],
+    "pools": [["fen_boots", "fen_gloves", "fen_trousers"]]
+  },
+  "tidemother": {
+    "coins": [16000, 24000],
+    "coin_chance": 1,
+    "items": [
+      {"id": "tide_pearl", "chance": 1, "qty": [2, 3]},
+      {"id": "tide_pendant", "chance": 0.4},
+      {"id": "weapon_scroll_10", "chance": 0.8},
+      {"id": "armor_scroll_10", "chance": 0.6},
+      {"id": "clean_slate_scroll", "chance": 0.6},
+      {"id": "protection_charm", "chance": 0.6},
+      {"id": "golden_potion", "chance": 1, "qty": [6, 10]}
+    ],
+    "pools": [
+      [
+        "tide_greatsword",
+        "tide_spear",
+        "tide_mace",
+        "tide_wand",
+        "tide_staff",
+        "tide_bow",
+        "tide_crossbow",
+        "tide_claw",
+        "tide_dagger"
+      ],
+      ["owl_cape", "moth_cape", "hex_earring", "snapper_shield"]
+    ]
+  },
+  "aurora_king": {
+    "coins": [35000, 50000],
+    "coin_chance": 1,
+    "items": [
+      {"id": "aurora_shard", "chance": 1, "qty": [2, 3]},
+      {"id": "king_pendant", "chance": 0.4},
+      {"id": "king_cape", "chance": 0.35},
+      {"id": "weapon_scroll_10", "chance": 1, "qty": [1, 2]},
+      {"id": "armor_scroll_10", "chance": 0.8},
+      {"id": "clean_slate_scroll", "chance": 0.8},
+      {"id": "protection_charm", "chance": 0.8},
+      {"id": "mirror_tonic", "chance": 0.3}
+    ],
+    "pools": [
+      [
+        "sovereign_greatsword",
+        "sovereign_spear",
+        "sovereign_mace",
+        "sovereign_wand",
+        "sovereign_staff",
+        "sovereign_bow",
+        "sovereign_crossbow",
+        "sovereign_claw",
+        "sovereign_dagger"
+      ],
+      ["aurora_ring", "rime_earring", "glacier_shield", "aurora_gloves"]
+    ]
   }
 }

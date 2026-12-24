@@ -5,7 +5,7 @@ extends Node2D
 const TILE: int = MapData.TILE
 const TEXTURE_TILE: int = 64
 const PARALLAX: Array = [["sky", 0.0], ["far", 0.2], ["mid", 0.5], ["near", 0.8]]
-const GLOWING: Array = ["lamp", "campfire", "crystal"]
+const GLOWING: Array = ["lamp", "campfire", "crystal", "glowcap", "ice_spires"]
 
 static var _tilesets: Dictionary = {}
 static var _props: Dictionary = {}
@@ -165,7 +165,7 @@ func _add_prop(prop: Dictionary) -> void:
 		var glow: Sprite2D = Sprite2D.new()
 		glow.texture = load("res://assets/sprites/fx/glow.png")
 		glow.position = sprite.position + Vector2(0, -8)
-		glow.modulate = Color("8feaff66") if id == "crystal" else Color("ffd27a77")
+		glow.modulate = Color("ffd27a77") if id in ["lamp", "campfire"] else Color("8feaff66")
 		var blend: CanvasItemMaterial = CanvasItemMaterial.new()
 		blend.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		glow.material = blend

@@ -16,7 +16,11 @@
     {"id": "east", "x": 49, "y": 18, "map": "upper_shafts", "portal": "west"}
   ],
   "spawns": [],
-  "npcs": [{"id": "foreman_dorrit", "x": 15, "y": 18}, {"id": "jory", "x": 33, "y": 18}],
+  "npcs": [
+    {"id": "foreman_dorrit", "x": 15, "y": 18},
+    {"id": "jory", "x": 33, "y": 18},
+    {"id": "wagoner_pell", "x": 39, "y": 18}
+  ],
   "props": [
     {"id": "tent", "x": 12, "y": 18},
     {"id": "tent", "x": 36, "y": 18},

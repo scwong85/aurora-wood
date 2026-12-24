@@ -73,10 +73,12 @@ func _main_menu() -> void:
 		options.append(["Shop", func() -> void: ui.open_shop(npc_id)])
 	for service: String in npc.get("services", []):
 		if service == "job":
-			if hero.tier() == 0 and QuestLog.state(hero, "first_trial") == "done":
-				options.append(["Choose a class", ui.open_job])
+			if hero.tier() < 2 and JobWindow.locked_reason() == "":
+				options.append(["Choose a class" if hero.tier() == 0 else "Choose a second job", ui.open_job])
 			elif hero.tier() == 1:
-				options.append(["Second job", ui.open_job])
+				options.append(["About second jobs", ui.open_job])
+		elif service == "travel":
+			options.append(["Take the wagon", _offer_travel])
 		elif service == "respec":
 			options.append(["Start over", _offer_respec])
 	options.append(["Goodbye", func() -> void: closed.emit()])
@@ -106,6 +108,29 @@ func _offer_quest(id: String) -> void:
 func _finish_quest(id: String) -> void:
 	if Game.turn_in_quest(id):
 		_say(str(DB.quests[id]["done_text"]), [["Thank you", _main_menu]])
+
+
+func _offer_travel() -> void:
+	var cost: int = Game.travel_cost()
+	var options: Array = []
+	for town: String in Game.hero.flags.get("towns", []):
+		if town != Game.hero.map_id and DB.maps.has(town):
+			options.append([str(DB.maps[town]["name"]), _ride.bind(town)])
+	if options.is_empty():
+		_say("I only drive to towns you have already found on foot. Come back when you have seen more of the world.", [["All right", _main_menu]])
+		return
+	options.append(["Stay here", _main_menu])
+	_say("Hop on! Any town you have visited, %d coins a ride. Where to?" % cost, options)
+
+
+func _ride(town: String) -> void:
+	if Game.hero.coins < Game.travel_cost():
+		_say("The mule does not run on promises. Come back with %d coins." % Game.travel_cost(), [["All right", _main_menu]])
+		return
+	Game.hero.coins -= Game.travel_cost()
+	Events.inventory_changed.emit()
+	closed.emit()
+	Game.world.travel(town, "")
 
 
 func _offer_respec() -> void:

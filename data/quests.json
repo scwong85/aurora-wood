@@ -142,5 +142,176 @@
     "done_text": "The mountain is breathing easy. So can you.",
     "objectives": [{"type": "kill", "target": "grandmother_oak", "count": 1}],
     "rewards": {"exp": 18000, "coins": 15000, "items": [{"id": "weapon_scroll_10", "qty": 2}, {"id": "mirror_tonic", "qty": 1}]}
+  },
+  "second_trial": {
+    "name": "The Second Trial",
+    "giver": "mentor_isolde",
+    "turn_in": "mentor_isolde",
+    "level": 30,
+    "after": [],
+    "desc": "You have outgrown your first lessons. The Hall of Echoes stands at the west end of the village. Gather fifteen Memory Shards there and defeat its Warden.",
+    "done_text": "The echoes are quiet. Now, who will you be? Choose well, there is no third road.",
+    "objectives": [
+      {"type": "collect", "target": "memory_shard", "count": 15},
+      {"type": "kill", "target": "echo_warden", "count": 1}
+    ],
+    "rewards": {"exp": 9000, "coins": 20000, "items": [{"id": "golden_potion", "qty": 20}, {"id": "violet_potion", "qty": 20}]},
+    "class_tier": 1
+  },
+  "beyond_the_roots": {
+    "name": "Beyond the Roots",
+    "giver": "foreman_dorrit",
+    "turn_in": "reedkeeper_nessa",
+    "level": 30,
+    "after": [],
+    "desc": "There is a draft in the Wraith Tunnels, and it smells of rain. High on the east side a passage has opened. Follow it, and tell whoever is out there that we are still digging.",
+    "done_text": "The miners are alive? That is the best news in a wet year. Welcome to Stiltwater.",
+    "objectives": [{"type": "talk", "target": "reedkeeper_nessa"}],
+    "rewards": {"exp": 8000, "coins": 8000, "items": [{"id": "golden_potion", "qty": 10}]}
+  },
+  "croaking_chorus": {
+    "name": "The Croaking Chorus",
+    "giver": "reedkeeper_nessa",
+    "turn_in": "reedkeeper_nessa",
+    "level": 30,
+    "after": ["beyond_the_roots"],
+    "desc": "Nobody has slept since the Bog Toads moved into Lily Shallows. Thin the choir by twenty-five, would you?",
+    "done_text": "Listen. Nothing. Beautiful.",
+    "objectives": [{"type": "kill", "target": "bog_toad", "count": 25}],
+    "rewards": {"exp": 13000, "coins": 12000, "items": [{"id": "fen_boots", "qty": 1}]}
+  },
+  "shells_for_stilts": {
+    "name": "Shells for Stilts",
+    "giver": "ivo",
+    "turn_in": "ivo",
+    "level": 33,
+    "after": ["croaking_chorus"],
+    "desc": "Snapper shell is the only thing the mire cannot rot. Bring me twenty pieces and I will shore up half the town.",
+    "done_text": "Solid as a promise. Take this shield, I made one too many.",
+    "objectives": [{"type": "collect", "target": "snapper_shell", "count": 20}],
+    "rewards": {"exp": 17000, "coins": 15000, "items": [{"id": "snapper_shield", "qty": 1}]}
+  },
+  "lights_out": {
+    "name": "Lights Out",
+    "giver": "old_tam",
+    "turn_in": "old_tam",
+    "level": 36,
+    "after": ["croaking_chorus"],
+    "desc": "The Gloom Moths have eaten every lantern in Gloamwood. My customers keep walking into the water. Thirty moths fewer should do it.",
+    "done_text": "Look at that, lamps staying lit. Your coat needs a cape.",
+    "objectives": [{"type": "kill", "target": "gloom_moth", "count": 30}],
+    "rewards": {"exp": 21000, "coins": 18000, "items": [{"id": "moth_cape", "qty": 1}]}
+  },
+  "broken_hexes": {
+    "name": "Broken Hexes",
+    "giver": "reedkeeper_nessa",
+    "turn_in": "reedkeeper_nessa",
+    "level": 40,
+    "after": ["shells_for_stilts"],
+    "desc": "The shamans are singing to something under the water. Break the song: bring me twenty of their Hex Beads.",
+    "done_text": "These are not curses. They are lullabies. They were keeping her asleep.",
+    "objectives": [{"type": "collect", "target": "hex_bead", "count": 20}],
+    "rewards": {
+      "exp": 27000,
+      "coins": 24000,
+      "items": [{"id": "accessory_scroll_60", "qty": 3}, {"id": "clean_slate_scroll", "qty": 1}]
+    }
+  },
+  "lullaby_for_the_tide": {
+    "name": "A Lullaby for the Tide",
+    "giver": "reedkeeper_nessa",
+    "turn_in": "reedkeeper_nessa",
+    "level": 42,
+    "after": ["broken_hexes"],
+    "desc": "The Tidemother has woken in the Drowned Shrine, beyond Witchlight Fen, and the water rises with her temper. Sing her back to sleep. Loudly.",
+    "done_text": "The water is going down. She smiled, you know, just before the end.",
+    "objectives": [{"type": "kill", "target": "tidemother", "count": 1}],
+    "rewards": {
+      "exp": 42000,
+      "coins": 50000,
+      "items": [{"id": "weapon_scroll_10", "qty": 2}, {"id": "respawn_charm", "qty": 3}],
+      "expand": {"equip": 8, "use": 8, "misc": 8}
+    }
+  },
+  "north_by_lamplight": {
+    "name": "North by Lamplight",
+    "giver": "reedkeeper_nessa",
+    "turn_in": "innkeeper_hilde",
+    "level": 44,
+    "after": ["broken_hexes"],
+    "desc": "When the mist clears you can see lights over the northern peaks. An old friend keeps the lodge up there. Take the road west out of Witchlight Fen and give Hilde my love.",
+    "done_text": "Nessa sent you? Then sit, eat, and let your eyebrows thaw.",
+    "objectives": [{"type": "talk", "target": "innkeeper_hilde"}],
+    "rewards": {"exp": 20000, "coins": 20000, "items": [{"id": "hot_cocoa", "qty": 3}]}
+  },
+  "warm_mittens": {
+    "name": "Warm Mittens",
+    "giver": "innkeeper_hilde",
+    "turn_in": "innkeeper_hilde",
+    "level": 45,
+    "after": ["north_by_lamplight"],
+    "desc": "Forty guests, twelve pairs of mittens. Frost Hares shed all over Powder Slopes. Twenty tufts, please.",
+    "done_text": "Mittens for everyone. These gloves are for you.",
+    "objectives": [{"type": "collect", "target": "frost_tuft", "count": 20}],
+    "rewards": {"exp": 30000, "coins": 28000, "items": [{"id": "frost_gloves", "qty": 1}]}
+  },
+  "the_long_view": {
+    "name": "The Long View",
+    "giver": "innkeeper_hilde",
+    "turn_in": "brannoc",
+    "level": 45,
+    "after": ["north_by_lamplight"],
+    "desc": "Brannoc went up the Icicle Spire to think, eleven years ago. The way up starts on the high ledge of Powder Slopes. It is a long climb with small steps. Ask if he is coming down for supper.",
+    "done_text": "Supper? Tell her I am nearly finished thinking. Here, I have no use for pockets.",
+    "objectives": [{"type": "talk", "target": "brannoc"}],
+    "rewards": {"exp": 28000, "coins": 25000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+  },
+  "owl_post": {
+    "name": "Owl Post",
+    "giver": "captain_eirik",
+    "turn_in": "captain_eirik",
+    "level": 48,
+    "after": ["warm_mittens"],
+    "desc": "Our letters keep vanishing over Owlwind Pass. The owls are not delivering them, either. Bring back twenty feathers so I can write some new ones.",
+    "done_text": "Fine quills. Now to remember what I wanted to say.",
+    "objectives": [{"type": "collect", "target": "glacier_feather", "count": 20}],
+    "rewards": {"exp": 34000, "coins": 34000, "items": [{"id": "owl_cape", "qty": 1}]}
+  },
+  "snowball_season": {
+    "name": "Snowball Season",
+    "giver": "runa",
+    "turn_in": "runa",
+    "level": 51,
+    "after": ["warm_mittens"],
+    "desc": "The yetis throw snowballs the size of barrels. My roof cannot take another winter. Twenty-five of them, and I will throw in something nice.",
+    "done_text": "The roof thanks you. I thank you. The yetis can write to me.",
+    "objectives": [{"type": "kill", "target": "drift_yeti", "count": 25}],
+    "rewards": {"exp": 42000, "coins": 42000, "items": [{"id": "glacier_shield", "qty": 1}, {"id": "hot_cocoa", "qty": 5}]}
+  },
+  "standing_orders": {
+    "name": "Standing Orders",
+    "giver": "captain_eirik",
+    "turn_in": "captain_eirik",
+    "level": 54,
+    "after": ["owl_post"],
+    "desc": "The sentinels on the stair were the king's own guard. They still follow his last order: let no one pass. Relieve thirty of them.",
+    "done_text": "At ease, old friends. The stair is open.",
+    "objectives": [{"type": "kill", "target": "rime_sentinel", "count": 30}],
+    "rewards": {"exp": 52000, "coins": 55000, "items": [{"id": "aurora_boots", "qty": 1}]}
+  },
+  "the_long_night": {
+    "name": "The Long Night",
+    "giver": "captain_eirik",
+    "turn_in": "captain_eirik",
+    "level": 55,
+    "after": ["standing_orders"],
+    "desc": "He loved the lights so much that he told the winter to stay, and it listened. Go up to the Aurora Throne and end the long night.",
+    "done_text": "Look east. That is the sun. I had forgotten the color of it.",
+    "objectives": [{"type": "kill", "target": "aurora_king", "count": 1}],
+    "rewards": {
+      "exp": 70000,
+      "coins": 120000,
+      "items": [{"id": "weapon_scroll_10", "qty": 3}, {"id": "mirror_tonic", "qty": 1}, {"id": "aurora_ring", "qty": 1}]
+    }
   }
 }
