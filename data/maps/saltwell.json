@@ -1,0 +1,46 @@
+{
+  "id": "saltwell",
+  "name": "Saltwell Oasis",
+  "region": "Sunscour",
+  "theme": "desert",
+  "bgm": "desert",
+  "town": true,
+  "size": [62, 22],
+  "world_pos": [0, 5],
+  "start": [5, 18],
+  "solids": [[0, 18, 62, 4]],
+  "platforms": [[20, 16, 6], [27, 14, 8], [37, 16, 6]],
+  "ropes": [],
+  "portals": [
+    {"id": "north", "x": 2, "y": 18, "map": "sentinel_stair", "portal": "south"},
+    {"id": "east", "x": 59, "y": 18, "map": "shimmer_dunes", "portal": "west", "requires": {"level": 60}}
+  ],
+  "spawns": [],
+  "npcs": [
+    {"id": "elder_zahra", "x": 13, "y": 18},
+    {"id": "basim", "x": 30, "y": 14},
+    {"id": "nour", "x": 45, "y": 18},
+    {"id": "handler_juni", "x": 24, "y": 18},
+    {"id": "wagoner_pell", "x": 53, "y": 18}
+  ],
+  "props": [
+    {"id": "adobe_house", "x": 10, "y": 18},
+    {"id": "adobe_house", "x": 42, "y": 18, "scale": 1.05},
+    {"id": "palm_tree", "x": 5, "y": 18},
+    {"id": "palm_tree", "x": 19, "y": 18, "scale": 1.15},
+    {"id": "palm_tree", "x": 35, "y": 18},
+    {"id": "palm_tree", "x": 51, "y": 18, "scale": 1.1},
+    {"id": "awning", "x": 33, "y": 14},
+    {"id": "awning", "x": 27, "y": 18},
+    {"id": "cactus", "x": 16, "y": 18, "scale": 0.8},
+    {"id": "lamp", "x": 8, "y": 18},
+    {"id": "lamp", "x": 22, "y": 18},
+    {"id": "lamp", "x": 38, "y": 18},
+    {"id": "lamp", "x": 48, "y": 18},
+    {"id": "cart", "x": 55, "y": 18},
+    {"id": "well", "x": 32, "y": 18},
+    {"id": "barrel", "x": 47, "y": 18},
+    {"id": "sign", "x": 58, "y": 18},
+    {"id": "obelisk", "x": 37, "y": 18, "scale": 0.8}
+  ]
+}

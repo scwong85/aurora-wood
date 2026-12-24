@@ -99,7 +99,7 @@ func gain_exp(amount: int) -> int:
 		level += 1
 		gained += 1
 		ap += AP_PER_LEVEL
-		# Past level 30 a first-job hero's points belong to the second job, which pays them on advancing.
+		# Once the next job is open, points belong to that job, which pays them on advancing.
 		if tier() == 0:
 			sp["0"] = int(sp["0"]) + 1
 		elif not _next_job_open(level - 1):
@@ -288,6 +288,10 @@ func derived() -> Dictionary:
 		total[stat] = float(stats[stat])
 	for slot: String in equipment:
 		_add(total, ItemFactory.total_stats(equipment[slot]))
+	for id: String in set_counts():
+		for step: String in DB.sets[id]["bonus"]:
+			if int(set_counts()[id]) >= int(step):
+				_add(total, DB.sets[id]["bonus"][step])
 	var held: String = str(DB.item(str(equipment["weapon"]["id"])).get("weapon_type", "fist")) if equipment.has("weapon") else "fist"
 	for id: String in skills:
 		var skill: Dictionary = DB.skills[id]
@@ -317,6 +321,16 @@ func derived() -> Dictionary:
 	total["jump_velocity"] = clampf(520.0 * (1.0 + total["jump"] / 100.0), 520.0, 640.0)
 	total["attack_delay"] = float(weapon["delay"]) * (1.0 - clampf(total["attack_speed"], 0.0, 40.0) / 100.0)
 	return total
+
+
+## Pieces worn from each gear set: {set id: count}.
+func set_counts() -> Dictionary:
+	var counts: Dictionary = {}
+	for slot: String in equipment:
+		var id: String = str(DB.item(str(equipment[slot]["id"])).get("set", ""))
+		if id != "":
+			counts[id] = int(counts.get(id, 0)) + 1
+	return counts
 
 
 static func scaled_stats(skill: Dictionary, skill_lvl: int) -> Dictionary:

@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/minecart.png-9da8529e1dee9ff32d610ebd41d6887d
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

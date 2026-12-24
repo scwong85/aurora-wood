@@ -156,5 +156,65 @@
     "tint": "a8683f",
     "desc": "+40 Defense and Magic Defense for 5 minutes.",
     "use": {"buff": {"def": 40, "mdef": 40}, "duration": 300}
+  },
+  "sunfruit_juice": {
+    "name": "Sunfruit Juice",
+    "tab": "use",
+    "rarity": "common",
+    "price": 1100,
+    "icon": "potion",
+    "tint": "ff9f4d",
+    "desc": "Restores 1,800 HP.",
+    "use": {"hp": 1800}
+  },
+  "moonmilk": {
+    "name": "Moonmilk",
+    "tab": "use",
+    "rarity": "common",
+    "price": 1200,
+    "icon": "potion",
+    "tint": "cfd8ff",
+    "desc": "Restores 1,200 MP.",
+    "use": {"mp": 1200}
+  },
+  "starlight_elixir": {
+    "name": "Starlight Elixir",
+    "tab": "use",
+    "rarity": "rare",
+    "price": 6500,
+    "icon": "potion",
+    "tint": "ffe9a0",
+    "desc": "Restores 60% of your HP and MP.",
+    "use": {"hp_pct": 60, "mp_pct": 60}
+  },
+  "date_cake": {
+    "name": "Date Cake",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 5200,
+    "icon": "bun",
+    "tint": "c98a4b",
+    "desc": "+34 Weapon and Magic Attack for 3 minutes.",
+    "use": {"buff": {"wa": 34, "ma": 34}, "duration": 180}
+  },
+  "cloud_candy": {
+    "name": "Cloud Candy",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 6400,
+    "icon": "cloud",
+    "tint": "ffc8e0",
+    "desc": "+90 Defense and Magic Defense for 5 minutes.",
+    "use": {"buff": {"def": 90, "mdef": 90}, "duration": 300}
+  },
+  "strider_whistle": {
+    "name": "Strider Whistle",
+    "tab": "use",
+    "rarity": "rare",
+    "price": 0,
+    "icon": "saddle",
+    "tint": "f0b45a",
+    "desc": "Calls your sand strider, or sends it away. Not used up. Works from the hotbar too.",
+    "use": {"mount": true}
   }
 }

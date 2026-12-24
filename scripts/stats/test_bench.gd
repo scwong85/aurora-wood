@@ -28,7 +28,7 @@ static func rebuild(hero: CharacterData, class_id: String, level: int, spend: bo
 	hero.sp = {"0": 0, "1": 0}
 	hero.skills.clear()
 	hero.skill_keys.fill("")
-	var path: Array[String] = _path_to(class_id)
+	var path: Array[String] = path_to(class_id)
 	_advance(hero, path)
 	while hero.level < clampi(level, minimum_level(class_id), DB.level_cap()):
 		hero.gain_exp(hero.exp_needed() - hero.exp_points)
@@ -40,10 +40,12 @@ static func rebuild(hero: CharacterData, class_id: String, level: int, spend: bo
 		dress(hero)
 	else:
 		_drop_unusable(hero)
+	if hero.level >= 60 and hero.inventory.count(Player.MOUNT_ITEM) == 0:
+		hero.inventory.add_id(Player.MOUNT_ITEM)
 	hero.full_heal()
 
 
-static func _path_to(class_id: String) -> Array[String]:
+static func path_to(class_id: String) -> Array[String]:
 	var path: Array[String] = []
 	while class_id != "novice":
 		path.push_front(class_id)
@@ -102,7 +104,7 @@ static func add_levels(hero: CharacterData, amount: int) -> int:
 static func supply(hero: CharacterData) -> void:
 	hero.coins += 1000000
 	for i: int in 2:
-		var id: String = ["golden_potion", "violet_potion"][i]
+		var id: String = (["sunfruit_juice", "moonmilk"] if hero.level >= 60 else ["golden_potion", "violet_potion"])[i]
 		hero.inventory.add_id(id, maxi(0, BOTTLES - hero.inventory.count(id)))
 		hero.item_keys[i] = id
 

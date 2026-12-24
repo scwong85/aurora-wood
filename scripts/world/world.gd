@@ -23,6 +23,7 @@ var _travelling: bool = false
 var _input_block: float = 0.0
 var _shake: float = 0.0
 var _fade: ColorRect = ColorRect.new()
+var _companion: Companion = null
 
 
 func _ready() -> void:
@@ -286,6 +287,44 @@ func shoot_from_player(player: Player, spec: Dictionary) -> void:
 	_fx.add_child(shot)
 
 
+## Companions aim for themselves. Their shots carry the hero's own strength.
+func shoot_from_companion(player: Player, from: Vector2, direction: Vector2, spec: Dictionary) -> void:
+	var shot: Projectile = Projectile.new()
+	shot.direction = direction
+	shot.reach = float(spec["range"]) * 1.3
+	shot.spec = spec
+	shot.shooter = player
+	shot.position = from
+	shot.setup(str(spec["projectile"]), Color(str(spec["tint"])))
+	_fx.add_child(shot)
+
+
+## Only one companion at a time: calling another sends the first one home.
+func call_companion(player: Player, id: String, spec: Dictionary, every: float) -> void:
+	if is_instance_valid(_companion):
+		if _companion.id != id:
+			Game.hero.buffs.erase(_companion.id)
+		_companion.queue_free()
+	_companion = Companion.new()
+	_companion.id = id
+	_companion.player = player
+	spec["follow_up"] = false
+	_companion.spec = spec
+	_companion.every = every
+	_companion.z_index = 4
+	add_child(_companion)
+
+
+func leave_field(player: Player, area: Rect2, spec: Dictionary) -> void:
+	var field: SkillField = SkillField.new()
+	field.player = player
+	field.area = area
+	field.spec = spec
+	field.life = float(spec["life"])
+	field.every = float(spec["every"])
+	_fx.add_child(field)
+
+
 func shoot_from_monster(monster: Monster, direction: Vector2, shot_def: Dictionary) -> void:
 	var shot: Projectile = Projectile.new()
 	shot.direction = direction
@@ -299,14 +338,15 @@ func shoot_from_monster(monster: Monster, direction: Vector2, shot_def: Dictiona
 	Sound.play("cast")
 
 
-func add_hazard(kind: String, area: Rect2, delay: float, owner_monster: Monster, attack: float) -> void:
+func add_hazard(kind: String, area: Rect2, delay: float, owner_monster: Monster, attack: float,
+		direction: int = 0) -> void:
 	var hazard: Hazard = Hazard.new()
 	hazard.kind = kind
 	hazard.area = area
 	hazard.delay = delay
 	hazard.source = owner_monster.def
 	hazard.attack = attack
-	hazard.direction = owner_monster.facing
+	hazard.direction = owner_monster.facing if direction == 0 else direction
 	owner_monster.died.connect(hazard.queue_free.unbind(1))
 	_fx.add_child(hazard)
 

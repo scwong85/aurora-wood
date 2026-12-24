@@ -396,5 +396,302 @@
       ],
       ["aurora_ring", "rime_earring", "glacier_shield", "aurora_gloves"]
     ]
+  },
+  "mirror_guard": {
+    "coins": [500, 850],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "mirror_splinter", "chance": 0.5},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06}
+    ]
+  },
+  "mirror_seer": {
+    "coins": [500, 850],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "mirror_splinter", "chance": 0.5},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06}
+    ]
+  },
+  "the_reflection": {
+    "coins": [30000, 42000],
+    "coin_chance": 1,
+    "items": [
+      {"id": "mirror_splinter", "chance": 1, "qty": [4, 6]},
+      {"id": "sunfruit_juice", "chance": 1, "qty": [6, 10]},
+      {"id": "weapon_scroll_60", "chance": 0.8},
+      {"id": "armor_scroll_60", "chance": 0.8},
+      {"id": "clean_slate_scroll", "chance": 0.4}
+    ],
+    "pools": [["sunweave_boots", "sunweave_gloves", "sunweave_trousers"]]
+  },
+  "dune_skitter": {
+    "coins": [560, 940],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "amber_stinger", "chance": 0.4},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06},
+      {"id": "scarab_shield", "chance": 0.006},
+      {"id": "sunweave_boots", "chance": 0.007},
+      {"id": "sunweave_trousers", "chance": 0.007},
+      {"id": "sunweave_sword", "chance": 0.004},
+      {"id": "sunweave_mace", "chance": 0.004},
+      {"id": "sunweave_bow", "chance": 0.004},
+      {"id": "sunweave_claw", "chance": 0.004},
+      {"id": "weapon_scroll_60", "chance": 0.012}
+    ]
+  },
+  "dust_djinn": {
+    "coins": [620, 1040],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "djinn_sand", "chance": 0.4},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06},
+      {"id": "djinn_cape", "chance": 0.006},
+      {"id": "sandglass_ring", "chance": 0.005},
+      {"id": "sunweave_gloves", "chance": 0.007},
+      {"id": "sunweave_cloth_hat", "chance": 0.006},
+      {"id": "sunweave_cloth_top", "chance": 0.005},
+      {"id": "sunweave_wand", "chance": 0.004},
+      {"id": "sunweave_staff", "chance": 0.004},
+      {"id": "sunweave_dagger", "chance": 0.004},
+      {"id": "accessory_scroll_60", "chance": 0.01}
+    ]
+  },
+  "cinder_imp": {
+    "coins": [680, 1150],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "cinder_horn", "chance": 0.4},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06},
+      {"id": "cinder_earring", "chance": 0.006},
+      {"id": "sunweave_heavy_hat", "chance": 0.006},
+      {"id": "sunweave_heavy_top", "chance": 0.005},
+      {"id": "sunweave_light_hat", "chance": 0.006},
+      {"id": "sunweave_light_top", "chance": 0.005},
+      {"id": "sunweave_greatsword", "chance": 0.004},
+      {"id": "sunweave_spear", "chance": 0.004},
+      {"id": "sunweave_crossbow", "chance": 0.004},
+      {"id": "weapon_scroll_10", "chance": 0.007},
+      {"id": "clean_slate_scroll", "chance": 0.006}
+    ]
+  },
+  "cloud_ram": {
+    "coins": [780, 1300],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "cloud_wool", "chance": 0.4},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06},
+      {"id": "rainmaker_pendant", "chance": 0.005},
+      {"id": "stormglass_boots", "chance": 0.006},
+      {"id": "stormglass_trousers", "chance": 0.006},
+      {"id": "stormglass_sword", "chance": 0.0035},
+      {"id": "stormglass_mace", "chance": 0.0035},
+      {"id": "stormglass_bow", "chance": 0.0035},
+      {"id": "stormglass_claw", "chance": 0.0035},
+      {"id": "armor_scroll_60", "chance": 0.012},
+      {"id": "cloud_candy", "chance": 0.02}
+    ]
+  },
+  "kite_spirit": {
+    "coins": [860, 1450],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "spirit_ribbon", "chance": 0.4},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06},
+      {"id": "ribbon_cape", "chance": 0.005},
+      {"id": "stormglass_gloves", "chance": 0.006},
+      {"id": "stormglass_cloth_hat", "chance": 0.005},
+      {"id": "stormglass_cloth_top", "chance": 0.004},
+      {"id": "stormglass_wand", "chance": 0.0035},
+      {"id": "stormglass_staff", "chance": 0.0035},
+      {"id": "stormglass_dagger", "chance": 0.0035},
+      {"id": "shoe_scroll_60", "chance": 0.01},
+      {"id": "glove_scroll_60", "chance": 0.01}
+    ]
+  },
+  "storm_cogling": {
+    "coins": [950, 1600],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "charged_coil", "chance": 0.4},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06},
+      {"id": "gale_earring", "chance": 0.005},
+      {"id": "stormglass_heavy_hat", "chance": 0.005},
+      {"id": "stormglass_heavy_top", "chance": 0.004},
+      {"id": "stormglass_light_hat", "chance": 0.005},
+      {"id": "stormglass_light_top", "chance": 0.004},
+      {"id": "stormglass_greatsword", "chance": 0.0035},
+      {"id": "stormglass_spear", "chance": 0.0035},
+      {"id": "stormglass_crossbow", "chance": 0.0035},
+      {"id": "weapon_scroll_10", "chance": 0.008},
+      {"id": "armor_scroll_10", "chance": 0.008},
+      {"id": "protection_charm", "chance": 0.006}
+    ]
+  },
+  "rune_tablet": {
+    "coins": [1080, 1800],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "rune_chip", "chance": 0.4},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06},
+      {"id": "rune_shield", "chance": 0.005},
+      {"id": "starforged_boots", "chance": 0.005},
+      {"id": "starforged_gloves", "chance": 0.005},
+      {"id": "starforged_cloth_hat", "chance": 0.0045},
+      {"id": "starforged_cloth_top", "chance": 0.004},
+      {"id": "starforged_wand", "chance": 0.003},
+      {"id": "starforged_staff", "chance": 0.003},
+      {"id": "starforged_claw", "chance": 0.003},
+      {"id": "accessory_scroll_60", "chance": 0.012}
+    ]
+  },
+  "hollow_armor": {
+    "coins": [1200, 2000],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "hollow_plate", "chance": 0.4},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06},
+      {"id": "starforged_heavy_hat", "chance": 0.0045},
+      {"id": "starforged_heavy_top", "chance": 0.004},
+      {"id": "starforged_trousers", "chance": 0.005},
+      {"id": "starforged_sword", "chance": 0.003},
+      {"id": "starforged_greatsword", "chance": 0.003},
+      {"id": "starforged_spear", "chance": 0.003},
+      {"id": "starforged_mace", "chance": 0.003},
+      {"id": "armor_scroll_10", "chance": 0.009},
+      {"id": "clean_slate_scroll", "chance": 0.007}
+    ]
+  },
+  "star_gargoyle": {
+    "coins": [1320, 2200],
+    "coin_chance": 0.7,
+    "items": [
+      {"id": "star_grit", "chance": 0.4},
+      {"id": "sunfruit_juice", "chance": 0.07},
+      {"id": "moonmilk", "chance": 0.06},
+      {"id": "orbit_ring", "chance": 0.004},
+      {"id": "starforged_light_hat", "chance": 0.0045},
+      {"id": "starforged_light_top", "chance": 0.004},
+      {"id": "starlight_elixir", "chance": 0.02},
+      {"id": "starforged_bow", "chance": 0.003},
+      {"id": "starforged_crossbow", "chance": 0.003},
+      {"id": "starforged_dagger", "chance": 0.003},
+      {"id": "weapon_scroll_10", "chance": 0.01},
+      {"id": "mirror_tonic", "chance": 0.002},
+      {"id": "protection_charm", "chance": 0.008}
+    ]
+  },
+  "sun_skitter": {
+    "coins": [120, 200],
+    "coin_chance": 0.7,
+    "items": [{"id": "sunfruit_juice", "chance": 0.3}, {"id": "moonmilk", "chance": 0.25}]
+  },
+  "squall_kite": {
+    "coins": [180, 300],
+    "coin_chance": 0.7,
+    "items": [{"id": "sunfruit_juice", "chance": 0.3}, {"id": "moonmilk", "chance": 0.25}]
+  },
+  "lesser_gargoyle": {
+    "coins": [260, 420],
+    "coin_chance": 0.7,
+    "items": [{"id": "sunfruit_juice", "chance": 0.3}, {"id": "moonmilk", "chance": 0.25}]
+  },
+  "old_sunback": {
+    "coins": [70000, 100000],
+    "coin_chance": 1,
+    "items": [
+      {"id": "noon_ember", "chance": 1, "qty": [2, 3]},
+      {"id": "noon_ring", "chance": 0.35},
+      {"id": "weapon_scroll_10", "chance": 1, "qty": [1, 2]},
+      {"id": "armor_scroll_10", "chance": 0.9},
+      {"id": "clean_slate_scroll", "chance": 0.8},
+      {"id": "protection_charm", "chance": 0.8},
+      {"id": "mirror_tonic", "chance": 0.3},
+      {"id": "starlight_elixir", "chance": 1, "qty": [3, 6]}
+    ],
+    "pools": [
+      [
+        "sunback_sword",
+        "sunback_greatsword",
+        "sunback_spear",
+        "sunback_mace",
+        "sunback_wand",
+        "sunback_staff",
+        "sunback_bow",
+        "sunback_crossbow",
+        "sunback_claw",
+        "sunback_dagger"
+      ],
+      ["djinn_cape", "sandglass_ring", "cinder_earring", "scarab_shield"]
+    ]
+  },
+  "nimbus": {
+    "coins": [130000, 180000],
+    "coin_chance": 1,
+    "items": [
+      {"id": "storm_pearl", "chance": 1, "qty": [2, 3]},
+      {"id": "whalesong_cape", "chance": 0.35},
+      {"id": "weapon_scroll_10", "chance": 1, "qty": [1, 2]},
+      {"id": "armor_scroll_10", "chance": 0.9},
+      {"id": "clean_slate_scroll", "chance": 0.8},
+      {"id": "protection_charm", "chance": 0.8},
+      {"id": "mirror_tonic", "chance": 0.3},
+      {"id": "starlight_elixir", "chance": 1, "qty": [3, 6]}
+    ],
+    "pools": [
+      [
+        "tempest_sword",
+        "tempest_greatsword",
+        "tempest_spear",
+        "tempest_mace",
+        "tempest_wand",
+        "tempest_staff",
+        "tempest_bow",
+        "tempest_crossbow",
+        "tempest_claw",
+        "tempest_dagger"
+      ],
+      ["ribbon_cape", "gale_earring", "rainmaker_pendant"]
+    ]
+  },
+  "stargazer": {
+    "coins": [220000, 300000],
+    "coin_chance": 1,
+    "items": [
+      {"id": "star_chart", "chance": 1, "qty": [2, 3]},
+      {"id": "last_star_pendant", "chance": 0.35},
+      {"id": "weapon_scroll_10", "chance": 1, "qty": [1, 2]},
+      {"id": "armor_scroll_10", "chance": 0.9},
+      {"id": "clean_slate_scroll", "chance": 0.8},
+      {"id": "protection_charm", "chance": 0.8},
+      {"id": "mirror_tonic", "chance": 0.3},
+      {"id": "starlight_elixir", "chance": 1, "qty": [3, 6]}
+    ],
+    "pools": [
+      [
+        "astral_sword",
+        "astral_greatsword",
+        "astral_spear",
+        "astral_mace",
+        "astral_wand",
+        "astral_staff",
+        "astral_bow",
+        "astral_crossbow",
+        "astral_claw",
+        "astral_dagger"
+      ],
+      ["orbit_ring", "rune_shield", "starforged_boots", "starforged_gloves", "starforged_trousers"]
+    ]
   }
 }

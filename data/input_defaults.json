@@ -4,6 +4,7 @@
   "move_up": {"name": "Climb / enter / talk", "keys": ["Up"], "pad": ["axis:1-", "btn:11"], "group": "Movement"},
   "move_down": {"name": "Crouch / drop", "keys": ["Down"], "pad": ["axis:1+", "btn:12"], "group": "Movement"},
   "jump": {"name": "Jump", "keys": ["Space"], "pad": ["btn:0"], "group": "Movement"},
+  "mount": {"name": "Ride or dismount", "keys": ["V"], "pad": [], "group": "Movement"},
   "attack": {"name": "Attack", "keys": ["X"], "pad": ["btn:2"], "group": "Combat"},
   "pickup": {"name": "Pick up", "keys": ["Z"], "pad": ["btn:8"], "group": "Combat"},
   "skill_1": {"name": "Skill 1", "keys": ["Q"], "pad": ["btn:1"], "group": "Skills"},

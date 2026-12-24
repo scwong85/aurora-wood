@@ -19,9 +19,12 @@ never reference the interface. An open window pauses the scene tree.
 
 - **Item**: add an entry in `data/items/`. Its `look` picks the paper-doll layer and `icon` the inventory picture.
 - **Monster**: add it to `monsters.json` and `drops.json`, then to a map's `spawns`. `ai` selects the behaviour.
-- **Skill**: add it to `data/skills/<class>.json`. Arrays such as `mpCost` hold one value per skill level.
+- **Skill**: add it to `data/skills/<class>.json`. Arrays such as `mpCost` hold one value per skill level. `kind: "field"`
+  leaves a `SkillField` that strikes every `every` seconds, and a buff with a `companion` block calls a `Companion`.
+- **Gear set**: list its pieces and the bonus for each number of pieces in `sets.json`.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
-  weapon. A second job opens at level 30, after the quest in `JobWindow.TRIALS`.
+  weapon. Second and third jobs open at the levels in `JobWindow.LEVELS`, after the quests in
+  `JobWindow.TRIALS`.
 - **Quest**: add it to `quests.json` with its giver, objectives and rewards.
 - **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on.
 
@@ -50,4 +53,4 @@ IndexedDB.
 ## Tests
 
 `tools/test.sh` runs each test file in its own headless Godot process, in parallel and faster than real time.
-Integration tests play the real game with simulated input: movement, every map, every skill, the boss, every window.
+Integration tests play the real game with simulated input: movement, every map, every skill, every boss, every window.

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+- Level cap raised from 60 to 90
+- Ten third jobs at level 60, each with six new skills and a signature skill, opened by a trial in the Mirror Halls
+- New kinds of skill: fields that keep striking an area, and companions that fight beside you
+- Three regions with 18 maps, counting the trial: Sunscour (levels 60 to 70), Cloudreach (70 to 80) and the Starfall Ruins
+  (80 to 90)
+- Four new bosses: the Reflection, Old Sunback, Nimbus and the Stargazer, with two new attack patterns
+- Gear sets that give bonuses for wearing 2, 3 or 4 pieces, and 99 new pieces of equipment
+- A sand strider to ride
+- 18 new quests, three new towns on the wagon route, and three new pieces of music
+- Test heroes can become any third job, up to level 90
+- Scenery, monsters and heroes take less than half the space, which keeps the web build under 50 MB
+
 ## 0.2.1
 
 - Test heroes: pick any level, class and map from the pause menu to try builds

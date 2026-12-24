@@ -9,7 +9,7 @@ const TYPE_SPEED: float = 55.0
 var ui: GameUi = null
 var npc_id: String = ""
 var _text: Label = UiTheme.wrapped("", 620, 18)
-var _choices: HBoxContainer = UiTheme.row(8)
+var _choices: HFlowContainer = HFlowContainer.new()
 var _shown: float = 0.0
 
 
@@ -33,6 +33,9 @@ func _ready() -> void:
 	_text.custom_minimum_size.y = 84
 	_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	side.add_child(_text)
+	_choices.custom_minimum_size.x = 620
+	_choices.add_theme_constant_override("h_separation", 8)
+	_choices.add_theme_constant_override("v_separation", 6)
 	side.add_child(_choices)
 	line.add_child(side)
 	_main_menu()
@@ -73,10 +76,10 @@ func _main_menu() -> void:
 		options.append(["Shop", func() -> void: ui.open_shop(npc_id)])
 	for service: String in npc.get("services", []):
 		if service == "job":
-			if hero.tier() < 2 and JobWindow.locked_reason() == "":
-				options.append(["Choose a class" if hero.tier() == 0 else "Choose a second job", ui.open_job])
-			elif hero.tier() == 1:
-				options.append(["About second jobs", ui.open_job])
+			if hero.tier() < JobWindow.TRIALS.size() and JobWindow.locked_reason() == "":
+				options.append([["Choose a class", "Choose a second job", "Take the third job"][hero.tier()], ui.open_job])
+			elif hero.tier() in [1, 2]:
+				options.append(["About second jobs" if hero.tier() == 1 else "About the third job", ui.open_job])
 		elif service == "travel":
 			options.append(["Take the wagon", _offer_travel])
 		elif service == "respec":

@@ -110,7 +110,7 @@ static func assign_skill(slot: int, id: String) -> void:
 static func describe(skill: Dictionary, level: int) -> String:
 	var parts: PackedStringArray = []
 	if skill.has("damagePercent"):
-		var hits: int = int(Scaling.value(skill["hits"], level))
+		var hits: int = int(Scaling.value(skill.get("hits", 1), level))
 		parts.append("%d%% damage%s" % [int(Scaling.value(skill["damagePercent"], level)), "" if hits == 1 else " x%d" % hits])
 	if int(Scaling.value(skill.get("targets"), level)) > 1:
 		parts.append("%d targets" % int(Scaling.value(skill["targets"], level)))
@@ -135,6 +135,8 @@ static func describe(skill: Dictionary, level: int) -> String:
 			if not (label in kinds):
 				kinds.append(label)
 		parts.append("only with a " + " or ".join(kinds))
+	if skill.has("every"):
+		parts.append("every %.1fs" % float(skill["every"]))
 	if skill.has("duration"):
 		parts.append("%ds" % int(Scaling.value(skill["duration"], level)))
 	if skill.has("mpCost"):

@@ -2,7 +2,7 @@ class_name TestWindow
 extends GameWindow
 ## Build switcher and shortcuts, only offered to test heroes.
 
-const PRESETS: Array[int] = [10, 30, 45, 60]
+const PRESETS: Array[int] = [10, 30, 60, 75, 90]
 
 var _class: String = ""
 var _level: int = 1
@@ -41,21 +41,31 @@ func _fill_build() -> void:
 	for step: int in [1, 10]:
 		line.add_child(UiTheme.button("+%d" % step, _set_level.bind(_level + step), 52))
 	for preset: int in PRESETS:
-		line.add_child(UiTheme.button("Lv %d" % preset, _set_level.bind(preset), 62))
+		line.add_child(UiTheme.button("Lv %d" % preset, _set_level.bind(preset), 58))
 	_build_box.add_child(line)
 	for first: String in DB.classes:
 		if int(DB.classes[first]["tier"]) > 1:
 			continue
 		var group: HBoxContainer = UiTheme.row(6)
 		group.add_child(_class_button(first))
-		for second: String in DB.classes:
-			if int(DB.classes[second]["tier"]) == 2 and DB.classes[second]["from"] == first:
-				group.add_child(_class_button(second))
+		for second: String in _next_jobs(first):
+			if int(DB.classes[second]["tier"]) != 2:
+				continue
+			# A second job and the third job it leads to share a column.
+			var branch: VBoxContainer = UiTheme.column(3)
+			branch.add_child(_class_button(second))
+			for third: String in _next_jobs(second):
+				branch.add_child(_class_button(third))
+			group.add_child(branch)
 		_build_box.add_child(group)
 	_build_box.add_child(_check("Spend ability and skill points for me", _spend, func(on: bool) -> void: _spend = on))
 	_build_box.add_child(_check("Wear the best shop gear for the level", _gear, func(on: bool) -> void: _gear = on))
 	_build_box.add_child(UiTheme.button("Become a level %d %s" % [_level, DB.classes[_class]["name"]], _apply))
 	_build_box.add_child(UiTheme.wrapped("Resets level, points and skills. With the gear option on, what you are wearing is replaced. Bag, coins and quests stay.", 560, 14, UiTheme.INK_SOFT))
+
+
+static func _next_jobs(id: String) -> Array:
+	return DB.classes.keys().filter(func(other: String) -> bool: return DB.classes[other]["from"] == id)
 
 
 func _class_button(id: String) -> Button:

@@ -152,8 +152,67 @@ func test_second_job_balance_curve() -> void:
 			_check_fight(DB.classes[branch]["from"], branch, weapons, monster_id)
 
 
+func test_third_job_balance_curve() -> void:
+	for branch: String in _jobs(3):
+		var second: String = DB.classes[branch]["from"]
+		var kind: String = str(DB.classes[branch]["starter"]).trim_prefix("sunweave_")
+		var weapons: Dictionary = {60: "sunweave_" + kind, 70: "stormglass_" + kind, 80: "starforged_" + kind}
+		for monster_id: String in ["dune_skitter", "dust_djinn", "cinder_imp", "cloud_ram", "kite_spirit", "storm_cogling", "rune_tablet", "hollow_armor", "star_gargoyle"]:
+			_check_fight(DB.classes[second]["from"], branch, weapons, monster_id)
+
+
+## Third jobs: one per second job, one signature skill, more to learn than points to spend.
+func test_third_jobs() -> void:
+	assert_eq(_jobs(3).size(), 10)
+	var seconds: Dictionary = {}
+	for job: String in _jobs(3):
+		seconds[DB.classes[job]["from"]] = true
+		var kind: String = str(DB.classes[job]["starter"]).trim_prefix("sunweave_")
+		assert_eq(str(DB.classes[DB.classes[job]["from"]]["starter"]), "fen_" + kind, job)
+		for tier: String in ["sunweave", "stormglass", "starforged", "sunback", "tempest", "astral"]:
+			assert_eq(DB.item("%s_%s" % [tier, kind]).get("weapon_type", ""), kind, tier + " " + kind)
+		var points: int = 0
+		var signatures: int = 0
+		assert_eq(DB.skills_for(job).size(), 6, job)
+		for skill: Dictionary in DB.skills_for(job):
+			points += int(skill["maxLevel"])
+			signatures += int(int(skill["maxLevel"]) == 30)
+			assert_true(ResourceLoader.exists("res://assets/ui/icons/%s.png" % skill["icon"]), skill["id"])
+		assert_gt(points, 91, job)
+		assert_eq(signatures, 1, job)
+	assert_eq(seconds.size(), 10, "every second job leads somewhere")
+
+
+## Ids are shared by all skill files, so a repeated one would silently replace another skill.
+func test_skill_ids_are_unique() -> void:
+	var seen: Dictionary = {}
+	for file: String in DirAccess.get_files_at("res://data/skills"):
+		for id: String in DB.read_json("res://data/skills/" + file):
+			assert_false(seen.has(id), "%s is in %s and %s" % [id, file, seen.get(id, "")])
+			seen[id] = file
+
+
+func test_gear_sets() -> void:
+	var owners: Dictionary = {}
+	for id: String in DB.sets:
+		var slots: Dictionary = {}
+		for piece: String in DB.sets[id]["pieces"]:
+			assert_true(DB.items.has(piece), piece)
+			assert_false(owners.has(piece), piece + " belongs to one set")
+			owners[piece] = id
+			slots[DB.items[piece]["slot"]] = true
+		for step: String in DB.sets[id]["bonus"]:
+			assert_lte(int(step), slots.size(), "%s: %s pieces can be worn" % [id, step])
+			for stat: String in DB.sets[id]["bonus"][step]:
+				assert_true(ItemFactory.STAT_NAMES.has(stat), stat)
+
+
+func _jobs(tier: int) -> Array:
+	return DB.classes.keys().filter(func(id: String) -> bool: return int(DB.classes[id]["tier"]) == tier)
+
+
 func _branches() -> Array:
-	return DB.classes.keys().filter(func(id: String) -> bool: return int(DB.classes[id]["tier"]) == 2)
+	return _jobs(2)
 
 
 func _first_attack(class_id: String) -> String:
@@ -166,12 +225,15 @@ func _first_attack(class_id: String) -> String:
 func _check_fight(first: String, class_id: String, weapons: Dictionary, monster_id: String) -> void:
 	var monster: Dictionary = DB.monsters[monster_id]
 	var hero: CharacterData = CharacterData.create("Sim", "relaxed")
+	var path: Array[String] = TestBench.path_to(class_id)
 	while hero.level < int(monster["level"]):
 		hero.gain_exp(hero.exp_needed())
 		if hero.level == 10:
 			hero.advance_job(first)
 		elif hero.level == 30 and class_id != first:
-			hero.advance_job(class_id)
+			hero.advance_job(path[1])
+		elif hero.level == 60 and path.size() > 2:
+			hero.advance_job(path[2])
 	hero.auto_assign()
 	for tier: int in weapons:
 		if hero.level >= tier:
@@ -183,10 +245,12 @@ func _check_fight(first: String, class_id: String, weapons: Dictionary, monster_
 		_dress(hero, first)
 	var skills: Array[String] = [_first_attack(class_id)]
 	if class_id != first:
-		skills.push_front(_first_attack(first))
-		for skill: Dictionary in DB.skills_for(class_id):
-			if skill["type"] == "passive" and str(skill["id"]).contains("mastery"):
-				skills.append(skill["id"])
+		skills = []
+		for job: String in path:
+			skills.append(_first_attack(job))
+			for skill: Dictionary in DB.skills_for(job):
+				if skill["type"] == "passive" and job != first and (path.size() > 2 or str(skill["id"]).contains("mastery")):
+					skills.append(skill["id"])
 	for id: String in skills:
 		while hero.learn(id):
 			pass
@@ -212,7 +276,7 @@ func _check_fight(first: String, class_id: String, weapons: Dictionary, monster_
 ## Shop gear of the hero's own level.
 func _dress(hero: CharacterData, first: String) -> void:
 	var line: String = {"vanguard": "heavy", "spellweaver": "cloth", "ranger": "light", "shade": "light"}[first]
-	var set_name: String = "aurora" if hero.level >= 50 else ("frost" if hero.level >= 40 else "fen")
+	var set_name: String = "starforged" if hero.level >= 80 else "stormglass" if hero.level >= 70 else "sunweave" if hero.level >= 60 else "aurora" if hero.level >= 50 else ("frost" if hero.level >= 40 else "fen")
 	for slot: String in ["hat", "top"]:
 		hero.equipment[slot] = ItemFactory.create("%s_%s_%s" % [set_name, line, slot])
 	for piece: Array in [["bottom", "trousers"], ["shoes", "boots"], ["gloves", "gloves"]]:

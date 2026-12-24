@@ -150,7 +150,7 @@
     "level": 30,
     "after": [],
     "desc": "You have outgrown your first lessons. The Hall of Echoes stands at the west end of the village. Gather fifteen Memory Shards there and defeat its Warden.",
-    "done_text": "The echoes are quiet. Now, who will you be? Choose well, there is no third road.",
+    "done_text": "The echoes are quiet. Now, who will you be? Choose well. The road does not fork again.",
     "objectives": [
       {"type": "collect", "target": "memory_shard", "count": 15},
       {"type": "kill", "target": "echo_warden", "count": 1}
@@ -312,6 +312,227 @@
       "exp": 70000,
       "coins": 120000,
       "items": [{"id": "weapon_scroll_10", "qty": 3}, {"id": "mirror_tonic", "qty": 1}, {"id": "aurora_ring", "qty": 1}]
+    }
+  },
+  "third_trial": {
+    "name": "The Third Trial",
+    "giver": "mentor_isolde",
+    "turn_in": "mentor_isolde",
+    "level": 60,
+    "after": [],
+    "desc": "There is one last lesson, and I cannot teach it. Go through the second gate in the west and gather twenty-five Mirror Splinters. Defeat the one who looks like you. Then ask two people who met you on the way, Nessa in Stiltwater and Captain Eirik in Emberrest, what they saw in you.",
+    "done_text": "They told you what they saw? Good. That is who walked out of the mirror. There is nothing left for me to teach you, so I will simply be proud.",
+    "objectives": [
+      {"type": "collect", "target": "mirror_splinter", "count": 25},
+      {"type": "kill", "target": "the_reflection", "count": 1},
+      {"type": "talk", "target": "reedkeeper_nessa", "count": 1},
+      {"type": "talk", "target": "captain_eirik", "count": 1}
+    ],
+    "rewards": {
+      "exp": 60000,
+      "coins": 120000,
+      "items": [{"id": "sunfruit_juice", "qty": 20}, {"id": "moonmilk", "qty": 20}, {"id": "weapon_scroll_10", "qty": 1}]
+    },
+    "class_tier": 2
+  },
+  "the_kings_road": {
+    "name": "The King's Road",
+    "giver": "captain_eirik",
+    "turn_in": "elder_zahra",
+    "level": 60,
+    "after": ["the_long_night"],
+    "desc": "The sun is back, and the ice has let go of an old gate at the foot of the Sentinel Stair. The king's road ran south from there, into the sand. No news has come up it in a hundred years. Go and see who is still there.",
+    "done_text": "From the mountains? On foot? Drink this, sit there, and do not argue.",
+    "objectives": [{"type": "talk", "target": "elder_zahra"}],
+    "rewards": {"exp": 45000, "coins": 60000, "items": [{"id": "sunfruit_juice", "qty": 10}]}
+  },
+  "a_saddle_for_sunny": {
+    "name": "A Saddle for Sunny",
+    "giver": "handler_juni",
+    "turn_in": "handler_juni",
+    "level": 60,
+    "after": [],
+    "desc": "You walk everywhere? With those legs? My strider Sunny likes you, I can tell, she only bit you once. But the skitters are chasing her flock all over the Shimmer Dunes. Clear out twenty and she is yours.",
+    "done_text": "Here is her whistle. Blow it and she will come, wherever you are. She hates fighting, so she leaves when it starts and comes back when it is over.",
+    "objectives": [{"type": "kill", "target": "dune_skitter", "count": 20}],
+    "rewards": {"exp": 55000, "coins": 60000, "items": [{"id": "strider_whistle", "qty": 1}]}
+  },
+  "sting_operation": {
+    "name": "Sting Operation",
+    "giver": "basim",
+    "turn_in": "basim",
+    "level": 61,
+    "after": ["the_kings_road"],
+    "desc": "Amber stingers cure sunburn, hiccups and boredom. I may have promised a customer twenty of them. By yesterday.",
+    "done_text": "My customer thanks you. My reputation thanks you more.",
+    "objectives": [{"type": "collect", "target": "amber_stinger", "count": 20}],
+    "rewards": {"exp": 62000, "coins": 75000, "items": [{"id": "scarab_shield", "qty": 1}]}
+  },
+  "wishes_in_the_wind": {
+    "name": "Wishes in the Wind",
+    "giver": "elder_zahra",
+    "turn_in": "elder_zahra",
+    "level": 64,
+    "after": ["the_kings_road"],
+    "desc": "The djinns of the old bazaar have started granting wishes nobody made. Yesterday my roof became a goat. Thirty of them, please, before it spreads.",
+    "done_text": "The goat has gone back to being a roof. I almost miss it.",
+    "objectives": [{"type": "kill", "target": "dust_djinn", "count": 30}],
+    "rewards": {"exp": 72000, "coins": 90000, "items": [{"id": "sandglass_ring", "qty": 1}]}
+  },
+  "horns_and_embers": {
+    "name": "Horns and Embers",
+    "giver": "nour",
+    "turn_in": "nour",
+    "level": 67,
+    "after": ["wishes_in_the_wind"],
+    "desc": "The imps are coming up from the terraces with fire in both hands. Something is feeding them. Bring me twenty of their horns, and I will find out what.",
+    "done_text": "Look at the color. This is no forge fire. This is noon.",
+    "objectives": [{"type": "collect", "target": "cinder_horn", "count": 20}],
+    "rewards": {"exp": 82000, "coins": 110000, "items": [{"id": "cinder_earring", "qty": 1}]}
+  },
+  "the_long_noon": {
+    "name": "The Long Noon",
+    "giver": "elder_zahra",
+    "turn_in": "elder_zahra",
+    "level": 67,
+    "after": ["horns_and_embers"],
+    "desc": "When your king held on to the night, someone had to hold on to the day. Old Sunback has carried the noon on his back for a hundred years, and nobody told him he could put it down. His hollow is high in Glass Canyon. Help him rest.",
+    "done_text": "Feel that? A cool evening. Sleep well, old friend.",
+    "objectives": [{"type": "kill", "target": "old_sunback", "count": 1}],
+    "rewards": {
+      "exp": 130000,
+      "coins": 220000,
+      "items": [{"id": "weapon_scroll_10", "qty": 3}, {"id": "respawn_charm", "qty": 3}],
+      "expand": {"equip": 8, "use": 8, "misc": 8}
+    }
+  },
+  "where_the_road_ends": {
+    "name": "Where the Road Ends",
+    "giver": "elder_zahra",
+    "turn_in": "harbormaster_linnet",
+    "level": 70,
+    "after": ["the_long_noon"],
+    "desc": "The king's road does not stop at the sea of sand. It goes up. At the top of the Cinder Terraces there used to be ships. If Highharbor still flies, tell them the desert is cool enough to land in again.",
+    "done_text": "Landing in the desert! We will need more sand anchors. Welcome aboard, dear.",
+    "objectives": [{"type": "talk", "target": "harbormaster_linnet"}],
+    "rewards": {"exp": 90000, "coins": 110000, "items": [{"id": "cloud_candy", "qty": 3}]}
+  },
+  "counting_sheep": {
+    "name": "Counting Sheep",
+    "giver": "tock",
+    "turn_in": "tock",
+    "level": 71,
+    "after": ["where_the_road_ends"],
+    "desc": "The wind has made the Cloud Rams grumpy, and grumpy rams grow the best wool. Twenty handfuls would stuff every pillow in the harbor.",
+    "done_text": "Nobody in Highharbor will be awake before noon tomorrow. Splendid.",
+    "objectives": [{"type": "collect", "target": "cloud_wool", "count": 20}],
+    "rewards": {"exp": 110000, "coins": 130000, "items": [{"id": "rainmaker_pendant", "qty": 1}]}
+  },
+  "the_weather_reader": {
+    "name": "The Weather Reader",
+    "giver": "harbormaster_linnet",
+    "turn_in": "old_gale",
+    "level": 71,
+    "after": ["where_the_road_ends"],
+    "desc": "Old Gale lives at the top of the Weathervane Climb and reads the wind for us. The baskets have come back full for three days. Go up from the high cloud in the pasture and see if he is all right.",
+    "done_text": "I am fine. I was listening. There is a whale up there, and she is singing the wrong song. Here, take these, they are only full of holes.",
+    "objectives": [{"type": "talk", "target": "old_gale"}],
+    "rewards": {"exp": 110000, "coins": 120000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+  },
+  "strings_attached": {
+    "name": "Strings Attached",
+    "giver": "harbormaster_linnet",
+    "turn_in": "harbormaster_linnet",
+    "level": 74,
+    "after": ["the_weather_reader"],
+    "desc": "Lost kites are bad luck. Thirty of them, haunting the shipping lane, is a scheduling problem. Clear Ribbon Reach for me.",
+    "done_text": "The lane is open. I kept one ribbon for you.",
+    "objectives": [{"type": "kill", "target": "kite_spirit", "count": 30}],
+    "rewards": {"exp": 160000, "coins": 160000, "items": [{"id": "ribbon_cape", "qty": 1}]}
+  },
+  "short_circuit": {
+    "name": "Short Circuit",
+    "giver": "aurelio",
+    "turn_in": "aurelio",
+    "level": 77,
+    "after": ["strings_attached"],
+    "desc": "The Thunderworks was built to catch lightning. Now it throws it back. Bring me twenty charged coils and wear rubber boots.",
+    "done_text": "Humming nicely. Something out there is calling them, though. You can feel it in your teeth.",
+    "objectives": [{"type": "collect", "target": "charged_coil", "count": 20}],
+    "rewards": {"exp": 230000, "coins": 190000, "items": [{"id": "gale_earring", "qty": 1}]}
+  },
+  "whale_song": {
+    "name": "Whale Song",
+    "giver": "old_gale",
+    "turn_in": "old_gale",
+    "level": 77,
+    "after": ["short_circuit"],
+    "desc": "Nimbus used to bring rain in spring and sleep in winter. Then someone in the ruins put out the stars she steers by. She is lost, and a lost whale is a hurricane. Go to the Eye of the Storm and calm her.",
+    "done_text": "Listen. That is the right song. Oh, I have missed that song.",
+    "objectives": [{"type": "kill", "target": "nimbus", "count": 1}],
+    "rewards": {
+      "exp": 400000,
+      "coins": 350000,
+      "items": [{"id": "weapon_scroll_10", "qty": 3}, {"id": "mirror_tonic", "qty": 1}, {"id": "respawn_charm", "qty": 3}]
+    }
+  },
+  "missing_stars": {
+    "name": "Missing Stars",
+    "giver": "old_gale",
+    "turn_in": "professor_quill",
+    "level": 80,
+    "after": ["whale_song"],
+    "desc": "The stars over the eastern ruins are going out, one by one. A professor went to see why. Take the airlift past the Thunderworks and ask what was found.",
+    "done_text": "Found? We have found eleven thousand books, and every one ends in the middle of a sentence.",
+    "objectives": [{"type": "talk", "target": "professor_quill"}],
+    "rewards": {"exp": 260000, "coins": 200000, "items": [{"id": "starlight_elixir", "qty": 3}]}
+  },
+  "half_a_word": {
+    "name": "Half a Word",
+    "giver": "professor_quill",
+    "turn_in": "professor_quill",
+    "level": 81,
+    "after": ["missing_stars"],
+    "desc": "The Rune Tablets are pages, you see. Angry pages. Bring me twenty chips and I can read what this city was so afraid of.",
+    "done_text": "It says: 'He counts them so that none are lost. We dare not tell him that one was never there.'",
+    "objectives": [{"type": "collect", "target": "rune_chip", "count": 20}],
+    "rewards": {"exp": 360000, "coins": 230000, "items": [{"id": "rune_shield", "qty": 1}]}
+  },
+  "empty_helmets": {
+    "name": "Empty Helmets",
+    "giver": "sable",
+    "turn_in": "sable",
+    "level": 84,
+    "after": ["half_a_word"],
+    "desc": "There is nobody in that armour. I have checked. It still walks the court every night on the same patrol. Dismiss thirty of them.",
+    "done_text": "Quiet at last. I will melt them into something kinder.",
+    "objectives": [{"type": "kill", "target": "hollow_armor", "count": 30}],
+    "rewards": {"exp": 520000, "coins": 270000, "items": [{"id": "starforged_boots", "qty": 1}]}
+  },
+  "night_shift": {
+    "name": "Night Shift",
+    "giver": "dot",
+    "turn_in": "dot",
+    "level": 87,
+    "after": ["empty_helmets"],
+    "desc": "Gargoyles perch on the comet road and throw things at my tent. Shiny things. I am not complaining, but could you bring me twenty handfuls of the grit and make them stop?",
+    "done_text": "I am going to be rich. We are going to be rich. Mostly me.",
+    "objectives": [{"type": "collect", "target": "star_grit", "count": 20}],
+    "rewards": {"exp": 750000, "coins": 320000, "items": [{"id": "orbit_ring", "qty": 1}]}
+  },
+  "the_last_star": {
+    "name": "The Last Star",
+    "giver": "professor_quill",
+    "turn_in": "professor_quill",
+    "level": 87,
+    "after": ["empty_helmets"],
+    "desc": "He is still up there in the Observatory. He has counted the sky every night for a thousand years, and it is always one short, so he puts them all out and starts again. Make him stop, before he reaches the sun.",
+    "done_text": "The missing star was the lamp in his own window. Somebody should have told him. Look up. They are all coming back.",
+    "objectives": [{"type": "kill", "target": "stargazer", "count": 1}],
+    "rewards": {
+      "exp": 900000,
+      "coins": 600000,
+      "items": [{"id": "weapon_scroll_10", "qty": 5}, {"id": "mirror_tonic", "qty": 1}, {"id": "starlight_elixir", "qty": 10}]
     }
   }
 }

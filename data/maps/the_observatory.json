@@ -1,0 +1,31 @@
+{
+  "id": "the_observatory",
+  "name": "The Observatory",
+  "region": "Starfall Ruins",
+  "theme": "ruins",
+  "bgm": "sovereign",
+  "town": false,
+  "size": [58, 24],
+  "world_pos": [10, 6],
+  "start": [3, 20],
+  "solids": [[0, 20, 58, 4]],
+  "platforms": [[8, 18, 5], [15, 16, 6], [25, 14, 7], [36, 16, 6], [45, 18, 5]],
+  "ropes": [],
+  "portals": [{"id": "west", "x": 2, "y": 20, "map": "comet_road", "portal": "dome"}],
+  "spawns": [{"monster": "stargazer", "x": 44, "y": 20, "max": 1, "respawn": 1200}],
+  "npcs": [],
+  "props": [
+    {"id": "orrery", "x": 29, "y": 20, "scale": 1.5},
+    {"id": "telescope", "x": 10, "y": 20},
+    {"id": "telescope", "x": 52, "y": 20, "scale": 1.2},
+    {"id": "pillar", "x": 6, "y": 20},
+    {"id": "pillar", "x": 18, "y": 20},
+    {"id": "pillar", "x": 40, "y": 20},
+    {"id": "pillar", "x": 55, "y": 20},
+    {"id": "star_lamp", "x": 13, "y": 20},
+    {"id": "star_lamp", "x": 23, "y": 20},
+    {"id": "star_lamp", "x": 36, "y": 20},
+    {"id": "star_lamp", "x": 47, "y": 20},
+    {"id": "arch", "x": 34, "y": 20, "scale": 1.1}
+  ]
+}

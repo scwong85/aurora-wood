@@ -46,12 +46,18 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 	var tint: Color = Color(str(skill["tint"]))
 	match str(skill["type"]):
 		"active":
-			Sound.play({"projectile": "shoot", "aoe": "burst"}.get(skill["kind"], "swing") if skill.get("projectile", "") != "bolt" else "cast")
+			Sound.play({"projectile": "shoot", "aoe": "burst", "field": "burst"}.get(skill["kind"], "swing") if skill.get("projectile", "") != "bolt" else "cast")
 			var spec: Dictionary = _spec(skill, level)
+			if skill["kind"] == "field":
+				spec["life"] = Scaling.value(skill["duration"], level)
+				spec["every"] = float(skill["every"])
+				spec["heal_pct"] = Scaling.value(skill.get("heal_pct"), level)
 			if skill.has("dash"):
 				spec["from"] = player.global_position.x
 			_after(player, delay * HIT_POINT, func() -> void: _strike(player, spec))
 		"buff":
+			if skill.has("companion"):
+				Game.world.call_companion(player, id, _spec(skill, level), float(skill["every"]))
 			Game.hero.buffs[id] = {
 				"time": Scaling.value(skill["duration"], level), "stats": CharacterData.scaled_stats(skill, level),
 			}
@@ -74,9 +80,9 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 
 static func _spec(skill: Dictionary, level: int) -> Dictionary:
 	return {
-		"kind": skill["kind"], "range": Scaling.value(skill.get("range"), level),
-		"percent": Scaling.value(skill["damagePercent"], level), "hits": int(Scaling.value(skill["hits"], level)),
-		"targets": int(Scaling.value(skill["targets"], level)), "projectile": skill.get("projectile", ""),
+		"kind": skill.get("kind", "projectile"), "range": Scaling.value(skill.get("range"), level),
+		"percent": Scaling.value(skill["damagePercent"], level), "hits": int(Scaling.value(skill.get("hits", 1), level)),
+		"targets": int(Scaling.value(skill.get("targets", 1), level)), "projectile": skill.get("projectile", ""),
 		"element": skill.get("element", "neutral"), "tint": skill["tint"], "vfx": skill["vfx"],
 		"aoe": skill.get("aoe", {}), "status": skill.get("status", {}), "level": level,
 	}
@@ -109,6 +115,11 @@ static func _strike(player: Player, spec: Dictionary) -> void:
 			hit_area(player, Rect2(middle - size * 0.5, size), spec)
 		"chain":
 			_chain(player, spec, tint)
+		"field":
+			var extent: Vector2 = Vector2(float(spec["aoe"]["w"]), float(spec["aoe"]["h"]))
+			var ground: Vector2 = player.global_position + Vector2(player.facing * float(spec["aoe"].get("ahead", 0)), 6.0)
+			spec["follow_up"] = false
+			Game.world.leave_field(player, Rect2(ground - Vector2(extent.x * 0.5, extent.y), extent), spec)
 		"projectile":
 			Game.world.shoot_from_player(player, spec)
 
@@ -159,7 +170,7 @@ static func hit_monster(player: Player, monster: Monster, spec: Dictionary) -> v
 			float(spec["percent"]), str(spec["element"]), Game.rng)
 		monster.take_hit(result, direction, i)
 	# Follow-up strike from Final Attack style passives and buffs.
-	if monster.is_hittable() and Game.rng.randf() * 100.0 < float(Game.stats()["final_attack"]):
+	if spec.get("follow_up", true) and monster.is_hittable() and Game.rng.randf() * 100.0 < float(Game.stats()["final_attack"]):
 		Game.world.vfx("slash", monster.center(), Color("fff2c0"), direction, 0.8)
 		monster.take_hit(Formulas.roll_hit(player.combat_stats(), Game.hero.level, monster.def, FINAL_ATTACK_PERCENT,
 			"neutral", Game.rng), direction, int(spec["hits"]))

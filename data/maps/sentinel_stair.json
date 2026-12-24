@@ -23,7 +23,8 @@
   "ropes": [[10, 35, 40, "ladder"], [66, 30, 35, "ladder"], [20, 25, 30, "ladder"], [58, 20, 25, "ladder"]],
   "portals": [
     {"id": "east", "x": 81, "y": 40, "map": "yeti_terraces", "portal": "west"},
-    {"id": "throne", "x": 15, "y": 20, "map": "aurora_throne", "portal": "west", "requires": {"level": 55}}
+    {"id": "throne", "x": 15, "y": 20, "map": "aurora_throne", "portal": "west", "requires": {"level": 55}},
+    {"id": "south", "x": 2, "y": 40, "map": "saltwell", "portal": "north", "requires": {"level": 60}}
   ],
   "spawns": [
     {"monster": "rime_sentinel", "x": 60, "y": 40, "max": 1},
@@ -68,6 +69,7 @@
     {"id": "lamp", "x": 40, "y": 20},
     {"id": "lamp", "x": 26, "y": 20},
     {"id": "snowdrift", "x": 44, "y": 40},
-    {"id": "snowdrift", "x": 64, "y": 40}
+    {"id": "snowdrift", "x": 64, "y": 40},
+    {"id": "sign", "x": 5, "y": 40}
   ]
 }

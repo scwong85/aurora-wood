@@ -6,11 +6,13 @@ const LEFT: Array[String] = ["hat", "earring", "pendant", "top", "bottom", "shoe
 const RIGHT: Array[String] = ["weapon", "shield", "gloves", "cape", "ring1", "ring2"]
 
 var _content: HBoxContainer = UiTheme.row(18)
+var _sets: VBoxContainer = UiTheme.column(4)
 
 
 func _build() -> void:
 	set_title("Equipment")
 	body.add_child(_content)
+	body.add_child(_sets)
 	body.add_child(UiTheme.label("Press a slot to take that item off.", 14, UiTheme.INK_SOFT))
 
 
@@ -31,6 +33,10 @@ func _fill() -> void:
 	holder.add_child(doll)
 	_content.add_child(frame)
 	_content.add_child(_slots(RIGHT))
+	_sets.visible = not Game.hero.set_counts().is_empty()
+	UiTheme.clear(_sets)
+	for id: String in Game.hero.set_counts():
+		_sets.add_child(UiTheme.wrapped(ItemFactory.describe_set(id), 600, 14, UiTheme.GOOD))
 
 
 func _slots(names: Array[String]) -> VBoxContainer:

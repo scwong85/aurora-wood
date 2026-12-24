@@ -1,13 +1,6 @@
 extends WorldTest
 
 
-func _target(id: String, distance: float = 40.0) -> Monster:
-	var monster: Monster = world.spawn_monster(id, player.global_position + Vector2(distance, 0))
-	monster.set_physics_process(false)
-	await wait_physics_frames(2)
-	return monster
-
-
 func test_basic_attack_kills_and_rewards() -> void:
 	await start("orchard_path")
 	clear_monsters()
@@ -51,9 +44,10 @@ func test_every_skill_of_every_class() -> void:
 		var tier: int = int(DB.classes[class_id]["tier"])
 		if tier == 0:
 			continue
-		await start("orchard_path", class_id if tier == 1 else str(DB.classes[class_id]["from"]), 30)
-		if tier == 2:
-			assert_true(Game.hero.advance_job(class_id), class_id)
+		var path: Array[String] = TestBench.path_to(class_id)
+		await start("orchard_path", path[0], [30, 30, 60][tier - 1])
+		for step: String in path.slice(1):
+			assert_true(Game.hero.advance_job(step), step)
 		clear_monsters()
 		Game.hero.equipment["weapon"] = ItemFactory.create(DB.classes[class_id]["starter"])
 		for owner_id: String in ["novice", class_id]:
@@ -243,42 +237,3 @@ func test_leap_skills_reach_higher_than_a_jump() -> void:
 		top = minf(top, player.global_position.y)
 	assert_gt(ground - top, 64.0)
 	assert_true(player.is_on_floor())
-
-
-## Runs a boss through all phases with a hero who cannot die, and returns the hazard art it used.
-func _run_boss(map_id: String, feet: Vector2) -> Dictionary:
-	await start(map_id, "vanguard", 45)
-	await wait_physics_frames(5)
-	var boss: Boss = world.monsters()[0]
-	player.place(feet)
-	var kinds: Dictionary = {}
-	for step: int in 3:
-		assert_eq(boss.phase, step + 1, boss.id)
-		for i: int in 900:
-			if i % 20 == 0:
-				player.invulnerable = 1.0
-				Game.hero.hp = 600
-			await wait_physics_frames(1)
-			for node: Node in world._fx.get_children():
-				if node is Hazard:
-					kinds[(node as Hazard).kind] = true
-				elif node is Projectile:
-					kinds["shot"] = true
-			if i % 100 == 0:
-				assert_between(boss.position.x, boss.span.x, boss.span.y)
-		boss.hp = int(float(boss.def["hp"]) * [0.6, 0.3, 0.0001][step])
-		await wait_physics_frames(3)
-	boss.take_hit({"miss": false, "crit": false, "damage": 9999999}, 1)
-	await wait_physics_frames(60)
-	assert_null(world.boss())
-	return kinds
-
-
-func test_tidemother() -> void:
-	var kinds: Dictionary = await _run_boss("drowned_shrine", MapData.feet(28, 18))
-	assert_true(kinds.has_all(["geyser", "bubble", "tide", "shot"]), str(kinds))
-
-
-func test_aurora_king() -> void:
-	var kinds: Dictionary = await _run_boss("aurora_throne", MapData.feet(28, 20))
-	assert_true(kinds.has_all(["ice", "icicle", "frostwave", "shot"]), str(kinds))

@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/sunflower.png-875c3099f364437de0b829a58373c00
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

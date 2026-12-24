@@ -11,7 +11,8 @@ const STAT_NAMES: Dictionary = {
 	"str": "STR", "dex": "DEX", "int": "INT", "luk": "LUK", "wa": "Weapon Attack",
 	"ma": "Magic Attack", "def": "Defense", "mdef": "Magic Defense", "acc": "Accuracy",
 	"avd": "Avoid", "speed": "Speed", "jump": "Jump", "hp": "Max HP", "mp": "Max MP",
-	"crit_rate": "Crit Rate", "crit_damage": "Crit Damage",
+	"crit_rate": "Crit Rate", "crit_damage": "Crit Damage", "hp_pct": "Max HP %", "mp_pct": "Max MP %",
+	"def_pct": "Defense %", "attack_speed": "Attack Speed %", "final_attack": "Extra Hit %", "mastery": "Mastery %",
 }
 
 
@@ -58,5 +59,20 @@ static func describe(item: Dictionary) -> String:
 		for key: String in stats:
 			lines.append("%s: %+d" % [STAT_NAMES.get(key, key), int(stats[key])])
 		lines.append("Upgrade slots: %d" % int(item.get("slots", 0)))
+	if def.has("set"):
+		lines.append(describe_set(str(def["set"])))
 	lines.append("Sells for %d coins" % sell_price(str(item["id"])) if def.get("price", 0) else "Cannot be sold")
+	return "\n".join(lines)
+
+
+## Name, worn pieces and each step's bonus of a gear set. Reached steps are ticked.
+static func describe_set(id: String) -> String:
+	var gear: Dictionary = DB.sets[id]
+	var worn: int = 0 if Game.hero == null else int(Game.hero.set_counts().get(id, 0))
+	var lines: PackedStringArray = ["%s  %d/%d" % [gear["name"], worn, (gear["pieces"] as Array).size()]]
+	for step: String in gear["bonus"]:
+		var parts: PackedStringArray = []
+		for key: String in gear["bonus"][step]:
+			parts.append("%s %+d" % [STAT_NAMES.get(key, key), int(gear["bonus"][step][key])])
+		lines.append("  %s pieces%s: %s" % [step, " (on)" if worn >= int(step) else "", ", ".join(parts)])
 	return "\n".join(lines)

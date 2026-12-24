@@ -138,6 +138,8 @@ func use_item(id: String) -> bool:
 		var mp_full: bool = mp_gain == 0 or hero.mp >= int(total["max_mp"])
 		if hp_full and mp_full:
 			return false
+	if use.has("mount"):
+		return player != null and player.toggle_mount()
 	if use.has("respec"):
 		if rules.respec == "none":
 			toast("Hardcore heroes cannot respec")

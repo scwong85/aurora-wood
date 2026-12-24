@@ -58,5 +58,44 @@
   },
   "tidemother": {
     "world": 250
+  },
+  "sunback": {
+    "world": 230
+  },
+  "kite_spirit": {
+    "world": 77
+  },
+  "sand_strider": {
+    "world": 93
+  },
+  "stargazer": {
+    "world": 215
+  },
+  "cloud_ram": {
+    "world": 74
+  },
+  "star_gargoyle": {
+    "world": 80
+  },
+  "cinder_imp": {
+    "world": 67
+  },
+  "hollow_armor": {
+    "world": 93
+  },
+  "nimbus": {
+    "world": 290
+  },
+  "dune_skitter": {
+    "world": 70
+  },
+  "storm_cogling": {
+    "world": 74
+  },
+  "dust_djinn": {
+    "world": 74
+  },
+  "rune_tablet": {
+    "world": 77
   }
 }

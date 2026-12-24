@@ -8,6 +8,7 @@ var monsters: Dictionary = {}
 var items: Dictionary = {}
 var weapon_types: Dictionary = {}
 var drops: Dictionary = {}
+var sets: Dictionary = {}
 var quests: Dictionary = {}
 var npcs: Dictionary = {}
 var shops: Dictionary = {}
@@ -26,6 +27,7 @@ func reload() -> void:
 	monsters = read_json("res://data/monsters.json")
 	weapon_types = read_json("res://data/weapon_types.json")
 	drops = read_json("res://data/drops.json")
+	sets = read_json("res://data/sets.json")
 	quests = read_json("res://data/quests.json")
 	npcs = read_json("res://data/npcs.json")
 	shops = read_json("res://data/shops.json")
@@ -38,6 +40,9 @@ func reload() -> void:
 	for file: String in _json_files("res://data/maps"):
 		var map: Dictionary = read_json("res://data/maps/" + file)
 		maps[str(map["id"])] = map
+	for id: String in sets:
+		for piece: String in sets[id]["pieces"]:
+			items[piece]["set"] = id
 	for table: Dictionary in [classes, monsters, items, skills, quests, npcs]:
 		for key: String in table:
 			table[key]["id"] = key

@@ -392,6 +392,199 @@ def ice_spires():
     return 2.3, 1.9
 
 
+def palm_tree():
+    curve("a87850", [(0, 0, -0.1), (0.12, 0, 1.0), (0.05, 0, 2.0), (-0.2, 0, 3.0)], 0.2, [1.4, 1, 0.9, 0.8], outline=0.045)
+    for z in (0.35, 0.75, 1.15, 1.55, 1.95, 2.35):
+        torus("8a5f3c", (0.09 - max(0, z - 1.6) * 0.17, 0, z), 0.19, 0.035, outline=0.015)
+    for a, l, z in ((10, 1.45, 0.0), (52, 1.2, 0.35), (95, 0.95, 0.5), (135, 1.25, 0.3), (172, 1.45, 0.0), (215, 1.0, -0.25), (325, 1.0, -0.25)):
+        t = math.radians(a)
+        x, y = math.cos(t) * l, -abs(math.sin(t)) * 0.35
+        curve(("6fae5a", "8fcc66")[a % 2], [(-0.2, 0, 3.05), (-0.2 + x * 0.5, y, 3.45 + z * 0.6), (-0.2 + x, y, 3.1 + z)], 0.23, [0.6, 1.1, 0.05], outline=0.05)
+    for x, y in ((-0.34, -0.18), (-0.06, -0.22)):
+        ball("8a5a3c", (x, y, 2.88), 0.15, outline=0.035)
+    return 3.6, 4.2
+
+
+def cactus():
+    tube("7fae68", (0, 0, 0.85), 0.27, 1.8, bevel=0.2, outline=0.05)
+    ball("7fae68", (0, 0, 1.72), (0.27, 0.27, 0.22), outline=0.05)
+    for s, z, h in ((-1, 0.8, 0.6), (1, 1.05, 0.5)):
+        curve("7fae68", [(0, 0, z), (s * 0.5, 0, z + 0.02), (s * 0.56, 0, z + h)], 0.17, [1, 1, 0.9], outline=0.045)
+        ball("ff9fb0", (s * 0.56, 0, z + h + 0.12), (0.12, 0.12, 0.09), outline=0.025)
+    ball("ff9fb0", (0.02, 0, 1.96), (0.16, 0.16, 0.11), outline=0.03)
+    for x in (-0.1, 0.1):
+        box("5f8e52", (x, -0.26, 0.9), (0.03, 0.03, 1.4), bevel=0, outline=0)
+    return 2.0, 2.3
+
+
+def adobe_house():
+    box("e8c08a", (0, 0, 0.9), (3.0, 1.4, 1.9), bevel=0.16, outline=0.055)
+    box("dcae74", (0.45, 0.1, 2.2), (1.7, 1.1, 1.0), bevel=0.14, outline=0.055)
+    box("f4d6a2", (0, 0, 1.86), (3.14, 1.5, 0.16), bevel=0.06, outline=0.04)
+    box("f4d6a2", (0.45, 0.1, 2.72), (1.84, 1.2, 0.14), bevel=0.05, outline=0.04)
+    for x in (-1.2, -0.6, 0.0, 0.6, 1.2):
+        tube("8a5f3c", (x, -0.8, 1.62), 0.07, 0.24, (90, 0, 0), outline=0.028)
+    box(DARK, (-0.7, -0.7, 0.62), (0.74, 0.1, 1.26), bevel=0.2, outline=0.035)
+    extrude("4fa8b8", [(-0.36, 0.6), (0.36, 0.6), (0.3, -0.5), (0.04, -0.36), (-0.3, -0.56)], 0.06, (-0.7, -0.78, 0.62), bevel=0.02, outline=0.026)
+    box(DARK, (0.65, -0.7, 1.0), (0.7, 0.1, 0.56), bevel=0.08, outline=0.035)
+    box("ffe6a0", (0.65, -0.75, 1.0), (0.54, 0.06, 0.4), bevel=0.06, outline=0, flat=True)
+    for i in range(5):
+        extrude(("d9604a", "fff3dc")[i % 2], [(-0.12, 0), (0.12, 0), (0.12, -0.26), (0, -0.36), (-0.12, -0.26)], 0.05, (0.17 + i * 0.24, -0.98, 1.44), bevel=0.01, outline=0.022)
+    box(DARK, (0.45, -0.46, 2.24), (0.42, 0.08, 0.5), bevel=0.12, outline=0.03)
+    for x, r in ((1.72, 0.26), (1.36, 0.19)):
+        ball("c9764a", (x, -0.7, r * 1.0), (r, r, r * 1.15), outline=0.035)
+        torus("a85f3a", (x, -0.7, r * 2.1), r * 0.5, 0.05, outline=0.02)
+    return 4.2, 3.2
+
+
+def awning():
+    for x in (-1.0, 1.0):
+        tube("8a5f3c", (x, -0.3, 0.8), 0.06, 1.7, outline=0.035)
+    for i in range(7):
+        extrude(("4fa8b8", "fff3dc")[i % 2], [(-0.18, 0.5), (0.18, 0.5), (0.18, -0.08), (0, -0.22), (-0.18, -0.08)], 0.06, (-1.08 + i * 0.36, -0.4, 1.6), (-25, 0, 0), bevel=0.01, outline=0.03)
+    box("a87850", (0, -0.2, 0.42), (2.0, 0.7, 0.12), bevel=0.03, outline=0.035)
+    box("8a5f3c", (0, -0.2, 0.2), (1.8, 0.6, 0.36), bevel=0.03, outline=0.035)
+    for x, c in ((-0.7, "ff8a3c"), (-0.45, "ffc84d"), (-0.2, "ff8a3c"), (0.15, "9bd45a"), (0.42, "d9604a"), (0.7, "9bd45a")):
+        ball(c, (x, -0.35, 0.58), 0.14, outline=0.028)
+    return 2.9, 2.3
+
+
+def obelisk():
+    cone("e0b070", (0, 0, 1.4), 0.5, 0.3, 2.6, outline=0.055, bevel=0.02)
+    cone("f2c14b", (0, 0, 2.9), 0.32, 0.0, 0.5, outline=0.045)
+    box("c98f55", (0, 0, 0.12), (1.3, 1.0, 0.3), bevel=0.04, outline=0.045)
+    for z, w in ((0.7, 0.34), (1.1, 0.24), (1.5, 0.3), (1.9, 0.18)):
+        box("a86a3f", (0, -0.46 + z * 0.06, z), (w, 0.06, 0.08), bevel=0.01, outline=0)
+    ball("5fd0d8", (0, -0.32, 2.3), (0.13, 0.08, 0.13), outline=0.025, flat=True)
+    return 1.9, 3.4
+
+
+def cloud_puff():
+    for x, z, r in ((-0.8, 0.05, 0.34), (-0.3, 0.22, 0.46), (0.3, 0.16, 0.42), (0.8, 0.02, 0.32)):
+        ball("fbfdff", (x, 0, z), (r * 1.1, 0.4, r * 0.8), outline=0.042)
+    return 2.8, 1.0
+
+
+def windsock():
+    tube("dcc08a", (0, 0, 1.3), 0.06, 2.7, outline=0.035)
+    ball("f2c14b", (0, 0, 2.7), 0.1, outline=0.028)
+    for i, c in enumerate(("f2857a", "fff6e4", "f2857a", "fff6e4")):
+        cone(c, (0.28 + i * 0.32, 0, 2.42 - i * 0.05 - i * i * 0.015), 0.26 - i * 0.045, 0.22 - i * 0.045, 0.34, (0, 96 + i * 4, 0), outline=0.035)
+    return 2.8, 3.0
+
+
+def sky_house():
+    ball("fbfdff", (0, 0, 0.0), (1.9, 0.6, 0.3), outline=0.045)
+    tube("f4f1ff", (-0.35, 0, 1.0), 0.95, 1.8, bevel=0.08, outline=0.055)
+    cone("6fb0e8", (-0.35, 0, 2.55), 1.25, 0.08, 1.4, outline=0.055, bevel=0.05)
+    tube("e6e2fa", (0.95, 0.05, 0.75), 0.6, 1.3, bevel=0.06, outline=0.05)
+    cone("f2857a", (0.95, 0.05, 1.85), 0.82, 0.06, 0.95, outline=0.05, bevel=0.04)
+    tube("f2c14b", (-0.35, 0, 3.45), 0.035, 0.6, outline=0.025)
+    extrude("ffe08a", [(0, 0.16), (0.55, 0), (0, -0.16)], 0.05, (-0.3, 0, 3.6), bevel=0.01, outline=0.028)
+    box(DARK, (-0.55, -0.9, 0.72), (0.66, 0.14, 1.2), bevel=0.2, outline=0.035)
+    box("c98a4b", (-0.55, -0.98, 0.7), (0.5, 0.1, 1.04), bevel=0.16, outline=0.02)
+    for x, y, z, r in ((0.12, -0.92, 1.35, 0.2), (0.95, -0.6, 0.95, 0.2)):
+        tube("f2c14b", (x, y, z), r + 0.06, 0.1, (90, 0, 0), outline=0.028)
+        tube("bfeaff", (x, y - 0.05, z), r, 0.08, (90, 0, 0), outline=0, flat=True)
+    return 4.0, 4.0
+
+
+def airship():
+    ball("f2857a", (0, 0, 2.5), (1.75, 0.8, 0.85), outline=0.055)
+    ball("fff6e4", (0, -0.1, 2.5), (1.62, 0.76, 0.4), outline=0)
+    for s in (-1, 1):
+        extrude("6fb0e8", [(0, 0), (0.6, 0.42 * s), (0.66, 0.12 * s), (0.16, 0)], 0.07, (1.35, 0, 2.5 + s * 0.14), bevel=0.02, outline=0.035)
+    for x in (-0.7, -0.25, 0.25, 0.7):
+        tube("dcc08a", (x, -0.3, 1.45), 0.02, 0.7, outline=0.016)
+    extrude("a87850", [(-1.15, 0.36), (1.15, 0.36), (0.85, -0.3), (-0.8, -0.3)], 0.8, (0, 0, 0.8), bevel=0.06, outline=0.05)
+    box("c98a4b", (0, -0.42, 1.14), (2.4, 0.1, 0.12), bevel=0.02, outline=0.03)
+    for x in (-0.55, 0.0, 0.55):
+        tube("bfeaff", (x, -0.44, 0.84), 0.12, 0.06, (90, 0, 0), outline=0.028, flat=True)
+    for a in (20, 110, 200, 290):
+        box("dcc08a", (1.32 + math.cos(math.radians(a)) * 0.0, math.cos(math.radians(a)) * 0.3, 0.8 + math.sin(math.radians(a)) * 0.3), (0.06, 0.14, 0.5), (90 - a, 0, 0), bevel=0.01, outline=0.025)
+    return 4.4, 3.5
+
+
+def pillar():
+    tube("b3a8cc", (0, 0, 1.4), 0.42, 2.5, outline=0.055, bevel=0.03)
+    for x in (-0.24, -0.08, 0.08, 0.24):
+        box("8f84ab", (x, -0.4 + abs(x) * 0.3, 1.4), (0.05, 0.05, 2.3), bevel=0, outline=0)
+    box("c6bcdc", (0, 0, 2.72), (1.2, 1.0, 0.2), bevel=0.05, outline=0.045)
+    box("c6bcdc", (0, 0, 0.1), (1.24, 1.0, 0.26), bevel=0.05, outline=0.045)
+    curve("6fb08a", [(-0.42, -0.3, 2.7), (-0.2, -0.46, 2.1), (-0.32, -0.44, 1.5), (-0.1, -0.46, 1.0)], 0.045, [1, 1, 0.8, 0.2], outline=0.022)
+    for x, z in ((-0.24, 2.2), (-0.32, 1.7), (-0.2, 1.3)):
+        ball("86c6a4", (x, -0.5, z), (0.12, 0.05, 0.1), outline=0.02)
+    return 1.6, 3.1
+
+
+def pillar_broken():
+    tube("b3a8cc", (-0.3, 0, 0.6), 0.42, 1.0, outline=0.055, bevel=0.03)
+    cone("b3a8cc", (-0.4, 0, 1.2), 0.32, 0.1, 0.4, (0, -14, 0), outline=0.045, bevel=0.03)
+    box("c6bcdc", (-0.3, 0, 0.08), (1.24, 1.0, 0.24), bevel=0.05, outline=0.045)
+    tube("a79cc2", (0.85, -0.2, 0.3), 0.34, 0.9, (0, 82, 0), outline=0.05, bevel=0.04)
+    for x, r in ((0.3, 0.16), (1.45, 0.14)):
+        ball("b3a8cc", (x, -0.4, 0.08), (r, r, r * 0.8), outline=0.035)
+    return 3.0, 1.6
+
+
+def arch():
+    for x in (-1.2, 1.2):
+        box("b3a8cc", (x, 0, 1.0), (0.62, 0.8, 2.1), bevel=0.05, outline=0.05)
+        box("c6bcdc", (x, 0, 2.08), (0.8, 0.92, 0.18), bevel=0.04, outline=0.04)
+    for a in range(8, 180, 24):
+        t = math.radians(a + 6)
+        if a > 140:
+            continue
+        box(("b3a8cc", "a79cc2")[(a // 24) % 2], (math.cos(t) * 1.2, 0, 2.02 + math.sin(t) * 1.15), (0.6, 0.74, 0.52), (0, 90 - a - 6, 0), bevel=0.05, outline=0.045)
+    extrude("ffe08a", [(math.sin(math.radians(a * 36)) * (0.24 if a % 2 == 0 else 0.1), math.cos(math.radians(a * 36)) * (0.24 if a % 2 == 0 else 0.1)) for a in range(10)], 0.08, (0.05, -0.42, 3.17), bevel=0.01, outline=0.03, flat=True)
+    return 3.8, 4.0
+
+
+def orrery():
+    box("a79cc2", (0, 0, 0.16), (1.5, 1.1, 0.36), bevel=0.05, outline=0.045)
+    cone("c98f3f", (0, 0, 0.75), 0.34, 0.1, 0.9, outline=0.04, bevel=0.03)
+    ball("ffcf5a", (0, 0, 1.6), 0.36, outline=0.045, flat=True)
+    for r, tilt, spots in ((0.75, 16, ((20, 0.13, "ff9a6b"),)), (1.12, -14, ((200, 0.18, "8ff5e0"),)), (1.42, 8, ((320, 0.15, "c9a0ff"), (120, 0.1, "ff9fc8")))):
+        torus("f2c14b", (0, 0, 1.6), r, 0.03, (78, tilt, 0), outline=0.02)
+        for a, q, c in spots:
+            t = math.radians(a)
+            ball(c, (math.cos(t) * r, -0.25, 1.6 + math.sin(t) * r * 0.28 - math.cos(t) * r * math.sin(math.radians(tilt))), q, outline=0.032)
+    return 3.3, 2.9
+
+
+def telescope():
+    for x, t in ((-0.45, 18), (0.45, -18), (0.05, 0)):
+        tube("8a6a4f", (x * 0.8, 0, 0.55), 0.055, 1.25, (0, t, 0), outline=0.035)
+    node = empty("i", (0, 0, 1.3))
+    node.rotation_euler = (0, math.radians(-32), 0)
+    tube("6f5fb8", (0.0, 0, 0), 0.24, 1.3, (0, 90, 0), parent=node, outline=0.045)
+    tube("8f7fd8", (0.85, 0, 0), 0.3, 0.6, (0, 90, 0), parent=node, outline=0.045)
+    tube("f2c14b", (1.16, 0, 0), 0.33, 0.1, (0, 90, 0), parent=node, outline=0.035)
+    tube("f2c14b", (0.55, 0, 0), 0.32, 0.08, (0, 90, 0), parent=node, outline=0.03)
+    tube("c98f3f", (-0.75, 0, 0), 0.14, 0.32, (0, 90, 0), parent=node, outline=0.035)
+    return 2.9, 2.6
+
+
+def star_lamp():
+    tube("7a6a92", (0, 0, 0.9), 0.06, 1.9, outline=0.035)
+    box("a79cc2", (0, 0, 0.06), (0.6, 0.5, 0.18), bevel=0.04, outline=0.035)
+    curve("7a6a92", [(0, 0, 1.8), (0.1, 0, 2.15), (0.42, 0, 2.1)], 0.05, outline=0.03)
+    extrude("ffe08a", [(math.sin(math.radians(a * 36)) * (0.32 if a % 2 == 0 else 0.15), math.cos(math.radians(a * 36)) * (0.32 if a % 2 == 0 else 0.15)) for a in range(10)], 0.14, (0.44, 0, 1.74), bevel=0.02, outline=0.04, flat=True)
+    return 1.5, 2.4
+
+
+def camp_tent():
+    extrude("8f7fd8", [(-1.5, 0), (1.5, 0), (0, 1.9)], 1.3, (0, 0.1, 0), bevel=0.05, outline=0.055)
+    extrude("ffe08a", [(-1.36, 0.02), (1.36, 0.02), (0, 1.74)], 0.05, (0, -0.58, 0), bevel=0.01, outline=0.025)
+    extrude("8f7fd8", [(-1.15, 0.0), (1.15, 0.0), (0, 1.46)], 0.05, (0, -0.63, 0.02), bevel=0.01, outline=0)
+    extrude(DARK, [(-0.46, 0), (0.46, 0), (0, 1.1)], 0.05, (0, -0.68, 0), bevel=0.01, outline=0.03)
+    for s in (-1, 1):
+        extrude("b3a6ec", [(s * 0.46, 0), (s * 0.78, 0), (s * 0.03, 1.1)], 0.06, (0, -0.72, 0), bevel=0.01, outline=0.026)
+    tube("8a6a4f", (0, -0.5, 1.95), 0.04, 0.5, outline=0.025)
+    extrude("ff9a6b", [(0, 0.12), (0.4, 0), (0, -0.12)], 0.04, (0.03, -0.5, 2.1), bevel=0.01, outline=0.024)
+    return 3.6, 2.5
+
+
 def cart():
     box("a8763f", (0, 0, 0.72), (1.9, 0.9, 0.5), bevel=0.04, outline=0.05)
     for z in (0.62, 0.8):
@@ -408,7 +601,7 @@ def cart():
     return 3.9, 1.7
 
 
-PROPS = {f.__name__: f for f in (willow, lilypads, cattails, stilt_hut, glowcap, snow_pine, snowdrift, snowman, lodge, ice_spires, cart, tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones)}
+PROPS = {f.__name__: f for f in (palm_tree, cactus, adobe_house, awning, obelisk, cloud_puff, windsock, sky_house, airship, pillar, pillar_broken, arch, orrery, telescope, star_lamp, camp_tent, willow, lilypads, cattails, stilt_hut, glowcap, snow_pine, snowdrift, snowman, lodge, ice_spires, cart, tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones)}
 PROPS["house_red"] = lambda: house("f7e7c8", "d9604a")
 PROPS["house_blue"] = lambda: house("fff3dc", "5f8fc9")
 
@@ -768,6 +961,45 @@ def i_target():
 def i_star():
     extrude(N, [(math.sin(math.radians(a * 45)) * (0.98 if a % 2 == 0 else 0.34), math.cos(math.radians(a * 45)) * (0.98 if a % 2 == 0 else 0.34)) for a in range(8)], 0.18, (0, 0, 0), (0, 20, 0), outline=0.065, bevel=0.04)
     ball("5b6070", (0, -0.1, 0), (0.17, 0.08, 0.17), outline=0.03)
+
+
+def i_scarab():
+    ball(N, (0, 0, -0.1), (0.56, 0.3, 0.66), outline=0.06)
+    box(D, (0, -0.28, -0.15), (0.05, 0.06, 1.0), outline=0, bevel=0)
+    ball(D, (0, 0, 0.62), (0.32, 0.26, 0.24), outline=0.055)
+    for s in (-1, 1):
+        for z, d in ((0.3, 0.25), (-0.1, 0.0), (-0.5, -0.25)):
+            curve(D, [(s * 0.48, 0, z), (s * 0.78, 0, z + d * 0.4), (s * 0.88, 0, z + d)], 0.07, [1, 1, 0.4], outline=0.035)
+
+
+def i_cloud():
+    for x, z, r in ((-0.55, -0.12, 0.36), (-0.1, 0.2, 0.48), (0.42, 0.02, 0.42), (0.0, -0.2, 0.42)):
+        ball(N, (x, 0, z), r, outline=0.065)
+    for x, z, r in ((-0.55, -0.12, 0.36), (-0.1, 0.2, 0.48), (0.42, 0.02, 0.42), (0.0, -0.2, 0.42)):
+        ball(N, (x, -0.06, z), r * 0.98, outline=0)
+
+
+def i_rune():
+    extrude(N, [(-0.6, -0.8), (0.55, -0.85), (0.65, 0.4), (0.3, 0.85), (-0.5, 0.75), (-0.7, 0.2)], 0.3, outline=0.07, bevel=0.08)
+    for x, z, w, h in ((-0.15, 0.1, 0.12, 0.9), (0.15, 0.3, 0.5, 0.12), (0.12, -0.05, 0.44, 0.12)):
+        box("ffffff", (x, -0.2, z), (w, 0.06, h), outline=0, bevel=0.02, flat=True)
+
+
+def i_moon():
+    pts = [(math.cos(math.radians(a)) * 0.9, math.sin(math.radians(a)) * 0.9) for a in range(50, 311, 20)]
+    pts += [(math.cos(math.radians(a)) * 0.68 + 0.34, math.sin(math.radians(a)) * 0.68) for a in range(290, 69, -20)]
+    extrude(N, pts, 0.28, outline=0.07, bevel=0.05)
+
+
+def i_quake():
+    extrude(N, [(-0.95, -0.7), (-0.75, 0.15), (-0.45, -0.1), (-0.15, 0.85), (0.12, 0.1), (0.4, 0.5), (0.6, -0.1), (0.95, -0.7)], 0.3, outline=0.07, bevel=0.05)
+    box(D, (0, -0.05, -0.76), (1.9, 0.4, 0.16), outline=0.05, bevel=0.04)
+
+
+def i_saddle():
+    curve(N, [(-0.8, 0, 0.45), (-0.4, 0, 0.0), (0.2, 0, -0.02), (0.7, 0, 0.55)], 0.3, [0.7, 1.1, 1.1, 0.7], outline=0.065)
+    extrude(N, [(-0.3, 0), (0.35, 0), (0.28, -0.55), (-0.22, -0.55)], 0.16, (0, -0.3, 0.0), outline=0.055, bevel=0.05)
+    torus(D, (0.03, -0.36, -0.72), 0.2, 0.05, (90, 0, 0), outline=0.035)
 
 
 ICONS = {name[2:]: f for name, f in list(globals().items()) if name.startswith("i_")}

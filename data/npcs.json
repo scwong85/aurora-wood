@@ -32,7 +32,8 @@
     "lines": [
       "Four paths leave this village: Vanguard, Spellweaver, Ranger and Shade.",
       "Come to me at level 10 and we will talk about your future.",
-      "At level 30 the Hall of Echoes opens, at the west end of the village. It shows you who you have been."
+      "At level 30 the Hall of Echoes opens, at the west end of the village. It shows you who you have been.",
+      "At level 60 a second gate opens beside the first. Behind it are mirrors, and one of them has opinions."
     ],
     "services": ["job"]
   },
@@ -291,5 +292,182 @@
       "weapon": "aurora_staff"
     },
     "lines": ["You climbed that? For fun? I like you.", "He was a kind king, once. He only wanted the lights to stay."]
+  },
+  "elder_zahra": {
+    "name": "Zahra",
+    "role": "Keeper of the Well",
+    "look": {
+      "skin": 2,
+      "hair": 1,
+      "hair_color": 1,
+      "top": "sunweave_cloth_top",
+      "bottom": "sunweave_trousers",
+      "shoes": "sunweave_boots",
+      "weapon": "sunweave_staff"
+    },
+    "lines": [
+      "Sit in the shade, drink, and then tell me what is so urgent.",
+      "The nights used to be cold here. Lately the sand never cools."
+    ]
+  },
+  "handler_juni": {
+    "name": "Juni",
+    "role": "Strider Handler",
+    "look": {
+      "skin": 1,
+      "hair": 2,
+      "hair_color": 3,
+      "top": "sunweave_light_top",
+      "bottom": "sunweave_trousers",
+      "shoes": "sunweave_boots",
+      "hat": "straw_hat"
+    },
+    "lines": [
+      "A strider does not fight. It runs, and it judges you.",
+      "Press the ride key, or put the whistle on your hotbar. She comes either way."
+    ]
+  },
+  "basim": {
+    "name": "Basim",
+    "role": "Oasis Goods",
+    "look": {
+      "skin": 3,
+      "hair": 0,
+      "hair_color": 1,
+      "top": "sunweave_light_top",
+      "bottom": "sunweave_trousers",
+      "shoes": "sunweave_boots",
+      "hat": "sunweave_light_hat"
+    },
+    "lines": ["Cold juice! Slightly cold juice!", "Everything has a price. The smile is free."],
+    "shop": "oasis_goods"
+  },
+  "nour": {
+    "name": "Nour",
+    "role": "Sunweave Smith",
+    "look": {
+      "skin": 2,
+      "hair": 3,
+      "hair_color": 0,
+      "top": "sunweave_heavy_top",
+      "bottom": "sunweave_trousers",
+      "shoes": "sunweave_boots",
+      "weapon": "sunweave_mace"
+    },
+    "lines": ["Noon is my furnace. I only have to hold the tongs.", "Wear several pieces of one set. They like company."],
+    "shop": "oasis_smith"
+  },
+  "harbormaster_linnet": {
+    "name": "Linnet",
+    "role": "Harbormaster",
+    "look": {
+      "skin": 0,
+      "hair": 2,
+      "hair_color": 4,
+      "top": "stormglass_light_top",
+      "bottom": "stormglass_trousers",
+      "shoes": "stormglass_boots",
+      "hat": "stormglass_light_hat"
+    },
+    "lines": [
+      "Keep one hand on the rail and the other on your hat.",
+      "Every ship that leaves here goes down eventually. That is what landing is."
+    ]
+  },
+  "tock": {
+    "name": "Tock",
+    "role": "Harbor Goods",
+    "look": {
+      "skin": 1,
+      "hair": 3,
+      "hair_color": 5,
+      "top": "stormglass_cloth_top",
+      "bottom": "stormglass_trousers",
+      "shoes": "stormglass_boots"
+    },
+    "lines": [
+      "I wind my own clock every morning. Keeps me on time.",
+      "Cloud candy is ninety percent cloud. The rest is a secret."
+    ],
+    "shop": "harbor_goods"
+  },
+  "aurelio": {
+    "name": "Aurelio",
+    "role": "Stormglass Smith",
+    "look": {
+      "skin": 3,
+      "hair": 1,
+      "hair_color": 1,
+      "top": "stormglass_heavy_top",
+      "bottom": "stormglass_trousers",
+      "shoes": "stormglass_boots",
+      "weapon": "stormglass_greatsword"
+    },
+    "lines": ["I wait for lightning, then I work very quickly."],
+    "shop": "harbor_smith"
+  },
+  "old_gale": {
+    "name": "Old Gale",
+    "role": "Weather Reader",
+    "look": {
+      "skin": 0,
+      "hair": 3,
+      "hair_color": 5,
+      "top": "starforged_cloth_top",
+      "bottom": "starforged_trousers",
+      "shoes": "starforged_boots",
+      "hat": "straw_hat",
+      "weapon": "stormglass_staff"
+    },
+    "lines": [
+      "Wind from the ruins again. It smells of candle smoke.",
+      "Whales do not get angry, you know. They get lonely, and it rains."
+    ]
+  },
+  "professor_quill": {
+    "name": "Professor Quill",
+    "role": "Expedition Leader",
+    "look": {
+      "skin": 1,
+      "hair": 1,
+      "hair_color": 2,
+      "top": "starforged_cloth_top",
+      "bottom": "starforged_trousers",
+      "shoes": "starforged_boots",
+      "hat": "starforged_cloth_hat"
+    },
+    "lines": [
+      "Do not touch anything. Unless it touches you first.",
+      "A whole city that did nothing but count stars. Imagine the libraries."
+    ]
+  },
+  "dot": {
+    "name": "Dot",
+    "role": "Camp Goods",
+    "look": {
+      "skin": 2,
+      "hair": 2,
+      "hair_color": 3,
+      "top": "starforged_light_top",
+      "bottom": "starforged_trousers",
+      "shoes": "starforged_boots"
+    },
+    "lines": ["If it glows I sell it. If it hums I sell it faster."],
+    "shop": "camp_goods"
+  },
+  "sable": {
+    "name": "Sable",
+    "role": "Starforge Smith",
+    "look": {
+      "skin": 3,
+      "hair": 0,
+      "hair_color": 4,
+      "top": "starforged_heavy_top",
+      "bottom": "starforged_trousers",
+      "shoes": "starforged_boots",
+      "weapon": "starforged_mace"
+    },
+    "lines": ["Fallen stars are heavy. So are the stories that come with them."],
+    "shop": "camp_smith"
   }
 }

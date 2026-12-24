@@ -6,6 +6,7 @@ extends Monster
 
 const SPREAD: float = 74.0
 const KEEP_AWAY: float = 130.0
+const RAIN_STEP: float = 46.0
 
 var phase: int = 1
 var _step: int = 0
@@ -90,6 +91,12 @@ func _attack(player: Player) -> void:
 				_hazard("fall", Rect2(x - 20.0, home.y - 340.0, 40.0, 340.0), 1.0 + i * 0.18, 0.85)
 		"wave":
 			_hazard("wave", Rect2(global_position.x + facing * 67.0 - 23.0, home.y - 30.0, 46.0, 30.0), 0.8, 1.0)
+		"pincer":
+			# One wave from each end of the arena: jump the first, then the second.
+			for side: int in [1, -1]:
+				_hazard("wave", Rect2(span.x if side > 0 else span.y - 46.0, home.y - 30.0, 46.0, 30.0), 0.9, 1.0, side)
+		"downpour":
+			_downpour(player)
 		"fan":
 			var from: Vector2 = Vector2(global_position.x, home.y - 40.0)
 			var aim: Vector2 = from.direction_to(player.center())
@@ -97,6 +104,20 @@ func _attack(player: Player) -> void:
 				Game.world.shoot_from_monster(self, aim.rotated(i * 0.22), def["script"]["shot"])
 		"blink":
 			_blink(player)
+
+
+## Two sheets of falling hazards, each with one dry spot a short walk from the hero.
+func _downpour(player: Player) -> void:
+	var dry: float = player.global_position.x
+	for beat: int in 2:
+		dry += 110.0 * (1.0 if Game.rng.randf() < 0.5 else -1.0)
+		if dry < span.x + 70.0 or dry > span.y - 70.0:
+			dry = clampf(player.global_position.x, span.x + 180.0, span.y - 180.0)
+		var x: float = span.x + 20.0
+		while x < span.y:
+			if absf(x - dry) > 62.0:
+				_hazard("fall", Rect2(x - 20.0, home.y - 340.0, 40.0, 340.0), 1.25 + beat * 1.35, 0.85)
+			x += RAIN_STEP
 
 
 ## Fades out and reappears on the hero's other side. Harmless until fully visible again.
@@ -118,6 +139,6 @@ func _pillar(x: float, delay: float) -> void:
 	_hazard("pillar", Rect2(x - 27.0, home.y - 92.0, 54.0, 92.0), delay, 1.0)
 
 
-func _hazard(shape: String, area: Rect2, delay: float, power: float) -> void:
+func _hazard(shape: String, area: Rect2, delay: float, power: float, direction: int = 0) -> void:
 	Game.world.add_hazard(str(def["script"][shape]), area, delay, self,
-		float(def["attack"]) * power * (1.15 if phase == 3 else 1.0))
+		float(def["attack"]) * power * (1.15 if phase == 3 else 1.0), direction)

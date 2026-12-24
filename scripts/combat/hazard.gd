@@ -5,11 +5,15 @@ extends Node2D
 const DIR: String = "res://assets/sprites/fx/"
 ## Each art has one of three shapes: pillars rise, falls drop, waves roll along the floor.
 const SHAPES: Dictionary = {
-	"root": "pillar", "geyser": "pillar", "ice": "pillar",
-	"acorn": "fall", "bubble": "fall", "icicle": "fall",
-	"wave": "wave", "tide": "wave", "frostwave": "wave",
+	"root": "pillar", "geyser": "pillar", "ice": "pillar", "spout": "pillar", "lightning": "pillar", "beam": "pillar",
+	"acorn": "fall", "bubble": "fall", "icicle": "fall", "sunstone": "fall", "hail": "fall", "comet": "fall",
+	"wave": "wave", "tide": "wave", "frostwave": "wave", "dune": "wave", "gust": "wave", "eclipse": "wave",
 }
-const SPLASH: Dictionary = {"acorn": Color("d9a86a"), "bubble": Color("9fe4f0"), "icicle": Color("cfeeff")}
+const SPLASH: Dictionary = {
+	"acorn": Color("d9a86a"), "bubble": Color("9fe4f0"), "icicle": Color("cfeeff"),
+	"sunstone": Color("ffb45e"), "hail": Color("d6f0ff"), "comet": Color("ffe07a"),
+}
+const SPINNING: Array[String] = ["acorn", "sunstone", "hail"]
 
 var kind: String = "root"
 var area: Rect2 = Rect2()
@@ -58,7 +62,7 @@ func _physics_process(delta: float) -> void:
 		"fall":
 			var y: float = area.position.y + 0.5 * 900.0 * active * active
 			_fit(30.0)
-			_sprite.rotation = active * 5.0 if kind == "acorn" else 0.0
+			_sprite.rotation = active * 5.0 if kind in SPINNING else 0.0
 			_sprite.position = Vector2(area.get_center().x, y)
 			hit = Rect2(area.get_center().x - 13.0, y - 13.0, 26.0, 26.0)
 			if y >= area.end.y - 10.0:

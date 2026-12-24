@@ -1,15 +1,20 @@
 class_name JobWindow
 extends GameWindow
-## Job choice at levels 10 and 30. Opened early, the second job is a preview.
+## Job choice at levels 10, 30 and 60. Opened early, the next job is a preview.
 
-const TRIALS: Array[String] = ["first_trial", "second_trial"]
+const TRIALS: Array[String] = ["first_trial", "second_trial", "third_trial"]
+const LEVELS: Array[int] = [10, 30, 60]
+const ORDINALS: Array[String] = ["First", "Second", "Third"]
+
+
+const OUTFITS: Array[String] = ["leather_vest", "leather_vest", "sunweave_light_top"]
 
 
 func _build() -> void:
-	var choosing: bool = Game.hero.tier() == 0
-	set_title("Choose Your Path" if choosing else "Second Job")
+	var next: int = Game.hero.tier()
+	set_title("Choose Your Path" if next == 0 else ORDINALS[next] + " Job")
 	body.add_child(UiTheme.wrapped("Your ability points will be refunded so you can spend them for your new class. This choice is permanent."
-		if locked_reason() == "" else "These paths open once you are level 30 and have passed the Second Trial.", 700, 15, UiTheme.INK_SOFT))
+		if locked_reason() == "" else "This opens once you are level %d and have passed the %s Trial." % [LEVELS[next], ORDINALS[next]], 700, 15, UiTheme.INK_SOFT))
 	var line: HBoxContainer = UiTheme.row(12)
 	for id: String in DB.classes:
 		var def: Dictionary = DB.classes[id]
@@ -23,7 +28,7 @@ static func locked_reason() -> String:
 	var hero: CharacterData = Game.hero
 	if hero.tier() >= TRIALS.size():
 		return "Fully advanced"
-	var needed: int = [10, 30][hero.tier()]
+	var needed: int = LEVELS[hero.tier()]
 	if hero.level < needed:
 		return "Opens at level %d" % needed
 	return "" if QuestLog.state(hero, TRIALS[hero.tier()]) == "done" else "Finish the trial"
@@ -37,7 +42,7 @@ func _card(id: String, def: Dictionary) -> PanelContainer:
 	holder.custom_minimum_size = Vector2(190, 150)
 	var doll: PaperDoll = PaperDoll.new()
 	var weapon: String = str(def.get("starter", DB.classes[Game.hero.class_id].get("starter", "")))
-	doll.dress(Game.hero.look, {"weapon": weapon, "top": "leather_vest", "bottom": "leather_trousers", "shoes": "leather_boots"})
+	doll.dress(Game.hero.look, {"weapon": weapon, "top": OUTFITS[Game.hero.tier()], "bottom": "leather_trousers", "shoes": "leather_boots"})
 	doll.scale = Vector2(1.9, 1.9)
 	doll.position = Vector2(90, 140)
 	holder.add_child(doll)

@@ -13,6 +13,9 @@ const DROP_TIME: float = 0.18
 const HURT_INVULNERABLE: float = 1.2
 const REGEN_INTERVAL: float = 4.0
 const LAYER_ONE_WAY: int = 2
+const MOUNT_ITEM: String = "strider_whistle"
+const MOUNT_SPEED: float = 1.65
+const SADDLE: float = 30.0
 const BODY: Vector2 = Vector2(20, 48)
 
 var status: StatusSet = StatusSet.new()
@@ -21,6 +24,7 @@ var invulnerable: float = 0.0
 var dead: bool = false
 var cooldowns: Dictionary = {}
 var attack_lock: float = 0.0
+var mounted: bool = false
 
 var _rope: Dictionary = {}
 var _rope_block: float = 0.0
@@ -32,6 +36,8 @@ var _dash: float = 0.0
 var _regen: float = REGEN_INTERVAL
 var _auto_potion: float = 0.0
 var _safe_spot: Vector2 = Vector2.ZERO
+var _strider: Sprite2D = null
+var _stride: float = 0.0
 
 @onready var doll: PaperDoll = $Doll
 @onready var camera: Camera2D = $Camera
@@ -166,6 +172,8 @@ func _handle_actions(vertical: float) -> void:
 		return
 	if vertical != 0.0 and not is_climbing() and attack_lock <= 0.0:
 		_try_grab_rope(vertical)
+	if Input.is_action_just_pressed("mount") and Game.hero.inventory.count(MOUNT_ITEM) > 0:
+		toggle_mount()
 	if Input.is_action_just_pressed("pickup"):
 		Game.world.pickup_near(self)
 	for i: int in CharacterData.ITEM_SLOTS:
@@ -174,11 +182,13 @@ func _handle_actions(vertical: float) -> void:
 	if is_climbing() or attack_lock > 0.0:
 		return
 	if Input.is_action_pressed("attack"):
+		dismount()
 		SkillCaster.basic_attack(self)
 		return
 	for i: int in CharacterData.SKILL_SLOTS:
 		var id: String = Game.hero.skill_keys[i]
 		if id != "" and Input.is_action_pressed("skill_%d" % (i + 1)):
+			dismount()
 			SkillCaster.cast(self, id, Input.is_action_just_pressed("skill_%d" % (i + 1)))
 			return
 
@@ -203,7 +213,7 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 	elif grounded and (attack_lock > 0.0 or crouching):
 		velocity.x = move_toward(velocity.x, 0.0, GROUND_ACCEL * delta)
 	elif _hurt <= 0.0:
-		var target: float = direction * float(total["walk"]) * status.speed_mult()
+		var target: float = direction * float(total["walk"]) * status.speed_mult() * (MOUNT_SPEED if mounted else 1.0)
 		velocity.x = move_toward(velocity.x, target, (GROUND_ACCEL if grounded else AIR_ACCEL) * delta)
 	if _buffer > 0.0 and _coyote > 0.0 and act:
 		_buffer = 0.0
@@ -232,6 +242,7 @@ func _try_grab_rope(vertical: float) -> void:
 	var rope: Dictionary = Game.world.rope_at(global_position, vertical > 0.0)
 	if rope.is_empty() or (vertical > 0.0 and is_on_floor() and global_position.y > float(rope["top"]) + 4.0):
 		return
+	dismount()
 	_rope = rope
 	velocity = Vector2.ZERO
 	global_position.x = float(rope["x"])
@@ -266,6 +277,7 @@ func _release_rope() -> void:
 
 ## Quick horizontal burst used by movement skills. `lift` turns it into a leap.
 func dash(distance: float, iframes: float, lift: float = 0.0) -> void:
+	dismount()
 	_dash = 0.18
 	velocity = Vector2(facing * distance / 0.18, minf(velocity.y, -lift))
 	invulnerable = maxf(invulnerable, iframes)
@@ -281,6 +293,9 @@ func _keep_in_bounds() -> void:
 func _animate(direction: float, vertical: float) -> void:
 	doll.scale.x = facing
 	doll.playing = true
+	if mounted:
+		_animate_mount()
+		return
 	if is_climbing():
 		doll.play("climb")
 		doll.playing = vertical != 0.0
@@ -296,6 +311,51 @@ func _animate(direction: float, vertical: float) -> void:
 		doll.play("walk", false, absf(velocity.x) / 140.0)
 	else:
 		doll.play("idle")
+
+
+# --- Mount ------------------------------------------------------------------------------
+
+func toggle_mount() -> bool:
+	if mounted:
+		dismount()
+		return true
+	if is_climbing() or attack_lock > 0.0 or not can_act():
+		return false
+	if _strider == null:
+		_strider = Sprite2D.new()
+		_strider.texture = load(Monster.DIR + "sand_strider.png")
+		_strider.hframes = 6
+		_strider.vframes = 2
+		var frame: float = _strider.texture.get_width() / 6.0
+		var factor: float = float(DB.read_json(Monster.DIR + "manifest.json")["sand_strider"]["world"]) / frame
+		_strider.scale = Vector2(factor, factor)
+		_strider.position.y = -frame * factor * 0.422
+		add_child(_strider)  # after the doll, so the saddle covers the rider's legs
+	mounted = true
+	_strider.visible = true
+	doll.position.y = -SADDLE
+	Sound.play("buff")
+	Game.world.vfx("aura", center(), Color("ffe3a0"), 1, 0.9)
+	return true
+
+
+func dismount() -> void:
+	if not mounted:
+		return
+	mounted = false
+	_strider.visible = false
+	doll.position.y = 0.0
+
+
+func _animate_mount() -> void:
+	doll.play("idle")
+	_strider.flip_h = facing < 0
+	_strider.modulate = doll.modulate
+	_stride += get_physics_process_delta_time() * maxf(absf(velocity.x) / 22.0, 4.0)
+	if not is_on_floor():
+		_strider.frame = 9
+	else:
+		_strider.frame = (4 if absf(velocity.x) > 10.0 else 0) + floori(_stride) % 4
 
 
 ## Plays an attack animation stretched to `duration` and locks further attacks until it ends.
@@ -348,6 +408,7 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 	else:
 		velocity = Vector2(120.0 if global_position.x >= from_x else -120.0, -180.0)
 	Sound.play("hurt")
+	dismount()
 	_lose_hp(damage, Color("ff6f61"))
 	if not dead and source.has("inflict"):
 		var inflict: Dictionary = source["inflict"]
@@ -370,6 +431,7 @@ func _lose_hp(amount: int, color: Color) -> void:
 func _die() -> void:
 	dead = true
 	status.clear()
+	dismount()
 	_release_rope()
 	doll.play("death", true)
 	Sound.play("death")

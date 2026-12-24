@@ -1,0 +1,45 @@
+class_name SkillField
+extends Node2D
+## A patch of ground or air left by a skill that keeps striking monsters inside it.
+
+const MOTES: int = 16
+
+var player: Player = null
+var spec: Dictionary = {}
+var area: Rect2 = Rect2()
+var life: float = 5.0
+var every: float = 0.5
+var _time: float = 0.0
+var _next: float = 0.0
+
+
+func _physics_process(delta: float) -> void:
+	_time += delta
+	queue_redraw()
+	if _time >= life or not is_instance_valid(player) or player.dead:
+		queue_free()
+		return
+	if _time < _next:
+		return
+	_next += every
+	var spot: Vector2 = area.position + Vector2(Game.rng.randf(), Game.rng.randf_range(0.35, 0.85)) * area.size
+	Game.world.vfx(str(spec["vfx"]), spot, Color(str(spec["tint"])), 1, area.size.x / 260.0)
+	SkillCaster.hit_area(player, area, spec)
+	if float(spec.get("heal_pct", 0.0)) > 0.0 and area.intersects(player.hurt_rect()):
+		player.restore(ceili(float(spec["heal_pct"]) / 100.0 * float(Game.stats()["max_hp"])), 0)
+
+
+func _draw() -> void:
+	var tint: Color = Color(str(spec["tint"]))
+	var fade: float = clampf(minf(_time / 0.25, (life - _time) / 0.5), 0.0, 1.0)
+	var pulse: float = 0.85 + 0.15 * sin(_time * 7.0)
+	var base: Vector2 = Vector2(area.get_center().x, area.end.y - 4.0)
+	draw_set_transform(base, 0.0, Vector2(1.0, 0.16))
+	for ring: Array in [[0.5, 0.16], [0.4, 0.2], [0.26, 0.24]]:
+		draw_circle(Vector2.ZERO, area.size.x * float(ring[0]) * pulse, Color(tint, float(ring[1]) * fade))
+	draw_set_transform(Vector2.ZERO)
+	for i: int in MOTES:
+		var rise: float = fposmod(_time * (0.35 + 0.05 * (i % 4)) + i * 0.37, 1.0)
+		var x: float = area.position.x + area.size.x * fposmod(i * 0.618, 1.0) + sin(_time * 2.0 + i) * 6.0
+		var size: float = (2.0 + i % 3) * (1.0 - rise * 0.6)
+		draw_circle(Vector2(x, area.end.y - rise * area.size.y), size, Color(tint.lightened(0.3), (1.0 - rise) * 0.8 * fade))

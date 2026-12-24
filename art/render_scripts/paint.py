@@ -25,8 +25,14 @@ THEMES = {
                   grass=("a5c95a", "7fa845", "567f3a"), dirt=("7d6a58", "675547", "524338"), wood=("9a8060", "766048")),
     "snow": dict(sky=("1d2c5c", "86b5dc"), far=("7f9fd0", "6787bd"), mid=("7fa3cf", "5f84b6"), near=("41649a", "334f80"),
                  grass=("ffffff", "e3f1fb", "b5d2ea"), dirt=("7d93b8", "667ca4", "52668c"), wood=("a87c56", "85603f")),
+    "desert": dict(sky=("5fb4dc", "ffe9c4"), far=("eeb98a", "dc9c70"), mid=("e8b070", "cf8f56"), near=("c47f4c", "a5653d"),
+                   grass=("ffe3a0", "f5c878", "dba254"), dirt=("d99c62", "c08049", "a0653a"), wood=("b9804a", "8f5f36")),
+    "sky": dict(sky=("5aa7ee", "d8f0ff"), far=("cfe4f8", "b4d2f0"), mid=("e6f2fd", "c3dcf4"), near=("ffffff", "d6e8f8"),
+                grass=("a5e6b4", "7ccf9c", "4fa77f"), dirt=("c8cfe6", "aab4d3", "8a94b8"), wood=("dcc08a", "b2935c")),
+    "ruins": dict(sky=("2c1f55", "e58f8c"), far=("8b629a", "74508a"), mid=("6a4a84", "543a70"), near=("43305f", "33244c"),
+                  grass=("86c6a4", "5fa389", "417a6e"), dirt=("8f82aa", "75698f", "5a5075"), wood=("a08a78", "7d6a5c")),
 }
-BARE = {"mine", "snow"}  # regions without grass tufts
+BARE = {"mine", "snow", "desert"}  # regions without grass tufts
 
 
 def rgb(text, alpha=255):
@@ -272,6 +278,12 @@ def backgrounds(theme):
             draw.ellipse((x - r, y - r, x + r, y + r), fill=mix(tone["sky"][1], rgb("9fe3ff"), rnd.uniform(0.3, 0.9)))
     elif theme == "snow":
         sky = aurora(sky, rnd)
+    elif theme == "ruins":
+        draw = ImageDraw.Draw(sky)
+        for _ in range(190):
+            x, y, r = rnd.uniform(0, BW), rnd.uniform(0, BH * 0.55) ** 1.0, rnd.uniform(0.7, 2.4)
+            draw.ellipse((x - r, y - r, x + r, y + r), fill=mix(tone["sky"][0], (255, 246, 214, 255), rnd.uniform(0.5, 1)))
+        stamp(sky, ringed_planet(), 1120, 410)
     else:
         glow = Image.new("RGBA", sky.size)
         draw = ImageDraw.Draw(glow)
@@ -285,6 +297,8 @@ def backgrounds(theme):
 
     if theme == "mine":
         return cave(tone, rnd)
+    if theme in ("desert", "sky", "ruins"):
+        return {"desert": dunes, "sky": cloudscape, "ruins": broken_city}[theme](tone, rnd)
     pale = (255, 255, 255, 255)
     far, line = ridge(theme + "f2", 560, 80, (1, 2, 3, 5), mix(tone["far"][0], tone["sky"][1], 0.55), tone["sky"][1])
     front, line = ridge(theme + "f1", 650, 60, (1, 2, 4), tone["far"][0], tone["far"][1], mix(tone["far"][0], pale, 0.25))
@@ -323,6 +337,237 @@ def backgrounds(theme):
     ground, _ = ridge(theme + "n", 905, 18, (1, 2, 5), tone["near"][0], tone["near"][1])
     near.alpha_composite(ground)
     save(near, "backgrounds", theme + "_near.png")
+
+
+def ringed_planet():
+    image, draw = canvas(330, 250)
+    body, shade, band = (255, 214, 170, 255), (226, 150, 140, 255), (255, 236, 200, 255)
+    ring = (255, 240, 210, 210)
+    draw.ellipse(sc(5, 92, 325, 162), outline=ring, width=9 * SS)
+    draw.ellipse(sc(24, 98, 306, 156), outline=(214, 170, 190, 190), width=6 * SS)
+    blob(draw, 165, 125, 82, 82, shade)
+    blob(draw, 156, 117, 72, 72, body)
+    for y, w in ((92, 50), (118, 66), (140, 56)):
+        draw.rounded_rectangle(sc(156 - w, y, 156 + w * 0.8, y + 8), radius=4 * SS, fill=band)
+    draw.arc(sc(5, 92, 325, 162), 8, 172, fill=ring, width=9 * SS)
+    draw.arc(sc(24, 98, 306, 156), 8, 172, fill=(214, 170, 190, 220), width=6 * SS)
+    return reduce(image)
+
+
+def dunes(tone, rnd):
+    """Pyramids and mesas behind rolling sand."""
+    pale = (255, 246, 220, 255)
+    far, _ = ridge("desertf2", 600, 34, (1, 2, 3), mix(tone["far"][0], tone["sky"][1], 0.5), tone["sky"][1])
+    for x, w, h in ((250, 420, 250), (560, 280, 165), (1240, 360, 215)):
+        art, draw = canvas(w, h)
+        draw.polygon(sc(0, h, w * 0.5, 0, w, h), fill=mix(tone["far"][1], tone["sky"][1], 0.25))
+        draw.polygon(sc(0, h, w * 0.5, 0, w * 0.62, h), fill=mix(tone["far"][0], pale, 0.35))
+        for k in range(1, 7):
+            y = h * k / 7
+            draw.line(sc(w * 0.5 - w * 0.5 * k / 7, y, w * 0.5 + w * 0.5 * k / 7, y), fill=mix(tone["far"][1], tone["sky"][1], 0.1)[:3] + (90,), width=2 * SS)
+        stamp(far, reduce(art), x, 650)
+    front, _ = ridge("desertf1", 668, 40, (1, 2, 4), mix(tone["far"][0], pale, 0.15), tone["far"][1], mix(tone["far"][0], pale, 0.6))
+    far.alpha_composite(front)
+    save(far, "backgrounds", "desert_far.png")
+
+    mid, line = ridge("desertm", 770, 40, (1, 2, 3), tone["mid"][0], tone["mid"][1], mix(tone["mid"][0], pale, 0.5))
+    behind = Image.new("RGBA", mid.size)
+    for i in range(6):
+        w, h = rnd.randint(130, 260), rnd.randint(110, 230)
+        art, draw = canvas(w, h)
+        rock, dark = mix(tone["near"][0], tone["mid"][0], 0.45), mix(tone["near"][1], tone["mid"][1], 0.45)
+        draw.polygon(sc(0, h, w * 0.14, h * 0.4, w * 0.12, h * 0.06, w * 0.3, 0, w * 0.84, h * 0.03, w * 0.88, h * 0.42, w, h), fill=dark)
+        draw.polygon(sc(0, h, w * 0.14, h * 0.4, w * 0.12, h * 0.06, w * 0.3, 0, w * 0.56, h * 0.02, w * 0.6, h), fill=rock)
+        for k in (0.2, 0.42, 0.62):
+            draw.rectangle(sc(w * 0.13, h * k, w * 0.87, h * k + 7), fill=mix(rock, pale, 0.18))
+        x = i * BW / 6 + rnd.uniform(0, 120)
+        stamp(behind, reduce(art), x, line[int(x) % BW] + 40)
+    behind.alpha_composite(mid)
+    for i in range(14):
+        x, size = rnd.uniform(0, BW), rnd.randint(46, 88)
+        stamp(behind, cactus(size, rgb("7f9f68"), rgb("5f8258")), x, line[int(x) % BW] + rnd.uniform(18, 70))
+    save(behind, "backgrounds", "desert_mid.png")
+
+    near, line = ridge("desertn", 885, 30, (1, 2, 5), tone["near"][0], tone["near"][1], mix(tone["near"][0], pale, 0.35))
+    behind = Image.new("RGBA", near.size)
+    for i in range(9):
+        x, size = i * BW / 9 + rnd.uniform(-50, 50), rnd.randint(130, 200)
+        make = palm if i % 3 else cactus
+        art = make(size, mix(rgb("6a8a4c"), tone["near"][0], 0.25), mix(rgb("4a6c42"), tone["near"][1], 0.3))
+        stamp(behind, art, x, line[int(x) % BW] + 22)
+    behind.alpha_composite(near)
+    save(behind, "backgrounds", "desert_near.png")
+
+
+def cactus(size, leaf, shade):
+    image, draw = canvas(size, int(size * 1.3))
+    s = size
+    for tone, d in ((shade, 0.0), (leaf, -0.03)):
+        k = 0.1 if d == 0 else 0.065
+        for x, y0, y1 in ((0.5, 0.08, 1.4), (0.2, 0.42, 0.72), (0.8, 0.3, 0.62)):
+            draw.rounded_rectangle(sc((x - k + d) * s, y0 * s, (x + k + d) * s, y1 * s), radius=k * s * SS, fill=tone)
+        for x0, x1, y in ((0.2, 0.5, 0.66), (0.5, 0.8, 0.56)):
+            draw.rounded_rectangle(sc((x0 - k + d) * s, (y - k) * s, (x1 + k * 0.6 + d) * s, (y + k * 0.7) * s), radius=k * s * SS * 0.8, fill=tone)
+    return reduce(image)
+
+
+def palm(size, leaf, shade):
+    image, draw = canvas(int(size * 1.3), int(size * 1.4))
+    s = size
+    trunk = [(0.6 + 0.12 * math.sin(k / 10 * 1.6), 1.4 - k / 10 * 0.98) for k in range(11)]
+    draw.line([(x * s * SS, y * s * SS) for x, y in trunk], fill=mix(shade, rgb("6b4a36"), 0.7), width=int(0.085 * s * SS), joint="curve")
+    cx, cy = trunk[-1]
+    for tone, reach in ((shade, 0.52), (leaf, 0.44)):
+        for a in (-172, -140, -100, -58, -20, 12):
+            t = math.radians(a)
+            tip = (cx + math.cos(t) * reach, cy + math.sin(t) * reach * 0.62 + 0.16)
+            bend = (cx + math.cos(t) * reach * 0.55, cy + math.sin(t) * reach * 0.62 - 0.1)
+            under = (bend[0], bend[1] + 0.13)
+            draw.polygon([(x * s * SS, y * s * SS) for x, y in ((cx, cy - 0.03), bend, tip, under, (cx, cy + 0.05))], fill=tone)
+    return reduce(image)
+
+
+def island(size, grass, rock, shade, seed):
+    rnd = random.Random(seed)
+    image, draw = canvas(size, int(size * 0.95))
+    s = size
+    draw.polygon(sc(0.06 * s, 0.4 * s, 0.94 * s, 0.4 * s, 0.76 * s, 0.6 * s, 0.6 * s, 0.68 * s, 0.5 * s, 0.94 * s, 0.38 * s, 0.7 * s, 0.2 * s, 0.6 * s), fill=shade)
+    draw.polygon(sc(0.06 * s, 0.4 * s, 0.66 * s, 0.4 * s, 0.5 * s, 0.64 * s, 0.47 * s, 0.86 * s, 0.36 * s, 0.68 * s, 0.2 * s, 0.58 * s), fill=rock)
+    draw.rounded_rectangle(sc(0.03 * s, 0.34 * s, 0.97 * s, 0.44 * s), radius=0.05 * s * SS, fill=grass)
+    for x in (0.26, 0.42, 0.7) if seed % 2 else (0.34, 0.62):
+        r = rnd.uniform(0.09, 0.14)
+        draw.rectangle(sc((x - 0.012) * s, 0.2 * s, (x + 0.012) * s, 0.36 * s), fill=shade)
+        blob(draw, x * s, 0.2 * s, r * s, r * s, mix(grass, shade, 0.35))
+        blob(draw, (x - 0.02) * s, 0.18 * s, r * s * 0.75, r * s * 0.75, grass)
+    return reduce(image)
+
+
+def bank(layer, tone, y, count, low, high, rnd, spread=26):
+    """A solid bank of cumulus: puffs along the top edge, filled below."""
+    draw = ImageDraw.Draw(layer)
+    top, bottom = tone
+    puffs = [(i * BW / count + rnd.uniform(-20, 20), y + rnd.uniform(-spread, spread), rnd.uniform(low, high)) for i in range(count)]
+    for color, dy, k in ((bottom, 0, 1.0), (top, -high * 0.12, 0.9)):
+        for x, cy, r in puffs:
+            for off in (-BW, 0, BW):
+                draw.ellipse((x + off - r * k, cy + dy - r * 0.8 * k, x + off + r * k, cy + dy + r * 0.8 * k), fill=color)
+        if color is bottom:
+            draw.rectangle((0, y + high * 0.3, BW, BH), fill=bottom)
+    grad = np.asarray(layer).astype(np.float32).copy()
+    yy = np.clip((np.arange(BH)[:, None, None] - y) / 190, 0, 1)
+    grad[..., :3] += (np.array(bottom[:3]) - grad[..., :3]) * yy
+    layer.paste(Image.fromarray(np.uint8(grad), "RGBA"))
+
+
+def smooth(layer):
+    return layer.filter(ImageFilter.GaussianBlur(0.8))
+
+
+def cloudscape(tone, rnd):
+    """Cloud banks with floating islands between them; the lowest cloud hides the ground's end."""
+    leaf, rock, shade = rgb("8fd0b0"), rgb("b9c3e2"), rgb("8f9cc8")
+    far = Image.new("RGBA", (BW, BH))
+    for i, (x, y, size) in enumerate(((180, 520, 200), (620, 430, 130), (980, 560, 240), (1400, 450, 160))):
+        stamp(far, island(size, mix(leaf, tone["sky"][1], 0.45), mix(rock, tone["sky"][1], 0.45), mix(shade, tone["sky"][1], 0.45), i), x, y)
+    bank(far, (mix(tone["far"][0], (255, 255, 255, 255), 0.5), tone["far"][1]), 690, 22, 50, 95, rnd)
+    save(smooth(far), "backgrounds", "sky_far.png")
+    mid = Image.new("RGBA", (BW, BH))
+    for i, (x, y, size) in enumerate(((420, 690, 300), (1180, 640, 260))):
+        art = island(size, mix(leaf, tone["sky"][1], 0.15), mix(rock, tone["sky"][1], 0.15), mix(shade, tone["sky"][1], 0.15), i + 5)
+        stamp(mid, art, x, y)
+    draw = ImageDraw.Draw(mid)
+    for x, y, r, c in ((800, 470, 46, "f2857a"), (110, 520, 34, "ffd27a"), (1480, 430, 38, "a78fe0")):  # balloons
+        color = mix(rgb(c), tone["sky"][1], 0.2)
+        draw.ellipse((x - r, y - r * 1.1, x + r, y + r), fill=color)
+        draw.ellipse((x - r * 0.45, y - r * 1.1, x + r * 0.45, y + r), fill=mix(color, (255, 255, 255, 255), 0.45))
+        draw.polygon((x - r * 0.62, y + r * 0.76, x + r * 0.62, y + r * 0.76, x + r * 0.2, y + r * 1.35, x - r * 0.2, y + r * 1.35), fill=mix(color, shade, 0.3))
+        draw.rectangle((x - r * 0.24, y + r * 1.5, x + r * 0.24, y + r * 1.85), fill=rgb("a8805a"))
+        for q in (-0.2, 0.2):
+            draw.line((x + r * q, y + r * 1.3, x + r * q, y + r * 1.55), fill=rgb("a8805a"), width=2)
+    bank(mid, tone["mid"], 800, 17, 60, 120, rnd)
+    save(smooth(mid), "backgrounds", "sky_mid.png")
+    near = Image.new("RGBA", (BW, BH))
+    bank(near, tone["near"], 905, 13, 70, 130, rnd, 20)
+    save(smooth(near), "backgrounds", "sky_near.png")
+
+
+def column(w, h, light, shade, broken):
+    image, draw = canvas(w, h)
+    draw.rectangle(sc(w * 0.22, h * 0.08, w * 0.78, h), fill=shade)
+    draw.rectangle(sc(w * 0.22, h * 0.08, w * 0.5, h), fill=light)
+    for x in (0.34, 0.5, 0.66):
+        draw.line(sc(w * x, h * 0.1, w * x, h), fill=mix(light, shade, 0.7), width=int(w * 0.035 * SS))
+    if broken:
+        draw.polygon(sc(w * 0.2, 0, w * 0.8, 0, w * 0.8, h * 0.13, w * 0.62, h * 0.09, w * 0.46, h * 0.17, w * 0.32, h * 0.1, w * 0.2, h * 0.15), fill=(0, 0, 0, 0))
+    else:
+        draw.rounded_rectangle(sc(w * 0.04, 0, w * 0.96, h * 0.05), radius=3 * SS, fill=light)
+        draw.rectangle(sc(w * 0.13, h * 0.05, w * 0.87, h * 0.09), fill=shade)
+    draw.rectangle(sc(w * 0.1, h * 0.94, w * 0.9, h), fill=shade)
+    return reduce(image)
+
+
+def arcade(w, h, light, shade, bays):
+    image, draw = canvas(w, h)
+    draw.rectangle(sc(0, h * 0.1, w, h), fill=light)
+    draw.rectangle(sc(0, h * 0.1, w, h * 0.2), fill=mix(light, shade, 0.5))
+    bay = w / bays
+    for i in range(bays):
+        x0, x1 = i * bay + bay * 0.2, (i + 1) * bay - bay * 0.2
+        draw.pieslice(sc(x0, h * 0.34, x1, h * 0.34 + (x1 - x0)), 180, 360, fill=(0, 0, 0, 0))
+        draw.rectangle(sc(x0, h * 0.34 + (x1 - x0) / 2, x1, h), fill=(0, 0, 0, 0))
+    # Broken corner
+    draw.polygon(sc(w * 0.72, 0, w, 0, w, h * 0.5, w * 0.93, h * 0.42, w * 0.88, h * 0.2, w * 0.8, h * 0.22, w * 0.74, h * 0.1), fill=(0, 0, 0, 0))
+    return reduce(image)
+
+
+def broken_city(tone, rnd):
+    """A fallen observatory city at dusk."""
+    pale = (255, 214, 190, 255)
+    def tones(k, haze_amount):
+        return mix(mix(tone[k][0], pale, 0.18), tone["sky"][1], haze_amount), mix(tone[k][1], tone["sky"][1], haze_amount)
+    light, shade = tones("far", 0.3)
+    far = Image.new("RGBA", (BW, BH))
+    dome, draw = canvas(330, 330)
+    draw.rectangle(sc(40, 150, 290, 330), fill=shade)
+    draw.rectangle(sc(40, 150, 150, 330), fill=light)
+    draw.pieslice(sc(30, 40, 300, 270), 180, 360, fill=shade)
+    draw.pieslice(sc(30, 40, 240, 270), 180, 360, fill=light)
+    draw.polygon(sc(190, 0, 214, 8, 176, 150, 140, 140), fill=mix(shade, rgb("33244c"), 0.4))
+    draw.polygon(sc(196, 66, 246, 90, 262, 154, 224, 154), fill=(0, 0, 0, 0))
+    stamp(far, reduce(dome), 420, 700)
+    for x, w, h, b in ((760, 300, 190, 3), (1300, 360, 230, 4), (60, 220, 150, 2)):
+        stamp(far, arcade(w, h, light, shade, b), x, 700)
+    front, _ = ridge("ruinsf1", 668, 36, (1, 2, 4), tone["far"][0], tone["far"][1], mix(tone["far"][0], pale, 0.35))
+    far.alpha_composite(front)
+    save(far, "backgrounds", "ruins_far.png")
+
+    light, shade = tones("mid", 0.08)
+    front, line = ridge("ruinsm", 775, 32, (1, 2, 3, 5), tone["mid"][0], tone["mid"][1], mix(tone["mid"][0], pale, 0.3))
+    mid = Image.new("RGBA", (BW, BH))
+    for i in range(13):
+        x, w = i * BW / 13 + rnd.uniform(-30, 30), rnd.randint(38, 64)
+        stamp(mid, column(w, rnd.randint(120, 290), light, shade, rnd.random() < 0.6), x, line[int(x) % BW] + 20)
+    stamp(mid, arcade(330, 210, light, shade, 3), 980, line[980] + 24)
+    for i in range(12):  # floating stones
+        x, y, r = rnd.uniform(0, BW), rnd.uniform(360, 620), rnd.uniform(8, 22)
+        art, draw = canvas(int(r * 2.4), int(r * 2))
+        draw.polygon(sc(0, r * 0.6, r * 0.9, 0, r * 2.2, r * 0.4, r * 1.9, r * 1.4, r * 0.9, r * 1.9, r * 0.3, r * 1.4), fill=shade)
+        draw.polygon(sc(0, r * 0.6, r * 0.9, 0, r * 2.2, r * 0.4, r * 1.2, r * 0.8), fill=light)
+        stamp(mid, reduce(art), x, y)
+    mid.alpha_composite(front)
+    save(mid, "backgrounds", "ruins_mid.png")
+
+    front, line = ridge("ruinsn", 890, 24, (1, 2, 5), tone["near"][0], tone["near"][1], mix(tone["near"][0], pale, 0.16))
+    near = Image.new("RGBA", (BW, BH))
+    for i in range(10):
+        x = i * BW / 10 + rnd.uniform(-40, 40)
+        if i % 3 == 2:
+            art = column(rnd.randint(70, 90), rnd.randint(110, 220), mix(tone["near"][0], pale, 0.1), tone["near"][1], True)
+        else:
+            art = pine(rnd.randint(80, 120), mix(rgb("3f6a70"), tone["near"][0], 0.5), mix(rgb("2f4f5c"), tone["near"][1], 0.5), tone["near"][1])
+        stamp(near, art, x, line[int(x) % BW] + 24)
+    near.alpha_composite(front)
+    save(near, "backgrounds", "ruins_near.png")
 
 
 def haze(layer, center, strength):
@@ -628,6 +873,79 @@ def fx():
             d.polygon(sc(x - 10, 54, x - 8, 61 - h, x + 9, 54), fill=(150, 208, 244, 255))
             d.polygon(sc(x - 10, 54, x - 8, 61 - h, x - 2, 54), fill=(232, 248, 255, 255))
 
+    def swirl(d):  # sandspout
+        for inset, color in ((0, ink), (3.5, (214, 160, 92, 255))):
+            d.polygon(sc(34 + inset, 160, 12 + inset, 70, 2 + inset, 12 + inset, 94 - inset, 12 + inset, 84 - inset, 70, 62 - inset, 160), fill=color)
+        for i, y in enumerate((16, 38, 60, 82, 104, 126, 146)):
+            w = 45 - i * 4.6
+            d.ellipse(sc(48 - w, y - 9, 48 + w, y + 9), fill=ink)
+            d.ellipse(sc(51 - w, y - 6.4, 45 + w, y + 6.4), fill=((250, 214, 146, 255), (232, 182, 112, 255))[i % 2])
+        for x, y in ((8, 40), (90, 58), (18, 104), (80, 118)):
+            blob(d, x, y, 5, 4, ink)
+            blob(d, x, y, 2.8, 2, (250, 214, 146, 255))
+
+    def sunstone(d):
+        for i in range(8):
+            a = i * math.tau / 8
+            d.polygon(sc(24 + math.cos(a - 0.35) * 13, 24 + math.sin(a - 0.35) * 13, 24 + math.cos(a) * 24, 24 + math.sin(a) * 24, 24 + math.cos(a + 0.35) * 13, 24 + math.sin(a + 0.35) * 13), fill=ink)
+        blob(d, 24, 24, 16.5, 16.5, ink)
+        blob(d, 24, 24, 13.8, 13.8, (255, 146, 60, 255))
+        blob(d, 22, 21, 9, 8.6, (255, 214, 110, 255))
+        blob(d, 19, 18, 3.4, 3, (255, 248, 214, 255))
+
+    def dune(d):
+        d.polygon(sc(0, 54, 14, 30, 40, 8, 58, 2, 54, 18, 70, 32, 104, 54), fill=ink)
+        d.polygon(sc(6, 54, 18, 32, 42, 12, 52, 7, 50, 20, 67, 35, 94, 54), fill=(232, 176, 100, 255))
+        d.polygon(sc(24, 54, 30, 36, 44, 20, 47, 26, 60, 40, 76, 54), fill=(252, 216, 142, 255))
+
+    def lightning(d):
+        shape = (58, 0, 30, 66, 48, 66, 26, 116, 42, 116, 34, 160, 74, 98, 56, 98, 80, 50, 60, 50, 78, 0)
+        for w in (7, 0):
+            pts = [(shape[i], shape[i + 1]) for i in range(0, len(shape), 2)]
+            if w:
+                d.line([(x * SS, y * SS) for x, y in pts + pts[:2]], fill=ink, width=w * SS, joint="curve")
+            d.polygon([(x * SS, y * SS) for x, y in pts], fill=ink if w else (255, 226, 110, 255))
+        d.polygon(sc(60, 4, 40, 60, 56, 60, 40, 108, 50, 108, 64, 92, 50, 92, 70, 44, 54, 44, 70, 4), fill=(255, 250, 220, 255))
+
+    def hail(d):
+        for r, c in ((22, ink), (19, (150, 196, 236, 255))):
+            d.polygon([((24 + math.cos(a * math.tau / 7) * r) * SS, (24 + math.sin(a * math.tau / 7) * r) * SS) for a in range(7)], fill=c)
+        d.polygon(sc(10, 20, 22, 7, 36, 14, 26, 26, 13, 30), fill=(228, 246, 255, 255))
+
+    def gust(d):
+        for y, x0, x1, w in ((16, 26, 96, 11), (30, 4, 84, 12), (44, 22, 100, 10)):
+            for k, c in ((0, ink), (3, (214, 236, 252, 255))):
+                d.line(sc(x0 + k, y, x1 - k, y), fill=c, width=int((w - k * 1.7) * SS))
+                blob(d, x0 + k, y, (w - k * 1.7) / 2, (w - k * 1.7) / 2, c)
+            d.arc(sc(x1 - 13, y - 13, x1 + 3, y + 3), -170, 90, fill=ink, width=8 * SS)
+            d.arc(sc(x1 - 11, y - 11, x1 + 1, y + 1), -160, 90, fill=(255, 255, 255, 255), width=4 * SS)
+
+    def beam(d):
+        for x0, x1, c in ((10, 86, ink), (14, 82, (126, 92, 214, 255)), (24, 72, (190, 156, 255, 255)), (36, 60, (255, 250, 255, 255))):
+            d.rounded_rectangle(sc(x0, 0, x1, 168), radius=16 * SS, fill=c)
+        for x, y, r in ((22, 30, 7), (75, 62, 8), (20, 96, 8), (74, 130, 7)):
+            star(d, x, y, r + 3, ink, 4, 0.4)
+            star(d, x, y, r, (255, 226, 130, 255), 4, 0.4)
+
+    def comet(d):
+        star(d, 24, 25, 24, ink, 5, 0.52)
+        star(d, 24, 25, 19, (255, 206, 92, 255), 5, 0.52)
+        star(d, 23, 24, 11, (255, 244, 196, 255), 5, 0.52)
+
+    def eclipse(d):
+        d.pieslice(sc(4, 2, 100, 106), 180, 360, fill=ink)
+        d.pieslice(sc(8, 6, 96, 102), 180, 360, fill=(126, 92, 214, 255))
+        d.pieslice(sc(20, 18, 84, 90), 180, 360, fill=(190, 156, 255, 255))
+        d.pieslice(sc(32, 31, 72, 77), 180, 360, fill=ink)
+        for x, y in ((20, 40), (38, 14), (66, 14), (86, 40)):
+            star(d, x, y, 6, (255, 244, 196, 255), 4, 0.4)
+
+    for name, painter in (("spout", swirl), ("lightning", lightning), ("beam", beam)):
+        single("hazard_" + name, 96, 160, painter)
+    for name, painter in (("sunstone", sunstone), ("hail", hail), ("comet", comet)):
+        single("hazard_" + name, 48, 50, painter)
+    for name, painter in (("dune", dune), ("gust", gust), ("eclipse", eclipse)):
+        single("hazard_" + name, 104, 54, painter)
     single("hazard_geyser", 96, 160, geyser)
     single("hazard_bubble", 48, 48, bubble)
     single("hazard_tide", 104, 54, tide)

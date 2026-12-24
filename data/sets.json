@@ -1,0 +1,67 @@
+{
+  "sunweave": {
+    "name": "Sunweave Set",
+    "pieces": [
+      "sunweave_heavy_hat",
+      "sunweave_heavy_top",
+      "sunweave_cloth_hat",
+      "sunweave_cloth_top",
+      "sunweave_light_hat",
+      "sunweave_light_top",
+      "sunweave_trousers",
+      "sunweave_boots",
+      "sunweave_gloves"
+    ],
+    "bonus": {
+      "2": {"hp": 250, "acc": 20},
+      "3": {"str": 10, "dex": 10, "int": 10, "luk": 10},
+      "4": {"wa": 12, "ma": 12, "crit_rate": 5}
+    }
+  },
+  "stormglass": {
+    "name": "Stormglass Set",
+    "pieces": [
+      "stormglass_heavy_hat",
+      "stormglass_heavy_top",
+      "stormglass_cloth_hat",
+      "stormglass_cloth_top",
+      "stormglass_light_hat",
+      "stormglass_light_top",
+      "stormglass_trousers",
+      "stormglass_boots",
+      "stormglass_gloves"
+    ],
+    "bonus": {
+      "2": {"hp": 350, "mp": 200},
+      "3": {"str": 14, "dex": 14, "int": 14, "luk": 14, "attack_speed": 4},
+      "4": {"wa": 17, "ma": 17, "crit_damage": 20}
+    }
+  },
+  "starforged": {
+    "name": "Starforged Set",
+    "pieces": [
+      "starforged_heavy_hat",
+      "starforged_heavy_top",
+      "starforged_cloth_hat",
+      "starforged_cloth_top",
+      "starforged_light_hat",
+      "starforged_light_top",
+      "starforged_trousers",
+      "starforged_boots",
+      "starforged_gloves"
+    ],
+    "bonus": {
+      "2": {"def_pct": 8, "mdef": 40},
+      "3": {"str": 18, "dex": 18, "int": 18, "luk": 18, "hp_pct": 8},
+      "4": {"wa": 24, "ma": 24, "final_attack": 10}
+    }
+  },
+  "three_skies": {
+    "name": "Three Skies",
+    "pieces": ["noon_ring", "whalesong_cape", "last_star_pendant"],
+    "bonus": {
+      "2": {"str": 15, "dex": 15, "int": 15, "luk": 15, "crit_rate": 5},
+      "3": {"wa": 25, "ma": 25, "crit_damage": 30, "final_attack": 10}
+    }
+  }
+}

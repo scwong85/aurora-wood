@@ -1,0 +1,27 @@
+{
+  "id": "eye_of_the_storm",
+  "name": "Eye of the Storm",
+  "region": "Cloudreach",
+  "theme": "sky",
+  "bgm": "boss",
+  "town": false,
+  "size": [56, 24],
+  "world_pos": [8, 6],
+  "start": [3, 20],
+  "solids": [[0, 20, 56, 4]],
+  "platforms": [[8, 18, 5], [15, 16, 6], [24, 14, 7], [34, 16, 6]],
+  "ropes": [],
+  "portals": [{"id": "west", "x": 2, "y": 20, "map": "thunderworks", "portal": "eye"}],
+  "spawns": [{"monster": "nimbus", "x": 44, "y": 20, "max": 1, "respawn": 1200}],
+  "npcs": [],
+  "props": [
+    {"id": "cloud_puff", "x": 6, "y": 20},
+    {"id": "cloud_puff", "x": 14, "y": 20, "scale": 1.2},
+    {"id": "cloud_puff", "x": 24, "y": 20},
+    {"id": "cloud_puff", "x": 35, "y": 20, "scale": 1.3},
+    {"id": "cloud_puff", "x": 50, "y": 20, "scale": 1.2},
+    {"id": "windsock", "x": 10, "y": 20},
+    {"id": "windsock", "x": 30, "y": 20},
+    {"id": "flowers", "x": 20, "y": 20, "front": true}
+  ]
+}

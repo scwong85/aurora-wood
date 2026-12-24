@@ -2,14 +2,15 @@ class_name MapWindow
 extends GameWindow
 ## World map drawn from each map's world_pos and portals.
 
-const CELL: Vector2 = Vector2(104, 92)
-const ROWS: int = 4
+const CELL: Vector2 = Vector2(94, 82)
+const COLUMNS: int = 12
+const ROWS: int = 6
 
 
 func _build() -> void:
 	set_title("World Map")
 	var board: MapBoard = MapBoard.new()
-	board.custom_minimum_size = Vector2(CELL.x * 10, CELL.y * ROWS + 10)
+	board.custom_minimum_size = Vector2(CELL.x * COLUMNS, CELL.y * ROWS + 10)
 	body.add_child(board)
 
 
@@ -19,6 +20,7 @@ class MapBoard:
 	const REGION_COLORS: Dictionary = {
 		"Starter Village": Color("8fcf7a"), "Meadow": Color("ffc857"), "Old Mine": Color("8f9fd6"),
 		"Mirefen": Color("5fae94"), "Aurora Peaks": Color("bfe6ff"),
+		"Sunscour": Color("f2a85c"), "Cloudreach": Color("8fb8ff"), "Starfall Ruins": Color("b093e6"),
 	}
 
 	func _spot(map: Dictionary) -> Vector2:
@@ -38,5 +40,5 @@ class MapBoard:
 				draw_circle(spot, 7.0, Color("e2574c"), true, -1.0, true)
 			var lines: PackedStringArray = str(map["name"]).replace(" of ", "\u00a0of ").split(" ")
 			for i: int in lines.size():
-				draw_string_outline(font, spot + Vector2(-CELL.x * 0.5, 34 + i * 15), lines[i], HORIZONTAL_ALIGNMENT_CENTER, CELL.x, 13, 8, Color("fbf0d0"))
-				draw_string(font, spot + Vector2(-CELL.x * 0.5, 34 + i * 15), lines[i], HORIZONTAL_ALIGNMENT_CENTER, CELL.x, 13, UiTheme.INK)
+				draw_string_outline(font, spot + Vector2(-CELL.x * 0.5, 33 + i * 14), lines[i], HORIZONTAL_ALIGNMENT_CENTER, CELL.x, 13, 8, Color("fbf0d0"))
+				draw_string(font, spot + Vector2(-CELL.x * 0.5, 33 + i * 14), lines[i], HORIZONTAL_ALIGNMENT_CENTER, CELL.x, 13, UiTheme.INK)

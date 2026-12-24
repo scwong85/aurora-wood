@@ -12,13 +12,20 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 | --- | --- |
 | ![A hunter above the misty fen](docs/media/fen.png) | ![The Aurora King raising ice](docs/media/throne.png) |
 
+| Saltwell Oasis | The Observatory |
+| --- | --- |
+| ![A dragoon riding a sand strider through the oasis](docs/media/oasis.png) | ![The Stargazer](docs/media/observatory.png) |
+
 ## What is in it
 
-- Levels 1 to 60: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, and pick one of ten
-  second jobs at level 30, each with eight skills.
-- 27 maps across a village, a meadow, an old mine, a misty fen and snowy peaks, with ropes, ladders, one-way platforms and portals.
-- 28 monsters, including three bosses that fight in three phases with telegraphed attacks.
-- 137 pieces of equipment that show on your hero, 10 upgrade scrolls, shops, 27 quests and random item stats.
+- Levels 1 to 90: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, pick one of ten second
+  jobs at level 30, and master it as a third job at level 60.
+- 45 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky and a ruined
+  city, with ropes, ladders, one-way platforms and portals.
+- 46 monsters, including seven bosses that fight in three phases with telegraphed attacks.
+- 236 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 45 quests and random
+  item stats.
+- A sand strider to ride.
 - 12 save slots.
 - Three difficulties, chosen once per hero:
 
@@ -29,19 +36,36 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 | Respec | Costs coins | Needs a rare Mirror Tonic | Not possible |
 | Heroes | Any | Any | One at a time, optional permadeath |
 
-## Second jobs
+## Second and third jobs
 
 Reach level 30, then talk to Isolde in Hearthwick. The trial sends you through the Hall of Echoes, the portal at the
-far left of the village.
+far left of the village. At level 60 Isolde has a third trial, behind the portal beside it: the Mirror Halls.
 
-| First job | Second jobs |
-| --- | --- |
-| Vanguard | Blademaster, Lancer, Crusher |
-| Spellweaver | Pyromancer, Frostcaller, Cleric |
-| Ranger | Hunter, Marksman |
-| Shade | Nightblade, Duelist |
+| First job | Second job | Third job |
+| --- | --- | --- |
+| Vanguard | Blademaster | Sword Saint |
+| Vanguard | Lancer | Dragoon |
+| Vanguard | Crusher | Earthbreaker |
+| Spellweaver | Pyromancer | Emberlord |
+| Spellweaver | Frostcaller | Stormsage |
+| Spellweaver | Cleric | Lightbringer |
+| Ranger | Hunter | Wildwarden |
+| Ranger | Marksman | Hawkshot |
+| Shade | Nightblade | Moonshade |
+| Shade | Duelist | Phantom |
 
-The fen starts behind a portal at the end of the Wraith Tunnels. Once you have visited a town, the wagoner there takes you
+Each third job adds six skills, one of them a signature skill. Some leave a field that keeps striking, and some call a
+companion that fights beside you.
+
+## Getting around
+
+- The fen starts behind a portal at the end of the Wraith Tunnels.
+- The desert starts behind a gate at the west end of the Sentinel Stair, and opens at level 60. The sky and the ruins
+  follow from there.
+- Juni in Saltwell Oasis gives you a sand strider for a small favour. Press V, or put the Strider Whistle on your hotbar,
+  to ride 65% faster. Attacking, climbing or getting hit makes you dismount.
+
+Once you have visited a town, the wagoner there takes you
 back to it for a few coins.
 
 ## Try any build
@@ -66,6 +90,7 @@ Everything can be rebound in Settings, for keyboard and gamepad.
 | Drop through a platform | Down + Space | Down + A |
 | Jump | Space | A |
 | Attack | X | X |
+| Ride or dismount | V | Unset: use the hotbar or bind it |
 | Pick up | Z | Right stick click |
 | Skills 1 to 8 | Q W E R A S D F | B, Y, RB, RT, left stick click for 1 to 5 |
 | Potions 1 to 4 | 1 2 3 4 | LB, LT for 1 and 2 |
