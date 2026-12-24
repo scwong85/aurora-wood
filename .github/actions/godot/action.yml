@@ -1,0 +1,33 @@
+name: Set up Godot
+description: Installs the pinned Godot editor and, on request, the export templates.
+inputs:
+  templates:
+    description: Also install the export templates.
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - id: cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/godot
+          ~/.local/share/godot/export_templates
+        key: godot-${{ env.GODOT_VERSION }}-${{ inputs.templates }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        TEMPLATES: ${{ inputs.templates }}
+      run: |
+        base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable"
+        mkdir -p ~/godot ~/.local/share/godot/export_templates
+        curl -fsSL --retry 3 -o /tmp/godot.zip "${base}_linux.x86_64.zip"
+        unzip -q /tmp/godot.zip -d ~/godot
+        mv ~/godot/Godot_v* ~/godot/godot
+        if [ "$TEMPLATES" = "true" ]; then
+          curl -fsSL --retry 3 -o /tmp/templates.tpz "${base}_export_templates.tpz"
+          unzip -q /tmp/templates.tpz -d /tmp
+          mv /tmp/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+        fi
+    - shell: bash
+      run: echo "$HOME/godot" >> "$GITHUB_PATH"

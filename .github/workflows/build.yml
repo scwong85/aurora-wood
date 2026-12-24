@@ -1,0 +1,84 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy_pages:
+        description: Publish the web build to GitHub Pages (needs Pages set to "GitHub Actions")
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.6.2"
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+      - run: godot --headless --import
+      - run: tools/test.sh
+
+  export:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { preset: Web, dir: web, file: index.html }
+          - { preset: Windows, dir: windows, file: AuroraWood.exe }
+          - { preset: Linux, dir: linux, file: AuroraWood.x86_64 }
+          - { preset: macOS, dir: macos, file: AuroraWood.zip }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+        with:
+          templates: "true"
+      - run: godot --headless --import
+      - name: Export
+        run: |
+          mkdir -p "build/${{ matrix.dir }}"
+          godot --headless --export-release "${{ matrix.preset }}" "build/${{ matrix.dir }}/${{ matrix.file }}"
+          test -s "build/${{ matrix.dir }}/${{ matrix.file }}"
+      - name: Check the web size budget
+        if: matrix.preset == 'Web'
+        run: |
+          test -s build/web/index.pck
+          size=$(du -sm build/web | cut -f1)
+          echo "Web build: ${size} MB"
+          test "$size" -lt 50
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurora-wood-${{ matrix.dir }}
+          path: build/${{ matrix.dir }}
+          if-no-files-found: error
+
+  pages:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages
+    needs: export
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: aurora-wood-web
+          path: web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deploy
+        uses: actions/deploy-pages@v4
