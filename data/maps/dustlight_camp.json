@@ -20,7 +20,8 @@
     {"id": "professor_quill", "x": 14, "y": 18},
     {"id": "dot", "x": 31, "y": 14},
     {"id": "sable", "x": 44, "y": 18},
-    {"id": "wagoner_pell", "x": 51, "y": 18}
+    {"id": "wagoner_pell", "x": 51, "y": 18},
+    {"id": "porter_mabbit", "x": 8, "y": 18}
   ],
   "props": [
     {"id": "camp_tent", "x": 10, "y": 18},
@@ -38,6 +39,7 @@
     {"id": "cart", "x": 53, "y": 18},
     {"id": "barrel", "x": 39, "y": 18},
     {"id": "telescope", "x": 34, "y": 14, "scale": 0.8},
-    {"id": "sign", "x": 56, "y": 18}
+    {"id": "sign", "x": 56, "y": 18},
+    {"id": "trunk", "x": 9, "y": 18}
   ]
 }

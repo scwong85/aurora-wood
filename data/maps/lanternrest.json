@@ -19,7 +19,8 @@
   "npcs": [
     {"id": "foreman_dorrit", "x": 15, "y": 18},
     {"id": "jory", "x": 33, "y": 18},
-    {"id": "wagoner_pell", "x": 39, "y": 18}
+    {"id": "wagoner_pell", "x": 39, "y": 18},
+    {"id": "porter_mabbit", "x": 9, "y": 18}
   ],
   "props": [
     {"id": "tent", "x": 12, "y": 18},
@@ -32,6 +33,7 @@
     {"id": "barrel", "x": 31, "y": 18},
     {"id": "barrel", "x": 18, "y": 18},
     {"id": "crystal", "x": 47, "y": 18},
-    {"id": "sign", "x": 48, "y": 18}
+    {"id": "sign", "x": 48, "y": 18},
+    {"id": "trunk", "x": 10, "y": 18}
   ]
 }

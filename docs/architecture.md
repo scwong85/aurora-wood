@@ -40,6 +40,13 @@ where fights would be too long or too deadly.
 Maps use a small JSON format of rectangles, platforms and ropes instead of Tiled's `.tmj`. It is easy to write by hand and
 to check for reachability.
 
+A map with a `course` entry is an obstacle course (`scripts/world/course.gd`): rafts, sinking pads, spouts, lamps and a bell,
+with one walking speed and jump for every hero. `tests/integration/test_course.gd` has a bot that must cross it without a fall,
+so change a course and run that test. Medal times are in the map file; the bot needs about 41 seconds.
+
+The shared trunk (`scripts/items/storage.gd`) is one file per difficulty beside the saves. The side that receives an item is
+saved first, so a crash can never lose one.
+
 ## Playstyles
 
 A job line gets its own way of playing from a few parts, all driven by data:

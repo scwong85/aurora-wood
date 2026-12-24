@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.0
+
+- **Shared storage.** Mabbit the porter stands in all eight towns with a trunk of 48 slots and room for coins. Every hero of the
+  same difficulty shares it, so one can pass gear to another. Test heroes have a trunk of their own, and quest items stay with
+  their hero
+- **The bag can grow to 96 slots per tab.** Mabbit sews in more pockets at levels 20, 55 and 85, and the fourth new quest is the
+  jump quest below
+- **Moonbell Crossing, a jump quest.** Nessa in Stiltwater sends you from level 36, and the way out is on the boardwalk there.
+  Cross drifting rafts, lily pads that sink underfoot and water spouts to ring the bell. Skills and mounts do not work there and
+  every class moves alike. Falling costs time but no health, and lamps on the way catch you
+  - The clock keeps your best time. A silver time (1:30) pays 30,000 coins, a gold time (1:00) unlocks Aurora hair
+- **Stylists** in Hearthwick, Emberrest, Highharbor and Firstlight change skin, hair and hair colour. Trying on is free
+- Four new hairstyles (twin tails, braid, spikes and curls) and five new hair colours, for new heroes too
+
 ## 0.9.0
 
 The balance pass. All ten job lines were played by a bot at levels 28, 48, 78 and 98, against groups and against bosses.

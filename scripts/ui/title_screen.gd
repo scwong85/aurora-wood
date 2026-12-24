@@ -207,7 +207,7 @@ func _show_creation() -> void:
 	holder.add_child(doll)
 	frame.add_child(holder)
 	looks.add_child(frame)
-	for option: Array in [["Skin", "skin", PaperDoll.SKINS.size()], ["Hair", "hair", PaperDoll.HAIR_STYLES], ["Hair colour", "hair_color", PaperDoll.HAIR_COLORS.size()]]:
+	for option: Array in [["Skin", "skin", PaperDoll.SKINS.size()], ["Hair", "hair", PaperDoll.HAIR_STYLES], ["Hair colour", "hair_color", PaperDoll.HAIR_COLORS.size() - 1]]:
 		looks.add_child(UiTheme.button("Change " + str(option[0]).to_lower(), func() -> void:
 			_draft[option[1]] = (int(_draft[option[1]]) + 1) % int(option[2])
 			redress.call()))

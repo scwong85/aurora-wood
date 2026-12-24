@@ -13,14 +13,16 @@
   "ropes": [],
   "portals": [
     {"id": "east", "x": 55, "y": 18, "map": "wraith_tunnels", "portal": "fen"},
-    {"id": "west", "x": 2, "y": 18, "map": "lily_shallows", "portal": "east", "requires": {"level": 30}}
+    {"id": "west", "x": 2, "y": 18, "map": "lily_shallows", "portal": "east", "requires": {"level": 30}},
+    {"id": "bell", "x": 38, "y": 16, "map": "moonbell_crossing", "portal": "back"}
   ],
   "spawns": [],
   "npcs": [
     {"id": "reedkeeper_nessa", "x": 44, "y": 18},
     {"id": "old_tam", "x": 29, "y": 14},
     {"id": "ivo", "x": 16, "y": 18},
-    {"id": "wagoner_pell", "x": 9, "y": 18}
+    {"id": "wagoner_pell", "x": 9, "y": 18},
+    {"id": "porter_mabbit", "x": 49, "y": 18}
   ],
   "props": [
     {"id": "stilt_hut", "x": 47, "y": 18, "flip": true},
@@ -39,6 +41,7 @@
     {"id": "cart", "x": 7, "y": 18, "flip": true},
     {"id": "barrel", "x": 15, "y": 18, "flip": true},
     {"id": "sign", "x": 3, "y": 18, "flip": true},
-    {"id": "glowcap", "x": 22, "y": 16, "scale": 0.7, "flip": true}
+    {"id": "glowcap", "x": 22, "y": 16, "scale": 0.7, "flip": true},
+    {"id": "trunk", "x": 48, "y": 18}
   ]
 }

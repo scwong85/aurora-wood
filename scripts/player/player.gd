@@ -200,13 +200,17 @@ func _handle_actions(vertical: float) -> void:
 		return
 	if vertical != 0.0 and not is_climbing() and attack_lock <= 0.0:
 		_try_grab_rope(vertical)
-	if Input.is_action_just_pressed("mount") and Game.hero.inventory.count(MOUNT_ITEM) > 0:
+	if Input.is_action_just_pressed("mount") and Game.world.course == null and Game.hero.inventory.count(MOUNT_ITEM) > 0:
 		toggle_mount()
 	if Input.is_action_just_pressed("pickup"):
 		Game.world.pickup_near(self)
 	for i: int in CharacterData.ITEM_SLOTS:
 		if Input.is_action_just_pressed("item_%d" % (i + 1)) and Game.hero.item_keys[i] != "":
 			Game.use_item(Game.hero.item_keys[i])
+	if Game.world.course != null:
+		if Input.is_action_just_pressed("attack"):
+			Game.toast("Only running and jumping count here")
+		return
 	if is_climbing() or style.busy() or _raise_guard() or attack_lock > 0.0:
 		return
 	if Input.is_action_pressed("attack"):
@@ -242,7 +246,7 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 	var grounded: bool = is_on_floor()
 	if grounded:
 		_coyote = COYOTE_TIME
-		if attack_lock <= 0.0 and _drop <= 0.0:
+		if attack_lock <= 0.0 and _drop <= 0.0 and Game.world.course == null:
 			_safe_spot = global_position
 	else:
 		_coyote = maxf(0.0, _coyote - delta)
@@ -259,7 +263,7 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 	elif grounded and (crouching or (attack_lock > 0.0 and not _shoots_on_the_move())):
 		velocity.x = move_toward(velocity.x, 0.0, GROUND_ACCEL * delta)
 	elif _hurt <= 0.0:
-		var target: float = direction * float(total["walk"]) * status.speed_mult() * (MOUNT_SPEED if mounted else 1.0)
+		var target: float = direction * _pace(total) * status.speed_mult() * (MOUNT_SPEED if mounted else 1.0)
 		if grounded and attack_lock > 0.0:
 			target *= SHOOTING_PACE
 		velocity.x = move_toward(velocity.x, target, (GROUND_ACCEL if grounded else AIR_ACCEL) * delta)
@@ -271,9 +275,29 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 			set_collision_mask_value(LAYER_ONE_WAY, false)
 			velocity.y = 60.0
 		else:
-			velocity.y = -float(total["jump_velocity"])
+			velocity.y = -(float(total["jump_velocity"]) if Game.world.course == null else Game.world.course.jump)
 			Sound.play("jump")
 	move_and_slide()
+
+
+func _pace(total: Dictionary) -> float:
+	return float(total["walk"]) if Game.world.course == null else Game.world.course.walk
+
+
+## Where the hero comes back after falling off the map.
+func set_return(point: Vector2) -> void:
+	_safe_spot = point
+
+
+## A knock from harmless water: it costs footing, not health.
+func splash(from_x: float) -> void:
+	if dead or invulnerable > 0.0:
+		return
+	invulnerable = 1.0
+	_hurt = 0.3
+	velocity = Vector2(190.0 if global_position.x >= from_x else -190.0, -220.0)
+	Sound.play("hurt")
+	doll.face.express("hurt", HURT_FACE)
 
 
 ## Archers with a pack keep walking while they shoot.
@@ -346,6 +370,8 @@ func _keep_in_bounds() -> void:
 	global_position.x = clampf(global_position.x, bounds.position.x + 12.0, bounds.end.x - 12.0)
 	if global_position.y > bounds.end.y + 40.0:
 		place(_safe_spot)
+		if Game.world.course != null:
+			Game.world.course.fell()
 
 
 ## Low health shows all the time. Standing about in a town brings a smile now and then.

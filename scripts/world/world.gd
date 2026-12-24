@@ -14,6 +14,8 @@ signal talk_requested(npc_id: String)
 
 var map: MapData = null
 var view: MapView = null
+## The obstacle course on this map, if it is one.
+var course: Course = null
 var ui_open: bool = false
 var _actors: Node2D = Node2D.new()
 var _fx: Node2D = Node2D.new()
@@ -75,6 +77,10 @@ func _load(id: String, portal_id: String) -> void:
 		# Out of the tree at once, so its ground cannot push the hero around on the new map.
 		remove_child(view)
 		view.queue_free()
+	if course != null:
+		remove_child(course)
+		course.queue_free()
+		course = null
 	_monsters.clear()
 	_slots.clear()
 	map = MapData.new(DB.maps[id])
@@ -82,6 +88,11 @@ func _load(id: String, portal_id: String) -> void:
 	view.map = map
 	add_child(view)
 	move_child(view, 0)
+	if map.def.has("course"):
+		course = Course.new()
+		course.def = map.def["course"]
+		add_child(course)
+		Game.player.dismount()
 
 	var spawn: Vector2 = MapData.feet(float(map.def["start"][0]), float(map.def["start"][1]))
 	for portal: Dictionary in map.def["portals"]:

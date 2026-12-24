@@ -532,5 +532,62 @@
       "shoes": "plain_shoes"
     },
     "lines": ["I have been chased by an owlbear four times. Four!", "When I grow up I will be a fourth job."]
+  },
+  "porter_mabbit": {
+    "name": "Mabbit",
+    "role": "Trunk Porter",
+    "look": {
+      "skin": 1,
+      "hair": 7,
+      "hair_color": 0,
+      "top": "padded_coat",
+      "bottom": "leather_trousers",
+      "shoes": "quarry_boots"
+    },
+    "lines": [
+      "One trunk, eight towns. Do not ask how. Union secret.",
+      "What you put in here, your other heroes can take out. Play nicely."
+    ],
+    "services": [
+      "storage"
+    ]
+  },
+  "stylist_lark": {
+    "name": "Lark",
+    "role": "Stylist",
+    "look": {
+      "skin": 2,
+      "hair": 4,
+      "hair_color": 6,
+      "top": "meadow_tunic",
+      "bottom": "linen_trousers",
+      "shoes": "plain_shoes"
+    },
+    "lines": [
+      "Sit, sit. Trying things on is free. Leaving with them is not.",
+      "A good fringe is worth two levels. Trust me."
+    ],
+    "services": [
+      "style"
+    ]
+  },
+  "bellkeeper_oriel": {
+    "name": "Oriel",
+    "role": "Bellkeeper",
+    "look": {
+      "skin": 0,
+      "hair": 5,
+      "hair_color": 5,
+      "top": "fen_light_top",
+      "bottom": "fen_trousers",
+      "shoes": "fen_boots"
+    },
+    "lines": [
+      "The bell sounds different every time. Tonight it sounds like you.",
+      "The rafts keep their own hours. Watch one go by before you jump."
+    ],
+    "services": [
+      "course"
+    ]
   }
 }

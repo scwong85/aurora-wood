@@ -26,7 +26,9 @@
     {"id": "odo", "x": 47, "y": 20},
     {"id": "pim", "x": 53, "y": 20},
     {"id": "sister_wren", "x": 27, "y": 20},
-    {"id": "wagoner_pell", "x": 57, "y": 20}
+    {"id": "wagoner_pell", "x": 57, "y": 20},
+    {"id": "porter_mabbit", "x": 23, "y": 20},
+    {"id": "stylist_lark", "x": 38, "y": 18}
   ],
   "props": [
     {"id": "house_red", "x": 18, "y": 20},
@@ -45,6 +47,8 @@
     {"id": "sign", "x": 60, "y": 20},
     {"id": "barrel", "x": 21, "y": 20},
     {"id": "flowers", "x": 31, "y": 16},
-    {"id": "cart", "x": 55, "y": 20, "flip": true}
+    {"id": "cart", "x": 55, "y": 20, "flip": true},
+    {"id": "trunk", "x": 22, "y": 20},
+    {"id": "vanity", "x": 40, "y": 18}
   ]
 }

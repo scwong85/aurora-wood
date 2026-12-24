@@ -27,6 +27,12 @@ func _draw() -> void:
 	for rope: Array in map.def["ropes"]:
 		var x: float = float(rope[0]) + 0.5
 		draw_line(origin + Vector2(x, rope[1]) * factor, origin + Vector2(x, rope[2]) * factor, Color("b89868"), 1.0)
+	if Game.world.course != null:
+		for pad: Course.SinkingPad in Game.world.course.pads:
+			if pad.is_up():
+				draw_line(origin + (pad.position / MapData.TILE - Vector2(1, 0)) * factor, origin + (pad.position / MapData.TILE + Vector2(1, 0)) * factor, Color("4f9e4a"), 2.0)
+		for raft: Course.Raft in Game.world.course.rafts:
+			draw_line(origin + (raft.position / MapData.TILE - Vector2(1.5, 0)) * factor, origin + (raft.position / MapData.TILE + Vector2(1.5, 0)) * factor, Color("3a2a22"), 2.0)
 	for portal: Dictionary in map.def["portals"]:
 		draw_circle(origin + Vector2(float(portal["x"]) + 0.5, float(portal["y"]) - 0.6) * factor, 3.0, Color("3fa7e0"))
 	for npc: Dictionary in map.def["npcs"]:

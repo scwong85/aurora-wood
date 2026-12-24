@@ -681,7 +681,79 @@ def first_tree():
     return 6.4, 8.0
 
 
-PROPS = {f.__name__: f for f in (palm_tree, cactus, adobe_house, awning, obelisk, cloud_puff, windsock, sky_house, airship, pillar, pillar_broken, arch, orrery, telescope, star_lamp, camp_tent, willow, lilypads, cattails, stilt_hut, glowcap, snow_pine, snowdrift, snowman, lodge, ice_spires, cart, tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones, glow_tree, lantern_lily, root_gate, tree_house, moss_stone, first_tree)}
+def moonbell():
+    """The bell at the end of the crossing, under a carved moon."""
+    for x in (-1.15, 1.15):
+        curve(DARK, [(x, 0, -0.1), (x * 1.04, 0, 1.4), (x * 0.92, 0, 2.7)], 0.17, [1.25, 1, 0.9], outline=0.05)
+        ball(STONE, (x, 0, 0.08), (0.36, 0.34, 0.2), outline=0.045)
+    curve(WOOD, [(-1.5, 0, 2.62), (0, 0, 2.95), (1.5, 0, 2.62)], 0.17, [0.8, 1.1, 0.8], outline=0.05)
+    torus("bfe9f2", (0, -0.12, 3.42), 0.36, 0.11, (90, 0, 0), outline=0.045)
+    ball("fdf6d0", (0, -0.12, 3.42), (0.25, 0.1, 0.25), outline=0, flat=True)
+    cone("a9c4d6", (0, 0, 1.95), 0.62, 0.34, 0.95, outline=0.055, bevel=0.12)
+    ball("a9c4d6", (0, 0, 2.42), (0.36, 0.36, 0.26), outline=0.05)
+    torus("e9f4fa", (0, 0, 1.5), 0.61, 0.09, outline=0.045)
+    torus("f2c14b", (0, 0, 2.2), 0.42, 0.045, outline=0.03)
+    ball("f2c14b", (0, -0.05, 1.33), 0.15, outline=0.04)
+    curve("d9604a", [(0, 0, 1.25), (0.05, 0, 0.95), (-0.03, 0, 0.7)], 0.045, [1, 1, 1.6], outline=0.03)
+    return 3.9, 4.1
+
+
+def raft():
+    """A moving platform; its deck lies half a unit above the origin."""
+    for i in range(6):
+        box("b98a52" if i % 2 else "a8763f", (-1.25 + i * 0.5, 0, 0.37), (0.47, 0.9, 0.24), bevel=0.05, outline=0.04)
+    for x in (-1.0, 1.0):
+        torus("e0cfa0", (x, 0, 0.37), 0.2, 0.055, (0, 90, 0), scale=(1, 2.2, 1), outline=0.025)
+        ball("7fd6c2", (x, -0.42, 0.1), (0.19, 0.19, 0.19), outline=0.04)
+    curve("5fae94", [(-1.45, -0.3, 0.45), (-1.6, -0.3, 0.15), (-1.5, -0.3, -0.1)], 0.05, [1, 0.8, 0.2], outline=0.025)
+    return 3.5, 1.5
+
+
+def lily_float():
+    """A pad that sinks underfoot; its top lies half a unit above the origin."""
+    ball("3f8f5c", (0, 0, 0.37), (1.02, 0.6, 0.15), outline=0.05)
+    ball("6fc27a", (0, 0, 0.42), (0.9, 0.5, 0.1), outline=0.02)
+    for x in (-0.5, 0, 0.5):
+        curve("4fa668", [(0, -0.2, 0.5), (x, -0.42, 0.48)], 0.022, outline=0)
+    for a in range(5):
+        t = math.radians(a * 45)
+        ball("ffc4dd", (0.72 + math.cos(t) * 0.13, -0.3, 0.52 + math.sin(t) * 0.12), (0.08, 0.06, 0.08), outline=0.022)
+    ball("ffe07a", (0.72, -0.4, 0.55), 0.06, outline=0.015)
+    curve("3f8f5c", [(0, 0, 0.3), (0.08, 0, 0.05), (-0.04, 0, -0.2)], 0.06, [1.2, 0.8, 0.3], outline=0.03)
+    return 2.4, 1.3
+
+
+def trunk():
+    """The travelling storage: a big chest with brass corners."""
+    box("8f4f3f", (0, 0, 0.42), (1.7, 0.95, 0.8), bevel=0.06, outline=0.055)
+    tube("a65f4a", (0, 0, 0.82), 0.475, 1.7, (0, 90, 0), outline=0.055, bevel=0.05)
+    for x in (-0.68, 0, 0.68):
+        box("f2c14b", (x, -0.5, 0.42), (0.13, 0.06, 0.82), bevel=0.02, outline=0.025)
+        tube("f2c14b", (x, 0, 0.82), 0.50, 0.13, (0, 90, 0), outline=0.025, bevel=0.02)
+    box("fff0c0", (0, -0.56, 0.74), (0.3, 0.08, 0.32), bevel=0.04, outline=0.03)
+    ball("5a3c30", (0, -0.61, 0.74), 0.05, outline=0)
+    box("5f8fc9", (-0.35, -0.52, 0.36), (0.28, 0.02, 0.24), (0, 12, 0), bevel=0.01, outline=0.015)
+    box("7cc957", (0.36, -0.52, 0.32), (0.26, 0.02, 0.2), (0, -9, 0), bevel=0.01, outline=0.015)
+    return 2.3, 1.7
+
+
+def vanity():
+    """The stylist's mirror, with brushes and bottles."""
+    box("f4e3ee", (0, 0, 0.42), (1.5, 0.6, 0.84), bevel=0.06, outline=0.05)
+    box("d78fb0", (0, 0, 0.88), (1.7, 0.74, 0.12), bevel=0.04, outline=0.045)
+    for x in (-0.38, 0.38):
+        box("e9c9da", (x, -0.33, 0.44), (0.62, 0.05, 0.5), bevel=0.03, outline=0.025)
+        ball("f2c14b", (x, -0.39, 0.46), 0.05, outline=0.018)
+    torus("f2c14b", (0, 0.05, 1.72), 0.62, 0.09, (90, 0, 0), scale=(1, 1, 1), outline=0.045)
+    ball("d8f3fb", (0, 0.05, 1.72), (0.58, 0.05, 0.58), outline=0, flat=True)
+    curve("ffffff", [(-0.32, -0.02, 1.58), (0.02, -0.02, 2.02)], 0.045, outline=0, flat=True)
+    for x, c, h in ((-0.62, "b093e6", 0.28), (-0.42, "7fd6c2", 0.2), (0.62, "ff8fa3", 0.24)):
+        tube(c, (x, -0.12, 0.94 + h / 2), 0.09, h, outline=0.03, bevel=0.02)
+        ball("fff3dc", (x, -0.12, 0.97 + h), 0.05, outline=0.02)
+    return 2.2, 2.6
+
+
+PROPS = {f.__name__: f for f in (moonbell, raft, lily_float, trunk, vanity, palm_tree, cactus, adobe_house, awning, obelisk, cloud_puff, windsock, sky_house, airship, pillar, pillar_broken, arch, orrery, telescope, star_lamp, camp_tent, willow, lilypads, cattails, stilt_hut, glowcap, snow_pine, snowdrift, snowman, lodge, ice_spires, cart, tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones, glow_tree, lantern_lily, root_gate, tree_house, moss_stone, first_tree)}
 PROPS["house_red"] = lambda: house("f7e7c8", "d9604a")
 PROPS["house_blue"] = lambda: house("fff3dc", "5f8fc9")
 

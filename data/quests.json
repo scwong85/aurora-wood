@@ -652,5 +652,49 @@
         {"id": "dawn_elixir", "qty": 20}
       ]
     }
+  },
+  "small_pockets": {
+    "name": "Pockets, Small",
+    "giver": "porter_mabbit",
+    "turn_in": "porter_mabbit",
+    "level": 20,
+    "after": [],
+    "desc": "Your bag is a disgrace. I can sew more pockets into it, but I need wax for the thread and clay for the buttons.",
+    "done_text": "There. Eight more pockets on every side. Try not to fill them with moss.",
+    "objectives": [{"type": "collect", "target": "honeycomb", "count": 10}, {"type": "collect", "target": "clay_core", "count": 10}],
+    "rewards": {"exp": 4000, "coins": 3000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+  },
+  "bell_across_the_mist": {
+    "name": "The Bell Across the Mist",
+    "giver": "reedkeeper_nessa",
+    "turn_in": "reedkeeper_nessa",
+    "level": 36,
+    "after": ["croaking_chorus"],
+    "desc": "There is a bell at the far end of Moonbell Crossing, past the sinking pads and the drifting rafts. The way out is on the boardwalk here. No blades, no spells, just your own two feet. Find Oriel by the bell and say I still listen for it.",
+    "done_text": "I heard it! First time in years. I kept this for whoever rang it.",
+    "objectives": [{"type": "talk", "target": "bellkeeper_oriel"}],
+    "rewards": {"exp": 20000, "coins": 18000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+  },
+  "deep_pockets": {
+    "name": "Pockets, Deep",
+    "giver": "porter_mabbit",
+    "turn_in": "porter_mabbit",
+    "level": 55,
+    "after": ["small_pockets"],
+    "desc": "Full again? Then we go deeper. Owl down keeps a seam soft, and nothing wears through a lining stitched with yeti fang.",
+    "done_text": "Deep enough to lose a boot in. I speak from experience.",
+    "objectives": [{"type": "collect", "target": "glacier_feather", "count": 12}, {"type": "collect", "target": "yeti_fang", "count": 12}],
+    "rewards": {"exp": 38000, "coins": 40000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+  },
+  "bottomless_pockets": {
+    "name": "Pockets, Bottomless",
+    "giver": "porter_mabbit",
+    "turn_in": "porter_mabbit",
+    "level": 85,
+    "after": ["deep_pockets"],
+    "desc": "One last trick, and it is not quite legal in Lanternrest. Ribbon that drifts by itself, and plate with nobody inside. Bring me both and I will fold the inside of your bag twice.",
+    "done_text": "Ninety-six pockets, if you count the ones behind the others. Nobody ever has.",
+    "objectives": [{"type": "collect", "target": "spirit_ribbon", "count": 15}, {"type": "collect", "target": "hollow_plate", "count": 15}],
+    "rewards": {"exp": 420000, "coins": 240000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
   }
 }

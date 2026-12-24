@@ -84,12 +84,31 @@ func _main_menu() -> void:
 			options.append(["Take the wagon", _offer_travel])
 		elif service == "respec":
 			options.append(["Start over", _offer_respec])
+		elif service == "storage":
+			options.append(["Open the trunk", ui.open_storage])
+		elif service == "style":
+			options.append(["A new look", ui.open_stylist])
+		elif service == "course":
+			options.append(["Best times", _tell_times])
+			options.append(["Back to the first step", _restart_course])
 	options.append(["Goodbye", func() -> void: closed.emit()])
 	var lines: Array = npc["lines"]
 	var text: String = str(lines[Game.rng.randi_range(0, lines.size() - 1)])
 	if hero.quests.is_empty() and npc_id == "elder_maren":
 		text = str(lines[0]) + " " + str(lines[1])
 	_say(text, options)
+
+
+func _tell_times() -> void:
+	var course: Course = Game.world.course
+	_say("Silver is %s, gold is %s. %s" % [Course.clock(float(course.def["silver"])), Course.clock(float(course.def["gold"])),
+		"You have not rung the bell yet." if Course.best() <= 0.0 else "Your best is %s." % Course.clock(Course.best())],
+		[["Thanks", _main_menu]])
+
+
+func _restart_course() -> void:
+	closed.emit()
+	Game.world.course.restart()
 
 
 func _offer_quest(id: String) -> void:

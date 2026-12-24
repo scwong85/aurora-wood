@@ -1,0 +1,57 @@
+{
+  "id": "moonbell_crossing",
+  "name": "Moonbell Crossing",
+  "region": "Mirefen",
+  "theme": "swamp",
+  "bgm": "swamp",
+  "town": false,
+  "size": [178, 26],
+  "world_pos": [9, 3],
+  "start": [5, 18],
+  "solids": [[0, 18, 11, 8], [33, 17, 5, 2], [60, 17, 5, 2], [94, 13, 6, 2], [123, 13, 5, 2], [162, 14, 16, 12]],
+  "platforms": [[13, 17, 3], [18, 16, 3], [23, 15, 3], [28, 16, 3], [102, 13, 5], [109, 12, 5], [116, 13, 5], [134, 12, 3]],
+  "ropes": [],
+  "portals": [
+    {"id": "back", "x": 2, "y": 18, "map": "stiltwater", "portal": "bell"}
+  ],
+  "spawns": [],
+  "npcs": [
+    {"id": "bellkeeper_oriel", "x": 173, "y": 14}
+  ],
+  "props": [
+    {"id": "willow", "x": 4, "y": 18, "scale": 1.2},
+    {"id": "sign", "x": 8, "y": 18},
+    {"id": "cattails", "x": 6, "y": 18},
+    {"id": "glowcap", "x": 1, "y": 18},
+    {"id": "glowcap", "x": 37, "y": 17, "scale": 0.7},
+    {"id": "glowcap", "x": 61, "y": 17, "scale": 0.7},
+    {"id": "glowcap", "x": 98, "y": 13, "scale": 0.7},
+    {"id": "glowcap", "x": 124, "y": 13, "scale": 0.7},
+    {"id": "willow", "x": 175, "y": 14, "scale": 1.2, "flip": true},
+    {"id": "cattails", "x": 170, "y": 14},
+    {"id": "lilypads", "x": 166, "y": 14, "front": true}
+  ],
+  "course": {
+    "gate": 10.5,
+    "bell": [168, 14],
+    "walk": 170,
+    "jump": 560,
+    "silver": 90,
+    "gold": 60,
+    "silver_coins": 30000,
+    "lamps": [[35, 17], [62, 17], [97, 13], [125, 13]],
+    "pads": [[40, 17], [44, 16], [48, 16], [52, 15], [56, 16], [130, 13], [149, 11], [158, 14]],
+    "rafts": [
+      {"from": [67, 17], "to": [73, 17], "width": 3, "time": 5.0, "phase": 0.0},
+      {"from": [84, 17], "to": [78, 17], "width": 3, "time": 5.0, "phase": 0.0},
+      {"from": [89, 18], "to": [89, 12], "width": 3, "time": 5.5, "phase": 0.0},
+      {"from": [139, 12], "to": [144, 12], "width": 3, "time": 4.5, "phase": 0.0},
+      {"from": [153, 10], "to": [153, 15], "width": 3, "time": 4.5, "phase": 0.0}
+    ],
+    "spouts": [
+      {"x": 104, "y": 13, "every": 2.6, "phase": 0.0},
+      {"x": 111, "y": 12, "every": 2.4, "phase": 0.4},
+      {"x": 118, "y": 13, "every": 2.2, "phase": 0.7}
+    ]
+  }
+}

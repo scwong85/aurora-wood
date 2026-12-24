@@ -47,12 +47,16 @@ static func migrate(doc: Dictionary) -> Dictionary:
 
 
 static func save(slot: int, hero: CharacterData) -> bool:
+	return write_safely(slot_path(slot), encode(hero))
+
+
+## Writes to a temp file first and keeps the previous file as a backup.
+static func write_safely(path: String, text: String) -> bool:
 	DirAccess.make_dir_recursive_absolute(root)
-	var path: String = slot_path(slot)
 	var file: FileAccess = FileAccess.open(path + ".tmp", FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(encode(hero))
+	file.store_string(text)
 	file.close()
 	if FileAccess.file_exists(path):
 		DirAccess.rename_absolute(path, path + ".bak")

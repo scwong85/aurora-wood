@@ -21,7 +21,8 @@
     {"id": "basim", "x": 30, "y": 14},
     {"id": "nour", "x": 45, "y": 18},
     {"id": "handler_juni", "x": 24, "y": 18},
-    {"id": "wagoner_pell", "x": 53, "y": 18}
+    {"id": "wagoner_pell", "x": 53, "y": 18},
+    {"id": "porter_mabbit", "x": 50, "y": 18}
   ],
   "props": [
     {"id": "adobe_house", "x": 10, "y": 18},
@@ -41,6 +42,7 @@
     {"id": "well", "x": 32, "y": 18},
     {"id": "barrel", "x": 47, "y": 18},
     {"id": "sign", "x": 58, "y": 18},
-    {"id": "obelisk", "x": 37, "y": 18, "scale": 0.8}
+    {"id": "obelisk", "x": 37, "y": 18, "scale": 0.8},
+    {"id": "trunk", "x": 49, "y": 18}
   ]
 }

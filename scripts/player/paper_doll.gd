@@ -56,8 +56,14 @@ const MOTION: Dictionary = {
 const SKINS: Array[Color] = [Color("ffe0c2"), Color("f5c79a"), Color("c98f64"), Color("8a5a3f")]
 const HAIR_COLORS: Array[Color] = [
 	Color("6b3f2a"), Color("2f2b3d"), Color("e8b04a"), Color("d9603f"), Color("5f8fd9"), Color("e9e4f2"),
+	Color("f28fb8"), Color("4fc4b0"), Color("9a6fd9"), Color("6fae5a"), Color("a8324a"), Color("7fe6d0"),
 ]
-const HAIR_STYLES: int = 4
+const HAIR_STYLES: int = 8
+## The last colour shimmers through AURORA. Heroes earn it on the Moonbell Crossing.
+const AURORA_FLAG: String = "aurora_hair"
+const AURORA: Array[Color] = [Color("6ff0c0"), Color("6fc8ff"), Color("b79bff"), Color("ff9fdc"), Color("b79bff"), Color("6fc8ff")]
+## These stand up too high for a hat and have a flat version for under it.
+const TALL_HAIR: Array[int] = [6, 7]
 
 var anim: String = "idle"
 var speed: float = 1.0
@@ -69,6 +75,8 @@ var face: HeroFace = HeroFace.new()
 var _time: float = 0.0
 var _worn: String = ""
 var _steps: float = 0.0
+var _shimmers: bool = false
+var _shimmer: float = 0.0
 var _sprites: Dictionary = {}
 var _rig: Node2D = Node2D.new()
 var _aura: GearSparks = GearSparks.new()
@@ -99,7 +107,10 @@ func dress(look: Dictionary, gear: Dictionary) -> void:
 	_set_layer("body", "body", SKINS[clampi(int(look.get("skin", 0)), 0, SKINS.size() - 1)])
 	_set_layer("face", "face", Color.WHITE)
 	var hair_color: Color = HAIR_COLORS[clampi(int(look.get("hair_color", 0)), 0, HAIR_COLORS.size() - 1)]
-	_set_layer("hair", "hair_%d" % clampi(int(look.get("hair", 0)), 0, HAIR_STYLES - 1), hair_color)
+	var hair: int = clampi(int(look.get("hair", 0)), 0, HAIR_STYLES - 1)
+	var covered: bool = hair in TALL_HAIR and DB.item(str(gear.get("hat", ""))).has("look")
+	_set_layer("hair", "hair_%d%s" % [hair, "_hat" if covered else ""], hair_color)
+	_shimmers = hair_color == HAIR_COLORS[-1]
 	if not DB.item(str(gear.get("top", ""))).has("look"):
 		_set_layer("top", "top_shirt", Color("cfc8ba"))
 	if not DB.item(str(gear.get("bottom", ""))).has("look"):
@@ -155,6 +166,10 @@ func _process(delta: float) -> void:
 	if playing:
 		_time += delta * speed
 	_steps += delta * stride
+	if _shimmers:
+		_shimmer = fmod(_shimmer + delta * 0.7, AURORA.size())
+		var from: int = floori(_shimmer)
+		_sprites["hair"].modulate = AURORA[from].lerp(AURORA[(from + 1) % AURORA.size()], _shimmer - from)
 	_show_frame()
 
 

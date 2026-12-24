@@ -19,6 +19,7 @@ var _map_name: Label = UiTheme.label("", 15)
 var _boss: VBoxContainer = UiTheme.column(2)
 var _boss_name: Label = UiTheme.label("", 20, UiTheme.CREAM, true)
 var _boss_bar: StatBar = StatBar.new(Color("c0392b"), Vector2(560, 22))
+var _course: Label = UiTheme.label("", 24, UiTheme.CREAM, true)
 var _prompt: Label = UiTheme.label("", 16, UiTheme.CREAM, true)
 var _alerts: VBoxContainer = UiTheme.column(4)
 var _fps: Label = UiTheme.label("", 14, UiTheme.CREAM, true)
@@ -121,6 +122,9 @@ func _build_boss() -> void:
 	_boss.add_child(_boss_bar)
 	_boss.visible = false
 	add_child(_boss)
+	_course.set_anchors_and_offsets_preset(PRESET_CENTER_TOP, PRESET_MODE_MINSIZE, 14)
+	_course.grow_horizontal = GROW_DIRECTION_BOTH
+	add_child(_course)
 
 
 func _refresh_map() -> void:
@@ -219,6 +223,11 @@ func _process(_delta: float) -> void:
 	if boss != null:
 		_boss_name.text = "%s, %s" % [boss.def["name"], boss.def["title"]]
 		_boss_bar.set_value(boss.hp, float(boss.def["hp"]), "%d%%" % ceili(100.0 * boss.hp / float(boss.def["hp"])))
+	var course: Course = Game.world.course
+	_course.visible = course != null
+	if course != null:
+		_course.text = course.status_text()
+		_course.add_theme_color_override("font_color", Color("ffe07a") if course.finished else UiTheme.CREAM)
 	var near: Node2D = Game.world.interactable_near(Game.player.global_position)
 	_prompt.text = "" if near == null or Game.world.input_locked() or Game.player.is_climbing() else "[%s] %s" % [
 		Settings.glyph("move_up"), "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Enter"]

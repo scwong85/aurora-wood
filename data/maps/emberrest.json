@@ -21,7 +21,9 @@
     {"id": "runa", "x": 27, "y": 14},
     {"id": "smith_torvald", "x": 15, "y": 18},
     {"id": "captain_eirik", "x": 34, "y": 18},
-    {"id": "wagoner_pell", "x": 8, "y": 18}
+    {"id": "wagoner_pell", "x": 8, "y": 18},
+    {"id": "porter_mabbit", "x": 50, "y": 18},
+    {"id": "stylist_lark", "x": 19, "y": 16}
   ],
   "props": [
     {"id": "lodge", "x": 47, "y": 18, "flip": true},
@@ -41,6 +43,8 @@
     {"id": "snowdrift", "x": 28, "y": 18, "flip": true},
     {"id": "snowdrift", "x": 14, "y": 18, "flip": true},
     {"id": "barrel", "x": 42, "y": 18, "flip": true},
-    {"id": "sign", "x": 4, "y": 18, "flip": true}
+    {"id": "sign", "x": 4, "y": 18, "flip": true},
+    {"id": "trunk", "x": 49, "y": 18},
+    {"id": "vanity", "x": 20, "y": 16}
   ]
 }

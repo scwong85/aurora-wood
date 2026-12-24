@@ -15,9 +15,10 @@ on to a desert, a harbor in the clouds, a city that counted stars, and at last i
 
 - Choose one of four classes at level 10, then one of ten second jobs at level 30, master it at level 60 and finish it at level 90
 - Ten lines that each play their own way: parry, dive, charge, burn, shatter, shield, hunt, aim, swap or backstab
-- Explore 54 hand-laid maps with ropes, ladders and hidden ledges
+- Explore 55 hand-laid maps with ropes, ladders and hidden ledges
 - Find gear that shows on your hero, and risk upgrade scrolls on it
 - Wear gear sets, and ride a sand strider
+- Share a trunk between your heroes, visit the stylist, and race the clock across Moonbell Crossing
 - Face Grandmother Oak, the Aurora King, the Weather Whale and seven more bosses in fights of three or four phases
 - Play Relaxed, Classic or Hardcore
 

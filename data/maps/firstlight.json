@@ -21,7 +21,9 @@
     {"id": "thimble", "x": 18, "y": 20},
     {"id": "rowan", "x": 42, "y": 20},
     {"id": "little_bee", "x": 50, "y": 20},
-    {"id": "wagoner_pell", "x": 55, "y": 20}
+    {"id": "wagoner_pell", "x": 55, "y": 20},
+    {"id": "porter_mabbit", "x": 11, "y": 20},
+    {"id": "stylist_lark", "x": 23, "y": 18}
   ],
   "props": [
     {"id": "first_tree", "x": 31, "y": 20, "scale": 1.15},
@@ -39,6 +41,8 @@
     {"id": "cart", "x": 57, "y": 20},
     {"id": "lantern_lily", "x": 28, "y": 16},
     {"id": "barrel", "x": 20, "y": 20},
-    {"id": "sign", "x": 5, "y": 20}
+    {"id": "sign", "x": 5, "y": 20},
+    {"id": "trunk", "x": 12, "y": 20},
+    {"id": "vanity", "x": 24, "y": 18}
   ]
 }

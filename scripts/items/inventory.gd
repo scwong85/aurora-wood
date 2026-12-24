@@ -42,23 +42,31 @@ func free_slots(tab: String) -> int:
 
 
 func can_add(id: String, qty: int = 1) -> bool:
+	return room_for(slots(tab_of(id)), id) >= qty
+
+
+static func room_for(list: Array, id: String) -> int:
 	var limit: int = stack_limit(id)
 	var room: int = 0
-	for slot: Dictionary in slots(tab_of(id)):
+	for slot: Dictionary in list:
 		if slot.is_empty():
 			room += limit
 		elif slot["id"] == id and limit > 1:
 			room += limit - int(slot["qty"])
-	return room >= qty
+	return room
 
 
 ## All or nothing: returns false and changes nothing when there is no room.
 func add(item: Dictionary) -> bool:
+	return place(slots(tab_of(str(item["id"]))), item)
+
+
+## Puts an item into any list of slots, topping up stacks first. All or nothing.
+static func place(list: Array, item: Dictionary) -> bool:
 	var id: String = str(item["id"])
 	var qty: int = int(item.get("qty", 1))
-	if not can_add(id, qty):
+	if room_for(list, id) < qty:
 		return false
-	var list: Array = slots(tab_of(id))
 	var limit: int = stack_limit(id)
 	if limit > 1:
 		for slot: Dictionary in list:

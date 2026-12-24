@@ -222,5 +222,25 @@
   "first_tree": {
     "world": 265.6,
     "anchor": 0.88
+  },
+  "moonbell": {
+    "world": 140.8,
+    "anchor": 0.88
+  },
+  "raft": {
+    "world": 121.6,
+    "anchor": 0.88
+  },
+  "lily_float": {
+    "world": 86.4,
+    "anchor": 0.88
+  },
+  "trunk": {
+    "world": 83.2,
+    "anchor": 0.88
+  },
+  "vanity": {
+    "world": 92.8,
+    "anchor": 0.88
   }
 }

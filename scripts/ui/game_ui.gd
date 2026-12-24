@@ -145,6 +145,18 @@ func open_shop(npc_id: String) -> void:
 	_show("shop", window)
 
 
+func open_storage() -> void:
+	if Storage.readable(Storage.group_for(Game.hero)):
+		_show("storage", StorageWindow.new())
+	else:
+		close_all()
+		Game.toast("The trunk could not be read, so it stays shut to keep it safe", Color("ff9d8a"))
+
+
+func open_stylist() -> void:
+	_show("stylist", StylistWindow.new())
+
+
 func open_job() -> void:
 	_show("job", JobWindow.new())
 

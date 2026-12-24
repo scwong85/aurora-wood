@@ -25,12 +25,13 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 - Levels 1 to 100: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, pick one of ten second
   jobs at level 30, master it as a third job at level 60, and
   finish it as a fourth job at level 90.
-- 54 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky, a ruined
+- 55 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky, a ruined
   city and the Aurora Wood itself, with ropes, ladders, one-way platforms and portals.
 - 57 monsters, including ten bosses that fight in three or four phases with telegraphed attacks.
-- 290 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 53 quests and random
+- 290 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 57 quests and random
   item stats.
 - A sand strider to ride.
+- A shared trunk in every town, stylists, and a timed jump quest.
 - 12 save slots.
 - Three difficulties, chosen once per hero:
 
@@ -95,6 +96,15 @@ under the health bar:
 
 Once you have visited a town, the wagoner there takes you
 back to it for a few coins.
+
+## Storage, pockets and hair
+
+- Mabbit stands beside a trunk in every town. All your heroes of one difficulty share its 48 slots and its coins.
+- Mabbit also sews more pockets into your bag, at levels 20, 55 and 85. With the other quests that give pockets, every tab
+  grows from 24 to 96 slots.
+- Lark in Hearthwick, Emberrest, Highharbor and Firstlight changes your skin and hair. Trying on is free.
+- Moonbell Crossing, from the boardwalk in Stiltwater, is a timed jump quest without skills or mounts. Ring the bell within a
+  minute to unlock Aurora hair.
 
 ## Try any build
 

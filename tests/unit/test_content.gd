@@ -114,6 +114,8 @@ func _reachable(map: MapData, start: Vector2i) -> Dictionary:
 
 func test_every_map_is_completable() -> void:
 	for id: String in DB.maps:
+		if DB.maps[id].has("course"):
+			continue  # test_course.gd runs the whole way
 		var map: MapData = MapData.new(DB.maps[id])
 		var start: Vector2i = Vector2i(int(map.def["start"][0]), int(map.def["start"][1]))
 		assert_true(map.is_surface(start), id + " start stands on ground")
@@ -124,7 +126,8 @@ func test_every_map_is_completable() -> void:
 				assert_true(seen.has(cell), "%s: %s %s at %s is reachable" % [id, kind, thing.get("id", thing.get("monster", "")), cell])
 		for spawn: Dictionary in map.def["spawns"]:
 			assert_true(DB.monsters.has(spawn["monster"]), id)
-		for portal: Dictionary in map.def["portals"]:
+	for id: String in DB.maps:
+		for portal: Dictionary in DB.maps[id]["portals"]:
 			var back: Array = DB.maps[portal["map"]]["portals"].filter(
 				func(p: Dictionary) -> bool: return p["id"] == portal["portal"])
 			assert_eq(back.size(), 1, "%s -> %s" % [id, portal["map"]])

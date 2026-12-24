@@ -288,6 +288,49 @@ def build_hair(rig, ol):
         x, y = math.cos(a) * 0.38 - 0.02, math.sin(a) * 0.41
         _lock(rig, "hair_3", [(x * 0.9, y * 0.9, 0.46), (x * 1.08, y * 1.08, 0.20), (x * 0.92, y * 0.92, 0.0)], 0.105, [1, 1.1, 0.35], ol)
 
+    # 4: twin tails, tied high on both sides
+    _cap(rig, "hair_4", ol)
+    fringe("hair_4", ((-0.29, 0.46, -0.02), (-0.13, 0.49, -0.02), (0.13, 0.49, 0.02), (0.29, 0.46, 0.02)))
+    _temples(rig, "hair_4", ol, 0.14, 0.05)
+    for sign in (-1, 1):
+        rig.add("hair_4", torus("f2a7b5", (-0.16, sign * 0.40, 0.68), 0.085, 0.036, (sign * -55, 0, 0), parent=rig.hair, outline=ol))
+        _lock(rig, "hair_4", [(-0.14, sign * 0.36, 0.66), (-0.24, sign * 0.62, 0.74), (-0.32, sign * 0.72, 0.42), (-0.30, sign * 0.66, 0.06), (-0.42, sign * 0.72, -0.20)],
+              0.13, [0.6, 1.0, 1.1, 0.8, 0.1], ol)
+        _lock(rig, "hair_4", [(-0.20, sign * 0.40, 0.70), (-0.36, sign * 0.58, 0.62), (-0.44, sign * 0.62, 0.30), (-0.48, sign * 0.56, 0.02)], 0.10, [0.6, 1.0, 0.9, 0.1], ol)
+    # 5: one thick braid down the back
+    _cap(rig, "hair_5", ol)
+    fringe("hair_5", ((-0.30, 0.45, 0.05), (-0.14, 0.48, 0.07), (0.04, 0.50, 0.08), (0.24, 0.48, 0.05)), 0.09)
+    _temples(rig, "hair_5", ol, 0.08, 0.055)
+    for i, (x, z, size) in enumerate(((-0.44, 0.34, 0.15), (-0.50, 0.17, 0.145), (-0.53, 0.0, 0.135), (-0.54, -0.16, 0.12), (-0.55, -0.30, 0.10))):
+        rig.add("hair_5", ball(NEUTRAL, (x, 0.035 * (-1) ** i, z), (size * 0.85, size * 1.1, size * 0.8), (12 * (-1) ** i, 0, 0), parent=rig.hair, outline=ol))
+    rig.add("hair_5", torus("9fd6c8", (-0.56, 0, -0.39), 0.055, 0.03, parent=rig.hair, outline=ol))
+    _lock(rig, "hair_5", [(-0.56, 0, -0.38), (-0.59, 0.01, -0.48), (-0.64, 0, -0.60)], 0.085, [0.6, 1, 0.1], ol)
+    # 6: wild spikes, swept back (the crown lies flat under a hat)
+    for name in ("hair_6", "hair_6_hat"):
+        _cap(rig, name, ol)
+        fringe(name, ((-0.30, 0.47, -0.08), (-0.10, 0.52, 0.09), (0.14, 0.51, 0.10), (0.30, 0.46, 0.06)), 0.095)
+        _temples(rig, name, ol, 0.22, 0.06)
+        for x, y, z, back, up in ((0.16, -0.10, 0.76, 0.12, 0.34), (0.12, 0.18, 0.76, 0.16, 0.30), (-0.06, -0.24, 0.74, 0.26, 0.26), (-0.10, 0.04, 0.80, 0.26, 0.34),
+                                  (-0.10, 0.28, 0.70, 0.28, 0.22), (-0.28, -0.14, 0.64, 0.38, 0.22), (-0.28, 0.16, 0.64, 0.38, 0.18), (-0.34, 0.0, 0.46, 0.42, 0.06),
+                                  (-0.32, -0.24, 0.42, 0.34, 0.02), (-0.32, 0.24, 0.40, 0.34, 0.0), (-0.32, 0.08, 0.24, 0.30, -0.10), (-0.30, -0.12, 0.22, 0.30, -0.10)):
+            if name == "hair_6_hat" and z > 0.6:
+                continue
+            _lock(rig, name, [(x, y, z - 0.10), (x - back * 0.35, y * 1.15, z + up * 0.45), (x - back, y * 1.35, z + up)], 0.125, [1.0, 0.95, 0.06], ol)
+    # 7: a cloud of curls
+    for name in ("hair_7", "hair_7_hat"):
+        _cap(rig, name, ol, 1.02)
+        for y, z in ((-0.34, 0.60), (-0.20, 0.68), (-0.04, 0.71), (0.13, 0.69), (0.29, 0.62)):
+            rig.add(name, ball(NEUTRAL, (0.34 - abs(y) * 0.35, y, z), 0.115, parent=rig.hair, outline=ol))
+        for ring, (z, wide, count, size) in enumerate(((0.92, 0.18, 5, 0.17), (0.76, 0.40, 9, 0.165), (0.54, 0.50, 10, 0.16), (0.32, 0.50, 9, 0.155), (0.12, 0.43, 7, 0.14))):
+            if name == "hair_7_hat" and z > 0.6:
+                continue
+            for i in range(count):
+                a = math.radians(360.0 * i / count + ring * 23)
+                x, y = math.cos(a) * wide - 0.06, math.sin(a) * wide
+                if z < 0.7 and x > 0.10:
+                    continue  # leaves the face open
+                rig.add(name, ball(NEUTRAL, (x, y, z), size, parent=rig.hair, outline=ol))
+
 
 def main():
     out = sys.argv[1]

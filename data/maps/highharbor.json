@@ -20,7 +20,9 @@
     {"id": "harbormaster_linnet", "x": 14, "y": 18},
     {"id": "tock", "x": 29, "y": 14},
     {"id": "aurelio", "x": 46, "y": 18},
-    {"id": "wagoner_pell", "x": 55, "y": 18}
+    {"id": "wagoner_pell", "x": 55, "y": 18},
+    {"id": "porter_mabbit", "x": 51, "y": 18},
+    {"id": "stylist_lark", "x": 21, "y": 16}
   ],
   "props": [
     {"id": "sky_house", "x": 10, "y": 18},
@@ -41,6 +43,8 @@
     {"id": "flowers", "x": 13, "y": 18, "front": true},
     {"id": "flowers", "x": 39, "y": 18, "front": true},
     {"id": "sign", "x": 59, "y": 18},
-    {"id": "windsock", "x": 33, "y": 14, "scale": 0.7}
+    {"id": "windsock", "x": 33, "y": 14, "scale": 0.7},
+    {"id": "trunk", "x": 50, "y": 18},
+    {"id": "vanity", "x": 23, "y": 16}
   ]
 }
