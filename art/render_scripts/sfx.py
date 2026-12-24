@@ -49,6 +49,12 @@ def mix(*parts):
     return out
 
 
+def ring(freq, seconds, decay):
+    """Struck metal: partials that do not line up, the high ones dying first."""
+    return mix(*[(0, gain, tone(freq * ratio, freq * ratio, seconds, "sine", decay * (1 + 0.5 * i), 0.002))
+                 for i, (ratio, gain) in enumerate(((1, 0.6), (1.51, 0.4), (2.27, 0.35), (3.16, 0.2)))])
+
+
 def notes(sequence, step, seconds=0.35, shape="tri", decay=7.0):
     return mix(*[(i * step, 0.6, tone(f, f, seconds, shape, decay)) for i, f in enumerate(sequence)])
 
@@ -80,6 +86,23 @@ SOUNDS = {
     "roar": lambda: mix((0, 0.9, tone(110, 62, 1.1, "square", 2.6, 0.08, 0.06)), (0, 0.7, noise(1.0, 90, 500, 3.2, 0.08, 0.7))),
     "root": lambda: mix((0, 0.9, noise(0.4, 80, 600, 8, 0.002, 0.6)), (0, 0.7, tone(120, 45, 0.35, "sine", 8))),
     "drop": lambda: tone(900, 300, 0.4, "sine", 6, 0.03),
+    # Blades. Metal rings on inharmonic partials; heavier swings are lower and slower.
+    "blade": lambda: mix((0, 0.8, noise(0.16, 1800, 6500, 18, 0.02, 0.5)), (0.03, 0.12, ring(2600, 0.22, 16))),
+    "blade_wide": lambda: mix((0, 0.9, noise(0.3, 900, 4500, 9, 0.05, 0.45)), (0.05, 0.12, ring(1900, 0.3, 11))),
+    "blade_heavy": lambda: mix((0, 0.9, noise(0.3, 350, 1700, 10, 0.07, 0.5)), (0.05, 0.4, tone(170, 70, 0.25, "sine", 10, 0.04))),
+    "blade_rise": lambda: mix((0, 0.8, noise(0.2, 900, 3500, 13, 0.02, 2.4)), (0.09, 0.8, noise(0.24, 1400, 5000, 12, 0.02, 2.0)), (0.1, 0.18, ring(2300, 0.4, 9))),
+    "blade_thrust": lambda: mix((0, 0.9, noise(0.24, 2200, 8000, 12, 0.08, 0.5)), (0.08, 0.3, ring(3100, 0.3, 14)), (0.08, 0.4, tone(300, 90, 0.14, "tri", 18))),
+    "blade_spin": lambda: mix(*[(i * 0.11, 0.6 + 0.12 * i, noise(0.2, 700, 3600, 12, 0.05, 1.5)) for i in range(4)], (0.33, 0.15, ring(2100, 0.4, 9))),
+    "blade_wave": lambda: mix((0, 0.8, noise(0.5, 700, 3800, 5, 0.05, 1.9)), (0.04, 0.35, tone(420, 980, 0.45, "sine", 5, 0.04, 0.02)), (0.04, 0.14, ring(1700, 0.6, 6))),
+    "sheathe": lambda: mix((0, 0.35, noise(0.22, 3000, 9000, 6, 0.12, 1.5)), (0.24, 0.9, noise(0.16, 2500, 9000, 20, 0.003, 0.5)), (0.24, 0.35, ring(3400, 0.7, 5))),
+    "blade_finish": lambda: mix((0, 0.9, noise(0.5, 200, 1500, 7, 0.002, 0.4)), (0, 0.8, tone(140, 42, 0.5, "sine", 6, 0.002)), (0, 0.4, ring(1500, 1.1, 3.6)), (0.04, 0.3, ring(2250, 1.0, 4.2)), (0.03, 0.25, noise(0.6, 4000, 10000, 6, 0.01, 0.7))),
+    "blade_rain": lambda: mix(*[(i * 0.05, 0.5, mix((0, 0.7, noise(0.1, 500, 3000, 30, 0.002)), (0, 0.35, ring(1800 + 170 * (i * 5 % 7), 0.35, 11)))) for i in range(9)]),
+    "impact_blade": lambda: mix((0, 0.8, noise(0.1, 1500, 7000, 32, 0.001)), (0, 0.25, ring(2900, 0.2, 18)), (0, 0.4, tone(260, 110, 0.09, "tri", 28, 0.001))),
+    "impact_heavy": lambda: mix((0, 0.9, noise(0.28, 120, 1100, 13, 0.001, 0.5)), (0, 0.9, tone(150, 45, 0.32, "sine", 9, 0.001)), (0, 0.3, noise(0.08, 2000, 6000, 40, 0.001))),
+    # Voices of steel and courage.
+    "guard": lambda: mix((0, 0.6, noise(0.08, 900, 4000, 34, 0.001)), (0, 0.5, ring(880, 0.6, 6)), (0.05, 0.4, ring(1320, 0.5, 7))),
+    "war_cry": lambda: mix((0, 0.5, tone(196, 294, 0.6, "square", 3.2, 0.06, 0.012)), (0.02, 0.45, tone(294, 440, 0.6, "square", 3.4, 0.06, 0.012)), (0.12, 0.35, notes((587, 740, 880), 0.07, 0.4, "tri", 6))),
+    "oath": lambda: mix((0, 0.45, ring(660, 1.1, 3.2)), (0.1, 0.4, ring(990, 1.0, 3.6)), (0.2, 0.4, ring(1320, 0.9, 4)), (0.05, 0.15, noise(0.8, 3500, 9000, 4, 0.2))),
 }
 
 if __name__ == "__main__":

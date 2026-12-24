@@ -10,12 +10,16 @@ const HIT_POINT: float = 0.42  # fraction of the swing at which damage lands
 static func basic_attack(player: Player) -> void:
 	var weapon: Dictionary = Game.hero.weapon_type()
 	var delay: float = float(Game.stats()["attack_delay"])
-	player.swing(str(weapon["anim"]), delay)
-	Sound.play("swing" if weapon["kind"] == "melee" else ("cast" if weapon.get("magic", false) else "shoot"))
+	var look: Dictionary = {}
+	var steps: Array = DB.effects.get("weapon:" + str(weapon["id"]), {}).get("combo", [])
+	if not steps.is_empty():
+		look = steps[player.combo_step(steps.size())]
+	player.swing(str(look.get("gesture", weapon["anim"])), delay)
+	Sound.play(str(look.get("sound", "swing" if weapon["kind"] == "melee" else ("cast" if weapon.get("magic", false) else "shoot"))))
 	var spec: Dictionary = {
 		"kind": weapon["kind"], "range": weapon["range"], "percent": 100.0, "hits": 1, "targets": 1,
 		"projectile": weapon.get("projectile", ""), "element": "neutral", "tint": "ffffff",
-		"vfx": "slash" if weapon["anim"] == "swing" else "hit",
+		"vfx": "slash" if weapon["anim"] == "swing" else "hit", "fx": look,
 	}
 	_after(player, delay * HIT_POINT, func() -> void: _strike(player, spec))
 
@@ -42,11 +46,18 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 	if cooldown > 0.0:
 		player.cooldowns[id] = cooldown
 	var delay: float = float(Game.stats()["attack_delay"]) * 1.05
-	player.swing(str(skill["anim"]), delay if skill["type"] == "active" else 0.35)
 	var tint: Color = Color(str(skill["tint"]))
+	var look: Dictionary = DB.effects.get(id, {})
+	player.swing(str(look.get("gesture", skill["anim"])), delay if skill["type"] == "active" else (0.55 if look.has("gesture") else 0.35))
+	if look.has("cast"):
+		Game.world.fx(look["cast"], player.global_position, tint, player.facing, player)
+	if look.has("ghosts"):
+		Game.world.ghosts(player, tint, int(look["ghosts"]))
+	if look.has("darken"):
+		Game.world.darken(float(look["darken"]))
 	match str(skill["type"]):
 		"active":
-			Sound.play({"projectile": "shoot", "aoe": "burst", "field": "burst"}.get(skill["kind"], "swing") if skill.get("projectile", "") != "bolt" else "cast")
+			Sound.play(str(look["sound"]) if look.has("sound") else {"projectile": "shoot", "aoe": "burst", "field": "burst"}.get(skill["kind"], "swing") if skill.get("projectile", "") != "bolt" else "cast")
 			var spec: Dictionary = _spec(skill, level)
 			if skill["kind"] == "field":
 				spec["life"] = Scaling.value(skill["duration"], level)
@@ -61,17 +72,20 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 			Game.hero.buffs[id] = {
 				"time": Scaling.value(skill["duration"], level), "stats": CharacterData.scaled_stats(skill, level),
 			}
-			Sound.play("buff")
+			Sound.play(str(look.get("sound", "buff")))
 			Events.stats_changed.emit()
-			Game.world.vfx(str(skill["vfx"]), player.center(), tint, 1, 1.1)
+			if not look.has("cast"):
+				Game.world.vfx(str(skill["vfx"]), player.center(), tint, 1, 1.1)
 		"heal":
-			Sound.play("heal")
+			Sound.play(str(look.get("sound", "heal")))
 			var share: float = Scaling.value(skill.get("heal_pct"), level) / 100.0
 			player.restore(int(Scaling.value(skill.get("heal"), level) + share * float(Game.stats()["max_hp"])), 0)
-			Game.world.vfx(str(skill["vfx"]), player.center(), tint, 1, 1.0)
+			if not look.has("cast"):
+				Game.world.vfx(str(skill["vfx"]), player.center(), tint, 1, 1.0)
 		"movement":
-			Sound.play("dash")
-			Game.world.vfx(str(skill["vfx"]), player.center(), tint, player.facing, 1.0)
+			Sound.play(str(look.get("sound", "dash")))
+			if not look.has("cast"):
+				Game.world.vfx(str(skill["vfx"]), player.center(), tint, player.facing, 1.0)
 	if skill.has("dash"):
 		player.dash(Scaling.value(skill["dash"], level), float(skill.get("iframes", 0.0)),
 			Scaling.value(skill.get("lift"), level))
@@ -85,6 +99,7 @@ static func _spec(skill: Dictionary, level: int) -> Dictionary:
 		"targets": int(Scaling.value(skill.get("targets", 1), level)), "projectile": skill.get("projectile", ""),
 		"element": skill.get("element", "neutral"), "tint": skill["tint"], "vfx": skill["vfx"],
 		"aoe": skill.get("aoe", {}), "status": skill.get("status", {}), "level": level,
+		"fx": DB.effects.get(str(skill["id"]), {}),
 	}
 
 
@@ -99,6 +114,13 @@ static func _after(player: Player, delay: float, action: Callable) -> void:
 
 static func _strike(player: Player, spec: Dictionary) -> void:
 	var tint: Color = Color(str(spec["tint"]))
+	var look: Dictionary = spec.get("fx", {})
+	if look.has("strike"):
+		Game.world.fx(look["strike"], player.global_position, tint, player.facing, player)
+	if look.has("shake"):
+		Game.world.shake(float(look["shake"]))
+	if look.has("finish"):
+		_finish_later(player, look, tint)
 	match str(spec["kind"]):
 		"melee":
 			var reach: float = float(spec["range"])
@@ -106,12 +128,14 @@ static func _strike(player: Player, spec: Dictionary) -> void:
 			if spec.has("from"):
 				# A dash attack also hits everything it passed through.
 				area = area.expand(Vector2(float(spec["from"]), area.position.y))
-			Game.world.vfx(str(spec["vfx"]), player.center() + Vector2(player.facing * reach * 0.5, -4), tint, player.facing, reach / 80.0)
+			if not look.has("strike"):
+				Game.world.vfx(str(spec["vfx"]), player.center() + Vector2(player.facing * reach * 0.5, -4), tint, player.facing, reach / 80.0)
 			hit_area(player, area, spec)
 		"aoe":
 			var size: Vector2 = Vector2(float(spec["aoe"]["w"]), float(spec["aoe"]["h"]))
 			var middle: Vector2 = player.center() + Vector2(player.facing * float(spec["aoe"].get("ahead", 0)), 0)
-			Game.world.vfx(str(spec["vfx"]), middle, tint, 1, size.x / 110.0)
+			if not look.has("strike"):
+				Game.world.vfx(str(spec["vfx"]), middle, tint, 1, size.x / 110.0)
 			hit_area(player, Rect2(middle - size * 0.5, size), spec)
 		"chain":
 			_chain(player, spec, tint)
@@ -122,6 +146,19 @@ static func _strike(player: Player, spec: Dictionary) -> void:
 			Game.world.leave_field(player, Rect2(ground - Vector2(extent.x * 0.5, extent.y), extent), spec)
 		"projectile":
 			Game.world.shoot_from_player(player, spec)
+
+
+## The last beat of a showpiece, `finish_at` seconds after the strike.
+static func _finish_later(player: Player, look: Dictionary, tint: Color) -> void:
+	var spot: Vector2 = player.global_position
+	var facing: int = player.facing
+	var tween: Tween = player.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_interval(float(look["finish_at"]))
+	tween.tween_callback(func() -> void:
+		Game.world.fx(look["finish"], spot, tint, facing)
+		Sound.play(str(look.get("finish_sound", "burst")))
+		Game.world.shake(float(look.get("finish_shake", 0.0)))
+		Game.world.freeze(float(look.get("freeze", 0.0))))
 
 
 static func hit_area(player: Player, area: Rect2, spec: Dictionary) -> void:
@@ -161,19 +198,46 @@ static func _chain(player: Player, spec: Dictionary, tint: Color) -> void:
 		Game.world.arc(from, from + Vector2(player.facing * reach * 0.5, 0), tint)
 
 
+## Total damage is the same whether the hits land at once or `spread` seconds apart.
 static func hit_monster(player: Player, monster: Monster, spec: Dictionary) -> void:
+	var look: Dictionary = spec.get("fx", {})
+	var gap: float = float(look.get("spread", 0.0))
 	var direction: int = 1 if monster.global_position.x >= player.global_position.x else -1
+	if gap <= 0.0 and not look.has("linger"):
+		for i: int in int(spec["hits"]):
+			_land(player, monster, spec, direction, i)
+		_after_hits(player, monster, spec, direction)
+		return
+	# The tween belongs to the monster, so nothing is left to do once it is gone.
+	var tween: Tween = monster.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_interval(maxf(float(look.get("linger", 0.0)), 0.001))
 	for i: int in int(spec["hits"]):
-		if not monster.is_hittable():
-			return
-		var result: Dictionary = Formulas.roll_hit(player.combat_stats(), Game.hero.level, monster.def,
-			float(spec["percent"]), str(spec["element"]), Game.rng)
-		monster.take_hit(result, direction, i)
-	# Follow-up strike from Final Attack style passives and buffs.
+		tween.tween_callback(_land.bind(player, monster, spec, direction, i))
+		tween.tween_interval(maxf(gap, 0.001))
+	tween.tween_callback(_after_hits.bind(player, monster, spec, direction))
+
+
+static func _land(player: Player, monster: Monster, spec: Dictionary, direction: int, index: int) -> void:
+	if not monster.is_hittable():
+		return
+	var result: Dictionary = Formulas.roll_hit(player.combat_stats(), Game.hero.level, monster.def,
+		float(spec["percent"]), str(spec["element"]), Game.rng)
+	var look: Dictionary = spec.get("fx", {})
+	if look.has("impact"):
+		result["fx"] = look["impact"]
+		result["tint"] = spec["tint"]
+		result["sound"] = look.get("impact_sound", "hit")
+	monster.take_hit(result, direction, index)
+
+
+## Follow-up strikes from passives and buffs, then status effects.
+static func _after_hits(player: Player, monster: Monster, spec: Dictionary, direction: int) -> void:
 	if spec.get("follow_up", true) and monster.is_hittable() and Game.rng.randf() * 100.0 < float(Game.stats()["final_attack"]):
-		Game.world.vfx("slash", monster.center(), Color("fff2c0"), direction, 0.8)
-		monster.take_hit(Formulas.roll_hit(player.combat_stats(), Game.hero.level, monster.def, FINAL_ATTACK_PERCENT,
-			"neutral", Game.rng), direction, int(spec["hits"]))
+		var result: Dictionary = Formulas.roll_hit(player.combat_stats(), Game.hero.level, monster.def, FINAL_ATTACK_PERCENT,
+			"neutral", Game.rng)
+		result["fx"] = DB.effects["follow_up"]["impact"]
+		result["tint"] = "ff9a7a"
+		monster.take_hit(result, direction, int(spec["hits"]))
 	var status: Dictionary = spec.get("status", {})
 	if not status.is_empty() and monster.is_hittable():
 		var level: int = int(spec["level"])

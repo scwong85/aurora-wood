@@ -47,6 +47,17 @@ func show_icon(art: String, tint: Color, amount: String = "", border: Color = Co
 	_icon.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 6)
 
 
+## Skills have a full-colour picture of their own, framed in their job's style.
+func show_skill(skill: Dictionary, amount: String = "", border: Color = Color.WHITE) -> void:
+	var own: String = "../skills/" + str(skill["id"])
+	if not ResourceLoader.exists("res://assets/ui/skills/%s.png" % skill["id"]):
+		show_icon(str(skill["icon"]), Color(str(skill["tint"])), amount, border)
+		return
+	show_icon(own, Color.WHITE, amount, border)
+	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_icon.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 3)
+
+
 func show_item(item: Dictionary) -> void:
 	if item.is_empty():
 		show_icon("", Color.WHITE)

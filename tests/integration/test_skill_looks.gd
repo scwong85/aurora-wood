@@ -1,0 +1,79 @@
+extends WorldTest
+## Effects may delay or spread out hits, but must never change what a skill does.
+
+
+func after_each() -> void:
+	Settings.set_value("full_effects", true)
+	await super()
+
+
+func _sword_saint() -> void:
+	await start("orchard_path")
+	TestBench.rebuild(Game.hero, "sword_saint", 75, true, true)
+	Game.hero.stats["dex"] = 9999
+	Events.stats_changed.emit()
+	clear_monsters()
+
+
+func _dummy(offset: float) -> Monster:
+	var monster: Monster = world.spawn_monster("clay_golem", player.global_position + Vector2(offset, 0))
+	monster.hp = 100000000
+	monster.set_physics_process(false)
+	return monster
+
+
+func test_spread_hits_all_land() -> void:
+	await _sword_saint()
+	for id: String in ["rising_arc", "sword_storm", "perfect_draw"]:
+		var monster: Monster = _dummy(50.0)
+		var numbers: Array = []
+		var count: Callable = func(from: int) -> int: return from - monster.hp
+		player.attack_lock = 0.0
+		Game.hero.mp = 9999
+		Game.hero.stats["dex"] = 9999
+		assert_true(SkillCaster.cast(player, id, true), id)
+		var last: int = monster.hp
+		for i: int in 130:
+			await wait_physics_frames(1)
+			if monster.hp < last:
+				numbers.append(count.call(last))
+				last = monster.hp
+		assert_gte(numbers.size(), int(DB.skills[id]["hits"]), id + " lands every hit, one after another")
+		monster.free()
+
+
+func test_monster_dying_mid_combo_is_safe() -> void:
+	await _sword_saint()
+	var monster: Monster = _dummy(50.0)
+	monster.hp = 1
+	assert_true(SkillCaster.cast(player, "perfect_draw", true))
+	await wait_physics_frames(130)
+	assert_true(not is_instance_valid(monster) or not monster.is_hittable())
+
+
+func test_freeze_always_ends_and_reduced_setting_skips_it() -> void:
+	await _sword_saint()
+	world.freeze(0.05)
+	assert_lt(Engine.time_scale, 1.0)
+	await get_tree().create_timer(0.15, true, false, true).timeout
+	assert_eq(Engine.time_scale, 1.0)
+	Settings.set_value("full_effects", false)
+	world.freeze(0.05)
+	assert_eq(Engine.time_scale, 1.0)
+	Settings.set_value("full_effects", true)
+	world.freeze(5.0)
+	world.free()
+	assert_eq(Engine.time_scale, 1.0, "leaving the map ends a freeze")
+
+
+func test_warnings_draw_above_effects() -> void:
+	await _sword_saint()
+	for layers: Dictionary in DB.effects.values():
+		for part: String in ["cast", "strike", "finish", "field"]:
+			for layer: Dictionary in layers.get(part, []):
+				assert_lt(int(layer.get("z", 0)), 5)
+
+
+func test_basic_attacks_form_a_combo() -> void:
+	await _sword_saint()
+	assert_eq([player.combo_step(3), player.combo_step(3), player.combo_step(3), player.combo_step(3)], [0, 1, 2, 0])

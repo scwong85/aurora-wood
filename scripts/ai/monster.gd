@@ -268,8 +268,11 @@ func take_hit(result: Dictionary, direction: int, index: int = 0) -> void:
 	if result["miss"]:
 		Game.world.number(spot, "MISS", Color("cfd8e6"))
 		return
-	Sound.play("crit" if result["crit"] else "hit")
-	Game.world.vfx("hit", center(), Color("fff2c0"), direction, 0.6)
+	if result.has("fx"):
+		Game.world.fx(result["fx"], center(), Color(str(result["tint"])), direction)
+	else:
+		Game.world.vfx("hit", center(), Color("fff2c0"), direction, 0.6)
+	Sound.play("crit" if result["crit"] else str(result.get("sound", "hit")))
 	_damage(int(result["damage"]), Color("ffd84d") if result["crit"] else Color.WHITE, spot, result["crit"])
 	if state != State.DEAD and not def.has("boss"):
 		_knock = direction * 110.0

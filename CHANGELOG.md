@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- First part of the skill revamp: the whole Novice, Vanguard, Blademaster and Sword Saint line has its own gestures, effects,
+  sounds and icons
+- Thirteen new hero gestures, and basic attack combos for swords, greatswords and axes
+- Multi-hit skills of that line land their hits one after another; damage and cooldowns are unchanged
+- New setting "Full skill effects": turn it off for fewer particles and no dimming or hit pauses
+
 ## 0.3.0
 
 - Level cap raised from 60 to 90

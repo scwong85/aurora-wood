@@ -24,6 +24,8 @@ var _input_block: float = 0.0
 var _shake: float = 0.0
 var _fade: ColorRect = ColorRect.new()
 var _companion: Companion = null
+var _dim: Tween = null
+var _frozen: int = 0
 
 
 func _ready() -> void:
@@ -49,6 +51,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 	Game.world = null
 	Game.player = null
 
@@ -333,6 +336,7 @@ func shoot_from_monster(monster: Monster, direction: Vector2, shot_def: Dictiona
 	shot.source = monster.def
 	shot.attack = float(monster.def["attack"]) * monster.status.attack_mult()
 	shot.position = monster.center()
+	shot.z_index = 5
 	shot.setup("orb", Color(str(shot_def["tint"])))
 	_fx.add_child(shot)
 	Sound.play("cast")
@@ -341,6 +345,7 @@ func shoot_from_monster(monster: Monster, direction: Vector2, shot_def: Dictiona
 func add_hazard(kind: String, area: Rect2, delay: float, owner_monster: Monster, attack: float,
 		direction: int = 0) -> void:
 	var hazard: Hazard = Hazard.new()
+	hazard.z_index = 5  # warnings stay readable above skill effects
 	hazard.kind = kind
 	hazard.area = area
 	hazard.delay = delay
@@ -356,6 +361,63 @@ func vfx(id: String, point: Vector2, tint: Color, direction: int = 1, size: floa
 	effect.setup(id, tint, direction, size)
 	effect.position = point
 	_fx.add_child(effect)
+
+
+## Plays the layers of an effect recipe. Each layer says where it belongs with `on`: the hero's
+## `center` (default) or `feet`; targets pass their own point. x and y are offsets.
+func fx(layers: Array, point: Vector2, tint: Color, direction: int = 1, follow: Node2D = null) -> void:
+	for data: Dictionary in layers:
+		if data.get("extra", false) and not Fx.full():
+			continue
+		var layer: Fx = Fx.new()
+		layer.setup(data, tint)
+		var offset: Vector2 = Vector2(float(data.get("x", 0)) * direction, float(data.get("y", 0)))
+		if follow != null:
+			offset += Vector2(0, 0 if data.get("on", "center") == "feet" else -30)
+		layer.scale.x = direction
+		_fx.add_child(layer)
+		if follow != null and data.get("follow", false):
+			layer.attach(follow, offset)
+		else:
+			layer.position = (follow.global_position if follow != null else point) + offset
+
+
+## After-images of the hero, `count` of them, a moment apart.
+func ghosts(player: Player, tint: Color, count: int) -> void:
+	for i: int in count if Fx.full() else 0:
+		await get_tree().create_timer(0.035, false, true).timeout
+		if not is_instance_valid(player) or not is_inside_tree():
+			return
+		var copy: Node2D = player.doll.ghost(tint)
+		copy.position = player.doll.global_position
+		_fx.add_child(copy)
+		var tween: Tween = copy.create_tween()
+		tween.tween_property(copy, "modulate:a", 0.0, 0.28)
+		tween.tween_callback(copy.queue_free)
+
+
+## Darkens the scenery, but never monsters or warnings, for a signature skill.
+func darken(seconds: float, color: Color = Color(0.3, 0.28, 0.45)) -> void:
+	if not Fx.full() or view == null:
+		return
+	if _dim != null:
+		_dim.kill()
+	_dim = view.create_tween()
+	_dim.tween_property(view, "modulate", color, 0.1)
+	_dim.tween_interval(maxf(seconds - 0.35, 0.05))
+	_dim.tween_property(view, "modulate", Color.WHITE, 0.25)
+
+
+## Holds the whole scene for a blink, so a big hit lands with weight.
+func freeze(seconds: float) -> void:
+	if not Fx.full():
+		return
+	_frozen += 1
+	Engine.time_scale = 0.05
+	await get_tree().create_timer(seconds, true, false, true).timeout
+	_frozen -= 1
+	if _frozen <= 0:
+		Engine.time_scale = 1.0
 
 
 ## A short jagged flash between two points, used by leaping lightning.

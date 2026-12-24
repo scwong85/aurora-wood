@@ -45,6 +45,7 @@ func _fill_options() -> void:
 	_toggle("Frame rate", "show_fps")
 	_toggle("Skip dialogue typing", "instant_dialogue")
 	_toggle("Screen shake", "screen_shake")
+	_toggle("Full skill effects", "full_effects")
 	_toggle("Fullscreen", "fullscreen")
 
 

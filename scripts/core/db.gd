@@ -9,6 +9,8 @@ var items: Dictionary = {}
 var weapon_types: Dictionary = {}
 var drops: Dictionary = {}
 var sets: Dictionary = {}
+## Skill id (or "weapon:<type>") -> how it looks and sounds. See docs/architecture.md.
+var effects: Dictionary = {}
 var quests: Dictionary = {}
 var npcs: Dictionary = {}
 var shops: Dictionary = {}
@@ -36,6 +38,7 @@ func reload() -> void:
 	input_defaults = read_json("res://data/input_defaults.json")
 	skills = _read_dir("res://data/skills")
 	items = _read_dir("res://data/items")
+	effects = _read_dir("res://data/effects")
 	maps.clear()
 	for file: String in _json_files("res://data/maps"):
 		var map: Dictionary = read_json("res://data/maps/" + file)
@@ -43,7 +46,7 @@ func reload() -> void:
 	for id: String in sets:
 		for piece: String in sets[id]["pieces"]:
 			items[piece]["set"] = id
-	for table: Dictionary in [classes, monsters, items, skills, quests, npcs]:
+	for table: Dictionary in [weapon_types, classes, monsters, items, skills, quests, npcs]:
 		for key: String in table:
 			table[key]["id"] = key
 

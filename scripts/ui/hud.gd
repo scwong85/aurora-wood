@@ -138,7 +138,7 @@ func refresh() -> void:
 			_skills[i].show_icon("", Color.WHITE)
 			_skills[i].tooltip_text = "Empty skill slot"
 		else:
-			_skills[i].show_icon(str(DB.skills[id]["icon"]), Color(str(DB.skills[id]["tint"])))
+			_skills[i].show_skill(DB.skills[id])
 			_skills[i].tooltip_text = str(DB.skills[id]["name"])
 		_skills[i].set_hint(Settings.glyph("skill_%d" % (i + 1)))
 	for i: int in _items.size():

@@ -1,7 +1,7 @@
 """Renders the chibi hero: every paper-doll part x every animation frame, from one rig and camera.
 
 Usage: python hero.py OUT_DIR [part ...]
-Each part becomes OUT_DIR/<part>.png, an 8x4 sheet of 128 px frames. The body is a holdout
+Each part becomes OUT_DIR/<part>.png, an 8x12 sheet of 160 px frames. The body is a holdout
 while other parts render, so parts hide correctly behind limbs yet stack in any combination.
 """
 import math
@@ -15,9 +15,9 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from toon import ball, box, cone, curve, empty, extrude, finish, render, reset, save_blend, torus, tube  # noqa: E402
 
-FRAME = 128
-COLUMNS, ROWS = 8, 4
-ORTHO = 2.5  # world units per frame; 1 unit = 32 game px at 0.625 scale
+FRAME = 160
+COLUMNS, ROWS = 8, 12
+ORTHO = 3.125  # world units per frame; 1 unit = 32 game px at 0.625 scale
 NEUTRAL = "f2efe9"  # near-white, tinted in the engine
 DARK = "8f8a86"
 WOOD = "a8763f"
@@ -26,7 +26,8 @@ WOOD = "a8763f"
 # Angles in degrees. arm/leg: swing forward positive. r = near (weapon) side, l = far side.
 # aim: pitch of the held weapon above horizontal, independent of the arm (bows stand upright at 90)
 BASE = dict(bob=0, lean=0, head=0, arm_r=12, arm_l=-8, out_r=14, out_l=14, elbow_r=22, elbow_l=20, leg_r=0, leg_l=0,
-            knee_r=0, knee_l=0, aim=22, reach=0, turn=0, roll=0, eyes="open", x=0)
+            knee_r=0, knee_l=0, aim=22, reach=0, turn=0, roll=0, eyes="open", x=0,
+            yaw=0)  # yaw: extra turn around the vertical axis, for spins and twists
 
 
 def pose(**kw):
@@ -62,6 +63,84 @@ FRAMES = [
     # death 28-31
     pose(lean=-14, head=-10, arm_r=-30, arm_l=-36, eyes="shut", bob=-0.04, leg_r=20, aim=-20), pose(roll=-38, arm_r=-46, arm_l=-60, eyes="shut", leg_r=22, leg_l=8, bob=0.02, aim=-10),
     pose(roll=-72, arm_r=-58, arm_l=-70, eyes="shut", leg_r=16, leg_l=4, aim=10), pose(roll=-88, arm_r=-64, arm_l=-80, out_r=30, eyes="shut", leg_r=8, leg_l=-2, bob=-0.02, aim=20),
+    # Gestures: 5 frames each. Two wind up, the third is the hit, the last two follow through.
+    # smash 32-36: weapon far behind the head, then all the way down
+    pose(arm_r=188, elbow_r=40, out_r=14, aim=178, lean=-16, head=-6, arm_l=150, elbow_l=40, leg_r=-6, leg_l=16, bob=0.02, eyes="fierce"),
+    pose(arm_r=186, elbow_r=16, out_r=12, aim=128, lean=-8, arm_l=160, elbow_l=20, leg_r=14, leg_l=-6, bob=0.1, eyes="fierce"),
+    pose(arm_r=62, elbow_r=4, out_r=10, aim=-28, reach=0.12, lean=30, arm_l=56, elbow_l=14, leg_r=48, leg_l=-34, knee_r=44, bob=-0.1, x=0.07, eyes="fierce"),
+    pose(arm_r=48, elbow_r=4, out_r=10, aim=-42, reach=0.1, lean=34, arm_l=44, elbow_l=14, leg_r=54, leg_l=-36, knee_r=56, bob=-0.14, x=0.07, eyes="fierce"),
+    pose(arm_r=36, elbow_r=10, aim=-20, lean=18, arm_l=20, leg_r=30, leg_l=-20, knee_r=24, bob=-0.06, x=0.04),
+    # spin 37-41: one full turn with the blade held out
+    pose(yaw=50, arm_r=30, elbow_r=30, out_r=40, aim=6, lean=4, arm_l=30, out_l=30, leg_r=20, leg_l=-16, bob=-0.05, eyes="fierce"),
+    pose(yaw=-30, arm_r=60, elbow_r=6, out_r=66, aim=2, lean=8, arm_l=-20, out_l=60, leg_r=24, leg_l=-24, bob=-0.03, eyes="fierce"),
+    pose(yaw=-120, arm_r=60, elbow_r=4, out_r=74, aim=2, lean=8, arm_l=-10, out_l=70, leg_r=10, leg_l=-26, knee_l=30, eyes="fierce"),
+    pose(yaw=-210, arm_r=60, elbow_r=4, out_r=74, aim=2, lean=8, arm_l=-10, out_l=70, leg_r=-16, leg_l=22, knee_r=30, eyes="fierce"),
+    pose(yaw=-330, arm_r=70, elbow_r=6, out_r=50, aim=-4, lean=10, arm_l=-30, out_l=40, leg_r=28, leg_l=-24, bob=-0.04, eyes="fierce"),
+    # rise 42-46: from a crouch to a climbing cut
+    pose(arm_r=-46, elbow_r=8, out_r=22, aim=-128, lean=26, head=-6, arm_l=40, leg_r=50, leg_l=-24, knee_r=76, knee_l=20, bob=-0.17, eyes="fierce"),
+    pose(arm_r=10, elbow_r=6, out_r=22, aim=-62, lean=20, arm_l=20, leg_r=46, leg_l=-24, knee_r=60, bob=-0.12, x=0.03, eyes="fierce"),
+    pose(arm_r=112, elbow_r=4, out_r=18, aim=42, reach=0.12, lean=-2, arm_l=-30, leg_r=20, leg_l=-24, bob=0.07, x=0.05, eyes="fierce"),
+    pose(arm_r=168, elbow_r=6, out_r=18, aim=104, reach=0.06, lean=-14, head=-8, arm_l=-46, out_l=30, leg_r=30, leg_l=-14, knee_r=46, bob=0.13, x=0.04, eyes="fierce"),
+    pose(arm_r=150, elbow_r=16, aim=112, lean=-8, arm_l=-24, leg_r=12, leg_l=-10, knee_r=16, bob=0.05),
+    # draw 47-51: blade sheathed at the hip, then one long cut
+    pose(yaw=24, arm_r=-34, elbow_r=60, out_r=8, aim=-166, lean=24, head=6, arm_l=26, elbow_l=70, leg_r=40, leg_l=-34, knee_r=52, bob=-0.13, eyes="shut"),
+    pose(yaw=30, arm_r=-38, elbow_r=64, out_r=8, aim=-170, lean=30, head=8, arm_l=30, elbow_l=74, leg_r=46, leg_l=-38, knee_r=60, bob=-0.17, x=-0.03, eyes="fierce"),
+    pose(yaw=26, arm_r=92, elbow_r=0, out_r=6, aim=4, reach=0.2, lean=20, arm_l=-54, out_l=34, leg_r=52, leg_l=-44, knee_r=40, bob=-0.12, x=0.1, eyes="fierce"),
+    pose(yaw=30, arm_r=104, elbow_r=0, out_r=8, aim=16, reach=0.16, lean=16, arm_l=-58, out_l=36, leg_r=52, leg_l=-44, knee_r=42, bob=-0.12, x=0.1, eyes="shut"),
+    pose(yaw=16, arm_r=60, elbow_r=20, out_r=14, aim=-34, lean=8, arm_l=-30, leg_r=34, leg_l=-28, knee_r=20, bob=-0.05, x=0.06, eyes="shut"),
+    # flurry 52-56: alternating thrusts
+    pose(arm_r=-30, elbow_r=96, out_r=26, aim=14, lean=4, leg_r=20, leg_l=-14, arm_l=60, elbow_l=40, bob=-0.05, eyes="fierce"),
+    pose(arm_r=100, elbow_r=0, aim=20, reach=0.2, lean=14, leg_r=36, leg_l=-28, arm_l=-30, x=0.05, bob=-0.04, eyes="fierce"),
+    pose(arm_r=10, elbow_r=80, out_r=26, aim=2, lean=8, leg_r=30, leg_l=-24, arm_l=80, elbow_l=10, x=0.03, bob=-0.05, eyes="fierce"),
+    pose(arm_r=84, elbow_r=0, aim=-2, reach=0.24, lean=20, leg_r=42, leg_l=-34, arm_l=-40, x=0.08, bob=-0.07, eyes="fierce"),
+    pose(arm_r=64, elbow_r=0, aim=-22, reach=0.2, lean=22, leg_r=40, leg_l=-32, arm_l=-36, x=0.07, bob=-0.07, eyes="fierce"),
+    # dive 57-61: tucked in the air, weapon first
+    pose(arm_r=170, elbow_r=30, aim=60, lean=-14, arm_l=150, leg_r=60, leg_l=30, knee_r=96, knee_l=80, bob=0.12, eyes="fierce"),
+    pose(arm_r=150, elbow_r=40, aim=-60, lean=10, arm_l=120, elbow_l=40, leg_r=70, leg_l=50, knee_r=110, knee_l=100, bob=0.17, eyes="fierce"),
+    pose(arm_r=70, elbow_r=10, aim=-66, reach=0.12, lean=36, arm_l=50, elbow_l=20, leg_r=10, leg_l=-34, knee_r=60, knee_l=50, bob=0.06, x=0.04, eyes="fierce"),
+    pose(arm_r=52, elbow_r=10, aim=-72, reach=0.1, lean=30, arm_l=40, elbow_l=20, leg_r=62, leg_l=-20, knee_r=96, knee_l=60, bob=-0.2, x=0.04, eyes="fierce"),
+    pose(arm_r=44, elbow_r=20, aim=-50, lean=18, arm_l=20, leg_r=46, leg_l=-14, knee_r=70, knee_l=30, bob=-0.12),
+    # pound 62-66: both fists into the ground
+    pose(arm_r=172, elbow_r=14, out_r=18, aim=96, arm_l=172, elbow_l=14, out_l=18, lean=-12, head=-10, bob=0.08, leg_r=12, leg_l=-6, eyes="fierce"),
+    pose(arm_r=178, elbow_r=30, out_r=18, aim=80, arm_l=178, elbow_l=30, out_l=18, lean=-18, head=-10, bob=0.13, leg_r=30, leg_l=20, knee_r=50, knee_l=60, eyes="fierce"),
+    pose(arm_r=34, elbow_r=0, out_r=22, aim=-70, reach=0.1, arm_l=34, elbow_l=0, out_l=22, lean=40, head=-14, leg_r=66, leg_l=-10, knee_r=100, knee_l=86, bob=-0.22, eyes="fierce"),
+    pose(arm_r=30, elbow_r=0, out_r=24, aim=-74, reach=0.1, arm_l=30, elbow_l=0, out_l=24, lean=42, head=-18, leg_r=68, leg_l=-10, knee_r=104, knee_l=90, bob=-0.23, eyes="fierce"),
+    pose(arm_r=26, elbow_r=10, aim=-50, arm_l=20, lean=24, head=-6, leg_r=52, leg_l=-6, knee_r=76, knee_l=50, bob=-0.14),
+    # raise 67-71: weapon to the sky
+    pose(arm_r=60, elbow_r=70, aim=70, lean=8, head=6, arm_l=40, elbow_l=70, bob=-0.06, leg_r=20, leg_l=-12, knee_r=26, eyes="shut"),
+    pose(arm_r=130, elbow_r=40, aim=84, lean=0, arm_l=20, elbow_l=40, bob=0.0, leg_r=12, leg_l=-12, eyes="shut"),
+    pose(arm_r=176, elbow_r=2, out_r=10, aim=92, lean=-8, head=-14, arm_l=-36, out_l=40, bob=0.07, leg_r=16, leg_l=-18, eyes="fierce"),
+    pose(arm_r=178, elbow_r=0, out_r=10, aim=90, lean=-10, head=-16, arm_l=-44, out_l=46, bob=0.08, leg_r=18, leg_l=-20, eyes="fierce"),
+    pose(arm_r=150, elbow_r=20, aim=84, lean=-4, head=-6, arm_l=-20, out_l=26, bob=0.02, leg_r=10, leg_l=-10),
+    # blast 72-76: gather at the hip, push out with both hands
+    pose(yaw=26, arm_r=-10, elbow_r=84, aim=30, lean=6, arm_l=10, elbow_l=92, leg_r=30, leg_l=-26, knee_r=30, bob=-0.08, eyes="shut"),
+    pose(yaw=34, arm_r=-20, elbow_r=92, aim=20, lean=2, arm_l=0, elbow_l=100, leg_r=32, leg_l=-30, knee_r=36, bob=-0.1, x=-0.02, eyes="fierce"),
+    pose(arm_r=92, elbow_r=0, out_r=6, aim=8, reach=0.2, lean=18, arm_l=92, elbow_l=0, out_l=6, leg_r=44, leg_l=-40, knee_r=26, bob=-0.07, x=0.06, eyes="fierce"),
+    pose(arm_r=98, elbow_r=0, out_r=8, aim=14, reach=0.16, lean=10, arm_l=98, elbow_l=0, out_l=8, leg_r=42, leg_l=-42, knee_r=22, bob=-0.05, x=0.0, eyes="fierce"),
+    pose(arm_r=70, elbow_r=24, aim=24, reach=0.06, lean=6, arm_l=60, elbow_l=30, leg_r=24, leg_l=-22, bob=-0.02),
+    # rapid 77-81: draw and loose twice
+    pose(arm_r=88, elbow_r=2, aim=92, reach=0.14, arm_l=80, elbow_l=88, lean=2, leg_r=26, leg_l=-24, bob=-0.04, eyes="fierce"),
+    pose(arm_r=92, elbow_r=0, aim=94, reach=0.18, arm_l=14, elbow_l=100, lean=-4, leg_r=26, leg_l=-26, bob=-0.04, eyes="fierce"),
+    pose(arm_r=86, elbow_r=2, aim=88, reach=0.12, arm_l=84, elbow_l=80, lean=2, leg_r=28, leg_l=-26, bob=-0.05, eyes="fierce"),
+    pose(arm_r=94, elbow_r=0, aim=96, reach=0.18, arm_l=6, elbow_l=100, lean=-8, leg_r=26, leg_l=-28, bob=-0.03, x=-0.02, eyes="fierce"),
+    pose(arm_r=84, elbow_r=4, aim=88, reach=0.12, arm_l=-10, elbow_l=60, lean=-3, leg_r=22, leg_l=-20, bob=-0.02),
+    # kneel 82-86: one knee down for a heavy shot
+    pose(arm_r=60, elbow_r=30, aim=70, arm_l=60, elbow_l=50, lean=10, leg_r=60, leg_l=-10, knee_r=86, knee_l=80, bob=-0.2, eyes="fierce"),
+    pose(arm_r=90, elbow_r=0, aim=90, reach=0.14, arm_l=30, elbow_l=100, lean=4, head=6, leg_r=70, leg_l=-10, knee_r=96, knee_l=92, bob=-0.24, eyes="fierce"),
+    pose(arm_r=104, elbow_r=0, aim=106, reach=0.02, arm_l=-6, elbow_l=80, lean=-12, leg_r=70, leg_l=-14, knee_r=90, knee_l=92, bob=-0.22, x=-0.05, eyes="fierce"),
+    pose(arm_r=98, elbow_r=0, aim=100, reach=0.08, arm_l=-16, elbow_l=60, lean=-6, leg_r=70, leg_l=-12, knee_r=94, knee_l=92, bob=-0.23, x=-0.04, eyes="fierce"),
+    pose(arm_r=70, elbow_r=20, aim=84, arm_l=10, elbow_l=40, lean=4, leg_r=50, leg_l=-8, knee_r=66, knee_l=50, bob=-0.13),
+    # cross 87-91: arms crossed, then thrown open in a dash
+    pose(arm_r=70, elbow_r=80, out_r=-14, aim=120, arm_l=70, elbow_l=80, out_l=-14, lean=20, leg_r=50, leg_l=-30, knee_r=64, bob=-0.15, eyes="shut"),
+    pose(arm_r=66, elbow_r=90, out_r=-16, aim=130, arm_l=66, elbow_l=90, out_l=-16, lean=28, leg_r=54, leg_l=-34, knee_r=70, bob=-0.18, x=-0.02, eyes="fierce"),
+    pose(arm_r=60, elbow_r=0, out_r=54, aim=-8, reach=0.12, arm_l=30, out_l=70, lean=34, leg_r=60, leg_l=-54, knee_l=20, bob=-0.1, x=0.1, eyes="fierce"),
+    pose(arm_r=30, elbow_r=0, out_r=60, aim=-24, arm_l=0, out_l=76, lean=30, leg_r=56, leg_l=-50, knee_l=26, bob=-0.1, x=0.1, eyes="fierce"),
+    pose(arm_r=20, elbow_r=16, out_r=30, aim=-10, arm_l=-6, out_l=40, lean=16, leg_r=34, leg_l=-28, knee_r=20, bob=-0.06, x=0.05),
+    # back 92-95: the return stroke of a combo (4 frames)
+    pose(yaw=20, arm_r=20, elbow_r=60, out_r=0, aim=-150, lean=14, arm_l=40, elbow_l=50, leg_r=26, leg_l=-22, bob=-0.05, eyes="fierce"),
+    pose(yaw=14, arm_r=74, elbow_r=6, out_r=30, aim=-20, reach=0.12, lean=14, arm_l=-20, leg_r=36, leg_l=-28, bob=-0.05, x=0.05, eyes="fierce"),
+    pose(yaw=22, arm_r=108, elbow_r=0, out_r=14, aim=34, reach=0.1, lean=6, arm_l=-44, out_l=30, leg_r=34, leg_l=-30, x=0.05, eyes="fierce"),
+    pose(yaw=14, arm_r=110, elbow_r=14, out_r=14, aim=62, lean=2, arm_l=-26, leg_r=22, leg_l=-18, x=0.02),
 ]
 assert len(FRAMES) == COLUMNS * ROWS
 
@@ -91,7 +170,7 @@ class Rig:
         r = math.radians
         self.root.location = (p["x"], 0, 0)
         # The rig faces +X; turn it a little toward the camera for a three-quarter view.
-        yaw = -40 if not p["turn"] else 90
+        yaw = (-40 if not p["turn"] else 90) + p["yaw"]
         self.root.rotation_mode = "ZYX"
         self.root.rotation_euler = (0, 0, r(yaw))
         self.hips.location = (0, 0, 0.58 + p["bob"])

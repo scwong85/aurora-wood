@@ -24,6 +24,8 @@ var invulnerable: float = 0.0
 var dead: bool = false
 var cooldowns: Dictionary = {}
 var attack_lock: float = 0.0
+var _combo: int = 0
+var _combo_time: float = 0.0
 var mounted: bool = false
 
 var _rope: Dictionary = {}
@@ -45,6 +47,7 @@ var _stride: float = 0.0
 
 func _ready() -> void:
 	refresh_look()
+	add_child(BuffAuras.new())
 	Events.inventory_changed.connect(refresh_look)
 	Events.level_up.connect(_on_level_up)
 
@@ -359,6 +362,14 @@ func _animate_mount() -> void:
 
 
 ## Plays an attack animation stretched to `duration` and locks further attacks until it ends.
+## Which step of the basic attack comes next. A pause starts the combo over.
+func combo_step(steps: int) -> int:
+	var now: float = Time.get_ticks_msec() / 1000.0
+	_combo = (_combo + 1) % steps if now - _combo_time < 1.1 else 0
+	_combo_time = now
+	return _combo
+
+
 func swing(anim: String, duration: float) -> void:
 	attack_lock = duration
 	doll.play(anim, true, doll.length(anim) / duration)

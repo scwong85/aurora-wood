@@ -21,6 +21,7 @@ never reference the interface. An open window pauses the scene tree.
 - **Monster**: add it to `monsters.json` and `drops.json`, then to a map's `spawns`. `ai` selects the behaviour.
 - **Skill**: add it to `data/skills/<class>.json`. Arrays such as `mpCost` hold one value per skill level. `kind: "field"`
   leaves a `SkillField` that strikes every `every` seconds, and a buff with a `companion` block calls a `Companion`.
+- **Skill look**: add an entry with the skill's id in `data/effects/`. See "Skill looks" below.
 - **Gear set**: list its pieces and the bonus for each number of pieces in `sets.json`.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
   weapon. Second and third jobs open at the levels in `JobWindow.LEVELS`, after the quests in
@@ -43,6 +44,22 @@ it. All rolls use `Game.rng`, which tests seed.
 Ground monsters stay on the surface they spawned on. States run idle, chase, wind-up, attack, hurt, dead. `Boss` runs the big
 fights from the `script` block in `monsters.json`: which attacks each phase uses, their art, the helpers they call and
 what they shout. `Hazard` draws the warning before each area attack.
+
+### Skill looks
+
+`data/effects/` says how each skill looks and sounds. It never changes damage, range or cooldown. A skill without an entry
+falls back to the plain tinted effect. An entry can hold:
+
+- `gesture`: an animation from `PaperDoll.ANIMS`, and `ghosts` for after-images.
+- `cast`, `strike`, `impact`: layers played when the button is pressed, when the blow lands, and on each monster hit.
+- `shot` for a projectile, `field` and `tick` for a field, `aura` for as long as a buff lasts.
+- `finish` with `finish_at`, `finish_shake` and `freeze`, plus `darken`, for signature skills.
+- `spread`: seconds between hits. `linger`: seconds before the first one.
+- `sound`, `impact_sound`, `tick_sound`, `finish_sound`.
+
+Each layer is an `Fx` node. Its `shape` names a `_shape_...` function in `scripts/combat/fx.gd`, and the other keys set
+colour (`c`, `core`, `edge`), size, place, `delay` and `life`. Entries named `weapon:<type>` list the steps of a basic
+attack `combo`. `tests/unit/test_effects.gd` fails if two skills share a picture or the same mix of shapes.
 
 ## Saves
 

@@ -1,6 +1,6 @@
 class_name PaperDoll
 extends Node2D
-## Layered chibi sprite. Every layer is an 8x4 sheet rendered from the same rig and
+## Layered chibi sprite. Every layer is an 8x12 sheet rendered from the same rig and
 ## camera, so any combination of equipment lines up frame by frame.
 
 const DIR: String = "res://assets/sprites/hero/"
@@ -21,6 +21,38 @@ const ANIMS: Dictionary = {
 	"cast": {"frames": [23, 24, 25, 26], "fps": 9.0, "loop": false},
 	"hit": {"frames": [27], "fps": 1.0, "loop": true},
 	"death": {"frames": [28, 29, 30, 31], "fps": 6.0, "loop": false},
+	# Gestures. `beats` says at what share of the gesture each frame ends: a held wind-up, then a fast hit.
+	"smash": {"frames": [32, 33, 34, 35, 36], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
+	"spin": {"frames": [37, 38, 39, 40, 38, 39, 40, 41], "fps": 9.0, "loop": false, "beats": [0.2, 0.36, 0.46, 0.56, 0.66, 0.76, 0.88, 1.0]},
+	"rise": {"frames": [42, 43, 44, 45, 46], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
+	"draw": {"frames": [47, 48, 49, 50, 51], "fps": 9.0, "loop": false, "beats": [0.2, 0.4, 0.55, 0.86, 1.0]},
+	"flurry": {"frames": [52, 53, 54, 55, 56], "fps": 9.0, "loop": false, "beats": [0.16, 0.36, 0.5, 0.7, 1.0]},
+	"dive": {"frames": [57, 58, 59, 60, 61], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
+	"pound": {"frames": [62, 63, 64, 65, 66], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
+	"raise": {"frames": [67, 68, 69, 70, 71], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
+	"blast": {"frames": [72, 73, 74, 75, 76], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
+	"rapid": {"frames": [77, 78, 79, 80, 81], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
+	"kneel": {"frames": [82, 83, 84, 85, 86], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
+	"cross": {"frames": [87, 88, 89, 90, 91], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
+	"back": {"frames": [92, 93, 94, 95], "fps": 9.0, "loop": false, "beats": [0.36, 0.5, 0.74, 1.0]},
+}
+## Extra body motion on top of the frames: [share, x, y, degrees, width, height].
+const MOTION: Dictionary = {
+	"swing": [[0.0, 0, 0, 0, 1, 1], [0.35, -3, 0, -6, 0.97, 1.03], [0.5, 5, 0, 7, 1.05, 0.96], [1.0, 0, 0, 0, 1, 1]],
+	"stab": [[0.0, 0, 0, 0, 1, 1], [0.35, -5, 0, -3, 0.96, 1.02], [0.5, 9, 0, 4, 1.08, 0.95], [1.0, 0, 0, 0, 1, 1]],
+	"back": [[0.0, 0, 0, 0, 1, 1], [0.35, -3, 1, 4, 0.98, 1.0], [0.5, 7, 0, -5, 1.05, 0.97], [1.0, 0, 0, 0, 1, 1]],
+	"smash": [[0.0, 0, 0, 0, 1, 1], [0.36, -6, -9, -14, 0.94, 1.08], [0.44, 7, 2, 12, 1.1, 0.88], [0.8, 5, 1, 8, 1.03, 0.96], [1.0, 0, 0, 0, 1, 1]],
+	"spin": [[0.0, 0, 0, 0, 1, 1], [0.2, 0, 2, 0, 1.06, 0.94], [0.45, 0, -7, 4, 0.98, 1.03], [0.7, 0, -7, -4, 0.98, 1.03], [1.0, 0, 0, 0, 1, 1]],
+	"rise": [[0.0, 0, 0, 0, 1, 1], [0.38, -4, 4, 10, 1.08, 0.88], [0.52, 4, -14, -8, 0.93, 1.1], [0.75, 3, -10, -6, 0.97, 1.05], [1.0, 0, 0, 0, 1, 1]],
+	"draw": [[0.0, 0, 0, 0, 1, 1], [0.38, -9, 3, 3, 1.04, 0.93], [0.44, 16, 0, 5, 1.14, 0.94], [0.85, 12, 0, 3, 1.02, 0.98], [1.0, 0, 0, 0, 1, 1]],
+	"flurry": [[0.0, 0, 0, 0, 1, 1], [0.16, -4, 0, -3, 0.97, 1], [0.3, 7, 0, 3, 1.06, 0.97], [0.42, 0, 0, 0, 1, 1], [0.55, 10, 0, 4, 1.07, 0.96], [1.0, 0, 0, 0, 1, 1]],
+	"dive": [[0.0, 0, 0, 0, 1, 1], [0.38, -2, -14, -12, 0.95, 1.06], [0.5, 4, 2, 12, 1.1, 0.9], [1.0, 0, 0, 0, 1, 1]],
+	"pound": [[0.0, 0, 0, 0, 1, 1], [0.38, 0, -16, -6, 0.92, 1.1], [0.44, 2, 3, 4, 1.16, 0.84], [0.7, 2, 1, 2, 1.04, 0.95], [1.0, 0, 0, 0, 1, 1]],
+	"raise": [[0.0, 0, 0, 0, 1, 1], [0.24, 0, 3, 0, 1.06, 0.92], [0.46, 0, -7, 0, 0.94, 1.08], [0.8, 0, -4, 0, 0.98, 1.03], [1.0, 0, 0, 0, 1, 1]],
+	"blast": [[0.0, 0, 0, 0, 1, 1], [0.38, -7, 1, -5, 1.03, 0.96], [0.46, 8, 0, 6, 1.1, 0.94], [0.7, -3, 0, -3, 0.98, 1.01], [1.0, 0, 0, 0, 1, 1]],
+	"rapid": [[0.0, 0, 0, 0, 1, 1], [0.3, 2, 0, 1, 1, 1], [0.42, -4, 0, -3, 1, 1], [0.6, 2, 0, 1, 1, 1], [0.72, -5, 0, -4, 1, 1], [1.0, 0, 0, 0, 1, 1]],
+	"kneel": [[0.0, 0, 0, 0, 1, 1], [0.38, 0, 0, 0, 1, 1], [0.46, -11, 0, -7, 1, 1], [1.0, 0, 0, 0, 1, 1]],
+	"cross": [[0.0, 0, 0, 0, 1, 1], [0.38, -6, 3, 3, 1.05, 0.92], [0.46, 13, 0, 6, 1.16, 0.92], [1.0, 0, 0, 0, 1, 1]],
 }
 const SKINS: Array[Color] = [Color("ffe0c2"), Color("f5c79a"), Color("c98f64"), Color("8a5a3f")]
 const HAIR_COLORS: Array[Color] = [
@@ -33,18 +65,20 @@ var speed: float = 1.0
 var playing: bool = true
 var _time: float = 0.0
 var _sprites: Dictionary = {}
+var _rig: Node2D = Node2D.new()
 
 
 func _init() -> void:
+	add_child(_rig)
 	for layer: String in LAYERS:
 		var sprite: Sprite2D = Sprite2D.new()
 		sprite.hframes = 8
-		sprite.vframes = 4
+		sprite.vframes = 12
 		sprite.scale = Vector2(SCALE, SCALE)
-		# Feet sit 10 px above the bottom edge of the 128 px frame.
+		# Feet sit 26 px above the bottom edge of the 160 px frame, which leaves room for long weapons.
 		sprite.position.y = -54.0 * SCALE
 		sprite.visible = false
-		add_child(sprite)
+		_rig.add_child(sprite)
 		_sprites[layer] = sprite
 
 
@@ -114,6 +148,47 @@ func _show_frame() -> void:
 	var def: Dictionary = ANIMS[anim]
 	var frames: Array = def["frames"]
 	var index: int = floori(_time * float(def["fps"]))
+	var share: float = clampf(_time / length(anim), 0.0, 1.0)
+	if def.has("beats"):
+		index = 0
+		while index < frames.size() - 1 and share >= float(def["beats"][index]):
+			index += 1
 	index = index % frames.size() if def["loop"] else mini(index, frames.size() - 1)
+	_move_rig(share)
 	for layer: String in _sprites:
 		_sprites[layer].frame = frames[index]
+
+
+func _move_rig(share: float) -> void:
+	var keys: Array = MOTION.get(anim, [])
+	var now: Array = [0.0, 0.0, 0.0, 0.0, 1.0, 1.0]
+	for i: int in keys.size() - 1:
+		var from: Array = keys[i]
+		var to: Array = keys[i + 1]
+		if share >= float(from[0]) and share <= float(to[0]):
+			var weight: float = smoothstep(float(from[0]), float(to[0]), share)
+			for part: int in range(1, 6):
+				now[part] = lerpf(float(from[part]), float(to[part]), weight)
+	_rig.position = Vector2(now[1], now[2])
+	_rig.rotation = deg_to_rad(now[3])
+	_rig.scale = Vector2(now[4], now[5])
+
+
+## A flat-coloured copy of the current pose, for after-images.
+func ghost(color: Color) -> Node2D:
+	var copy: Node2D = Node2D.new()
+	copy.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	for layer: String in LAYERS:
+		var from: Sprite2D = _sprites[layer]
+		if from.visible and layer != "face":
+			var sprite: Sprite2D = Sprite2D.new()
+			sprite.texture = from.texture
+			sprite.hframes = from.hframes
+			sprite.vframes = from.vframes
+			sprite.frame = from.frame
+			sprite.transform = _rig.transform * from.transform
+			sprite.modulate = from.modulate.lerp(color, 0.75)
+			copy.add_child(sprite)
+	copy.scale = scale
+	copy.modulate = Color(color, 0.55)
+	return copy

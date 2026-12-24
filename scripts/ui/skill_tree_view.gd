@@ -55,7 +55,7 @@ func _add_skill(skill: Dictionary, cell: Vector2i, selected: String) -> void:
 	add_child(slot)
 	slot.position = Vector2(cell) * CELL + Vector2(28, 4)
 	slot.size = Vector2(SIDE, SIDE)
-	slot.show_icon(str(skill["icon"]), Color(str(skill["tint"])), "%d/%d" % [level, int(skill["maxLevel"])],
+	slot.show_skill(skill, "%d/%d" % [level, int(skill["maxLevel"])],
 		Color("ffcf6b") if id == selected else Color.WHITE)
 	slot.modulate = Color.WHITE if level > 0 or Game.hero.can_learn(id) else Color(0.72, 0.68, 0.64)
 	slot.tooltip_text = "%s\n%s" % [skill["name"], skill["desc"]]

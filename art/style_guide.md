@@ -24,7 +24,8 @@ CPU, so no graphics card is needed.
 | --- | --- |
 | `hero.py OUT [part ...]` | Hero layers: body, hair, clothes, weapons |
 | `monsters.py OUT [name ...]` | Monster sheets and their manifest |
-| `props.py props OUT` or `props.py icons OUT` | Scenery, item and skill icons |
+| `props.py props OUT` or `props.py icons OUT` | Scenery and item icons |
+| `skill_icons.py OUT [skill ...]` | One picture per skill (also needs `skia-python`) |
 | `paint.py ASSETS [tiles backgrounds fx ui]` | Tiles, parallax layers, effects, interface |
 | `sfx.py OUT` | Sound effects |
 

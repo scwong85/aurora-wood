@@ -19,8 +19,18 @@ var _spin: bool = false
 
 
 func setup(art: String, tint: Color) -> void:
-	texture = load(DIR + art + ".png")
-	modulate = tint
+	var look: Dictionary = spec.get("fx", {})
+	if look.has("shot"):
+		scale.y = 1.0 if direction.x >= 0.0 else -1.0
+		speed = float(look.get("speed", PLAYER_SPEED))
+		for data: Dictionary in look["shot"]:
+			var layer: Fx = Fx.new()
+			layer.setup(data.merged({"loop": true}), tint)
+			layer.position = Vector2(float(data.get("x", 0)), float(data.get("y", 0)))
+			add_child(layer)
+	else:
+		texture = load(DIR + art + ".png")
+		modulate = tint
 	_spin = art == "star"
 	rotation = direction.angle()
 
@@ -47,7 +57,8 @@ func _check_monsters(path: Rect2) -> void:
 		if monster in _seen or not monster.is_hittable() or not path.intersects(monster.hurt_rect()):
 			continue
 		_seen.append(monster)
-		Game.world.vfx(str(spec["vfx"]), monster.center(), modulate, 1 if direction.x > 0.0 else -1, 0.8)
+		if not (spec.get("fx", {}) as Dictionary).has("impact"):
+			Game.world.vfx(str(spec["vfx"]), monster.center(), modulate, 1 if direction.x > 0.0 else -1, 0.8)
 		SkillCaster.hit_monster(shooter, monster, spec)
 		if _seen.size() >= int(spec["targets"]):
 			queue_free()
