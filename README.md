@@ -40,34 +40,84 @@ Everything can be rebound in Settings, for keyboard and gamepad.
 | Bag, Equipment, Stats, Skills, Quests, Map | I U C K L M | Back, then LB and RB to switch |
 | Pause | Esc | Start |
 
-## Run it
+## Play it
 
-Install [Godot 4.6.2](https://github.com/godotengine/godot/releases/tag/4.6.2-stable), then:
+After cloning or pulling, the ready-made games are in [`downloads/`](downloads).
+
+**Windows:** unzip `downloads/AuroraWood-windows.zip` and double-click `AuroraWood.exe`. The game is not code-signed, so
+Windows may show a blue SmartScreen box: choose **More info**, then **Run anyway**.
+
+**Linux:** unpack and run:
+
+```bash
+mkdir -p build/play && tar -xzf downloads/AuroraWood-linux.tar.gz -C build/play && build/play/AuroraWood.x86_64
+```
+
+Both are for 64-bit Intel or AMD computers and need OpenGL 3.3 graphics.
+
+## Run it from source
+
+Install [Godot 4.6.2](https://github.com/godotengine/godot/releases/tag/4.6.2-stable) and make sure `godot` is on your
+path. In a fresh clone, import the project once:
+
+```bash
+godot --headless --import
+```
+
+Then start the game:
 
 ```bash
 godot --path .
 ```
 
-Run the tests:
+Or open Godot, choose **Import**, pick `project.godot` and press F5. Opening the editor does the import for you.
+
+Run the tests (Linux, macOS, or Git Bash on Windows):
 
 ```bash
 tools/test.sh
 ```
 
-Export the web build (needs the 4.6.2 export templates):
+## Run the web version locally
+
+Get a web build in one of two ways:
+
+- **Download:** open the latest green run on the repository's **Actions** tab, download `aurora-wood-web`, and unzip it
+  into `build/web`.
+- **Export:** install the 4.6.2 export templates (in Godot: **Editor > Manage Export Templates**), import once as above,
+  then run:
 
 ```bash
 mkdir -p build/web && godot --headless --export-release Web build/web/index.html
 ```
 
-The web build is single-threaded, so any static host works without special headers. GitHub Actions tests every push and
-attaches web, Windows, Linux and macOS builds to the run. Running the workflow by hand with `deploy_pages` ticked
-publishes the web build to GitHub Pages.
+Serve the folder, then open http://localhost:8000. Opening `index.html` directly does not work.
+
+```bash
+python3 -m http.server 8000 --directory build/web
+```
+
+## Publish it
+
+See [Publishing](docs/publishing.md) for Netlify and GitHub Pages. The web build is single-threaded, so any static host
+works without special headers.
+
+## Rebuild the downloads
+
+GitHub Actions tests every push and attaches fresh web, Windows, Linux and macOS builds to the run. The archives in
+`downloads/` do not update by themselves. To refresh them (needs the export templates and `zip`):
+
+```bash
+tools/package.sh
+```
+
+They add about 80 MB to the repository's history each time, so refresh them for releases, not for every change.
 
 Saves live in the browser or in Godot's user folder. Use Export and Import on the title screen to move or back up a hero.
 
 ## Read more
 
+- [Publishing to Netlify and GitHub Pages](docs/publishing.md)
 - [Architecture](docs/architecture.md)
 - [Art style guide and pipeline](art/style_guide.md)
 - [How AI agents built this](docs/ai_workflow.md)

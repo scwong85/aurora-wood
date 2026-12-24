@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Ready-to-play Windows and Linux archives in `downloads/`, and `tools/package.sh` to rebuild them
+- Guides for running locally and for publishing to Netlify and GitHub Pages
+- Fixed the run-from-source steps, which missed the first import
+
 ## 0.1.0
 
 First playable version.

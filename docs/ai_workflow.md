@@ -25,5 +25,5 @@ The screenshot row matters most: passing tests said nothing about a broken-looki
 
 ## Limits
 
-Balance comes from a simulation and short scripted fights, not from people playing for hours. The desktop builds for
-Windows and macOS are exported but have not been run on those systems.
+Balance comes from a simulation and short scripted fights, not from people playing for hours. The Windows build has been
+run under Wine but not on Windows itself, and the macOS build has not been run at all.
