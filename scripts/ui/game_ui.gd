@@ -11,6 +11,7 @@ const MENUS: Dictionary = {
 
 var world: World = null
 var _hud: Hud = Hud.new()
+var _touch: TouchControls = TouchControls.new()
 var _window: Control = null
 var _kind: String = ""
 var _menu_bar: HBoxContainer = UiTheme.row(6)
@@ -25,6 +26,8 @@ func _ready() -> void:
 	_menu_bar.theme = UiTheme.shared()
 	_hud.ui = self
 	add_child(_hud)
+	_touch.ui = self
+	add_child(_touch)
 	_dimmer.color = Color(0.1, 0.12, 0.12, 0.35)
 	_dimmer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_dimmer.visible = false
@@ -41,10 +44,19 @@ func _ready() -> void:
 	add_child(_menu_bar)
 	world.talk_requested.connect(_open_dialogue)
 	Events.player_died.connect(_on_died)
+	Events.settings_changed.connect(_on_settings)
+	Events.input_device_changed.connect(func(_pad: bool) -> void: _on_settings())
 	for signal_ref: Signal in [Events.stats_changed, Events.inventory_changed, Events.skills_changed, Events.quests_changed, Events.hotkeys_changed]:
 		signal_ref.connect(_refresh_window)
 	if TestBench.active(Game.hero) and Game.hero.playtime < 1.0:
 		_welcome_tester()
+
+
+func _on_settings() -> void:
+	UiTheme.resize_text(self)
+	for button: Button in _menu_bar.get_children():
+		button.custom_minimum_size.y = UiTheme.button_height()
+	_menu_bar.reset_size()
 
 
 func _refresh_window() -> void:
@@ -75,8 +87,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and _window == null and is_inside_tree() \
-			and Game.player != null and not Game.player.dead and not OS.has_feature("movie"):
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and not OS.has_feature("movie"):
+		pause_if_playing()
+
+
+## For when the player cannot see or reach the game: another window has the focus, or the phone is upright.
+func pause_if_playing() -> void:
+	if _window == null and is_inside_tree() and Game.player != null and not Game.player.dead:
 		_open_pause()
 
 
@@ -89,6 +106,8 @@ func _show(kind: String, window: Control) -> void:
 	window.theme = UiTheme.shared()
 	if "ui" in window:
 		window.set("ui", self)
+	if window is GameWindow and MENUS.has(kind):
+		(window as GameWindow).top_space = _menu_bar.get_combined_minimum_size().y + 16.0
 	if window.has_signal("closed"):
 		window.connect("closed", close_all)
 	add_child(window)

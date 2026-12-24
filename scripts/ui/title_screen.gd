@@ -61,7 +61,7 @@ func _page() -> VBoxContainer:
 	UiTheme.clear(_center)
 	var panel: PanelContainer = PanelContainer.new()
 	var column: VBoxContainer = UiTheme.column(10)
-	panel.add_child(column)
+	panel.add_child(FitScroll.new(column, Vector2(60, 180)))
 	_center.add_child(panel)
 	return column
 
@@ -174,6 +174,7 @@ func _show_credits() -> void:
 func _open_settings() -> void:
 	UiTheme.clear(_center)
 	var window: SettingsWindow = SettingsWindow.new()
+	window.top_space = 124.0
 	window.closed.connect(_show_slots)
 	_center.add_child(window)
 
@@ -286,7 +287,8 @@ func _show_creation() -> void:
 	actions.add_child(UiTheme.button("Back", _show_slots, 120))
 	actions.add_child(UiTheme.button("Begin", _create, 160))
 	page.add_child(actions)
-	name_edit.grab_focus()
+	if not Settings.touch_active():
+		name_edit.grab_focus()  # on a phone this would open the keyboard over the page
 
 
 func _create() -> void:

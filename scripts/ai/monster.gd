@@ -305,7 +305,7 @@ func shove(speed: float) -> void:
 
 func _damage(amount: int, color: Color, spot: Vector2 = Vector2.INF, big: bool = false) -> void:
 	hp = maxi(0, hp - amount)
-	_flash = 1.0
+	_flash = 0.35 if Settings.get_value("fewer_flashes") else 1.0
 	_bar_time = 4.0
 	Game.world.number(spot if spot != Vector2.INF else center(), str(amount), color, big)
 	if hp <= 0:

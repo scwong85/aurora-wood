@@ -20,9 +20,9 @@ func _build() -> void:
 		button.toggle_mode = true
 		_tabs.add_child(button)
 	_grid.columns = COLUMNS
-	body.add_child(UiTheme.scroll(_grid, Vector2(COLUMNS * 54, 222)))
+	body.add_child(UiTheme.scroll(_grid, Vector2(COLUMNS * (UiTheme.slot_side() + 6.0), 222)))
 	var frame: PanelContainer = UiTheme.card()
-	frame.custom_minimum_size = Vector2(COLUMNS * 54, 176)
+	frame.custom_minimum_size = Vector2(COLUMNS * (UiTheme.slot_side() + 6.0), 176)
 	frame.add_child(_detail)
 	body.add_child(frame)
 	body.add_child(_coins)
@@ -81,7 +81,7 @@ func _fill_detail() -> void:
 	_detail.add_child(UiTheme.wrapped(text, 400, 14))
 	var problem: String = Game.hero.equip_problem(id) if _tab == "equip" else ""
 	if problem != "":
-		_detail.add_child(UiTheme.label(problem, 14, UiTheme.BAD))
+		_detail.add_child(UiTheme.label(problem, 14, UiTheme.bad()))
 	var actions: HBoxContainer = UiTheme.row()
 	if _tab == "equip":
 		var equip: Button = UiTheme.button("Equip", _primary)

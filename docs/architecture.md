@@ -47,6 +47,17 @@ so change a course and run that test. Medal times are in the map file; the bot n
 The shared trunk (`scripts/items/storage.gd`) is one file per difficulty beside the saves. The side that receives an item is
 saved first, so a crash can never lose one.
 
+## Touch and accessibility
+
+`TouchControls` (`scripts/ui/touch_controls.gd`) reads fingers itself and presses the normal input actions, so gameplay code
+never asks which device is used. It lets go of everything when a window opens. `Settings.touch_active()` says whether the
+buttons are shown, and `Settings.glyph()` is empty then.
+
+New interface code gets the accessibility settings for free if it uses `UiTheme`: `label` and `wrapped` follow the text size,
+`sized` and `wide` scale a number that is drawn by hand, `good()` and `bad()` follow the colour setting, and `slot_side` and
+`button_height` grow for fingers. `GameWindow` scrolls when its body outgrows the screen. Give meaning a shape or a word, not only
+a colour. `tests/integration/test_touch.gd` opens every window at each text size, so add new windows to its list.
+
 ## Playstyles
 
 A job line gets its own way of playing from a few parts, all driven by data:

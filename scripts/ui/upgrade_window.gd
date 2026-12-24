@@ -22,7 +22,7 @@ func _fill() -> void:
 	_content.add_child(UiTheme.wrapped(str(scroll["desc"]), 460, 14))
 	if Game.rules.scrolls_can_destroy and scroll["scroll"].has("destroy_chance"):
 		_content.add_child(UiTheme.wrapped("In %s, a failure has a %d%% chance to destroy the item. A Protection Charm prevents it (you have %d)." % [
-			Game.rules.display_name, int(float(scroll["scroll"]["destroy_chance"]) * 100.0), Game.hero.inventory.count("protection_charm")], 460, 14, UiTheme.BAD))
+			Game.rules.display_name, int(float(scroll["scroll"]["destroy_chance"]) * 100.0), Game.hero.inventory.count("protection_charm")], 460, 14, UiTheme.bad()))
 	var list: VBoxContainer = UiTheme.column(4)
 	var found: bool = false
 	for slot: String in Game.hero.equipment:

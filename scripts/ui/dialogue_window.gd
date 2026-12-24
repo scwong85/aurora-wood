@@ -92,7 +92,7 @@ func _main_menu() -> void:
 			options.append(["Best times", _tell_times])
 			options.append(["Back to the first step", _restart_course])
 	options.append(["Goodbye", func() -> void: closed.emit()])
-	var lines: Array = npc["lines"]
+	var lines: Array = npc["touch_lines"] if Settings.touch_active() and npc.has("touch_lines") else npc["lines"]
 	var text: String = str(lines[Game.rng.randi_range(0, lines.size() - 1)])
 	if hero.quests.is_empty() and npc_id == "elder_maren":
 		text = str(lines[0]) + " " + str(lines[1])

@@ -6,6 +6,7 @@ signal picked(id: String)
 
 const CELL: Vector2 = Vector2(112, 92)
 const SIDE: float = 52.0
+var _cell: Vector2 = CELL
 var _spots: Dictionary = {}
 var _links: Array[Array] = []
 
@@ -16,6 +17,7 @@ func show_class(class_id: String, selected: String) -> void:
 		if is_instance_valid(_spots[id]) and _spots[id].has_focus():
 			focus_id = id
 	UiTheme.clear(self)
+	_cell = Vector2(UiTheme.wide(CELL.x), CELL.y + UiTheme.wide(18.0) - 18.0)
 	_spots.clear()
 	_links.clear()
 	var rows: Array[int] = []
@@ -42,7 +44,7 @@ func show_class(class_id: String, selected: String) -> void:
 		_add_skill(DB.skills[id], placed[id], selected)
 		if DB.skills[id].has("requires"):
 			_links.append([DB.skills[id]["requires"]["skill"], id])
-	custom_minimum_size = Vector2(560, CELL.y * 2 + 6)
+	custom_minimum_size = Vector2(560, _cell.y * 2 + 6)
 	queue_redraw()
 	if focus_id != "" and _spots.has(focus_id):
 		_spots[focus_id].grab_focus()
@@ -53,7 +55,7 @@ func _add_skill(skill: Dictionary, cell: Vector2i, selected: String) -> void:
 	var level: int = Game.hero.skill_level(id)
 	var slot: SlotButton = SlotButton.new(SIDE)
 	add_child(slot)
-	slot.position = Vector2(cell) * CELL + Vector2(28, 4)
+	slot.position = Vector2(cell) * _cell + Vector2((_cell.x - SIDE) * 0.5, 4)
 	slot.size = Vector2(SIDE, SIDE)
 	slot.show_skill(skill, "%d/%d" % [level, int(skill["maxLevel"])],
 		Color("ffcf6b") if id == selected else Color.WHITE)
@@ -64,15 +66,15 @@ func _add_skill(skill: Dictionary, cell: Vector2i, selected: String) -> void:
 	slot.pressed.connect(func() -> void: picked.emit(id))
 	var name_label: Label = UiTheme.label(str(skill["name"]), 13)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.position = slot.position + Vector2(SIDE * 0.5 - 60.0, SIDE)
-	name_label.size = Vector2(120, 18)
+	name_label.position = slot.position + Vector2((SIDE - _cell.x) * 0.5, SIDE)
+	name_label.size = Vector2(_cell.x, 18)
 	add_child(name_label)
 	_spots[id] = slot
 
 
 func _draw() -> void:
 	for link: Array in _links:
-		var from: Vector2 = _spots[link[0]].position + Vector2(SIDE * 0.5, SIDE + 18.0)
+		var from: Vector2 = _spots[link[0]].position + Vector2(SIDE * 0.5, SIDE + UiTheme.wide(18.0))
 		var to: Vector2 = _spots[link[1]].position + Vector2(SIDE * 0.5, 0)
 		if not is_equal_approx(from.x, to.x):
 			from = _spots[link[0]].position + Vector2(SIDE, SIDE * 0.7)

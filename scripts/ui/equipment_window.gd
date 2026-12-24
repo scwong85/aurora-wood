@@ -36,7 +36,7 @@ func _fill() -> void:
 	_sets.visible = not Game.hero.set_counts().is_empty()
 	UiTheme.clear(_sets)
 	for id: String in Game.hero.set_counts():
-		_sets.add_child(UiTheme.wrapped(ItemFactory.describe_set(id), 600, 14, UiTheme.GOOD))
+		_sets.add_child(UiTheme.wrapped(ItemFactory.describe_set(id), 600, 14, UiTheme.good()))
 
 
 func _slots(names: Array[String]) -> VBoxContainer:

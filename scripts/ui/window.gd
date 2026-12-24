@@ -1,10 +1,15 @@
 class_name GameWindow
 extends PanelContainer
 ## Titled parchment window. Subclasses fill `body` in _build() and update in refresh().
+## It scrolls when large text or large buttons make it taller than the screen.
+
+const MARGIN: float = 8.0
 
 signal closed
 
 var ui: GameUi = null
+## Height kept free above the window, for the menu bar.
+var top_space: float = 0.0
 var title: String = ""
 var body: VBoxContainer = UiTheme.column(10)
 var _title_label: Label = null
@@ -20,14 +25,26 @@ func _ready() -> void:
 	var close: Button = UiTheme.button("Close", func() -> void: closed.emit())
 	header.add_child(close)
 	outer.add_child(header)
-	outer.add_child(body)
+	var fit: FitScroll = FitScroll.new(body, Vector2(60, 118 + top_space))
+	outer.add_child(fit)
 	_build()
 	refresh()
-	set_anchors_and_offsets_preset(PRESET_CENTER)
-	grow_horizontal = GROW_DIRECTION_BOTH
-	grow_vertical = GROW_DIRECTION_BOTH
+	if not get_parent() is Container:
+		outer.minimum_size_changed.connect(_place)
+		get_viewport().size_changed.connect(_place)
+		_place()
 	if not UiTheme.focus_first(body):
 		close.grab_focus()
+
+
+## Centres the window, but never under the menu bar.
+func _place() -> void:
+	if not is_inside_tree():
+		return
+	reset_size()
+	var room: Vector2 = get_viewport().get_visible_rect().size
+	position = ((room - size) * 0.5).round()
+	position.y = maxf(position.y, minf(top_space, room.y - size.y - MARGIN))
 
 
 func _build() -> void:

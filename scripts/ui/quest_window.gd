@@ -27,7 +27,7 @@ func _fill() -> void:
 		for i: int in (quest["objectives"] as Array).size():
 			text.add_child(objective_label(hero, id, i, 15))
 		if QuestLog.is_complete(hero, id):
-			text.add_child(UiTheme.label("Return to " + str(DB.npcs[quest["turn_in"]]["name"]), 15, UiTheme.GOOD))
+			text.add_child(UiTheme.label("Return to " + str(DB.npcs[quest["turn_in"]]["name"]), 15, UiTheme.good()))
 		frame.add_child(text)
 		_content.add_child(frame)
 	var done: PackedStringArray = []
@@ -43,4 +43,4 @@ static func objective_label(hero: CharacterData, id: String, index: int, size: i
 	var goal: Dictionary = DB.quests[id]["objectives"][index]
 	var have: int = QuestLog.progress_of(hero, id, index)
 	var need: int = int(goal.get("count", 1))
-	return UiTheme.label("%s  %d/%d" % [QuestLog.objective_text(goal), have, need], size, UiTheme.GOOD if have >= need else UiTheme.INK)
+	return UiTheme.label("%s  %d/%d" % [QuestLog.objective_text(goal), have, need], size, UiTheme.good() if have >= need else UiTheme.INK)

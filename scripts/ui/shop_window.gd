@@ -29,7 +29,7 @@ func _fill() -> void:
 		text.add_child(UiTheme.label(str(def["name"]), 15))
 		var problem: String = Game.hero.equip_problem(id) if def["tab"] == "equip" else ""
 		text.add_child(UiTheme.label("%d coins%s" % [int(def["price"]), "" if problem == "" else "  ·  " + problem], 13,
-			UiTheme.INK_SOFT if problem == "" else UiTheme.BAD))
+			UiTheme.INK_SOFT if problem == "" else UiTheme.bad()))
 		line.add_child(text)
 		line.add_child(_buy_button(id, 1))
 		if def["tab"] != "equip":

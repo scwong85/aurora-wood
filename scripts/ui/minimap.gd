@@ -34,11 +34,20 @@ func _draw() -> void:
 		for raft: Course.Raft in Game.world.course.rafts:
 			draw_line(origin + (raft.position / MapData.TILE - Vector2(1.5, 0)) * factor, origin + (raft.position / MapData.TILE + Vector2(1.5, 0)) * factor, Color("3a2a22"), 2.0)
 	for portal: Dictionary in map.def["portals"]:
-		draw_circle(origin + Vector2(float(portal["x"]) + 0.5, float(portal["y"]) - 0.6) * factor, 3.0, Color("3fa7e0"))
+		_mark(origin + Vector2(float(portal["x"]) + 0.5, float(portal["y"]) - 0.6) * factor, 4, 4.0, Color("3fa7e0"))
 	for npc: Dictionary in map.def["npcs"]:
-		draw_circle(origin + Vector2(float(npc["x"]) + 0.5, float(npc["y"]) - 0.6) * factor, 2.5, Color("4f9e4a"))
+		var at: Vector2 = origin + Vector2(float(npc["x"]) + 0.5, float(npc["y"]) - 0.6) * factor
+		draw_rect(Rect2(at - Vector2(2.5, 2.5), Vector2(5, 5)), Color("4f9e4a"))
 	for monster: Monster in Game.world.monsters():
 		if monster.is_hittable():
-			draw_circle(origin + monster.center() / MapData.TILE * factor, 4.0 if monster.def.has("boss") else 2.0, Color("d94f3f"))
+			_mark(origin + monster.center() / MapData.TILE * factor, 3, 6.0 if monster.def.has("boss") else 3.2, Color("d94f3f"))
 	draw_circle(origin + Game.player.center() / MapData.TILE * factor, 3.5, Color("fff3d6"))
 	draw_circle(origin + Game.player.center() / MapData.TILE * factor, 2.5, Color("f29a2e"))
+
+
+## Every kind has its own shape, not just its own colour: portals are diamonds, monsters are triangles.
+func _mark(at: Vector2, corners: int, radius: float, color: Color) -> void:
+	var shape: PackedVector2Array = []
+	for i: int in corners:
+		shape.append(at + Vector2.from_angle(-PI * 0.5 + TAU * i / corners) * radius)
+	draw_colored_polygon(shape, color)

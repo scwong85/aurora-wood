@@ -7,6 +7,7 @@ const TOAST_LIMIT: int = 6
 var ui: GameUi = null
 var _hp: StatBar = StatBar.new(Color("e8574a"), Vector2(240, 24))
 var _mp: StatBar = StatBar.new(Color("4f8fe8"), Vector2(240, 24))
+var _hotbar: HBoxContainer = UiTheme.row(5)
 var _exp: StatBar = StatBar.new(Color("f2c14b"), Vector2(400, 16))
 var _name: Label = UiTheme.label("", 18, UiTheme.CREAM, true)
 var _status: HBoxContainer = UiTheme.row(4)
@@ -33,9 +34,6 @@ func _ready() -> void:
 	_build_hotbar()
 	_build_corner()
 	_build_boss()
-	_toasts.set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT, PRESET_MODE_MINSIZE, 16)
-	_toasts.offset_bottom = -128
-	_toasts.grow_horizontal = GROW_DIRECTION_BEGIN
 	_toasts.grow_vertical = GROW_DIRECTION_BEGIN
 	add_child(_toasts)
 	_prompt.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM)
@@ -68,7 +66,7 @@ func _build_hotbar() -> void:
 	column.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM, PRESET_MODE_MINSIZE, 10)
 	column.grow_horizontal = GROW_DIRECTION_BOTH
 	column.grow_vertical = GROW_DIRECTION_BEGIN
-	var line: HBoxContainer = UiTheme.row(5)
+	var line: HBoxContainer = _hotbar
 	column.add_child(line)
 	for i: int in CharacterData.SKILL_SLOTS:
 		var slot: SlotButton = _hot_slot("skill", func(id: String) -> void: SkillsWindow.assign_skill(i, id))
@@ -127,6 +125,25 @@ func _build_boss() -> void:
 	add_child(_course)
 
 
+## Touch buttons replace the hotbar and need the right side, so messages move to the left.
+func _arrange() -> void:
+	var touch: bool = Settings.touch_active()
+	_hotbar.visible = not touch
+	_toasts.set_anchors_preset(PRESET_BOTTOM_LEFT if touch else PRESET_BOTTOM_RIGHT)
+	_toasts.grow_horizontal = GROW_DIRECTION_END if touch else GROW_DIRECTION_BEGIN
+	_toasts.offset_left = 20.0 if touch else -16.0
+	_toasts.offset_right = _toasts.offset_left
+	_toasts.offset_bottom = -330.0 if touch else -128.0
+	_toasts.offset_top = _toasts.offset_bottom
+	var tall: float = maxf(1.0, UiTheme.wide(1.0))
+	_hp.custom_minimum_size.y = 24.0 * tall
+	_mp.custom_minimum_size.y = 24.0 * tall
+	_exp.custom_minimum_size.y = 16.0 * tall
+	var safe: bool = Settings.get_value("safe_colors")
+	_hp.fill = Color("d55e00") if safe else Color("e8574a")
+	_mp.fill = Color("0072b2") if safe else Color("4f8fe8")
+
+
 func _refresh_map() -> void:
 	_map_name.text = str(DB.maps[Game.hero.map_id]["name"])
 
@@ -135,6 +152,7 @@ func refresh() -> void:
 	if Game.hero == null:
 		return
 	var hero: CharacterData = Game.hero
+	_arrange()
 	_map_frame.visible = Settings.get_value("minimap")
 	_name.text = "Lv %d  %s" % [hero.level, hero.name]
 	for i: int in _skills.size():
@@ -204,8 +222,8 @@ func _process(_delta: float) -> void:
 		return
 	var hero: CharacterData = Game.hero
 	var total: Dictionary = Game.stats()
-	_hp.set_value(hero.hp, float(total["max_hp"]), "%d / %d" % [hero.hp, int(total["max_hp"])])
-	_mp.set_value(hero.mp, float(total["max_mp"]), "%d / %d" % [hero.mp, int(total["max_mp"])])
+	_hp.set_value(hero.hp, float(total["max_hp"]), "HP  %d / %d" % [hero.hp, int(total["max_hp"])])
+	_mp.set_value(hero.mp, float(total["max_mp"]), "MP  %d / %d" % [hero.mp, int(total["max_mp"])])
 	if hero.level >= DB.level_cap():
 		_exp.set_value(1, 1, "MAX LEVEL")
 	else:
@@ -229,7 +247,7 @@ func _process(_delta: float) -> void:
 		_course.text = course.status_text()
 		_course.add_theme_color_override("font_color", Color("ffe07a") if course.finished else UiTheme.CREAM)
 	var near: Node2D = Game.world.interactable_near(Game.player.global_position)
-	_prompt.text = "" if near == null or Game.world.input_locked() or Game.player.is_climbing() else "[%s] %s" % [
+	_prompt.text = "" if near == null or Settings.touch_active() or Game.world.input_locked() or Game.player.is_climbing() else "[%s] %s" % [
 		Settings.glyph("move_up"), "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Enter"]
 
 
@@ -256,7 +274,9 @@ func _toast(text: String, color: Color) -> void:
 		var oldest: Node = _toasts.get_child(0)
 		_toasts.remove_child(oldest)
 		oldest.queue_free()
-	var line: Label = _right(UiTheme.label(text, 16, color, true))
+	var line: Label = UiTheme.label(text, 16, color, true)
+	if not Settings.touch_active():
+		_right(line)
 	_toasts.add_child(line)
 	var tween: Tween = line.create_tween()
 	tween.tween_interval(3.0)

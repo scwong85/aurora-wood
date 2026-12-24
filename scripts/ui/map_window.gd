@@ -3,6 +3,7 @@ extends GameWindow
 ## World map drawn from each map's world_pos and portals.
 
 const CELL: Vector2 = Vector2(94, 73)
+const LETTERS: int = 13
 const COLUMNS: int = 12
 const ROWS: int = 7
 
@@ -10,8 +11,13 @@ const ROWS: int = 7
 func _build() -> void:
 	set_title("World Map")
 	var board: MapBoard = MapBoard.new()
-	board.custom_minimum_size = Vector2(CELL.x * COLUMNS, CELL.y * ROWS + 10)
+	board.custom_minimum_size = Vector2(cell().x * COLUMNS, cell().y * ROWS + 10)
 	body.add_child(board)
+
+
+## The board grows with the text and scrolls when that makes it wider than the screen.
+static func cell() -> Vector2:
+	return CELL * UiTheme.wide(1.0)
 
 
 class MapBoard:
@@ -25,13 +31,15 @@ class MapBoard:
 	}
 
 	func _spot(map: Dictionary) -> Vector2:
-		return (Vector2(float(map["world_pos"][0]), float(map["world_pos"][1]) - 1.0) + Vector2(0.5, 0.35)) * CELL
+		return (Vector2(float(map["world_pos"][0]), float(map["world_pos"][1]) - 1.0) + Vector2(0.5, 0.35)) * MapWindow.cell()
 
 	func _draw() -> void:
 		for map: Dictionary in DB.maps.values():
 			for portal: Dictionary in map["portals"]:
 				draw_line(_spot(map), _spot(DB.maps[portal["map"]]), UiTheme.INK_SOFT, 4.0, true)
 		var font: Font = get_theme_default_font()
+		var grow: float = UiTheme.wide(1.0)
+		var letters: int = UiTheme.sized(MapWindow.LETTERS)
 		for map: Dictionary in DB.maps.values():
 			var spot: Vector2 = _spot(map)
 			var here: bool = map["id"] == Game.hero.map_id
@@ -41,5 +49,5 @@ class MapBoard:
 				draw_circle(spot, 7.0, Color("e2574c"), true, -1.0, true)
 			var lines: PackedStringArray = str(map["name"]).trim_prefix("The ").replace(" of ", "\u00a0of ").split(" ")
 			for i: int in lines.size():
-				draw_string_outline(font, spot + Vector2(-CELL.x * 0.5, 33 + i * 14), lines[i], HORIZONTAL_ALIGNMENT_CENTER, CELL.x, 13, 8, Color("fbf0d0"))
-				draw_string(font, spot + Vector2(-CELL.x * 0.5, 33 + i * 14), lines[i], HORIZONTAL_ALIGNMENT_CENTER, CELL.x, 13, UiTheme.INK)
+				draw_string_outline(font, spot + Vector2(-MapWindow.cell().x * 0.5, (33 + i * 14) * grow), lines[i], HORIZONTAL_ALIGNMENT_CENTER, MapWindow.cell().x, letters, 8, Color("fbf0d0"))
+				draw_string(font, spot + Vector2(-MapWindow.cell().x * 0.5, (33 + i * 14) * grow), lines[i], HORIZONTAL_ALIGNMENT_CENTER, MapWindow.cell().x, letters, UiTheme.INK)

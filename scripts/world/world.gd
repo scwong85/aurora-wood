@@ -52,6 +52,8 @@ func _ready() -> void:
 	Game.player.z_index = 5
 	_load(Game.hero.map_id, "")
 	_fade_to(0.0)
+	Events.settings_changed.connect(_on_settings)
+	_on_settings()
 
 
 func _exit_tree() -> void:
@@ -66,6 +68,18 @@ func _physics_process(delta: float) -> void:
 	_shake = move_toward(_shake, 0.0, 24.0 * delta)
 	var amount: float = _shake if Settings.get_value("screen_shake") else 0.0
 	Game.player.camera.offset = Vector2(randf_range(-amount, amount), randf_range(-amount, amount))
+
+
+func _on_settings() -> void:
+	if _frozen <= 0:
+		Engine.time_scale = float(Settings.get_value("game_speed"))
+	if view != null:
+		view.modulate = scenery_tone()
+
+
+## Darker, flatter scenery makes heroes, monsters and warnings stand out.
+static func scenery_tone() -> Color:
+	return Color(0.62, 0.64, 0.7) if Settings.get_value("calm_scenery") else Color.WHITE
 
 
 # --- Map loading ------------------------------------------------------------------------
@@ -86,6 +100,7 @@ func _load(id: String, portal_id: String) -> void:
 	map = MapData.new(DB.maps[id])
 	view = MapView.new()
 	view.map = map
+	view.modulate = scenery_tone()
 	add_child(view)
 	move_child(view, 0)
 	if map.def.has("course"):
@@ -460,14 +475,14 @@ func ghosts(player: Player, tint: Color, count: int) -> void:
 
 ## Darkens the scenery, but never monsters or warnings, for a signature skill.
 func darken(seconds: float, color: Color = Color(0.3, 0.28, 0.45)) -> void:
-	if not Fx.full() or view == null:
+	if not Fx.full() or view == null or Settings.get_value("fewer_flashes"):
 		return
 	if _dim != null:
 		_dim.kill()
 	_dim = view.create_tween()
 	_dim.tween_property(view, "modulate", color, 0.1)
 	_dim.tween_interval(maxf(seconds - 0.35, 0.05))
-	_dim.tween_property(view, "modulate", Color.WHITE, 0.25)
+	_dim.tween_property(view, "modulate", scenery_tone(), 0.25)
 
 
 ## Holds the whole scene for a blink, so a big hit lands with weight.
@@ -479,7 +494,7 @@ func freeze(seconds: float) -> void:
 	await get_tree().create_timer(seconds, true, false, true).timeout
 	_frozen -= 1
 	if _frozen <= 0:
-		Engine.time_scale = 1.0
+		Engine.time_scale = float(Settings.get_value("game_speed"))
 
 
 ## A short jagged flash between two points, used by leaping lightning.

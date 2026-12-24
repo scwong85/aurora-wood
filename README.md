@@ -33,6 +33,7 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 - A sand strider to ride.
 - A shared trunk in every town, stylists, and a timed jump quest.
 - 12 save slots.
+- Keyboard, gamepad and touch controls, and accessibility settings.
 - Three difficulties, chosen once per hero:
 
 | | Relaxed | Classic | Hardcore |
@@ -134,6 +135,25 @@ Everything can be rebound in Settings, for keyboard and gamepad.
 | Potions 1 to 4 | 1 2 3 4 | LB, LT for 1 and 2 |
 | Bag, Equipment, Stats, Skills, Quests, Map | I U C K L M | Back, then LB and RB to switch |
 | Pause | Esc | Start |
+
+### Touch
+
+On a phone or tablet, open the web version and hold the device sideways. The left thumb walks and climbs, the right thumb
+jumps, attacks and uses skills. Talking and doors get their own button when you are near. Choose size, visibility and side in
+Settings, Touch.
+
+![Touch controls in Hearthwick](docs/media/touch.png)
+
+## Accessibility
+
+In Settings, Accessibility:
+
+- Text in four sizes
+- Game speed from 100% down to 60%, for more time to dodge, parry and jump
+- Colour-blind friendly colours, with stripes on danger areas and dots for item rarity
+- Calm scenery, fewer flashes, no screen shake
+
+Dialogue typing can be skipped, and potions can be used automatically at a health or mana level you choose (Options).
 
 ## Run it
 

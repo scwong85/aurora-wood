@@ -8,6 +8,11 @@ var _ui: GameUi = null
 
 
 func _ready() -> void:
+	var hint: TurnHint = TurnHint.new()
+	hint.covered.connect(func() -> void:
+		if _ui != null:
+			_ui.pause_if_playing())
+	add_child(hint)
 	show_title()
 
 

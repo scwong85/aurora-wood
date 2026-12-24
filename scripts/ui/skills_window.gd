@@ -52,7 +52,8 @@ func _open_tab(id: String) -> void:
 
 func _fill_detail() -> void:
 	if _picked == "":
-		_detail.add_child(UiTheme.wrapped("Select a skill to read about it. Drag a learned skill onto the hotbar, or assign it with the buttons here.", 520, 15, UiTheme.INK_SOFT))
+		_detail.add_child(UiTheme.wrapped("Select a skill to read about it. Then choose the button it goes on." if Settings.touch_active() else
+			"Select a skill to read about it. Drag a learned skill onto the hotbar, or assign it with the buttons here.", 520, 15, UiTheme.INK_SOFT))
 		return
 	var skill: Dictionary = DB.skills[_picked]
 	var level: int = Game.hero.skill_level(_picked)
@@ -61,9 +62,9 @@ func _fill_detail() -> void:
 	if level > 0:
 		_detail.add_child(UiTheme.wrapped("Now: " + describe(skill, level), 520, 14))
 	if level < int(skill["maxLevel"]):
-		_detail.add_child(UiTheme.wrapped("Next: " + describe(skill, level + 1), 520, 14, UiTheme.GOOD))
+		_detail.add_child(UiTheme.wrapped("Next: " + describe(skill, level + 1), 520, 14, UiTheme.good()))
 	if skill.has("requires") and Game.hero.skill_level(skill["requires"]["skill"]) < int(skill["requires"]["level"]):
-		_detail.add_child(UiTheme.label("Needs %s level %d" % [DB.skills[skill["requires"]["skill"]]["name"], int(skill["requires"]["level"])], 14, UiTheme.BAD))
+		_detail.add_child(UiTheme.label("Needs %s level %d" % [DB.skills[skill["requires"]["skill"]]["name"], int(skill["requires"]["level"])], 14, UiTheme.bad()))
 	var actions: HBoxContainer = UiTheme.row(4)
 	var learn: Button = UiTheme.button("Learn", _learn)
 	learn.disabled = not Game.hero.can_learn(_picked)

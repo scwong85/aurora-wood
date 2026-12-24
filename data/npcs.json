@@ -15,6 +15,11 @@
       "Welcome to Hearthwick. Mind the geese.",
       "Arrows to move, Space to jump, X to attack. Press Up at a portal to step through.",
       "Rest here whenever you like. Town air is good for you."
+    ],
+    "touch_lines": [
+      "Welcome to Hearthwick. Mind the geese.",
+      "Your left thumb walks, your right thumb jumps and swings. A button shows up when there is a door or a neighbour near.",
+      "Rest here whenever you like. Town air is good for you."
     ]
   },
   "mentor_isolde": {

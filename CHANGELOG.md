@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.11.0
+
+- **Touch controls.** Touch the screen and a stick and buttons appear: attack, jump, all eight skills with their cooldowns,
+  four potions, ride, menu and pause. A button shows up when a door or a villager is near. A key or gamepad hides them again
+  - Settings has a Touch page: button size, visibility, stick on the right, or always on or off
+  - The web version works in a phone or tablet browser held sideways, with the on-screen keyboard for names
+- **Accessibility page in Settings**
+  - Text in four sizes. Windows that outgrow the screen scroll
+  - Colour-blind friendly colours: stripes on danger areas, dots for item rarity, and new colours for bars, notes and rarity
+  - Game speed from 100% down to 60%
+  - Calm scenery darkens the background, and Fewer flashes stops blinking and flashing
+  - Screen shake and Skip dialogue typing moved here
+- Minimap marks have shapes: portals are diamonds, villagers squares and monsters triangles. The bars say HP and MP
+- On and off switches are larger and show a tick
+
 ## 0.10.0
 
 - **Shared storage.** Mabbit the porter stands in all eight towns with a trunk of 48 slots and room for coins. Every hero of the

@@ -13,14 +13,21 @@ const PAD_NAMES: Dictionary = {
 var values: Dictionary = {
 	"music": 0.7, "sfx": 0.8, "auto_pickup": true, "auto_hp": 0.0, "auto_mp": 0.0, "damage_numbers": true,
 	"minimap": true, "show_fps": false, "instant_dialogue": false, "screen_shake": true, "full_effects": true, "fullscreen": false,
+	"text_scale": 1.0, "safe_colors": false, "calm_scenery": false, "fewer_flashes": false, "game_speed": 1.0,
+	"touch_controls": "auto", "touch_size": 1.0, "touch_opacity": 0.8, "touch_swap": false,
 }
 var bindings: Dictionary = {}  # action -> {"keys": [names], "pad": [codes]}
 var using_gamepad: bool = false
+var using_touch: bool = false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	reset_bindings(false)
+	# Phones and tablets start with touch buttons and larger text. Other devices switch over on the first touch.
+	using_touch = OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+	if using_touch:
+		values["text_scale"] = 1.3
 	_load()
 	apply_bindings()
 	apply_window()
@@ -36,6 +43,10 @@ func set_value(key: String, value: Variant) -> void:
 		apply_window()
 	save()
 	Events.settings_changed.emit()
+
+
+func touch_active() -> bool:
+	return values["touch_controls"] == "on" or (values["touch_controls"] == "auto" and using_touch)
 
 
 func apply_window() -> void:
@@ -117,6 +128,8 @@ func rebind(action: String, kind: String, code: String) -> String:
 
 
 func glyph(action: String) -> String:
+	if using_touch and touch_active():
+		return ""  # the button is on the screen
 	var kind: String = "pad" if using_gamepad else "keys"
 	var codes: Array = bindings.get(action, {}).get(kind, [])
 	if codes.is_empty():
@@ -126,12 +139,19 @@ func glyph(action: String) -> String:
 
 func _input(event: InputEvent) -> void:
 	var gamepad: bool = using_gamepad
+	var touch: bool = using_touch
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5):
 		gamepad = true
-	elif event is InputEventKey or event is InputEventMouseButton:
+		touch = false
+	elif event is InputEventScreenTouch:
 		gamepad = false
-	if gamepad != using_gamepad:
+		touch = true
+	elif event is InputEventKey or (event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION):
+		gamepad = false
+		touch = false
+	if gamepad != using_gamepad or touch != using_touch:
 		using_gamepad = gamepad
+		using_touch = touch
 		Events.input_device_changed.emit(gamepad)
 
 

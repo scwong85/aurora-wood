@@ -16,7 +16,7 @@ func _ready() -> void:
 	_doll.dress(def["look"], def["look"])
 	var plate: Label = Label.new()
 	plate.text = str(def["name"])
-	plate.add_theme_font_size_override("font_size", 11)
+	plate.add_theme_font_size_override("font_size", UiTheme.sized(11))
 	plate.add_theme_color_override("font_color", Color("ffe9a8"))
 	plate.add_theme_color_override("font_outline_color", Color("3a2a22"))
 	plate.add_theme_constant_override("outline_size", 5)
@@ -25,7 +25,7 @@ func _ready() -> void:
 	plate.position = Vector2(-70, 3)
 	plate.z_index = 9
 	add_child(plate)
-	_marker.add_theme_font_size_override("font_size", 26)
+	_marker.add_theme_font_size_override("font_size", UiTheme.sized(26))
 	_marker.add_theme_constant_override("outline_size", 8)
 	_marker.add_theme_color_override("font_outline_color", Color("3a2a22"))
 	_marker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -7,12 +7,17 @@ var payload: Dictionary = {}  # {"kind": "skill"|"item", "id": String}
 var accepts: String = ""  # payload kind this slot takes when something is dropped on it
 var on_drop: Callable = Callable()
 var _icon: TextureRect = null
+var _rank: int = 0
+var _dots: Control = Control.new()
 var _count: Label = UiTheme.label("", 13, Color.WHITE, true)
 var _hint: Label = UiTheme.label("", 11, Color("ffe9a8"), true)
 var _shade: ColorRect = ColorRect.new()
 
 
-func _init(side: float = 48.0) -> void:
+func _init(side: float = 0.0) -> void:
+	if side <= 0.0:
+		side = UiTheme.slot_side()
+	mouse_filter = MOUSE_FILTER_PASS
 	custom_minimum_size = Vector2(side, side)
 	for state: String in ["normal", "hover", "pressed", "disabled"]:
 		add_theme_stylebox_override(state, UiTheme.box("slot" if state != "hover" else "slot_hover", 10, 0))
@@ -27,6 +32,9 @@ func _ready() -> void:
 	add_child(_shade)
 	add_child(_count)
 	add_child(_hint)
+	_dots.mouse_filter = MOUSE_FILTER_IGNORE
+	_dots.draw.connect(_draw_rank)
+	add_child(_dots)
 	_count.set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT, PRESET_MODE_MINSIZE, 3)
 	_count.grow_horizontal = GROW_DIRECTION_BEGIN
 	_count.grow_vertical = GROW_DIRECTION_BEGIN
@@ -38,6 +46,8 @@ func show_icon(art: String, tint: Color, amount: String = "", border: Color = Co
 		_icon.queue_free()
 		_icon = null
 	self_modulate = border
+	_rank = 0
+	_dots.queue_redraw()
 	_count.text = amount
 	if art == "":
 		return
@@ -69,7 +79,19 @@ func show_item(item: Dictionary) -> void:
 	show_icon(str(def["icon"]), Color(str(def.get("tint", "ffffff"))), str(qty) if qty > 1 else "",
 		Color.WHITE if rarity == "common" else ItemFactory.rarity_color(str(item["id"])))
 	GearSprite.paint_icon(_icon, def)
+	_rank = ["common", "uncommon", "rare", "unique"].find(rarity)
+	_dots.queue_redraw()
 	tooltip_text = ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item)
+
+
+## Dots for rarity, for eyes that cannot tell the frames apart.
+func _draw_rank() -> void:
+	if _icon == null or not Settings.get_value("safe_colors"):
+		return
+	for i: int in _rank:
+		var at: Vector2 = Vector2(size.x - 8.0 - i * 8.0, 8.0)
+		_dots.draw_circle(at, 4.0, Color("3a2a22"), true, -1.0, true)
+		_dots.draw_circle(at, 2.5, Color.WHITE, true, -1.0, true)
 
 
 func set_hint(text: String) -> void:

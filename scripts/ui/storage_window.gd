@@ -34,7 +34,7 @@ func _build() -> void:
 		_tabs.add_child(button)
 	for part: Array in [[left, _trunk_grid, _trunk_coins, "Take", -1], [right, _bag_grid, _bag_coins, "Store", 1]]:
 		(part[1] as GridContainer).columns = COLUMNS
-		part[0].add_child(UiTheme.scroll(part[1], Vector2(COLUMNS * 54, 326)))
+		part[0].add_child(UiTheme.scroll(part[1], Vector2(COLUMNS * (UiTheme.slot_side() + 6.0), 326)))
 		part[0].add_child(part[2])
 		var line: HBoxContainer = UiTheme.row(6)
 		for amount: int in AMOUNTS:

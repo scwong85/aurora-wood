@@ -141,7 +141,8 @@ func _tick_timers(delta: float) -> void:
 		cooldowns[id] = float(cooldowns[id]) - delta
 		if float(cooldowns[id]) <= 0.0:
 			cooldowns.erase(id)
-	doll.modulate.a = 0.45 if invulnerable > 0.0 and not dead and fmod(invulnerable, 0.16) > 0.08 else 1.0
+	var blink: bool = fmod(invulnerable, 0.16) > 0.08 or Settings.get_value("fewer_flashes")
+	doll.modulate.a = (0.7 if Settings.get_value("fewer_flashes") else 0.45) if invulnerable > 0.0 and not dead and blink else 1.0
 	if dead:
 		return
 	if style.job != Game.hero.class_id:

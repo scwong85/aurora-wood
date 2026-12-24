@@ -12,7 +12,7 @@ func setup(text: String, color: Color, big: bool) -> void:
 	_big = big
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_label.text = text
-	_label.add_theme_font_size_override("font_size", 26 if big else 18)
+	_label.add_theme_font_size_override("font_size", UiTheme.sized(26 if big else 18))
 	_label.add_theme_color_override("font_color", color)
 	_label.add_theme_color_override("font_outline_color", Color("3a2230"))
 	_label.add_theme_constant_override("outline_size", 7)

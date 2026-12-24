@@ -18,7 +18,7 @@ func _fill() -> void:
 	var hero: CharacterData = Game.hero
 	var total: Dictionary = Game.stats()
 	_content.add_child(UiTheme.label("%s  ·  Level %d %s  ·  %s" % [hero.name, hero.level, hero.class_def()["name"], Game.rules.display_name], 16))
-	_content.add_child(UiTheme.label("Ability points: %d" % hero.ap, 18, UiTheme.GOOD if hero.ap > 0 else UiTheme.INK))
+	_content.add_child(UiTheme.label("Ability points: %d" % hero.ap, 18, UiTheme.good() if hero.ap > 0 else UiTheme.INK))
 	for stat: String in CharacterData.STATS:
 		var line: HBoxContainer = UiTheme.row()
 		var bonus: int = int(total[stat]) - int(hero.stats[stat])

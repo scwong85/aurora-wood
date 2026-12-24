@@ -7,6 +7,10 @@ const RARITY_COLORS: Dictionary = {
 	"common": Color("f4ead2"), "uncommon": Color("7cc4ff"),
 	"rare": Color("c99bff"), "unique": Color("ffd257"),
 }
+const SAFE_COLORS: Dictionary = {
+	"common": Color("f4ead2"), "uncommon": Color("56b4e9"),
+	"rare": Color("e69f00"), "unique": Color("f0e442"),
+}
 const STAT_NAMES: Dictionary = {
 	"str": "STR", "dex": "DEX", "int": "INT", "luk": "LUK", "wa": "Weapon Attack",
 	"ma": "Magic Attack", "def": "Defense", "mdef": "Magic Defense", "acc": "Accuracy",
@@ -42,7 +46,7 @@ static func display_name(item: Dictionary) -> String:
 
 
 static func rarity_color(id: String) -> Color:
-	return RARITY_COLORS.get(DB.item(id).get("rarity", "common"), Color.WHITE)
+	return (SAFE_COLORS if Settings.get_value("safe_colors") else RARITY_COLORS).get(DB.item(id).get("rarity", "common"), Color.WHITE)
 
 
 static func sell_price(id: String) -> int:

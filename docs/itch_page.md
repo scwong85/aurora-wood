@@ -6,6 +6,7 @@
 
 **Kind of project:** HTML. Upload a zip of `build/web`, tick "This file will be played in the browser", viewport
 1280 x 720, fullscreen button on. SharedArrayBuffer support is not needed.
+Tick "Mobile friendly" with landscape orientation.
 
 **Description:**
 
@@ -22,10 +23,10 @@ on to a desert, a harbor in the clouds, a city that counted stars, and at last i
 - Face Grandmother Oak, the Aurora King, the Weather Whale and seven more bosses in fights of three or four phases
 - Play Relaxed, Classic or Hardcore
 
-Works with keyboard or gamepad. Your save stays in your browser, and you can export it as a file.
+Works with keyboard, gamepad or touch, with text sizes, colour-blind friendly colours and a slower game speed in Settings. Your save stays in your browser, and you can export it as a file.
 
 **Tags:** 2D, action-rpg, cozy, godot, platformer, side-scroller, singleplayer
 
 **Images:** `docs/media/title.png`, `docs/media/village.png`, `docs/media/meadow.gif`, `docs/media/boss.gif`,
 `docs/media/fen.png`, `docs/media/throne.png`, `docs/media/oasis.png`, `docs/media/observatory.png`,
-`docs/media/firstlight.png`, `docs/media/antler_crown.png`
+`docs/media/firstlight.png`, `docs/media/antler_crown.png`, `docs/media/touch.png`

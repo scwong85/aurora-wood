@@ -95,12 +95,38 @@ func _finish(done: bool) -> void:
 func _draw() -> void:
 	if _time >= delay:
 		return
-	var pulse: float = 0.22 + 0.16 * sin(_time * 14.0)
+	var pulse: float = 0.22 + (0.0 if Settings.get_value("fewer_flashes") else 0.16 * sin(_time * 14.0))
+	var safe: bool = Settings.get_value("safe_colors")
+	if safe:
+		pulse += 0.3
+	var warn: Color = Color(1.0, 0.92, 0.2) if safe else Color(1.0, 0.35, 0.2)
 	var fill: float = clampf(_time / delay, 0.0, 1.0)
 	if shape == "wave":
 		var left: float = 0.0 if direction < 0 else area.position.x
 		var right: float = area.end.x if direction < 0 else Game.world.map.bounds().end.x
-		draw_rect(Rect2(left, area.position.y, right - left, area.size.y), Color(1.0, 0.35, 0.2, pulse * 0.6))
+		var strip: Rect2 = Rect2(left, area.position.y, right - left, area.size.y)
+		draw_rect(strip, Color(warn, pulse * 0.6))
+		if safe:
+			_stripes(strip)
 		return
-	draw_rect(area, Color(1.0, 0.35, 0.2, pulse * (0.45 if shape == "fall" else 0.8)))
-	draw_rect(Rect2(area.position.x, area.end.y - 5.0, area.size.x * fill, 5.0), Color(1.0, 0.55, 0.25, 0.9))
+	draw_rect(area, Color(warn, pulse * (0.45 if shape == "fall" else 0.8)))
+	if safe:
+		_stripes(area)
+	draw_rect(Rect2(area.position.x, area.end.y - 5.0, area.size.x * fill, 5.0), Color(1.0, 0.55, 0.25, 0.9) if not safe else Color.WHITE)
+
+
+## Slanted dark lines, so the danger area is a pattern and not only a colour.
+func _stripes(where: Rect2) -> void:
+	var lines: PackedVector2Array = []
+	var x: float = where.position.x - where.size.y
+	while x < where.end.x:
+		# The line runs from (x, bottom) up to (x + height, top); keep the part inside the area.
+		var from: float = maxf(x, where.position.x)
+		var to: float = minf(x + where.size.y, where.end.x)
+		if to > from:
+			lines.append(Vector2(from, where.end.y - (from - x)))
+			lines.append(Vector2(to, where.end.y - (to - x)))
+		x += 22.0
+	if not lines.is_empty():
+		draw_multiline(lines, Color(0.12, 0.08, 0.1, 0.6), 3.0)
+	draw_rect(where, Color(0.12, 0.08, 0.1, 0.8), false, 2.0)

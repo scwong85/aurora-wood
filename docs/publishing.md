@@ -69,5 +69,6 @@ Open the address, click once so the browser allows sound, create a hero, then re
 | --- | --- |
 | Page not found | `index.html` is inside a subfolder. Upload the folder that directly contains it |
 | Old version still shows | Reload with Ctrl+Shift+R (Cmd+Shift+R on a Mac) |
+| Tiny game on a phone | Hold it sideways. In the browser menu, "Add to Home screen" gives it more room |
 | No sound | Click or press a key. Browsers block sound until then |
 | Heroes are missing | Saves belong to one browser and one address. Use Export and Import on the title screen to move them |
