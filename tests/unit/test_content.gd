@@ -158,3 +158,13 @@ func test_balance_curve() -> void:
 			assert_between(survive, 4.0, 40.0, class_id + " vs " + monster_id)
 			assert_between(kills, 10.0, 60.0, monster_id)
 			assert_gte(Formulas.hit_chance(stats["acc"], monster["avoid"], hero.level, monster["level"]), 0.8)
+
+
+func test_every_track_exists_and_is_credited() -> void:
+	var credits: String = FileAccess.get_file_as_string(Sound.MUSIC_DIR + "CREDITS.md")
+	var tracks: Dictionary = {"title": true}
+	for map: Dictionary in DB.maps.values():
+		tracks[map["bgm"]] = true
+	for track: String in tracks:
+		assert_true(load(Sound.MUSIC_DIR + track + ".ogg") is AudioStreamOggVorbis, track)
+		assert_string_contains(credits, "`%s.ogg`" % track)

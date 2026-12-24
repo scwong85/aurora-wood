@@ -12,7 +12,7 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 
 - Levels 1 to 30: start as a Novice and become a Vanguard, Spellweaver, Ranger or Shade at level 10. Second jobs are shown but locked.
 - 13 maps across a village, a meadow and an old mine, with ropes, ladders, one-way platforms and portals.
-- 12 monsters, including a mini-boss, a summoner and a three-phase boss with telegraphed attacks.
+- 12 monsters, including a mini-boss that calls for help and a three-phase boss with telegraphed attacks.
 - 51 pieces of equipment that show on your hero, 10 upgrade scrolls, shops, 13 quests and random item stats.
 - Three difficulties, chosen once per hero:
 
