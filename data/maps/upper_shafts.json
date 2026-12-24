@@ -1,0 +1,61 @@
+{
+  "id": "upper_shafts",
+  "name": "Upper Shafts",
+  "region": "Old Mine",
+  "theme": "mine",
+  "bgm": "mine",
+  "town": false,
+  "size": [88, 30],
+  "world_pos": [6, 2],
+  "start": [3, 26],
+  "solids": [[0, 26, 88, 4], [28, 24, 16, 2], [60, 22, 12, 4]],
+  "platforms": [
+    [8, 24, 8],
+    [14, 22, 8],
+    [20, 20, 10],
+    [36, 20, 10],
+    [32, 22, 5],
+    [48, 22, 8],
+    [50, 18, 10],
+    [74, 20, 8],
+    [78, 24, 7],
+    [58, 24, 2]
+  ],
+  "ropes": [[26, 20, 26, "ladder"], [54, 18, 22, "rope"], [80, 20, 26, "ladder"]],
+  "portals": [
+    {"id": "west", "x": 2, "y": 26, "map": "lanternrest", "portal": "east"},
+    {"id": "east", "x": 85, "y": 26, "map": "crystal_gallery", "portal": "west"}
+  ],
+  "spawns": [
+    {"monster": "coal_mite", "x": 11, "y": 24, "max": 1},
+    {"monster": "coal_mite", "x": 17, "y": 22, "max": 1},
+    {"monster": "coal_mite", "x": 24, "y": 20, "max": 1},
+    {"monster": "coal_mite", "x": 33, "y": 24, "max": 1},
+    {"monster": "coal_mite", "x": 41, "y": 20, "max": 1},
+    {"monster": "coal_mite", "x": 40, "y": 24, "max": 1},
+    {"monster": "coal_mite", "x": 51, "y": 22, "max": 1},
+    {"monster": "coal_mite", "x": 55, "y": 18, "max": 1},
+    {"monster": "coal_mite", "x": 65, "y": 22, "max": 1},
+    {"monster": "coal_mite", "x": 77, "y": 20, "max": 1},
+    {"monster": "coal_mite", "x": 20, "y": 26, "max": 1},
+    {"monster": "coal_mite", "x": 50, "y": 26, "max": 1},
+    {"monster": "clay_golem", "x": 76, "y": 26, "max": 1}
+  ],
+  "npcs": [],
+  "props": [
+    {"id": "beam", "x": 10, "y": 26},
+    {"id": "beam", "x": 24, "y": 26},
+    {"id": "beam", "x": 50, "y": 26},
+    {"id": "beam", "x": 75, "y": 26},
+    {"id": "minecart", "x": 32, "y": 24},
+    {"id": "minecart", "x": 68, "y": 22},
+    {"id": "lamp", "x": 16, "y": 26},
+    {"id": "lamp", "x": 46, "y": 26},
+    {"id": "lamp", "x": 63, "y": 22},
+    {"id": "barrel", "x": 56, "y": 26},
+    {"id": "crystal", "x": 82, "y": 26},
+    {"id": "rock", "x": 6, "y": 26},
+    {"id": "rock", "x": 38, "y": 24},
+    {"id": "sign", "x": 84, "y": 26}
+  ]
+}

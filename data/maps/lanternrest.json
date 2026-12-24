@@ -1,0 +1,33 @@
+{
+  "id": "lanternrest",
+  "name": "Lanternrest Camp",
+  "region": "Old Mine",
+  "theme": "mine",
+  "bgm": "mine",
+  "town": true,
+  "size": [52, 22],
+  "world_pos": [5, 2],
+  "start": [4, 18],
+  "solids": [[0, 18, 52, 4]],
+  "platforms": [[18, 16, 6], [25, 14, 6]],
+  "ropes": [],
+  "portals": [
+    {"id": "west", "x": 2, "y": 18, "map": "mushroom_hollow", "portal": "east"},
+    {"id": "east", "x": 49, "y": 18, "map": "upper_shafts", "portal": "west"}
+  ],
+  "spawns": [],
+  "npcs": [{"id": "foreman_dorrit", "x": 15, "y": 18}, {"id": "jory", "x": 33, "y": 18}],
+  "props": [
+    {"id": "tent", "x": 12, "y": 18},
+    {"id": "tent", "x": 36, "y": 18},
+    {"id": "campfire", "x": 23, "y": 18},
+    {"id": "minecart", "x": 42, "y": 18},
+    {"id": "lamp", "x": 7, "y": 18},
+    {"id": "lamp", "x": 28, "y": 18},
+    {"id": "lamp", "x": 45, "y": 18},
+    {"id": "barrel", "x": 31, "y": 18},
+    {"id": "barrel", "x": 18, "y": 18},
+    {"id": "crystal", "x": 47, "y": 18},
+    {"id": "sign", "x": 48, "y": 18}
+  ]
+}

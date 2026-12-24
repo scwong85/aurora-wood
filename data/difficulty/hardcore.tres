@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DifficultyRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/difficulty_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hardcore"
+display_name = "Hardcore"
+description = "Death costs 10% EXP and one unequipped item. No respec. One Hardcore hero at a time, with optional permadeath."
+death_exp_loss = 0.1
+death_drops_item = true
+scrolls_can_destroy = true
+respec = "none"
+single_slot = true
+allows_permadeath = true
+charm_drop_multiplier = 0.25

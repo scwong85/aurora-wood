@@ -1,0 +1,52 @@
+{
+  "basic_strike": {
+    "name": "Basic Strike",
+    "class": "novice",
+    "tier": 0,
+    "type": "active",
+    "maxLevel": 3,
+    "desc": "A determined swing.",
+    "kind": "melee",
+    "mpCost": [3, 4, 5],
+    "damagePercent": [140, 165, 190],
+    "hits": 1,
+    "targets": 1,
+    "range": 70,
+    "cooldown": 0,
+    "anim": "swing",
+    "vfx": "slash",
+    "icon": "slash",
+    "tint": "ffe9a8"
+  },
+  "sprint": {
+    "name": "Sprint",
+    "class": "novice",
+    "tier": 0,
+    "type": "buff",
+    "maxLevel": 3,
+    "desc": "Move faster for a while.",
+    "mpCost": [5, 7, 9],
+    "duration": [20, 40, 60],
+    "cooldown": 5,
+    "stats": {"speed": [10, 15, 20]},
+    "anim": "cast",
+    "vfx": "aura",
+    "icon": "boot",
+    "tint": "9fe8a0"
+  },
+  "recover": {
+    "name": "Recover",
+    "class": "novice",
+    "tier": 0,
+    "type": "heal",
+    "maxLevel": 3,
+    "desc": "Catch your breath and restore health.",
+    "mpCost": [5, 7, 10],
+    "heal": "20 + 20*lvl",
+    "cooldown": 20,
+    "anim": "cast",
+    "vfx": "heal",
+    "icon": "heart",
+    "tint": "ff9a9a"
+  }
+}

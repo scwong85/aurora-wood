@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DifficultyRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/difficulty_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "classic"
+display_name = "Classic"
+description = "Death costs 5% of the level's EXP. Failed 60% and 10% scrolls may destroy the item. Respec needs a rare Mirror Tonic."
+death_exp_loss = 0.05
+death_drops_item = false
+scrolls_can_destroy = true
+respec = "tonic"
+single_slot = false
+allows_permadeath = false
+charm_drop_multiplier = 1.0

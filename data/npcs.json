@@ -1,0 +1,157 @@
+{
+  "elder_maren": {
+    "name": "Elder Maren",
+    "role": "Village Guide",
+    "look": {
+      "skin": 1,
+      "hair": 1,
+      "hair_color": 5,
+      "top": "meadow_tunic",
+      "bottom": "leather_trousers",
+      "shoes": "plain_shoes",
+      "cape": "meadow_cape"
+    },
+    "lines": [
+      "Welcome to Hearthwick. Mind the geese.",
+      "Arrows to move, Space to jump, X to attack. Press Up at a portal to step through.",
+      "Rest here whenever you like. Town air is good for you."
+    ]
+  },
+  "mentor_isolde": {
+    "name": "Mentor Isolde",
+    "role": "Skill Trainer",
+    "look": {
+      "skin": 2,
+      "hair": 2,
+      "hair_color": 1,
+      "top": "crystal_mail",
+      "bottom": "miner_trousers",
+      "shoes": "quarry_boots",
+      "weapon": "crystal_blade"
+    },
+    "lines": [
+      "Four paths leave this village: Vanguard, Spellweaver, Ranger and Shade.",
+      "Come to me at level 10 and we will talk about your future."
+    ],
+    "services": ["job"]
+  },
+  "bram": {
+    "name": "Bram",
+    "role": "General Store",
+    "look": {
+      "skin": 0,
+      "hair": 0,
+      "hair_color": 2,
+      "top": "leather_vest",
+      "bottom": "linen_trousers",
+      "shoes": "leather_boots",
+      "hat": "straw_hat"
+    },
+    "lines": ["Potions, stew, and honest prices.", "If it rattles, I buy it."],
+    "shop": "general"
+  },
+  "tessa": {
+    "name": "Tessa",
+    "role": "Weaponsmith",
+    "look": {
+      "skin": 3,
+      "hair": 1,
+      "hair_color": 0,
+      "top": "leather_vest",
+      "bottom": "leather_trousers",
+      "shoes": "leather_boots",
+      "weapon": "orchard_axe"
+    },
+    "lines": ["Point it away from your face. That is lesson one."],
+    "shop": "weapons"
+  },
+  "odo": {
+    "name": "Odo",
+    "role": "Tailor",
+    "look": {
+      "skin": 1,
+      "hair": 3,
+      "hair_color": 4,
+      "top": "padded_coat",
+      "bottom": "miner_trousers",
+      "shoes": "spring_boots",
+      "hat": "feather_cap"
+    },
+    "lines": ["Everything looks better with a cape."],
+    "shop": "armor"
+  },
+  "pim": {
+    "name": "Pim",
+    "role": "Scroll Scribe",
+    "look": {
+      "skin": 2,
+      "hair": 3,
+      "hair_color": 3,
+      "top": "padded_coat",
+      "bottom": "linen_trousers",
+      "shoes": "plain_shoes",
+      "hat": "star_hat"
+    },
+    "lines": ["Drop a scroll on a piece of gear to upgrade it.", "Every attempt uses a slot, so choose with care."],
+    "shop": "scrolls"
+  },
+  "sister_wren": {
+    "name": "Sister Wren",
+    "role": "Second Chances",
+    "look": {
+      "skin": 0,
+      "hair": 2,
+      "hair_color": 5,
+      "top": "linen_shirt",
+      "bottom": "linen_trousers",
+      "shoes": "plain_shoes",
+      "weapon": "reed_staff"
+    },
+    "lines": ["Nobody plans perfectly. I can help you begin again."],
+    "services": ["respec"]
+  },
+  "kestrel": {
+    "name": "Kestrel",
+    "role": "Hermit",
+    "look": {
+      "skin": 3,
+      "hair": 0,
+      "hair_color": 5,
+      "top": "meadow_tunic",
+      "bottom": "miner_trousers",
+      "shoes": "spring_boots",
+      "weapon": "reed_bow"
+    },
+    "lines": ["You climbed all this way? The view is the reward.", "On clear nights you can see the aurora from here."]
+  },
+  "foreman_dorrit": {
+    "name": "Foreman Dorrit",
+    "role": "Mine Foreman",
+    "look": {
+      "skin": 1,
+      "hair": 2,
+      "hair_color": 0,
+      "top": "padded_coat",
+      "bottom": "miner_trousers",
+      "shoes": "quarry_boots",
+      "hat": "miner_helmet",
+      "weapon": "quarry_maul"
+    },
+    "lines": ["Keep your lamp lit and your boots laced."]
+  },
+  "jory": {
+    "name": "Jory",
+    "role": "Camp Quartermaster",
+    "look": {
+      "skin": 2,
+      "hair": 0,
+      "hair_color": 1,
+      "top": "leather_vest",
+      "bottom": "miner_trousers",
+      "shoes": "quarry_boots",
+      "hat": "leather_cap"
+    },
+    "lines": ["Everything a miner needs, and a few things they do not."],
+    "shop": "camp"
+  }
+}

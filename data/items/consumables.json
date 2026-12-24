@@ -1,0 +1,120 @@
+{
+  "red_potion": {
+    "name": "Red Potion",
+    "tab": "use",
+    "rarity": "common",
+    "price": 30,
+    "icon": "potion",
+    "tint": "ff6b6b",
+    "desc": "Restores 50 HP.",
+    "use": {"hp": 50}
+  },
+  "orange_potion": {
+    "name": "Orange Potion",
+    "tab": "use",
+    "rarity": "common",
+    "price": 140,
+    "icon": "potion",
+    "tint": "ffa24d",
+    "desc": "Restores 200 HP.",
+    "use": {"hp": 200}
+  },
+  "blue_potion": {
+    "name": "Blue Potion",
+    "tab": "use",
+    "rarity": "common",
+    "price": 40,
+    "icon": "potion",
+    "tint": "5f9dff",
+    "desc": "Restores 50 MP.",
+    "use": {"mp": 50}
+  },
+  "azure_potion": {
+    "name": "Azure Potion",
+    "tab": "use",
+    "rarity": "common",
+    "price": 180,
+    "icon": "potion",
+    "tint": "4dd7ff",
+    "desc": "Restores 180 MP.",
+    "use": {"mp": 180}
+  },
+  "honey_bun": {
+    "name": "Honey Bun",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 400,
+    "icon": "bun",
+    "tint": "f2b34d",
+    "desc": "Restores 40% of HP and MP.",
+    "use": {"hp_pct": 40, "mp_pct": 40}
+  },
+  "antidote": {
+    "name": "Antidote",
+    "tab": "use",
+    "rarity": "common",
+    "price": 60,
+    "icon": "potion",
+    "tint": "9ade5a",
+    "desc": "Cures poison and weakness.",
+    "use": {"cure": ["poison", "weakness"]}
+  },
+  "clear_tonic": {
+    "name": "Clear Tonic",
+    "tab": "use",
+    "rarity": "common",
+    "price": 150,
+    "icon": "potion",
+    "tint": "f4f4ff",
+    "desc": "Cures every ailment.",
+    "use": {"cure": ["stun", "slow", "poison", "seal", "darkness", "weakness"]}
+  },
+  "hearty_stew": {
+    "name": "Hearty Stew",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 600,
+    "icon": "stew",
+    "tint": "c9783f",
+    "desc": "+8 Weapon and Magic Attack for 3 minutes.",
+    "use": {"buff": {"wa": 8, "ma": 8}, "duration": 180}
+  },
+  "town_scroll": {
+    "name": "Town Scroll",
+    "tab": "use",
+    "rarity": "common",
+    "price": 120,
+    "icon": "scroll",
+    "tint": "fff0c0",
+    "desc": "Returns you to the last town.",
+    "use": {"town": true}
+  },
+  "mirror_tonic": {
+    "name": "Mirror Tonic",
+    "tab": "use",
+    "rarity": "rare",
+    "price": 50000,
+    "icon": "potion",
+    "tint": "e6d5ff",
+    "desc": "Refunds every ability point and skill point.",
+    "use": {"respec": true}
+  },
+  "respawn_charm": {
+    "name": "Respawn Charm",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 1500,
+    "icon": "charm",
+    "tint": "ffd257",
+    "desc": "Used up on death to prevent any penalty."
+  },
+  "protection_charm": {
+    "name": "Protection Charm",
+    "tab": "use",
+    "rarity": "rare",
+    "price": 0,
+    "icon": "charm",
+    "tint": "8fd6ff",
+    "desc": "Used up when a failed scroll would destroy your item."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "level_cap": 30,
+  "base": 15,
+  "power": 2.2,
+  "soft_wall_level": 70,
+  "soft_wall_mult": 1.15
+}

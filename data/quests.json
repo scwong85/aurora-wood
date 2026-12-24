@@ -1,0 +1,146 @@
+{
+  "first_steps": {
+    "name": "First Steps",
+    "giver": "elder_maren",
+    "turn_in": "elder_maren",
+    "level": 1,
+    "after": [],
+    "desc": "New boots, new day! Walk east to Orchard Path and see how the trees are doing.",
+    "done_text": "Back already? You have the look of someone who will go far.",
+    "objectives": [{"type": "visit", "target": "orchard_path"}],
+    "rewards": {"exp": 12, "coins": 60, "items": [{"id": "red_potion", "qty": 5}]}
+  },
+  "moss_on_the_lane": {
+    "name": "Moss on the Lane",
+    "giver": "elder_maren",
+    "turn_in": "elder_maren",
+    "level": 1,
+    "after": ["first_steps"],
+    "desc": "Mosslings are smothering the orchard path. They are sweet, but they do not listen. Could you clear eight of them?",
+    "done_text": "The apples can breathe again. Take this hat, the sun is strong.",
+    "objectives": [{"type": "kill", "target": "mossling", "count": 8}],
+    "rewards": {"exp": 45, "coins": 150, "items": [{"id": "straw_hat", "qty": 1}]}
+  },
+  "runaway_boars": {
+    "name": "Runaway Boars",
+    "giver": "bram",
+    "turn_in": "bram",
+    "level": 4,
+    "after": ["moss_on_the_lane"],
+    "desc": "Pip Boars keep ramming my delivery cart. Ten fewer would let me sell in peace.",
+    "done_text": "Quiet roads! These boots are yours.",
+    "objectives": [{"type": "kill", "target": "pip_boar", "count": 10}],
+    "rewards": {"exp": 220, "coins": 400, "items": [{"id": "leather_boots", "qty": 1}]}
+  },
+  "windmill_gear": {
+    "name": "The Missing Gear",
+    "giver": "elder_maren",
+    "turn_in": "elder_maren",
+    "level": 5,
+    "after": ["moss_on_the_lane"],
+    "desc": "The windmill stopped. I think the boars swallowed three of its gears. Bring them back, please.",
+    "done_text": "Hear that? She is turning again.",
+    "objectives": [{"type": "collect", "target": "windmill_gear", "count": 3}],
+    "rewards": {"exp": 320, "coins": 350, "items": [{"id": "orange_potion", "qty": 5}]}
+  },
+  "skyreed_climb": {
+    "name": "Above the Reeds",
+    "giver": "mentor_isolde",
+    "turn_in": "kestrel",
+    "level": 7,
+    "after": ["moss_on_the_lane"],
+    "desc": "My old friend Kestrel lives at the top of Skyreed Climb, reached from Windmill Hill. No fighting, just good footing. Say hello for me.",
+    "done_text": "Isolde sent you? Then you will need bigger pockets.",
+    "objectives": [{"type": "talk", "target": "kestrel"}],
+    "rewards": {"exp": 500, "coins": 500, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+  },
+  "first_trial": {
+    "name": "The First Trial",
+    "giver": "mentor_isolde",
+    "turn_in": "mentor_isolde",
+    "level": 10,
+    "after": [],
+    "desc": "You are ready to choose a path. Prove it: defeat ten Capshrooms in Mushroom Hollow, then come back to me.",
+    "done_text": "Well fought. Now choose who you want to become.",
+    "objectives": [{"type": "kill", "target": "capshroom", "count": 10}],
+    "rewards": {"exp": 600, "coins": 800, "items": [{"id": "red_potion", "qty": 20}, {"id": "blue_potion", "qty": 20}]},
+    "class_tier": 0
+  },
+  "sweet_business": {
+    "name": "Sweet Business",
+    "giver": "bram",
+    "turn_in": "bram",
+    "level": 11,
+    "after": ["runaway_boars"],
+    "desc": "Honeycomb sells before I can put it on the shelf. Twelve pieces, and I will pay well.",
+    "done_text": "Gold you can eat. Pleasure doing business.",
+    "objectives": [{"type": "collect", "target": "honeycomb", "count": 12}],
+    "rewards": {"exp": 1400, "coins": 1500, "items": [{"id": "honey_bun", "qty": 5}]}
+  },
+  "terror_of_the_glade": {
+    "name": "Terror of the Glade",
+    "giver": "mentor_isolde",
+    "turn_in": "mentor_isolde",
+    "level": 13,
+    "after": ["runaway_boars"],
+    "desc": "The boars run because something larger chases them. Old Tusker has claimed the glade past Honeycomb Cliffs.",
+    "done_text": "The glade is quiet. You are no novice any more.",
+    "objectives": [{"type": "kill", "target": "old_tusker", "count": 1}],
+    "rewards": {"exp": 2600, "coins": 2500, "items": [{"id": "weapon_scroll_60", "qty": 2}, {"id": "respawn_charm", "qty": 1}]}
+  },
+  "into_the_mine": {
+    "name": "Into the Old Mine",
+    "giver": "elder_maren",
+    "turn_in": "foreman_dorrit",
+    "level": 14,
+    "after": ["windmill_gear"],
+    "desc": "The miners at Lanternrest stopped writing. Go through Mushroom Hollow and find Foreman Dorrit.",
+    "done_text": "Maren sent help? Good. We are short on hands and shorter on light.",
+    "objectives": [{"type": "talk", "target": "foreman_dorrit"}],
+    "rewards": {"exp": 1200, "coins": 1000, "items": [{"id": "orange_potion", "qty": 10}]}
+  },
+  "coal_dust": {
+    "name": "Coal Dust",
+    "giver": "foreman_dorrit",
+    "turn_in": "foreman_dorrit",
+    "level": 15,
+    "after": ["into_the_mine"],
+    "desc": "Coal Mites are chewing through the beams. Twenty of them, before the roof comes down.",
+    "done_text": "Beams are holding. You have earned a helmet.",
+    "objectives": [{"type": "kill", "target": "coal_mite", "count": 20}],
+    "rewards": {"exp": 3800, "coins": 3000, "items": [{"id": "miner_helmet", "qty": 1}]}
+  },
+  "hearts_of_clay": {
+    "name": "Hearts of Clay",
+    "giver": "jory",
+    "turn_in": "jory",
+    "level": 18,
+    "after": ["coal_dust"],
+    "desc": "The golems used to carry our carts. Now they carry us out. Bring me fifteen of their cores and I can find out why.",
+    "done_text": "Look, roots! Something is growing inside them.",
+    "objectives": [{"type": "collect", "target": "clay_core", "count": 15}],
+    "rewards": {"exp": 6000, "coins": 5000, "items": [{"id": "accessory_scroll_60", "qty": 2}]}
+  },
+  "borrowed_light": {
+    "name": "Borrowed Light",
+    "giver": "foreman_dorrit",
+    "turn_in": "foreman_dorrit",
+    "level": 22,
+    "after": ["coal_dust"],
+    "desc": "The wisps stole our lantern fire. Bring back fifteen embers.",
+    "done_text": "Warm hands again. Thank you.",
+    "objectives": [{"type": "collect", "target": "wisp_ember", "count": 15}],
+    "rewards": {"exp": 9500, "coins": 8000, "items": [{"id": "clean_slate_scroll", "qty": 1}, {"id": "azure_potion", "qty": 10}]}
+  },
+  "the_rootbound": {
+    "name": "The Rootbound",
+    "giver": "foreman_dorrit",
+    "turn_in": "foreman_dorrit",
+    "level": 25,
+    "after": ["hearts_of_clay", "borrowed_light"],
+    "desc": "Grandmother Oak has grown down through the mountain, and she is hurting. End her fever, past the Wraith Tunnels.",
+    "done_text": "The mountain is breathing easy. So can you.",
+    "objectives": [{"type": "kill", "target": "grandmother_oak", "count": 1}],
+    "rewards": {"exp": 18000, "coins": 15000, "items": [{"id": "weapon_scroll_10", "qty": 2}, {"id": "mirror_tonic", "qty": 1}]}
+  }
+}

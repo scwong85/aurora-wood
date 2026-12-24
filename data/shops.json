@@ -1,0 +1,69 @@
+{
+  "general": [
+    "red_potion",
+    "orange_potion",
+    "blue_potion",
+    "azure_potion",
+    "antidote",
+    "clear_tonic",
+    "honey_bun",
+    "hearty_stew",
+    "town_scroll",
+    "respawn_charm"
+  ],
+  "weapons": [
+    "iron_sword",
+    "orchard_axe",
+    "steel_greatsword",
+    "willow_wand",
+    "reed_staff",
+    "hunting_bow",
+    "reed_bow",
+    "iron_claw",
+    "bronze_dagger"
+  ],
+  "armor": [
+    "straw_hat",
+    "leather_cap",
+    "meadow_tunic",
+    "leather_vest",
+    "padded_coat",
+    "leather_trousers",
+    "leather_boots",
+    "work_gloves",
+    "wooden_shield",
+    "meadow_cape",
+    "copper_ring"
+  ],
+  "scrolls": [
+    "weapon_scroll_100",
+    "weapon_scroll_60",
+    "armor_scroll_100",
+    "armor_scroll_60",
+    "shoe_scroll_60",
+    "glove_scroll_60",
+    "accessory_scroll_60",
+    "mirror_tonic"
+  ],
+  "camp": [
+    "orange_potion",
+    "azure_potion",
+    "clear_tonic",
+    "honey_bun",
+    "hearty_stew",
+    "town_scroll",
+    "respawn_charm",
+    "steel_greatsword",
+    "quarry_maul",
+    "ember_staff",
+    "oak_crossbow",
+    "dusk_claw",
+    "steel_helm",
+    "star_hat",
+    "feather_cap",
+    "miner_trousers",
+    "quarry_boots",
+    "grip_gloves",
+    "lantern_shield"
+  ]
+}

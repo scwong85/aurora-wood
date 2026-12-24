@@ -1,0 +1,122 @@
+{
+  "weapon_scroll_100": {
+    "name": "Weapon Scroll 100%",
+    "tab": "use",
+    "rarity": "common",
+    "price": 1500,
+    "icon": "scroll",
+    "tint": "ffd9b0",
+    "desc": "Always works. +1 Attack.",
+    "scroll": {"rate": 100, "targets": ["weapon"], "stats": {"wa": 1, "ma": 1}}
+  },
+  "weapon_scroll_60": {
+    "name": "Weapon Scroll 60%",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 3500,
+    "icon": "scroll",
+    "tint": "ffb27a",
+    "desc": "60% chance. +2 Attack.",
+    "scroll": {"rate": 60, "targets": ["weapon"], "stats": {"wa": 2, "ma": 2}, "destroy_chance": 0.25}
+  },
+  "weapon_scroll_10": {
+    "name": "Weapon Scroll 10%",
+    "tab": "use",
+    "rarity": "rare",
+    "price": 0,
+    "icon": "scroll",
+    "tint": "ff8066",
+    "desc": "10% chance. +5 Attack, +1 to all stats.",
+    "scroll": {
+      "rate": 10,
+      "targets": ["weapon"],
+      "stats": {"wa": 5, "ma": 5, "str": 1, "dex": 1, "int": 1, "luk": 1},
+      "destroy_chance": 0.5
+    }
+  },
+  "armor_scroll_100": {
+    "name": "Armor Scroll 100%",
+    "tab": "use",
+    "rarity": "common",
+    "price": 900,
+    "icon": "scroll",
+    "tint": "cfe3ff",
+    "desc": "Always works. +2 Defense.",
+    "scroll": {"rate": 100, "targets": ["hat", "top", "bottom", "shield", "cape"], "stats": {"def": 2}}
+  },
+  "armor_scroll_60": {
+    "name": "Armor Scroll 60%",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 2200,
+    "icon": "scroll",
+    "tint": "9fc4ff",
+    "desc": "60% chance. +4 Defense, +10 HP.",
+    "scroll": {
+      "rate": 60,
+      "targets": ["hat", "top", "bottom", "shield", "cape"],
+      "stats": {"def": 4, "hp": 10},
+      "destroy_chance": 0.25
+    }
+  },
+  "armor_scroll_10": {
+    "name": "Armor Scroll 10%",
+    "tab": "use",
+    "rarity": "rare",
+    "price": 0,
+    "icon": "scroll",
+    "tint": "6f9dff",
+    "desc": "10% chance. +8 Defense, +30 HP, +2 to all stats.",
+    "scroll": {
+      "rate": 10,
+      "targets": ["hat", "top", "bottom", "shield", "cape"],
+      "stats": {"def": 8, "hp": 30, "str": 2, "dex": 2, "int": 2, "luk": 2},
+      "destroy_chance": 0.5
+    }
+  },
+  "shoe_scroll_60": {
+    "name": "Shoe Scroll 60%",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 2500,
+    "icon": "scroll",
+    "tint": "b4f0a8",
+    "desc": "60% chance. +2 Speed, +1 Jump.",
+    "scroll": {"rate": 60, "targets": ["shoes"], "stats": {"speed": 2, "jump": 1}, "destroy_chance": 0.25}
+  },
+  "glove_scroll_60": {
+    "name": "Glove Scroll 60%",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 3000,
+    "icon": "scroll",
+    "tint": "e6c3ff",
+    "desc": "60% chance. +2 Accuracy, +1% Crit Rate.",
+    "scroll": {"rate": 60, "targets": ["gloves"], "stats": {"acc": 2, "crit_rate": 1}, "destroy_chance": 0.25}
+  },
+  "accessory_scroll_60": {
+    "name": "Accessory Scroll 60%",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 4000,
+    "icon": "scroll",
+    "tint": "ffe07a",
+    "desc": "60% chance. +1 to all stats.",
+    "scroll": {
+      "rate": 60,
+      "targets": ["ring", "earring", "pendant"],
+      "stats": {"str": 1, "dex": 1, "int": 1, "luk": 1},
+      "destroy_chance": 0.25
+    }
+  },
+  "clean_slate_scroll": {
+    "name": "Clean Slate Scroll",
+    "tab": "use",
+    "rarity": "rare",
+    "price": 0,
+    "icon": "scroll",
+    "tint": "ffffff",
+    "desc": "50% chance to restore one spent upgrade slot.",
+    "scroll": {"rate": 50, "targets": ["any"], "stats": {}, "clean_slate": true}
+  }
+}

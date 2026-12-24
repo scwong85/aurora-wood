@@ -1,0 +1,47 @@
+{
+  "id": "orchard_path",
+  "name": "Orchard Path",
+  "region": "Starter Village",
+  "theme": "village",
+  "bgm": "village",
+  "town": false,
+  "size": [84, 24],
+  "world_pos": [1, 2],
+  "start": [3, 20],
+  "solids": [[0, 20, 84, 4], [30, 18, 16, 2], [58, 18, 9, 2]],
+  "platforms": [[9, 18, 7], [17, 16, 7], [34, 16, 8], [49, 18, 6], [69, 16, 7]],
+  "ropes": [[71, 16, 20, "ladder"]],
+  "portals": [
+    {"id": "west", "x": 2, "y": 20, "map": "hearthwick", "portal": "east"},
+    {"id": "east", "x": 81, "y": 20, "map": "windmill_hill", "portal": "west"}
+  ],
+  "spawns": [
+    {"monster": "mossling", "x": 12, "y": 18, "max": 1},
+    {"monster": "mossling", "x": 20, "y": 16, "max": 1},
+    {"monster": "mossling", "x": 26, "y": 20, "max": 1},
+    {"monster": "mossling", "x": 37, "y": 18, "max": 1},
+    {"monster": "mossling", "x": 38, "y": 16, "max": 1},
+    {"monster": "mossling", "x": 50, "y": 20, "max": 1},
+    {"monster": "mossling", "x": 62, "y": 18, "max": 1},
+    {"monster": "mossling", "x": 72, "y": 16, "max": 1},
+    {"monster": "mossling", "x": 76, "y": 20, "max": 1},
+    {"monster": "mossling", "x": 16, "y": 20, "max": 1}
+  ],
+  "npcs": [],
+  "props": [
+    {"id": "tree", "x": 7, "y": 20},
+    {"id": "tree", "x": 24, "y": 20, "scale": 1.2},
+    {"id": "tree", "x": 52, "y": 20},
+    {"id": "tree", "x": 78, "y": 20, "scale": 1.1},
+    {"id": "tree", "x": 40, "y": 18},
+    {"id": "fence", "x": 10, "y": 20},
+    {"id": "fence", "x": 47, "y": 20},
+    {"id": "flowers", "x": 14, "y": 20, "front": true},
+    {"id": "flowers", "x": 33, "y": 18, "front": true},
+    {"id": "bush", "x": 28, "y": 20},
+    {"id": "bush", "x": 61, "y": 18},
+    {"id": "sign", "x": 4, "y": 20},
+    {"id": "sign", "x": 79, "y": 20},
+    {"id": "mushroom_small", "x": 56, "y": 20}
+  ]
+}

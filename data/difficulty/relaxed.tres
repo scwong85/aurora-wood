@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DifficultyRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/difficulty_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "relaxed"
+display_name = "Relaxed"
+description = "No EXP loss on death. Failed scrolls only use up a slot. The village respec costs a few coins."
+death_exp_loss = 0.0
+death_drops_item = false
+scrolls_can_destroy = false
+respec = "npc"
+single_slot = false
+allows_permadeath = false
+charm_drop_multiplier = 1.0

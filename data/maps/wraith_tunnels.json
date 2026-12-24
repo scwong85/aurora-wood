@@ -1,0 +1,63 @@
+{
+  "id": "wraith_tunnels",
+  "name": "Wraith Tunnels",
+  "region": "Old Mine",
+  "theme": "mine",
+  "bgm": "mine",
+  "town": false,
+  "size": [88, 34],
+  "world_pos": [8, 2],
+  "start": [3, 30],
+  "solids": [[0, 30, 88, 4], [14, 28, 12, 2], [40, 28, 18, 2], [46, 26, 8, 2]],
+  "platforms": [
+    [8, 26, 6],
+    [14, 24, 8],
+    [23, 22, 11],
+    [30, 26, 8],
+    [35, 20, 11],
+    [48, 22, 10],
+    [60, 26, 8],
+    [66, 24, 10],
+    [62, 20, 10],
+    [76, 22, 8]
+  ],
+  "ropes": [[20, 24, 28, "rope"], [32, 22, 26, "ladder"], [50, 22, 26, "rope"], [70, 20, 24, "rope"], [80, 22, 30, "rope"]],
+  "portals": [
+    {"id": "west", "x": 2, "y": 30, "map": "crystal_gallery", "portal": "east"},
+    {"id": "east", "x": 85, "y": 30, "map": "rootbound_heart", "portal": "west", "requires": {"level": 25}}
+  ],
+  "spawns": [
+    {"monster": "reed_wraith", "x": 11, "y": 26, "max": 1},
+    {"monster": "reed_wraith", "x": 17, "y": 24, "max": 1},
+    {"monster": "reed_wraith", "x": 20, "y": 28, "max": 1},
+    {"monster": "reed_wraith", "x": 29, "y": 22, "max": 1},
+    {"monster": "reed_wraith", "x": 41, "y": 20, "max": 1},
+    {"monster": "reed_wraith", "x": 49, "y": 26, "max": 1},
+    {"monster": "reed_wraith", "x": 53, "y": 22, "max": 1},
+    {"monster": "reed_wraith", "x": 64, "y": 26, "max": 1},
+    {"monster": "reed_wraith", "x": 71, "y": 24, "max": 1},
+    {"monster": "reed_wraith", "x": 67, "y": 20, "max": 1},
+    {"monster": "reed_wraith", "x": 79, "y": 22, "max": 1},
+    {"monster": "reed_wraith", "x": 34, "y": 30, "max": 1},
+    {"monster": "lantern_wisp", "x": 34, "y": 26, "max": 1},
+    {"monster": "lantern_wisp", "x": 62, "y": 30, "max": 1},
+    {"monster": "lantern_wisp", "x": 76, "y": 30, "max": 1}
+  ],
+  "npcs": [],
+  "props": [
+    {"id": "roots", "x": 7, "y": 30},
+    {"id": "roots", "x": 30, "y": 30, "scale": 1.2},
+    {"id": "roots", "x": 62, "y": 30},
+    {"id": "roots", "x": 78, "y": 30, "scale": 1.3},
+    {"id": "crystal", "x": 44, "y": 28},
+    {"id": "beam", "x": 12, "y": 30},
+    {"id": "beam", "x": 37, "y": 30},
+    {"id": "beam", "x": 72, "y": 30},
+    {"id": "lamp", "x": 23, "y": 28},
+    {"id": "lamp", "x": 56, "y": 28},
+    {"id": "bones", "x": 50, "y": 26},
+    {"id": "bones", "x": 68, "y": 30},
+    {"id": "rock", "x": 27, "y": 30},
+    {"id": "sign", "x": 84, "y": 30}
+  ]
+}

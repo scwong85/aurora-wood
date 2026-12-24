@@ -1,0 +1,49 @@
+{
+  "id": "windmill_hill",
+  "name": "Windmill Hill",
+  "region": "Starter Village",
+  "theme": "village",
+  "bgm": "village",
+  "town": false,
+  "size": [84, 30],
+  "world_pos": [2, 2],
+  "start": [3, 26],
+  "solids": [[0, 26, 84, 4], [16, 24, 50, 2], [24, 22, 34, 2], [32, 20, 18, 2]],
+  "platforms": [[4, 24, 6], [9, 22, 6], [20, 20, 6], [52, 20, 8], [58, 18, 9], [52, 16, 6], [68, 24, 6], [74, 22, 6]],
+  "ropes": [[64, 18, 24, "ladder"]],
+  "portals": [
+    {"id": "west", "x": 2, "y": 26, "map": "orchard_path", "portal": "east"},
+    {"id": "east", "x": 81, "y": 26, "map": "sunpetal_meadow", "portal": "west"},
+    {"id": "up", "x": 54, "y": 16, "map": "skyreed_climb", "portal": "bottom"}
+  ],
+  "spawns": [
+    {"monster": "mossling", "x": 7, "y": 24, "max": 1},
+    {"monster": "mossling", "x": 12, "y": 22, "max": 1},
+    {"monster": "mossling", "x": 20, "y": 24, "max": 1},
+    {"monster": "mossling", "x": 22, "y": 20, "max": 1},
+    {"monster": "pip_boar", "x": 12, "y": 26, "max": 1},
+    {"monster": "pip_boar", "x": 28, "y": 22, "max": 1},
+    {"monster": "pip_boar", "x": 38, "y": 20, "max": 1},
+    {"monster": "pip_boar", "x": 44, "y": 20, "max": 1},
+    {"monster": "pip_boar", "x": 55, "y": 20, "max": 1},
+    {"monster": "pip_boar", "x": 63, "y": 24, "max": 1},
+    {"monster": "pip_boar", "x": 72, "y": 26, "max": 1},
+    {"monster": "pip_boar", "x": 76, "y": 22, "max": 1}
+  ],
+  "npcs": [],
+  "props": [
+    {"id": "windmill", "x": 41, "y": 20},
+    {"id": "tree", "x": 5, "y": 26},
+    {"id": "tree", "x": 19, "y": 24},
+    {"id": "tree", "x": 62, "y": 24, "scale": 1.2},
+    {"id": "tree", "x": 78, "y": 26},
+    {"id": "fence", "x": 26, "y": 22},
+    {"id": "fence", "x": 47, "y": 20},
+    {"id": "flowers", "x": 34, "y": 20, "front": true},
+    {"id": "flowers", "x": 60, "y": 24, "front": true},
+    {"id": "bush", "x": 30, "y": 22},
+    {"id": "bush", "x": 70, "y": 26},
+    {"id": "sign", "x": 79, "y": 26},
+    {"id": "sign", "x": 52, "y": 16}
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "moss_clump": {
+    "name": "Moss Clump",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 10,
+    "icon": "clump",
+    "tint": "8fcf5a",
+    "desc": "Soft and faintly springy."
+  },
+  "boar_tusk": {
+    "name": "Pip Tusk",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 30,
+    "icon": "tusk",
+    "tint": "fff2d8",
+    "desc": "A small curved tusk."
+  },
+  "mushroom_cap": {
+    "name": "Capshroom Cap",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 55,
+    "icon": "mushroom",
+    "tint": "ff7a6b",
+    "desc": "Smells like rain."
+  },
+  "honeycomb": {
+    "name": "Honeycomb",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 90,
+    "icon": "honeycomb",
+    "tint": "ffc53d",
+    "desc": "Sticky, golden, buzzing slightly."
+  },
+  "coal_lump": {
+    "name": "Coal Lump",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 120,
+    "icon": "clump",
+    "tint": "5a5f6e",
+    "desc": "Still warm."
+  },
+  "clay_core": {
+    "name": "Clay Core",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 170,
+    "icon": "gem",
+    "tint": "c98a5f",
+    "desc": "The heart of a golem."
+  },
+  "wisp_ember": {
+    "name": "Wisp Ember",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 230,
+    "icon": "flame",
+    "tint": "ff9a4d",
+    "desc": "Burns without fuel."
+  },
+  "reed_fiber": {
+    "name": "Wraith Reed",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 300,
+    "icon": "reed",
+    "tint": "9fc7a0",
+    "desc": "Whispers when bent."
+  },
+  "heartwood": {
+    "name": "Heartwood",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 1500,
+    "icon": "clump",
+    "tint": "ffb84d",
+    "desc": "Wood that hums with old warmth."
+  },
+  "windmill_gear": {
+    "name": "Windmill Gear",
+    "tab": "quest",
+    "rarity": "common",
+    "price": 0,
+    "icon": "gear",
+    "tint": "c9b08a",
+    "desc": "The miller will want this back."
+  }
+}

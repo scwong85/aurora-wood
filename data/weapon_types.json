@@ -1,0 +1,86 @@
+{
+  "fist": {"name": "Fists", "mult": 2.4, "delay": 0.5, "range": 46, "kind": "melee", "anim": "stab"},
+  "sword": {"name": "One-handed sword", "mult": 4.0, "delay": 0.55, "range": 68, "kind": "melee", "anim": "swing"},
+  "greatsword": {
+    "name": "Two-handed sword",
+    "mult": 4.6,
+    "delay": 0.68,
+    "range": 82,
+    "kind": "melee",
+    "anim": "swing",
+    "two_handed": true
+  },
+  "axe": {"name": "One-handed axe", "mult": 4.3, "delay": 0.62, "range": 64, "kind": "melee", "anim": "swing"},
+  "mace": {"name": "Blunt weapon", "mult": 4.4, "delay": 0.64, "range": 64, "kind": "melee", "anim": "swing"},
+  "spear": {"name": "Spear", "mult": 4.7, "delay": 0.72, "range": 100, "kind": "melee", "anim": "stab", "two_handed": true},
+  "wand": {
+    "name": "Wand",
+    "mult": 3.6,
+    "delay": 0.6,
+    "range": 230,
+    "kind": "projectile",
+    "anim": "cast",
+    "projectile": "spark_shot",
+    "magic": true,
+    "main": "int",
+    "secondary": "luk"
+  },
+  "staff": {
+    "name": "Staff",
+    "mult": 3.9,
+    "delay": 0.68,
+    "range": 250,
+    "kind": "projectile",
+    "anim": "cast",
+    "projectile": "spark_shot",
+    "magic": true,
+    "main": "int",
+    "secondary": "luk",
+    "two_handed": true
+  },
+  "bow": {
+    "name": "Bow",
+    "mult": 3.5,
+    "delay": 0.6,
+    "range": 360,
+    "kind": "projectile",
+    "anim": "shoot",
+    "projectile": "arrow",
+    "main": "dex",
+    "secondary": "str",
+    "two_handed": true
+  },
+  "crossbow": {
+    "name": "Crossbow",
+    "mult": 3.9,
+    "delay": 0.7,
+    "range": 400,
+    "kind": "projectile",
+    "anim": "shoot",
+    "projectile": "arrow",
+    "main": "dex",
+    "secondary": "str",
+    "two_handed": true
+  },
+  "claw": {
+    "name": "Claw",
+    "mult": 3.3,
+    "delay": 0.52,
+    "range": 300,
+    "kind": "projectile",
+    "anim": "stab",
+    "projectile": "star",
+    "main": "luk",
+    "secondary": "dex"
+  },
+  "dagger": {
+    "name": "Dagger",
+    "mult": 3.8,
+    "delay": 0.44,
+    "range": 56,
+    "kind": "melee",
+    "anim": "stab",
+    "main": "luk",
+    "secondary": "dex"
+  }
+}

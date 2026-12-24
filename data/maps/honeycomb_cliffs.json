@@ -1,0 +1,61 @@
+{
+  "id": "honeycomb_cliffs",
+  "name": "Honeycomb Cliffs",
+  "region": "Meadow",
+  "theme": "meadow",
+  "bgm": "meadow",
+  "town": false,
+  "size": [80, 36],
+  "world_pos": [3, 1],
+  "start": [3, 32],
+  "solids": [[0, 32, 80, 4], [22, 28, 10, 4], [48, 26, 12, 6]],
+  "platforms": [
+    [8, 30, 7],
+    [14, 28, 7],
+    [6, 26, 7],
+    [12, 24, 9],
+    [24, 24, 9],
+    [34, 28, 13],
+    [34, 22, 10],
+    [46, 20, 8],
+    [64, 28, 9],
+    [66, 23, 11],
+    [60, 21, 8],
+    [62, 30, 3]
+  ],
+  "ropes": [[30, 24, 28, "rope"], [50, 20, 26, "rope"], [70, 23, 32, "ladder"]],
+  "portals": [
+    {"id": "west", "x": 2, "y": 32, "map": "sunpetal_meadow", "portal": "up"},
+    {"id": "east", "x": 77, "y": 32, "map": "tusker_glade", "portal": "west"}
+  ],
+  "spawns": [
+    {"monster": "honey_wasp", "x": 12, "y": 30, "max": 1},
+    {"monster": "honey_wasp", "x": 10, "y": 26, "max": 1},
+    {"monster": "honey_wasp", "x": 17, "y": 24, "max": 1},
+    {"monster": "honey_wasp", "x": 27, "y": 28, "max": 1},
+    {"monster": "honey_wasp", "x": 28, "y": 24, "max": 1},
+    {"monster": "honey_wasp", "x": 40, "y": 28, "max": 1},
+    {"monster": "honey_wasp", "x": 39, "y": 22, "max": 1},
+    {"monster": "honey_wasp", "x": 50, "y": 20, "max": 1},
+    {"monster": "honey_wasp", "x": 55, "y": 26, "max": 1},
+    {"monster": "honey_wasp", "x": 68, "y": 28, "max": 1},
+    {"monster": "honey_wasp", "x": 72, "y": 23, "max": 1},
+    {"monster": "honey_wasp", "x": 64, "y": 21, "max": 1},
+    {"monster": "honey_wasp", "x": 40, "y": 32, "max": 1}
+  ],
+  "npcs": [],
+  "props": [
+    {"id": "hive", "x": 16, "y": 24},
+    {"id": "hive", "x": 37, "y": 22},
+    {"id": "hive", "x": 70, "y": 28},
+    {"id": "tree", "x": 5, "y": 32},
+    {"id": "tree", "x": 38, "y": 32, "scale": 1.3},
+    {"id": "tree", "x": 74, "y": 32},
+    {"id": "sunflower", "x": 10, "y": 32},
+    {"id": "sunflower", "x": 44, "y": 32},
+    {"id": "bush", "x": 18, "y": 32},
+    {"id": "flowers", "x": 26, "y": 28, "front": true},
+    {"id": "flowers", "x": 54, "y": 26, "front": true},
+    {"id": "sign", "x": 75, "y": 32}
+  ]
+}
