@@ -1,6 +1,6 @@
 # Aurora Wood
 
-A cozy single-player side-scrolling action RPG for the browser and desktop, built with Godot 4.6 and typed GDScript.
+A cozy single-player side-scrolling action RPG for the browser and desktop, built with Godot 4.8 and typed GDScript.
 
 ![A ranger fighting Capshrooms in Mushroom Hollow](docs/media/meadow.gif)
 
@@ -43,7 +43,7 @@ Everything can be rebound in Settings, for keyboard and gamepad.
 ## Run it
 
 [Build and run locally](docs/building.md) has full steps for Linux and Windows, from installing Godot to making a
-standalone game. The short version, with [Godot 4.6.2](https://github.com/godotengine/godot/releases/tag/4.6.2-stable)
+standalone game. The short version, with [Godot 4.8](https://github.com/godotengine/godot/releases/tag/4.8-stable)
 installed as `godot`:
 
 ```bash
@@ -68,7 +68,7 @@ Get a web build in one of two ways:
 
 - **Download:** open the latest green run on the repository's **Actions** tab, download `aurora-wood-web`, and unzip it
   into `build/web`.
-- **Export:** install the 4.6.2 export templates (in Godot: **Editor > Manage Export Templates**), import once as above,
+- **Export:** install the 4.8 export templates (in Godot: **Editor > Manage Export Templates**), import once as above,
   then run:
 
 ```bash

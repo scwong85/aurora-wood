@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Moved from Godot 4.6.2 to 4.8
 - Smooth scrolling on every refresh rate: motion is now interpolated between physics steps
 - Optional frame rate display in Settings
 - Local build guide for Linux and Windows

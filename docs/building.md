@@ -1,6 +1,6 @@
 # Build and run locally
 
-You need two things: Godot 4.6.2 and this repository. To make a standalone game you also need the export templates.
+You need two things: Godot 4.8 and this repository. To make a standalone game you also need the export templates.
 
 - [Linux](#linux)
 - [Windows](#windows)
@@ -12,10 +12,10 @@ You need two things: Godot 4.6.2 and this repository. To make a standalone game 
 ### Install Godot
 
 ```bash
-mkdir -p ~/.local/bin && cd /tmp && curl -LO https://github.com/godotengine/godot/releases/download/4.6.2-stable/Godot_v4.6.2-stable_linux.x86_64.zip && unzip -o Godot_v4.6.2-stable_linux.x86_64.zip && mv Godot_v4.6.2-stable_linux.x86_64 ~/.local/bin/godot
+mkdir -p ~/.local/bin && cd /tmp && curl -LO https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip && unzip -o Godot_v4.8-stable_linux.x86_64.zip && mv Godot_v4.8-stable_linux.x86_64 ~/.local/bin/godot
 ```
 
-Check that this prints `4.6.2.stable`. If the command is not found, add `~/.local/bin` to your `PATH`.
+Check that this prints `4.8.stable`. If the command is not found, add `~/.local/bin` to your `PATH`.
 
 ```bash
 godot --version
@@ -40,7 +40,7 @@ godot --path .
 Install the export templates once (about 1.2 GB):
 
 ```bash
-mkdir -p ~/.local/share/godot/export_templates && cd /tmp && curl -LO https://github.com/godotengine/godot/releases/download/4.6.2-stable/Godot_v4.6.2-stable_export_templates.tpz && unzip -o Godot_v4.6.2-stable_export_templates.tpz && mv templates ~/.local/share/godot/export_templates/4.6.2.stable
+mkdir -p ~/.local/share/godot/export_templates && cd /tmp && curl -LO https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz && unzip -o Godot_v4.8-stable_export_templates.tpz && mv templates ~/.local/share/godot/export_templates/4.8.stable
 ```
 
 Build, from the repository folder:
@@ -61,13 +61,13 @@ These commands are for PowerShell.
 
 ### Install Godot
 
-1. Download `Godot_v4.6.2-stable_win64.exe.zip` from the
-   [Godot 4.6.2 page](https://github.com/godotengine/godot/releases/tag/4.6.2-stable). Take the standard version, not .NET.
+1. Download `Godot_v4.8-stable_win64.exe.zip` from the
+   [Godot 4.8 page](https://github.com/godotengine/godot/releases/tag/4.8-stable). Take the standard version, not .NET.
 2. Unzip both files into `C:\Godot`.
 3. In every new PowerShell window, set a shortcut to it. The `_console` file is the one that prints messages:
 
 ```powershell
-$godot = "C:\Godot\Godot_v4.6.2-stable_win64_console.exe"
+$godot = "C:\Godot\Godot_v4.8-stable_win64_console.exe"
 ```
 
 ### Run in debug mode
@@ -138,5 +138,5 @@ Turn on **Settings > Frame rate** in the game. It should match your screen, usua
 | Message | Fix |
 | --- | --- |
 | `Could not find type "CharacterData"` | Run the import step |
-| `No export template found` | Install the export templates for exactly 4.6.2 |
+| `No export template found` | Install the export templates for exactly 4.8 |
 | `godot: command not found` | Add Godot's folder to `PATH`, or on Windows set `$godot` again |
