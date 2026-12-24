@@ -18,6 +18,7 @@ never reference the interface. An open window pauses the scene tree.
 `DB` loads every file in `data/` at start. To add content, edit JSON:
 
 - **Item**: add an entry in `data/items/`. Its `look` picks the paper-doll layer and `icon` the inventory picture.
+  See "Gear looks" below for the other art fields.
 - **Monster**: add it to `monsters.json` and `drops.json`, then to a map's `spawns`. `ai` selects the behaviour.
 - **Skill**: add it to `data/skills/<class>.json`. Arrays such as `mpCost` hold one value per skill level. `kind: "field"`
   leaves a `SkillField` that strikes every `every` seconds, and a buff with a `companion` block calls a `Companion`.
@@ -68,6 +69,19 @@ Every `PaperDoll` has a `HeroFace` that picks its expression. The strongest wish
 knocked out, hurt, shouting, attacking, low health, happy, calm. Wishes come from three places: the pose itself, short reactions
 (`doll.face.express("hurt", 0.5)`), and a lasting `mood`. `Player` sets these when it is hit, attacks, levels up or runs
 low on health. Calm and low-health faces blink every 2 to 6 seconds. Each doll has its own dice for that, never `Game.rng`.
+
+## Gear looks
+
+These fields only change the picture, never the stats:
+
+- `look` and `icon`: the picture names. Names end in the tier, such as `sword_4` or `top_heavy_3`.
+- `tint`, `trim`, `gem`: the three colours `gear.gdshader` paints onto the grey, gold and pink parts.
+- `art_tier`: 1 to 5. Sets the glint, the weapon's halo and, from 4 up, the sparks.
+
+`GearSprite` is one layer of the paper doll. Clothes are full sheets with 96 frames. Weapons, hats, capes and shields do not
+bend, so each has only a few pictures and `poses.json` says where they go on every frame. This keeps a new weapon at about
+2 KB. `gear_mask.png` hides the parts that are behind an arm or the head. `GearSparks` draws the twinkles, and the aura for
+a hero whose hat, top, bottom, shoes, gloves and weapon are all tier 4 or better. All motion stops when "Full skill effects" is off.
 
 ## Saves
 

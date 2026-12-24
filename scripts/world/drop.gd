@@ -25,6 +25,7 @@ func _ready() -> void:
 	var def: Dictionary = DB.item(item_id)
 	_sprite.texture = load("res://assets/ui/icons/%s.png" % ("coin" if item_id == "" else str(def["icon"])))
 	_sprite.modulate = Color.WHITE if item_id == "" else Color(str(def.get("tint", "ffffff")))
+	GearSprite.paint_icon(_sprite, def)
 	_sprite.scale = Vector2.ONE * 26.0 / _sprite.texture.get_width()
 	_sprite.position.y = -12
 	add_child(_sprite)

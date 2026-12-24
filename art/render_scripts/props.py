@@ -766,6 +766,107 @@ def i_pendant():
     torus("f2c14b", (0, -0.1, -0.02), 0.12, 0.05, (90, 0, 0), outline=0.035)
 
 
+# Better gear: gold is the trim colour and pink the gem colour, see gear_weapons.py.
+G, J, PLUME = "f2c14b", "ff3da6", "ffe2ac"
+
+
+def plumes(x, y, z, side, sizes, start=100, step=24):
+    for i, size in enumerate(sizes):
+        a = start + step * i
+        extrude(PLUME if i % 2 == 0 else G, [(0, -0.06), (size * 0.45, -0.13), (size, 0), (size * 0.45, 0.13), (0, 0.06)], 0.08, (x, y + 0.02 * i, z), (0, -a if side > 0 else a - 180, 0), outline=0.045, bevel=0.02)
+
+
+def i_gloves_2():
+    i_gloves()
+    torus(G, (0, 0, -0.74), 0.53, 0.07, outline=0.04)
+    torus(G, (0, 0, -0.42), 0.47, 0.05, outline=0.035)
+
+
+def i_gloves_3():
+    i_gloves_2()
+    for x in (-0.33, -0.02, 0.28):
+        ball(G, (x, -0.27, 0.36), (0.13, 0.1, 0.11), outline=0.035)
+    ball(J, (0, -0.42, -0.05), (0.2, 0.12, 0.2), outline=0.04)
+
+
+def i_gloves_4():
+    plumes(-0.45, 0.1, -0.55, -1, (0.62, 0.6, 0.5), 20, 26)
+    plumes(0.45, 0.1, -0.55, 1, (0.5, 0.45), 60, -30)
+    i_gloves_3()
+    ball(J, (0, -0.55, -0.6), (0.14, 0.1, 0.14), outline=0.04)
+    torus(G, (0, -0.40, -0.05), 0.24, 0.05, (90, 0, 0), outline=0.03)
+
+
+def i_bottom_2():
+    i_bottom()
+    for s in (-1, 1):
+        curve(G, [(s * 0.45, -0.2, 0.55), (s * 0.55, -0.2, -0.8)], 0.045, outline=0.03)
+    box(G, (0, -0.2, 0.68), (0.24, 0.06, 0.22), outline=0.03, bevel=0.03)
+
+
+def i_bottom_3():
+    i_bottom_2()
+    for s in (-1, 1):
+        ball(D, (s * 0.38, -0.18, -0.2), (0.2, 0.1, 0.22), outline=0.045)
+        box(G, (s * 0.41, -0.16, -0.72), (0.58, 0.08, 0.12), outline=0.035, bevel=0.03)
+
+
+def i_bottom_4():
+    i_bottom_3()
+    for s in (-1, 1):
+        extrude(N, [(-0.24, 0.3), (0.24, 0.3), (0.27, -0.1), (0, -0.3), (-0.27, -0.1)], 0.1, (s * 0.42, -0.24, 0.28), outline=0.045, bevel=0.03)
+        extrude(G, [(-0.18, 0.05), (0, 0.42), (0.18, 0.05), (0, -0.05)], 0.1, (s * 0.38, -0.26, -0.16), outline=0.035, bevel=0.02)
+        ball(J, (s * 0.38, -0.34, -0.2), 0.11, outline=0.035)
+    ball(J, (0, -0.28, 0.68), 0.13, outline=0.035)
+
+
+def i_shoes_2():
+    i_shoes()
+    for x, y, z in ((0.22, 0.2, 0.18), (-0.18, -0.2, -0.2)):
+        torus(G, (x - 0.18, y, z + 0.5), 0.32, 0.06, outline=0.035)
+
+
+def i_shoes_3():
+    i_shoes_2()
+    for x, y, z in ((0.22, 0.2, 0.18), (-0.18, -0.2, -0.2)):
+        ball(G, (x + 0.48, y, z - 0.19), (0.23, 0.27, 0.2), outline=0.04)
+        torus(G, (x - 0.18, y, z + 0.05), 0.31, 0.045, outline=0.03)
+
+
+def i_shoes_4():
+    for x, y, z in ((0.22, 0.2, 0.18), (-0.18, -0.2, -0.2)):
+        plumes(x - 0.42, y - 0.36, z + 0.2, -1, (0.62, 0.55, 0.44), 60, 26)
+    i_shoes_3()
+    for x, y, z in ((0.22, 0.2, 0.18), (-0.18, -0.2, -0.2)):
+        ball(J, (x + 0.02, y - 0.3, z + 0.28), (0.13, 0.1, 0.15), outline=0.04)
+
+
+def i_earring_3():
+    torus("f2c14b", (0, 0, 0.55), 0.27, 0.07, (90, 0, 0), outline=0.05)
+    for a in (-120, -60, 0, 60, 120):
+        extrude("f2c14b", [(-0.10, 0.25), (0.10, 0.25), (0.13, 0.55), (0, 0.80), (-0.13, 0.55)], 0.1, (0, 0.05, -0.28), (0, a + 180, 0), outline=0.045, bevel=0.03)
+    ball("ff3da6", (0, -0.05, -0.28), (0.34, 0.3, 0.40), outline=0.055)
+    ball("ffffff", (-0.11, -0.4, -0.12), (0.07, 0.03, 0.1), outline=0, flat=True)
+
+
+def i_ring_3():
+    torus("f2c14b", (0, 0, -0.28), 0.55, 0.14, (82, 0, 0), outline=0.06)
+    for s in (-1, 1):
+        for a, size in ((62, 0.62), (28, 0.5)):
+            curve("f2c14b", [(0.12 * s, 0, 0.12), (0.3 * s, 0, 0.18 + size * 0.2), (s * (0.2 + 0.62 * math.cos(math.radians(a))), 0, 0.15 + size * 0.95 * math.sin(math.radians(a)))], 0.09, [1, 1, 0.05], outline=0.045)
+    ball("ff3da6", (0, -0.1, 0.42), (0.34, 0.26, 0.38), outline=0.06)
+    ball("ffffff", (-0.11, -0.4, 0.55), (0.07, 0.03, 0.1), outline=0, flat=True)
+
+
+def i_pendant_3():
+    curve(N, [(-0.75, 0, 0.9), (-0.6, 0, 0.2), (0, 0, -0.05), (0.6, 0, 0.2), (0.75, 0, 0.9)], 0.065, outline=0.045)
+    for a in range(0, 360, 45):
+        extrude("f2c14b", [(-0.12, 0.3), (0.12, 0.3), (0, 0.66 if a % 90 == 0 else 0.54)], 0.1, (0, 0.0, -0.36), (0, a, 0), outline=0.045, bevel=0.02)
+    ball(N, (0, -0.05, -0.36), (0.4, 0.2, 0.4), outline=0.05)
+    ball("ff3da6", (0, -0.2, -0.36), (0.28, 0.2, 0.28), outline=0.04)
+    ball("ffffff", (-0.09, -0.42, -0.26), (0.06, 0.03, 0.08), outline=0, flat=True)
+
+
 def i_potion():
     ball(N, (0, 0, -0.28), (0.66, 0.66, 0.6), outline=0.065)
     ball("ffffff", (-0.28, -0.5, -0.05), (0.12, 0.06, 0.18), (0, 30, 0), outline=0, flat=True)

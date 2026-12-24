@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+- Equipment looks grander as its level rises, in five steps: simple, fine from level 20, heroic from 40, legendary from 60
+  and mythic from 76. Weapons grow and gain gems, wings and glowing edges; helmets gain horns and plumes
+- From level 40, heavy, cloth and light armour each have their own shapes
+- Every piece has its own main, trim and gem colours, and 80 new bag icons match what the hero wears
+- The best weapons shine and sparkle, and a full set of top gear has a faint aura. "Full skill effects" turns this off
+- The hero has expressions: hurt, fierce, shouting, worried at low health, happy and knocked out
+- The hero and the villagers blink
+- Redrawn face and hair, and a soft breath while standing still
+- Item stats are unchanged
+
 ## 0.4.0
 
 - The skill revamp now covers every job: all 92 remaining active skills have their own effect, gesture and sound

@@ -3,7 +3,6 @@ extends Node2D
 ## Layered chibi sprite. Every layer is an 8x12 sheet rendered from the same rig and
 ## camera, so any combination of equipment lines up frame by frame.
 
-const DIR: String = "res://assets/sprites/hero/"
 const SCALE: float = 0.625
 ## Back to front. Shield and cape sit behind the body.
 const LAYERS: Array[String] = [
@@ -68,20 +67,19 @@ var face: HeroFace = HeroFace.new()
 var _time: float = 0.0
 var _sprites: Dictionary = {}
 var _rig: Node2D = Node2D.new()
+var _aura: GearSparks = GearSparks.new()
+var _sparks: GearSparks = GearSparks.new()
 
 
 func _init() -> void:
+	add_child(_aura)
 	add_child(_rig)
 	for layer: String in LAYERS:
-		var sprite: Sprite2D = Sprite2D.new()
-		sprite.hframes = 8
-		sprite.vframes = 12
-		sprite.scale = Vector2(SCALE, SCALE)
-		# Feet sit 26 px above the bottom edge of the 160 px frame, which leaves room for long weapons.
-		sprite.position.y = -54.0 * SCALE
-		sprite.visible = false
+		var sprite: GearSprite = GearSprite.new()
+		sprite.show_sheet("", Color.WHITE)
 		_rig.add_child(sprite)
 		_sprites[layer] = sprite
+	_sprites["weapon"].add_child(_sparks)
 
 
 ## look = {skin, hair, hair_color}; gear = {slot: item id}.
@@ -98,7 +96,11 @@ func dress(look: Dictionary, gear: Dictionary) -> void:
 		if slot in LAYERS:
 			var def: Dictionary = DB.item(str(gear[slot]))
 			if def.has("look"):
-				_set_layer(slot, str(def["look"]), Color(str(def.get("tint", "ffffff"))))
+				_sprites[slot].wear(def)
+	var weapon: GearSprite = _sprites["weapon"]
+	_sparks.setup(weapon.gem, weapon.tier, weapon.reach)
+	_aura.setup(_sprites["top"].gem, GearSparks.OUTFIT.map(func(slot: String) -> int: return _sprites[slot].tier).min())
+	_show_frame()
 
 
 func dress_hero(hero: CharacterData) -> void:
@@ -109,12 +111,7 @@ func dress_hero(hero: CharacterData) -> void:
 
 
 func _set_layer(layer: String, look: String, tint: Color) -> void:
-	var sprite: Sprite2D = _sprites[layer]
-	var path: String = DIR + look + ".png"
-	sprite.visible = look != "" and ResourceLoader.exists(path)
-	if sprite.visible:
-		sprite.texture = load(path)
-		sprite.modulate = tint
+	_sprites[layer].show_sheet(look, tint)
 
 
 func play(id: String, restart: bool = false, rate: float = 1.0) -> void:
@@ -160,7 +157,7 @@ func _show_frame() -> void:
 	_move_rig(share)
 	for layer: String in _sprites:
 		if layer != "face":
-			_sprites[layer].frame = frames[index]
+			_sprites[layer].show_frame(frames[index])
 	face.draw(_sprites["face"], int(frames[index]), SCALE)
 
 
@@ -188,13 +185,16 @@ func ghost(color: Color) -> Node2D:
 	var copy: Node2D = Node2D.new()
 	copy.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for layer: String in LAYERS:
-		var from: Sprite2D = _sprites[layer]
+		var from: GearSprite = _sprites[layer]
 		if from.visible and layer != "face":
 			var sprite: Sprite2D = Sprite2D.new()
 			sprite.texture = from.texture
 			sprite.hframes = from.hframes
 			sprite.vframes = from.vframes
 			sprite.frame = from.frame
+			sprite.centered = from.centered
+			sprite.offset = from.offset
+			sprite.material = from.material.duplicate() if from.material != null else null
 			sprite.transform = _rig.transform * from.transform
 			sprite.modulate = from.modulate.lerp(color, 0.75)
 			copy.add_child(sprite)
