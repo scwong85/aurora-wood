@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Test heroes: pick any level, class and map from the pause menu to try builds
+- A Max button in the Skills window spends as many points as a skill takes
+- Fixed the Vanguard skill tree, which failed to draw, so Vanguards could not learn skills
+
 ## 0.2.0
 
 - Level cap raised from 30 to 60

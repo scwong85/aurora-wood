@@ -203,3 +203,37 @@ func test_collect_quest_takes_items_and_checks_room() -> void:
 	hero.inventory.slots("use")[0] = {}
 	assert_eq(QuestLog.turn_in(hero, "windmill_gear"), "")
 	assert_eq(hero.inventory.count("windmill_gear"), 1)
+
+
+func test_bench_builds_every_class_at_any_level() -> void:
+	var hero: CharacterData = CharacterData.create("Testa", "relaxed")
+	hero.coins = 77
+	for level: int in [60, 45, 30, 12, 1]:
+		for class_id: String in DB.classes:
+			var wanted: int = maxi(level, TestBench.minimum_level(class_id))
+			TestBench.rebuild(hero, class_id, level, true, true)
+			var tag: String = "%s %d" % [class_id, level]
+			assert_eq(hero.level, wanted, tag)
+			assert_eq(hero.class_id, class_id, tag)
+			assert_eq(hero.ap, 0, tag)
+			var stats: int = 0
+			for stat: String in CharacterData.STATS:
+				stats += int(hero.stats[stat])
+			assert_eq(stats, 25 + 5 * (wanted - 1), tag + " has the points a real hero has")
+			assert_true(hero.equipment.has("weapon"), tag + " is armed")
+			for slot: String in hero.equipment:
+				assert_eq(hero.equip_problem(str(hero.equipment[slot]["id"])), "", tag)
+			for id: String in hero.skills:
+				assert_true(DB.skills[id]["class"] in hero.class_chain(), tag)
+			assert_eq(hero.hp, int(hero.derived()["max_hp"]), tag)
+	assert_eq(hero.coins, 77)
+
+
+func test_bench_can_leave_points_and_gear_alone() -> void:
+	var hero: CharacterData = CharacterData.create("Testa", "relaxed")
+	TestBench.rebuild(hero, "cleric", 60, false, false)
+	assert_eq(hero.ap, 9 + 59 * 5)
+	assert_eq(int(hero.sp["2"]), 91)
+	assert_true(hero.skills.is_empty())
+	assert_eq(str(hero.equipment["weapon"]["id"]), "wooden_sword")
+	assert_eq(TestBench.add_levels(hero, 5), 0, "at the cap")

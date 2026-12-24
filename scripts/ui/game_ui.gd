@@ -43,6 +43,8 @@ func _ready() -> void:
 	Events.player_died.connect(_on_died)
 	for signal_ref: Signal in [Events.stats_changed, Events.inventory_changed, Events.skills_changed, Events.quests_changed, Events.hotkeys_changed]:
 		signal_ref.connect(_refresh_window)
+	if TestBench.active(Game.hero) and Game.hero.playtime < 1.0:
+		_welcome_tester()
 
 
 func _refresh_window() -> void:
@@ -147,6 +149,17 @@ func open_job() -> void:
 	_show("job", JobWindow.new())
 
 
+## Opens the tools for a new test hero, once the world has faded in.
+func _welcome_tester() -> void:
+	await get_tree().create_timer(0.8).timeout
+	if is_inside_tree() and _window == null:
+		open_test()
+
+
+func open_test() -> void:
+	_show("test", TestWindow.new())
+
+
 func open_upgrade(scroll_id: String) -> void:
 	var window: UpgradeWindow = UpgradeWindow.new()
 	window.scroll_id = scroll_id
@@ -170,13 +183,16 @@ func _panel(heading: String, text: String, options: Array) -> PanelContainer:
 
 
 func _open_pause() -> void:
-	_show("pause", _panel("Paused", "", [
-		["Resume", close_all],
+	var options: Array = [["Resume", close_all]]
+	if TestBench.active(Game.hero):
+		options.append(["Test tools", open_test])
+	options.append_array([
 		["Settings", func() -> void: _show("settings", SettingsWindow.new())],
 		["Save and quit to title", func() -> void:
 			Game.save()
 			quit_requested.emit()],
-	]))
+	])
+	_show("pause", _panel("Paused", "", options))
 
 
 func _on_died(lost_exp: int, lost_item: String) -> void:

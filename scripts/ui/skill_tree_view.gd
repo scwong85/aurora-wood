@@ -21,7 +21,13 @@ func show_class(class_id: String, selected: String) -> void:
 	var rows: Array[int] = []
 	var placed: Dictionary = {}
 	# Roots fill the top row; a skill goes below its prerequisite, or beside it when that cell is taken.
-	for skill: Dictionary in DB.skills_for(class_id):
+	# The data may list a skill before its prerequisite, so those wait for a later turn.
+	var waiting: Array[Dictionary] = DB.skills_for(class_id)
+	while not waiting.is_empty():
+		var skill: Dictionary = waiting.pop_front()
+		if skill.has("requires") and not placed.has(skill["requires"]["skill"]):
+			waiting.append(skill)
+			continue
 		var cell: Vector2i = Vector2i(rows.size(), 0)
 		if skill.has("requires"):
 			cell = placed[skill["requires"]["skill"]] + Vector2i(0, 1)

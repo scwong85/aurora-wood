@@ -44,6 +44,17 @@ far left of the village.
 The fen starts behind a portal at the end of the Wraith Tunnels. Once you have visited a town, the wagoner there takes you
 back to it for a few coins.
 
+## Try any build
+
+Turn on **Test hero** when you create a hero. Test Tools then opens by itself, and stays in the pause menu (Esc):
+
+- Become any class at any level, with points spent and gear worn for you, or leave both to do yourself
+- Level up one or five at a time, or refund all points
+- Heal, take coins and potions, or switch on **Never faint**
+- Go straight to any map, with its boss back
+
+Test heroes are marked on the title screen. Your other heroes never get these tools.
+
 ## Controls
 
 Everything can be rebound in Settings, for keyboard and gamepad.

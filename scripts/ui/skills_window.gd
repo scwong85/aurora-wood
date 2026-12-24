@@ -68,6 +68,10 @@ func _fill_detail() -> void:
 	var learn: Button = UiTheme.button("Learn", _learn)
 	learn.disabled = not Game.hero.can_learn(_picked)
 	actions.add_child(learn)
+	var most: Button = UiTheme.button("Max", _learn.bind(int(skill["maxLevel"])))
+	most.tooltip_text = "Spend as many points as this skill takes"
+	most.disabled = learn.disabled
+	actions.add_child(most)
 	if level > 0 and skill["type"] != "passive":
 		for i: int in CharacterData.SKILL_SLOTS:
 			var hint: String = Settings.glyph("skill_%d" % (i + 1))
@@ -79,8 +83,11 @@ func _fill_detail() -> void:
 	_detail.add_child(actions)
 
 
-func _learn() -> void:
-	if Game.hero.learn(_picked):
+func _learn(times: int = 1) -> void:
+	var learned: int = 0
+	while learned < times and Game.hero.learn(_picked):
+		learned += 1
+	if learned > 0:
 		Sound.play("buff")
 		Events.stats_changed.emit()
 		Events.skills_changed.emit()

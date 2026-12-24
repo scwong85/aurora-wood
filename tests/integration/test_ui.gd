@@ -216,3 +216,57 @@ func test_title_screen_pages() -> void:
 	SaveManager.delete(9)
 	SaveManager.root = "user://saves"
 	title.free()
+
+
+func test_test_tools_are_only_for_test_heroes() -> void:
+	await _open()
+	ui._open_pause()
+	assert_null(_button("Test tools"))
+	Game.hero.flags[TestBench.FLAG] = true
+	ui._open_pause()
+	_button("Test tools").pressed.emit()
+	await wait_process_frames(3)
+	_assert_fits("test")
+	_button("Lv 60").pressed.emit()
+	_button("Pyromancer").pressed.emit()
+	_button("Become a level 60 Pyromancer").pressed.emit()
+	assert_eq(Game.hero.level, 60)
+	assert_eq(Game.hero.class_id, "pyromancer")
+	assert_eq(Game.hero.hp, int(Game.stats()["max_hp"]))
+	_button("Lv 10").pressed.emit()
+	assert_not_null(_button("Become a level 30 Pyromancer"), "a second job starts at 30")
+	Game.hero.flags["boss_aurora_king"] = Game.hero.playtime
+	(ui._window as TestWindow)._go("aurora_throne")
+	assert_false(get_tree().paused)
+	await wait_process_frames(90)
+	assert_eq(Game.hero.map_id, "aurora_throne")
+	assert_eq(world.monsters().size(), 1, "defeated bosses are back")
+
+
+func test_never_faint_and_learning_to_the_maximum() -> void:
+	await _open(30, "vanguard")
+	Game.hero.flags[TestBench.FLAG] = true
+	Game.hero.flags[TestBench.NO_FAINT] = true
+	player._lose_hp(999999, Color.WHITE)
+	assert_eq(Game.hero.hp, 1)
+	assert_false(player.dead)
+	ui._toggle("menu_skills")
+	(ui._window as SkillsWindow)._pick("slash_burst")
+	_button("Max").pressed.emit()
+	assert_eq(Game.hero.skill_level("slash_burst"), int(DB.skills["slash_burst"]["maxLevel"]))
+
+
+func test_every_skill_tree_shows_all_its_skills() -> void:
+	await _open(30, "vanguard")
+	for class_id: String in DB.classes:
+		TestBench.rebuild(Game.hero, class_id, 60, false, true)
+		ui._toggle("menu_skills")
+		var window: SkillsWindow = ui._window
+		for skill: Dictionary in DB.skills_for(class_id):
+			window._pick(str(skill["id"]))
+			assert_true(window._tree._spots.has(skill["id"]), str(skill["id"]))
+			assert_not_null(_button("Learn"), str(skill["id"]))
+		assert_eq(window._tree._spots.size(), DB.skills_for(class_id).size(), class_id)
+		await wait_process_frames(2)
+		_assert_fits(class_id)
+		ui.close_all()

@@ -127,7 +127,7 @@ func _slot_card(slot: int) -> PanelContainer:
 	card.add_child(holder)
 	card.add_child(UiTheme.label(hero.name, 20))
 	card.add_child(UiTheme.label("Level %d %s" % [hero.level, hero.class_def()["name"]], 15))
-	card.add_child(UiTheme.label("%s  ·  %s" % [DifficultyRules.load_mode(hero.difficulty).display_name, DB.maps[hero.map_id]["name"]], 13, UiTheme.INK_SOFT))
+	card.add_child(UiTheme.label(("Test hero  ·  " if TestBench.active(hero) else "") + "%s  ·  %s" % [DifficultyRules.load_mode(hero.difficulty).display_name, DB.maps[hero.map_id]["name"]], 13, UiTheme.INK_SOFT))
 	card.add_child(UiTheme.button("Play", func() -> void: start_requested.emit(hero, slot)))
 	var tools: HBoxContainer = UiTheme.row(6)
 	tools.add_child(UiTheme.button("Export", SaveTransfer.export_slot.bind(self, slot)))
@@ -182,7 +182,7 @@ func _open_settings() -> void:
 
 func _begin_creation(slot: int) -> void:
 	_slot = slot
-	_draft = {"name": "", "skin": 0, "hair": 0, "hair_color": 0, "mode": "relaxed", "permadeath": false,
+	_draft = {"name": "", "skin": 0, "hair": 0, "hair_color": 0, "mode": "relaxed", "permadeath": false, "test": false,
 		"stats": {"str": 4, "dex": 4, "int": 4, "luk": 4}, "ap": 9}
 	_show_creation()
 
@@ -274,6 +274,12 @@ func _show_creation() -> void:
 	modes.add_child(about)
 	modes.add_child(perma)
 	show_mode.call()
+	var test: CheckButton = CheckButton.new()
+	test.text = "Test hero"
+	test.tooltip_text = "Adds Test Tools to the pause menu: pick any level, class and map."
+	test.toggled.connect(func(on: bool) -> void: _draft["test"] = on)
+	modes.add_child(test)
+	modes.add_child(UiTheme.wrapped("For trying builds. Pick any level, class and map from the pause menu.", 300, 14, UiTheme.INK_SOFT))
 
 	var actions: HBoxContainer = UiTheme.row()
 	actions.alignment = BoxContainer.ALIGNMENT_END
@@ -290,5 +296,7 @@ func _create() -> void:
 	hero.stats = _draft["stats"]
 	hero.ap = _draft["ap"]
 	hero.permadeath = _draft["permadeath"] and DifficultyRules.load_mode(_draft["mode"]).allows_permadeath
+	if _draft["test"]:
+		hero.flags[TestBench.FLAG] = true
 	hero.full_heal()
 	start_requested.emit(hero, _slot)

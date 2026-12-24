@@ -360,7 +360,8 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 func _lose_hp(amount: int, color: Color) -> void:
 	if amount <= 0:
 		return
-	Game.hero.hp = maxi(0, Game.hero.hp - amount)
+	var lowest: int = 1 if TestBench.active(Game.hero) and Game.hero.flags.get(TestBench.NO_FAINT, false) else 0
+	Game.hero.hp = maxi(lowest, Game.hero.hp - amount)
 	Game.world.number(center(), str(amount), color)
 	if Game.hero.hp <= 0:
 		_die()

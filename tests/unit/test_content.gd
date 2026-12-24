@@ -266,3 +266,15 @@ func test_arrivals_are_out_of_sight_of_monsters() -> void:
 				if int(spawn["y"]) == int(portal["y"]) and int(monster["level"]) >= 28 and monster["behavior"] != "boss":
 					assert_gt(absf(float(spawn["x"]) - float(portal["x"])) * 32.0, float(monster.get("aggro", 0)),
 						"%s portal %s is too close to %s" % [map["name"], portal["id"], spawn["monster"]])
+
+
+func test_skill_prerequisites_are_in_the_same_tree() -> void:
+	for id: String in DB.skills:
+		var seen: Array[String] = [id]
+		while DB.skills[seen[-1]].has("requires"):
+			var next: String = DB.skills[seen[-1]]["requires"]["skill"]
+			assert_eq(DB.skills[next]["class"], DB.skills[id]["class"], id)
+			if next in seen:
+				fail_test(id + " needs itself")
+				break
+			seen.append(next)
