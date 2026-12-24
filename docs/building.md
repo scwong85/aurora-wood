@@ -62,7 +62,8 @@ These commands are for PowerShell.
 ### Install Godot
 
 1. Download `Godot_v4.8-stable_win64.exe.zip` from the
-   [Godot 4.8 page](https://github.com/godotengine/godot/releases/tag/4.8-stable). Take the standard version, not .NET.
+   [Godot 4.8 page](https://github.com/godotengine/godot/releases/tag/4.8-stable). Take this file, not the .NET
+   edition with `mono` in its name: the game does not use C#, and the two editions need different templates.
 2. Unzip both files into `C:\Godot`.
 3. In every new PowerShell window, set a shortcut to it. The `_console` file is the one that prints messages:
 
@@ -139,4 +140,5 @@ Turn on **Settings > Frame rate** in the game. It should match your screen, usua
 | --- | --- |
 | `Could not find type "CharacterData"` | Run the import step |
 | `No export template found` | Install the export templates for exactly 4.8 |
+| `No export template found` with `4.8.stable.mono` in the path | That is the .NET edition of Godot. Use the standard edition, whose file name has no `mono`, and install its templates |
 | `godot: command not found` | Add Godot's folder to `PATH`, or on Windows set `$godot` again |
