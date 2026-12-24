@@ -17,6 +17,7 @@ var view: MapView = null
 var ui_open: bool = false
 var _actors: Node2D = Node2D.new()
 var _fx: Node2D = Node2D.new()
+var _art: Array[Resource] = []
 var _slots: Array[Dictionary] = []
 var _monsters: Array[Monster] = []
 var _travelling: bool = false
@@ -113,7 +114,32 @@ func _load(id: String, portal_id: String) -> void:
 	Game.hero.remember_town(Game.hero.town_id)
 	Game.record_quest("visit", id)
 	Sound.music(str(map.def["bgm"]))
+	_gather_art()
 	Events.map_changed.emit(id)
+
+
+## Keeps every picture this map can need in memory, so nothing is read from disk in the middle of a fight.
+func _gather_art() -> void:
+	var paths: Dictionary = {}
+	for file: String in ResourceLoader.list_directory(Projectile.DIR):
+		if file.ends_with(".png"):
+			paths[Projectile.DIR + file] = true
+	var kinds: Array = map.def["spawns"].map(func(entry: Dictionary) -> String: return str(entry["monster"]))
+	for kind: String in kinds:  # grows while it runs: helpers may call helpers of their own
+		var def: Dictionary = DB.monsters[kind]
+		paths[Monster.DIR + str(def.get("sprite", kind)) + ".png"] = true
+		var helper: String = str((def.get("summon", {}) as Dictionary).get("monster", ""))
+		if helper != "" and helper not in kinds:
+			kinds.append(helper)
+		for drop: Dictionary in DB.drops.get(kind, {}).get("items", []):
+			paths["res://assets/ui/icons/%s.png" % DB.item(str(drop["id"]))["icon"]] = true
+	for id: String in Game.hero.skills:
+		if DB.skills[id].has("companion"):
+			paths[Monster.DIR + str(DB.skills[id]["companion"]["sprite"]) + ".png"] = true
+	var art: Array[Resource] = []
+	for path: String in paths:
+		art.append(load(path))
+	_art = art
 
 
 func travel(map_id: String, portal_id: String) -> void:

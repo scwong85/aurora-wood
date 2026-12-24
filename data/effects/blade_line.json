@@ -133,7 +133,7 @@
       {"shape": "crescent", "r": 150, "w": 20, "from": 176, "to": -14, "sq": 0.24, "life": 0.3, "c": "fff0b0", "edge": "a8843c"},
       {"shape": "cuts", "n": 11, "stagger": 0.022, "sw": 300, "sh": 110, "len": 290, "w": 6, "tilt": 38, "y": -14, "life": 0.5, "c": "ffe28a", "core": "ffffff"}
     ],
-    "finish_at": 0.4, "finish_sound": "blade_finish", "finish_shake": 13, "freeze": 0.09,
+    "finish_at": 0.4, "finish_sound": "blade_finish", "finish_shake": 13, "freeze": 0.04,
     "finish": [
       {"shape": "glow", "r": 230, "sq": 0.6, "y": -40, "life": 0.3, "c": "fff6d8", "a": 1.0, "add": true},
       {"shape": "burst", "n": 18, "r": 230, "w": 15, "y": -40, "life": 0.42, "c": "ffe28a"},

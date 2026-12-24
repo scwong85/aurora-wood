@@ -48,6 +48,10 @@ what they shout. `Hazard` draws the warning before each area attack.
 
 ### Skill looks
 
+Effects draw through `DrawBatch` (`_fan`, `_strip`, `_line`, `_circle`, `_ring`), which sends one list of triangles per
+layer. Do not use Godot's own `draw_` calls in effects: each makes its own buffer. Anything needed during a fight must be in
+`World._gather_art`, because reading a picture from disk mid-fight freezes the game.
+
 `data/effects/` says how each skill looks and sounds. It never changes damage, range or cooldown. Every skill that
 can be used needs an entry. An entry can hold:
 

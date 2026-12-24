@@ -85,7 +85,7 @@
     ]
   },
   "worldsplitter": {
-    "gesture": "smash", "sound": "charge", "darken": 1.5, "linger": 0.3, "spread": 0.07, "finish_at": 0.32, "finish_sound": "quake_big", "finish_shake": 18, "freeze": 0.12, "impact_sound": "impact_heavy", "ghosts": 3,
+    "gesture": "smash", "sound": "charge", "darken": 1.5, "linger": 0.3, "spread": 0.07, "finish_at": 0.32, "finish_sound": "quake_big", "finish_shake": 18, "freeze": 0.04, "impact_sound": "impact_heavy", "ghosts": 3,
     "cast": [
       {"shape": "glow", "follow": true, "r": 60, "y": -50, "life": 0.45, "add": true, "c": "ffcf6b"},
       {"shape": "orbit", "follow": true, "kind": "rock", "n": 8, "r": 80, "len": 20, "spin": 260, "sq": 0.5, "speed": 420, "life": 0.6, "c": "b98a5a", "edge": "5a3a20", "core": "ffe0a8"}

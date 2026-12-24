@@ -101,3 +101,16 @@ func test_warnings_draw_above_effects() -> void:
 func test_basic_attacks_form_a_combo() -> void:
 	await _sword_saint()
 	assert_eq([player.combo_step(3), player.combo_step(3), player.combo_step(3), player.combo_step(3)], [0, 1, 2, 0])
+
+
+func test_loot_never_reloads_the_hero_and_art_is_ready() -> void:
+	await _sword_saint()
+	Events.inventory_changed.emit()  # puts on the test hero's gear
+	var weapon: GearSprite = player.doll._sprites["weapon"]
+	var paint: Material = weapon.material
+	Events.inventory_changed.emit()
+	assert_same(weapon.material, paint, "picking something up must not dress the hero again")
+	for spawn: Dictionary in world.map.def["spawns"]:
+		var look: String = str(DB.monsters[spawn["monster"]].get("sprite", spawn["monster"]))
+		assert_true(ResourceLoader.has_cached(Monster.DIR + look + ".png"), look)
+	assert_true(ResourceLoader.has_cached(Projectile.DIR + "star.png"))

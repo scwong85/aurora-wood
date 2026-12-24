@@ -108,15 +108,8 @@ func _shape_garden(_p: float) -> void:
 func _shape_ring(p: float) -> void:
 	var radius: float = lerpf(_n("r0", 10.0), _n("r", 80.0), _out(p))
 	var width: float = _n("w", 14.0) * (1.0 - p)
-	var outer: PackedVector2Array = PackedVector2Array()
-	var inner: PackedVector2Array = PackedVector2Array()
-	var heart: PackedVector2Array = PackedVector2Array()
-	for i: int in 41:
-		outer.append(_polar(i * 9.0, radius, _n("sq", 1.0)))
-		inner.append(_polar(i * 9.0, maxf(0.0, radius - width), _n("sq", 1.0)))
-		heart.append(_polar(i * 9.0, maxf(0.0, radius - width * 0.45), _n("sq", 1.0)))
-	_strip(outer, inner, Color(tint, 1.0 - _in(p)))
-	_strip(outer, heart, Color(core, 1.0 - _in(p)))
+	_ring(Vector2.ZERO, radius, width, Color(tint, 1.0 - _in(p)), _n("sq", 1.0))
+	_ring(Vector2.ZERO, radius, width * 0.45, Color(core, 1.0 - _in(p)), _n("sq", 1.0))
 
 
 ## Spikes flying out of a point. n, r, w; `arc` and `angle` limit the direction.
@@ -154,8 +147,8 @@ func _shape_rays(p: float) -> void:
 		var angle: float = i * 360.0 / count + _time * _n("speed", 60.0)
 		var reach: float = _n("r", 90.0) * _out(p * 2.0) * (1.0 if i % 2 == 0 else 0.72)
 		var side: float = 180.0 / count * 0.55
-		draw_primitive([_polar(angle, 8.0), _polar(angle - side, reach), _polar(angle + side, reach)],
-			[Color(core, clampf(alpha, 0.0, 1.0)), Color(tint, 0.0), Color(tint, 0.0)], [])
+		_shade([_polar(angle, 8.0), _polar(angle - side, reach), _polar(angle + side, reach)],
+			[Color(core, clampf(alpha, 0.0, 1.0)), Color(tint, 0.0), Color(tint, 0.0)])
 
 
 # --- Ground -----------------------------------------------------------------------------------
@@ -172,9 +165,9 @@ func _shape_cracks(p: float) -> void:
 			path.append(_polar(angle + (_r(i * 6 + step) - 0.5) * (30.0 - step * 4.0), reach * step / 5.0, 0.3))
 		for step: int in 5:
 			var width: float = _n("w", 9.0) * (1.0 - step / 5.5)
-			draw_line(path[step], path[step + 1], Color(edge, alpha), width + 2.0)
+			_line(path[step], path[step + 1], Color(edge, alpha), width + 2.0)
 		for step: int in 5:
-			draw_line(path[step], path[step + 1], Color(tint.lerp(core, 0.5 * (1.0 - p)), alpha), _n("w", 9.0) * (1.0 - step / 5.5) * 0.7)
+			_line(path[step], path[step + 1], Color(tint.lerp(core, 0.5 * (1.0 - p)), alpha), _n("w", 9.0) * (1.0 - step / 5.5) * 0.7)
 
 
 ## Chunks of earth thrown up. n, speed, size.
@@ -185,18 +178,18 @@ func _shape_debris(p: float) -> void:
 		if spot.y > 4.0:
 			continue
 		var size: float = _n("size", 8.0) * (0.6 + 0.8 * _r(i + 33))
-		draw_set_transform(spot, _time * (4.0 + 9.0 * _r(i + 2)))
+		_place(spot, _time * (4.0 + 9.0 * _r(i + 2)))
 		var alpha: float = 1.0 - _in(p)
-		draw_colored_polygon([Vector2(-size, -size * 0.5), Vector2(size * 0.3, -size), Vector2(size, size * 0.2), Vector2(-size * 0.4, size * 0.8)], Color(edge, alpha))
-		draw_colored_polygon([Vector2(-size * 0.65, -size * 0.35), Vector2(size * 0.2, -size * 0.68), Vector2(size * 0.6, size * 0.1), Vector2(-size * 0.25, size * 0.45)], Color(tint, alpha))
-	draw_set_transform(Vector2.ZERO)
+		_fan([Vector2(-size, -size * 0.5), Vector2(size * 0.3, -size), Vector2(size, size * 0.2), Vector2(-size * 0.4, size * 0.8)], Color(edge, alpha))
+		_fan([Vector2(-size * 0.65, -size * 0.35), Vector2(size * 0.2, -size * 0.68), Vector2(size * 0.6, size * 0.1), Vector2(-size * 0.25, size * 0.45)], Color(tint, alpha))
+	_place(Vector2.ZERO)
 
 
 func _shape_dust(p: float) -> void:
 	for i: int in _count(8):
 		var side: float = -1.0 if i % 2 == 0 else 1.0
 		var spot: Vector2 = Vector2(side * _n("r", 60.0) * _out(p) * (0.3 + 0.8 * _r(i)), -12.0 * _out(p) * _r(i + 6))
-		draw_circle(spot, _n("size", 11.0) * (0.5 + 0.7 * _r(i + 12)) * (0.5 + 0.7 * _out(p)) * (1.0 - _in(p)), Color(tint, 0.75 * (1.0 - p)))
+		_circle(spot, _n("size", 11.0) * (0.5 + 0.7 * _r(i + 12)) * (0.5 + 0.7 * _out(p)) * (1.0 - _in(p)), Color(tint, 0.75 * (1.0 - p)))
 
 
 ## A magic circle lying on the floor. r, speed, points (corners of the inner star).
@@ -205,18 +198,16 @@ func _shape_sigil(_p: float) -> void:
 	var radius: float = _n("r", 70.0) * (0.6 + 0.4 * alpha)
 	var squash: float = _n("sq", 0.28)
 	for ring: Array in [[1.0, 5.0], [0.82, 2.5]]:
-		var line: PackedVector2Array = PackedVector2Array()
-		for i: int in 49:
-			line.append(_polar(i * 7.5, radius * float(ring[0]), squash))
-		draw_polyline(line, Color(edge, alpha * 0.6), float(ring[1]) + 3.0)
-		draw_polyline(line, Color(tint, alpha), float(ring[1]))
+		var wide: float = float(ring[1]) * 1.5
+		_ring(Vector2.ZERO, radius * float(ring[0]) + 2.0, wide + 4.0, Color(edge, alpha * 0.6), squash)
+		_ring(Vector2.ZERO, radius * float(ring[0]), wide, Color(tint, alpha), squash)
 	var corners: int = int(recipe.get("points", 5))
 	# Even stars need two outlines, because skipping every second corner never reaches the others.
 	for turn: int in 2 if corners % 2 == 0 else 1:
 		var star: PackedVector2Array = PackedVector2Array()
 		for i: int in corners + 1:
 			star.append(_polar(_time * _n("speed", 50.0) + (i * 2.0 + turn) * 360.0 / corners, radius * 0.82, squash))
-		draw_polyline(star, Color(core, alpha), 2.5)
+		_polyline(star, Color(core, alpha), 2.5)
 	for i: int in 12:
 		var spot: Vector2 = _polar(-_time * _n("speed", 50.0) + i * 30.0, radius * 0.91, squash)
 		_glint(spot, 4.0, Color(core, alpha))
@@ -229,8 +220,8 @@ func _shape_pillar(p: float) -> void:
 	for tone: Array in [[tint, 1.0, 0.55], [core, 0.5, 0.8]]:
 		var half: float = width * 0.5 * float(tone[1])
 		var alpha: float = float(tone[2]) * (1.0 - _in(p))
-		draw_primitive([Vector2(-half, 0), Vector2(half, 0), Vector2(half * 0.8, -height), Vector2(-half * 0.8, -height)],
-			[Color(tone[0], alpha), Color(tone[0], alpha), Color(tone[0], 0.0), Color(tone[0], 0.0)], [])
+		_shade([Vector2(-half, 0), Vector2(half, 0), Vector2(half * 0.8, -height), Vector2(-half * 0.8, -height)],
+			[Color(tone[0], alpha), Color(tone[0], alpha), Color(tone[0], 0.0), Color(tone[0], 0.0)])
 
 
 # --- Body and air -----------------------------------------------------------------------------
@@ -245,8 +236,8 @@ func _shape_chevrons(_p: float) -> void:
 		var size: float = _n("size", 9.0)
 		var strength: float = sin(PI * q) * alpha
 		var line: PackedVector2Array = [spot + Vector2(-size, size * 0.7), spot, spot + Vector2(size, size * 0.7)]
-		draw_polyline(line, Color(edge, strength * 0.8), size * 0.75)
-		draw_polyline(line, Color(tint, strength), size * 0.4)
+		_polyline(line, Color(edge, strength * 0.8), size * 0.75)
+		_polyline(line, Color(tint, strength), size * 0.4)
 
 
 ## A shield that snaps together from four plates, then hangs in front of the hero.
@@ -263,9 +254,9 @@ func _shape_shield(p: float) -> void:
 			plate = [gap, gap + Vector2(sx * size * 0.72, 0), gap + Vector2(sx * size * 0.72, -size * 0.62), gap + Vector2(0, -size * 0.86)]
 		else:
 			plate = [gap, gap + Vector2(sx * size * 0.72, 0), gap + Vector2(sx * size * 0.5, size * 0.56), gap + Vector2(0, size)]
-		draw_colored_polygon(plate, Color(tint, alpha * _n("a", 0.5)))
+		_fan(plate, Color(tint, alpha * _n("a", 0.5)))
 		plate.append(plate[0])
-		draw_polyline(plate, Color(core, alpha), 2.5)
+		_polyline(plate, Color(core, alpha), 2.5)
 
 
 ## Curved speed lines blowing past. n, w, h, speed; negative speed blows backwards.
@@ -293,14 +284,14 @@ func _shape_motes(_p: float) -> void:
 			"plus":
 				for grow: float in [2.0, 0.0]:
 					var color: Color = Color(edge if grow > 0.0 else tint, alpha)
-					draw_rect(Rect2(spot - Vector2(size + grow, size * 0.36 + grow), Vector2(size + grow, size * 0.36 + grow) * 2.0), color)
-					draw_rect(Rect2(spot - Vector2(size * 0.36 + grow, size + grow), Vector2(size * 0.36 + grow, size + grow) * 2.0), color)
+					_box(Rect2(spot - Vector2(size + grow, size * 0.36 + grow), Vector2(size + grow, size * 0.36 + grow) * 2.0), color)
+					_box(Rect2(spot - Vector2(size * 0.36 + grow, size + grow), Vector2(size * 0.36 + grow, size + grow) * 2.0), color)
 			"petal":
 				var way: Vector2 = _polar(_time * 200.0 + i * 70.0, size)
 				_needle(spot - way, spot + way, size * 0.9, Color(tint if i % 2 == 0 else core, alpha))
 			"ember":
-				draw_circle(spot, size * 0.55, Color(tint, alpha))
-				draw_circle(spot, size * 0.25, Color(core, alpha))
+				_circle(spot, size * 0.55, Color(tint, alpha))
+				_circle(spot, size * 0.25, Color(core, alpha))
 			"leaf":
 				var lean: Vector2 = _polar(sin(_time * 4.0 + i) * 60.0 + i * 50.0, size)
 				_needle(spot - lean, spot + lean, size * 1.1, Color(edge, alpha), 0.4)
@@ -310,14 +301,14 @@ func _shape_motes(_p: float) -> void:
 			"snow":
 				for arm: int in 3:
 					var way: Vector2 = _polar(arm * 60.0 + _time * 60.0, size)
-					draw_line(spot - way, spot + way, Color(tint if i % 2 == 0 else core, alpha), 1.8)
+					_line(spot - way, spot + way, Color(tint if i % 2 == 0 else core, alpha), 1.8)
 			"note":
-				draw_circle(spot, size * 0.45, Color(tint, alpha))
-				draw_line(spot + Vector2(size * 0.4, 0), spot + Vector2(size * 0.4, -size * 1.5), Color(tint, alpha), 2.0)
-				draw_line(spot + Vector2(size * 0.4, -size * 1.5), spot + Vector2(size * 1.1, -size * 1.1), Color(tint, alpha), 2.5)
+				_circle(spot, size * 0.45, Color(tint, alpha))
+				_line(spot + Vector2(size * 0.4, 0), spot + Vector2(size * 0.4, -size * 1.5), Color(tint, alpha), 2.0)
+				_line(spot + Vector2(size * 0.4, -size * 1.5), spot + Vector2(size * 1.1, -size * 1.1), Color(tint, alpha), 2.5)
 			"bubble":
-				draw_arc(spot, size * 0.8, 0.0, TAU, 14, Color(edge, alpha), 3.0)
-				draw_circle(spot, size * 0.7, Color(tint, alpha * 0.7))
-				draw_circle(spot - Vector2(size, size) * 0.25, size * 0.2, Color(core, alpha))
+				_circle(spot, size * 0.8 + 1.5, Color(edge, alpha))
+				_circle(spot, size * 0.7, Color(tint, alpha * 0.7))
+				_circle(spot - Vector2(size, size) * 0.25, size * 0.2, Color(core, alpha))
 			_:
 				_glint(spot, size, Color(tint if i % 2 == 0 else core, alpha))

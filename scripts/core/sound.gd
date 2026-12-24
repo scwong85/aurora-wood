@@ -13,6 +13,7 @@ var _pool: Array[AudioStreamPlayer] = []
 var _next: int = 0
 var _streams: Dictionary = {}
 var _fade: Tween
+var _waiting: PackedStringArray = PackedStringArray()
 
 
 func _ready() -> void:
@@ -24,8 +25,20 @@ func _ready() -> void:
 		_music.append(_player("Music"))
 	for i: int in POOL:
 		_pool.append(_player("Sfx"))
+	_waiting = ResourceLoader.list_directory(SFX_DIR)
 	Events.settings_changed.connect(_apply_volume)
 	_apply_volume()
+
+
+## Loads the effects one per frame while the title shows, so the first use of a skill never waits for the disk.
+func _process(_delta: float) -> void:
+	if _waiting.is_empty():
+		set_process(false)
+		return
+	var file: String = _waiting[-1]
+	_waiting.resize(_waiting.size() - 1)
+	if file.ends_with(".wav"):
+		_stream(SFX_DIR + file)
 
 
 func _player(bus: String) -> AudioStreamPlayer:

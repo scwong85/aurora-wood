@@ -152,7 +152,7 @@
     ]
   },
   "supernova": {
-    "gesture": "raise", "sound": "nova", "darken": 1.9, "linger": 0.5, "spread": 0.08, "finish_at": 0.5, "finish_sound": "nova_burst", "finish_shake": 17, "freeze": 0.12, "impact_sound": "impact_fire",
+    "gesture": "raise", "sound": "nova", "darken": 1.9, "linger": 0.5, "spread": 0.08, "finish_at": 0.5, "finish_sound": "nova_burst", "finish_shake": 17, "freeze": 0.04, "impact_sound": "impact_fire",
     "cast": [
       {"shape": "sigil", "on": "feet", "x": 120, "r": 170, "points": 8, "speed": 80, "life": 1.2, "c": "ffd86b", "edge": "a8481c"},
       {"shape": "motes", "follow": true, "kind": "ember", "n": 14, "w": 160, "h": 140, "size": 9, "life": 0.9, "c": "ffd86b"}

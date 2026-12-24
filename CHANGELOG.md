@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1
+
+- Fixed the stutter: every coin or item picked up made the game load the hero's clothes again, which froze it for up to
+  0.15 seconds
+- Skill effects need far fewer drawing steps, about half as many in a busy fight
+- Monster, loot and effect pictures load with the map, and sounds load on the title screen, not in the middle of a fight
+- The short pause when a signature skill lands is shorter, so it no longer feels like a hitch
+
 ## 0.5.0
 
 - Equipment looks grander as its level rises, in five steps: simple, fine from level 20, heroic from 40, legendary from 60

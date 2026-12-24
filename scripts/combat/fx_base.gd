@@ -1,11 +1,14 @@
 class_name FxBase
-extends Node2D
+extends DrawBatch
 ## Life cycle and drawing helpers shared by every effect shape. See Fx.
+
+const ARC_STEPS: int = 20
 
 static var _glow: Texture2D = null
 static var _add: CanvasItemMaterial = null
 
 var recipe: Dictionary = {}
+var _shape: StringName = &""
 var follow: Node2D = null
 var tint: Color = Color.WHITE
 var core: Color = Color.WHITE
@@ -26,6 +29,7 @@ static func full() -> bool:
 
 func setup(data: Dictionary, base: Color) -> void:
 	recipe = data
+	_shape = "_shape_" + str(data["shape"])
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	tint = Color(str(data["c"])) if data.has("c") else base
 	core = Color(str(data.get("core", "ffffff")))
@@ -65,7 +69,8 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	if _time >= 0.0:
-		call("_shape_" + str(recipe["shape"]), clampf(_time / life, 0.0, 1.0))
+		call(_shape, clampf(_time / life, 0.0, 1.0))
+		_flush()
 
 
 # --- Helpers ----------------------------------------------------------------------------------
@@ -102,38 +107,33 @@ static func _polar(degrees: float, radius: float, squash: float = 1.0) -> Vector
 	return Vector2(cos(deg_to_rad(degrees)) * radius, sin(deg_to_rad(degrees)) * radius * squash)
 
 
-func _strip(outer: PackedVector2Array, inner: PackedVector2Array, color: Color) -> void:
-	var count: int = outer.size()
-	var points: PackedVector2Array = outer.duplicate()
-	points.append_array(inner)
-	var indices: PackedInt32Array = PackedInt32Array()
-	for i: int in count - 1:
-		indices.append_array([i, i + 1, count + i, i + 1, count + i + 1, count + i])
-	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), indices, points, PackedColorArray([color]))
-
-
 ## A tapered arc in three tones: dark rim, colour, bright heart.
 func _arc_blade(radius: float, width: float, from: float, to: float, squash: float, alpha: float, shift: Vector2 = Vector2.ZERO) -> void:
 	if absf(to - from) < 1.0 or alpha <= 0.0:
 		return
-	var steps: int = 26
+	var ways: PackedVector2Array = PackedVector2Array()
+	var bodies: PackedFloat32Array = PackedFloat32Array()
+	for i: int in ARC_STEPS + 1:
+		var u: float = i / float(ARC_STEPS)
+		var angle: float = deg_to_rad(lerpf(from, to, u))
+		ways.append(Vector2(cos(angle), sin(angle) * squash))
+		# Thickest near the leading end, like a real swing.
+		bodies.append(pow(sin(PI * pow(u, 1.5)), 0.8))
 	for tone: Array in [[edge, 1.0, 2.5, 0.75], [tint, 1.0, 0.0, 1.0], [core, 0.5, -width * 0.08, 1.0]]:
 		var outer: PackedVector2Array = PackedVector2Array()
 		var inner: PackedVector2Array = PackedVector2Array()
-		for i: int in steps + 1:
-			var u: float = i / float(steps)
-			# Thickest near the leading end, like a real swing.
-			var thick: float = (width * float(tone[1]) + float(tone[2]) * 2.0) * pow(sin(PI * pow(u, 1.5)), 0.8)
-			var angle: float = lerpf(from, to, u)
-			outer.append(shift + _polar(angle, radius + float(tone[2]), squash))
-			inner.append(shift + _polar(angle, maxf(radius + float(tone[2]) - thick, 0.0), squash))
+		var reach: float = radius + float(tone[2])
+		var full_width: float = width * float(tone[1]) + float(tone[2]) * 2.0
+		for i: int in ARC_STEPS + 1:
+			outer.append(shift + ways[i] * reach)
+			inner.append(shift + ways[i] * maxf(reach - full_width * bodies[i], 0.0))
 		_strip(outer, inner, Color(tone[0], alpha * float(tone[3])))
 
 
 func _needle(from: Vector2, to: Vector2, width: float, color: Color, belly: float = 0.5) -> void:
 	var side: Vector2 = (to - from).orthogonal().normalized() * width * 0.5
 	var middle: Vector2 = from.lerp(to, belly)
-	_strip(PackedVector2Array([from, middle + side, to]), PackedVector2Array([from, middle - side, to]), color)
+	_put(PackedVector2Array([from, middle + side, middle - side, middle + side, to, middle - side]), color)
 
 
 func _glint(point: Vector2, size: float, color: Color) -> void:
@@ -144,35 +144,27 @@ func _glint(point: Vector2, size: float, color: Color) -> void:
 func _halo(point: Vector2, size: Vector2, color: Color) -> void:
 	if _glow == null:
 		_glow = load("res://assets/sprites/fx/glow.png")
+	var place: Transform2D = _at
+	_flush()  # keeps the drawing order
+	draw_set_transform_matrix(place)
 	draw_texture_rect(_glow, Rect2(point - size * 0.5, size), false, color)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+	_at = place
 
 
 ## A floating sword. `angle` is where the tip points.
 func _sword(point: Vector2, angle: float, length: float, alpha: float, squash: float = 1.0) -> void:
-	draw_set_transform(point, deg_to_rad(angle), Vector2(1.0, squash))
+	_place(point, deg_to_rad(angle), Vector2(1.0, squash))
 	var w: float = length * 0.105
 	var blade: PackedVector2Array = [Vector2(0, -w), Vector2(length * 0.8, -w * 0.85), Vector2(length, 0), Vector2(length * 0.8, w * 0.85), Vector2(0, w)]
 	var rim: PackedVector2Array = [Vector2(-3, -w - 2.5), Vector2(length * 0.82, -w * 0.85 - 2.5), Vector2(length + 5, 0), Vector2(length * 0.82, w * 0.85 + 2.5), Vector2(-3, w + 2.5)]
-	draw_colored_polygon(rim, Color(edge, alpha))
-	draw_colored_polygon(blade, Color(core, alpha))
-	draw_colored_polygon([Vector2(0, 0), Vector2(length, 0), Vector2(length * 0.8, w * 0.85), Vector2(0, w)], Color(tint.lightened(0.25), alpha))
-	draw_rect(Rect2(-length * 0.2, -2.5, length * 0.2, 5), Color(edge, alpha))
-	draw_rect(Rect2(-3.5, -w * 2.2, 5.5, w * 4.4), Color(tint, alpha))
-	draw_circle(Vector2(-length * 0.21, 0), 3.0, Color(tint, alpha))
-	draw_set_transform(Vector2.ZERO)
-
-
-## Fills any shape whose middle can see all of its corners.
-func _fan(points: PackedVector2Array, color: Color) -> void:
-	var middle: Vector2 = Vector2.ZERO
-	for point: Vector2 in points:
-		middle += point
-	var all: PackedVector2Array = points.duplicate()
-	all.append(middle / points.size())
-	var indices: PackedInt32Array = PackedInt32Array()
-	for i: int in points.size():
-		indices.append_array([i, (i + 1) % points.size(), points.size()])
-	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), indices, all, PackedColorArray([color]))
+	_fan(rim, Color(edge, alpha))
+	_fan(blade, Color(core, alpha))
+	_fan([Vector2(0, 0), Vector2(length, 0), Vector2(length * 0.8, w * 0.85), Vector2(0, w)], Color(tint.lightened(0.25), alpha))
+	_box(Rect2(-length * 0.2, -2.5, length * 0.2, 5), Color(edge, alpha))
+	_box(Rect2(-3.5, -w * 2.2, 5.5, w * 4.4), Color(tint, alpha))
+	_circle(Vector2(-length * 0.21, 0), 3.0, Color(tint, alpha))
+	_place(Vector2.ZERO)
 
 
 ## A filled shape with a dark rim, like the rest of the game's art.
@@ -206,12 +198,12 @@ func _thing(kind: String, point: Vector2, angle: float, size: float, alpha: floa
 	if kind == "sword":
 		_sword(point - _polar(angle, size), angle, size, alpha)
 		return
-	draw_set_transform(point, deg_to_rad(angle))
+	_place(point, deg_to_rad(angle))
 	var s: float = size
 	match kind:
 		"arrow":
-			draw_line(Vector2(-s, 0), Vector2(-s * 0.2, 0), Color(edge, alpha), 5.0)
-			draw_line(Vector2(-s, 0), Vector2(-s * 0.2, 0), Color(core, alpha), 2.0)
+			_line(Vector2(-s, 0), Vector2(-s * 0.2, 0), Color(edge, alpha), 5.0)
+			_line(Vector2(-s, 0), Vector2(-s * 0.2, 0), Color(core, alpha), 2.0)
 			_solid([Vector2(0, 0), Vector2(-s * 0.32, -s * 0.13), Vector2(-s * 0.22, 0), Vector2(-s * 0.32, s * 0.13)], tint, alpha)
 			for side: float in [-1.0, 1.0]:
 				_fan([Vector2(-s * 0.72, 0), Vector2(-s * 0.9, side * s * 0.13), Vector2(-s * 1.08, side * s * 0.13), Vector2(-s * 0.94, 0)], Color(tint, alpha))
@@ -219,15 +211,15 @@ func _thing(kind: String, point: Vector2, angle: float, size: float, alpha: floa
 			_solid([Vector2(0, 0), Vector2(-s * 0.3, -s * 0.12), Vector2(-s, -s * 0.07), Vector2(-s, s * 0.07), Vector2(-s * 0.3, s * 0.12)], tint, alpha)
 			_needle(Vector2(-s * 0.95, 0), Vector2(-s * 0.05, 0), s * 0.12, Color(core, alpha), 0.8)
 		"spear":
-			draw_line(Vector2(-s, 0), Vector2(-s * 0.25, 0), Color(edge, alpha), 7.0)
-			draw_line(Vector2(-s, 0), Vector2(-s * 0.25, 0), Color(tint, alpha), 3.5)
+			_line(Vector2(-s, 0), Vector2(-s * 0.25, 0), Color(edge, alpha), 7.0)
+			_line(Vector2(-s, 0), Vector2(-s * 0.25, 0), Color(tint, alpha), 3.5)
 			_solid([Vector2(0, 0), Vector2(-s * 0.2, -s * 0.09), Vector2(-s * 0.36, 0), Vector2(-s * 0.2, s * 0.09)], core, alpha)
 		"star":
 			var points: PackedVector2Array = PackedVector2Array()
 			for i: int in 8:
 				points.append(_polar(i * 45.0, s * (0.5 if i % 2 == 0 else 0.17)))
 			_solid(points, tint, alpha)
-			draw_circle(Vector2.ZERO, s * 0.09, Color(core, alpha))
+			_circle(Vector2.ZERO, s * 0.09, Color(core, alpha))
 		"shard":
 			_solid([Vector2(0, 0), Vector2(-s * 0.35, -s * 0.2), Vector2(-s, 0), Vector2(-s * 0.35, s * 0.2)], tint, alpha)
 			_fan([Vector2(-s * 0.05, 0), Vector2(-s * 0.35, -s * 0.18), Vector2(-s * 0.95, 0)], Color(core, alpha * 0.85))
@@ -235,14 +227,14 @@ func _thing(kind: String, point: Vector2, angle: float, size: float, alpha: floa
 			_arc_blade(s * 0.5, s * 0.3, -110.0, 110.0, 1.0, alpha)
 		"feather":
 			_solid([Vector2(0, 0), Vector2(-s * 0.4, -s * 0.2), Vector2(-s * 0.9, -s * 0.12), Vector2(-s, 0), Vector2(-s * 0.4, s * 0.12)], tint, alpha, 1.5)
-			draw_line(Vector2(-s * 1.15, 0), Vector2(-s * 0.1, 0), Color(core, alpha), 1.5)
+			_line(Vector2(-s * 1.15, 0), Vector2(-s * 0.1, 0), Color(core, alpha), 1.5)
 		"orb":
 			for i: int in 5:
 				var u: float = 1.0 - i / 5.0
-				draw_circle(Vector2(-s * 0.42 * i, sin(_time * 30.0 + i) * s * 0.06 * i), s * 0.5 * u + 2.5, Color(edge, alpha * 0.55 * u))
-				draw_circle(Vector2(-s * 0.42 * i, sin(_time * 30.0 + i) * s * 0.06 * i), s * 0.5 * u, Color(tint, alpha * u))
-			draw_circle(Vector2(s * 0.05, 0), s * 0.3, Color(core, alpha))
+				_circle(Vector2(-s * 0.42 * i, sin(_time * 30.0 + i) * s * 0.06 * i), s * 0.5 * u + 2.5, Color(edge, alpha * 0.55 * u))
+				_circle(Vector2(-s * 0.42 * i, sin(_time * 30.0 + i) * s * 0.06 * i), s * 0.5 * u, Color(tint, alpha * u))
+			_circle(Vector2(s * 0.05, 0), s * 0.3, Color(core, alpha))
 		"rock":
 			_solid([Vector2(s * 0.5, 0), Vector2(s * 0.2, -s * 0.42), Vector2(-s * 0.3, -s * 0.36), Vector2(-s * 0.5, s * 0.1), Vector2(-s * 0.1, s * 0.45), Vector2(s * 0.36, s * 0.3)], tint, alpha)
 			_fan([Vector2(s * 0.3, -s * 0.05), Vector2(s * 0.1, -s * 0.32), Vector2(-s * 0.25, -s * 0.26), Vector2(-s * 0.1, 0)], Color(core, alpha * 0.6))
-	draw_set_transform(Vector2.ZERO)
+	_place(Vector2.ZERO)

@@ -65,6 +65,7 @@ var playing: bool = true
 ## Expressions and blinking. Use `face.express("hurt", 0.5)`.
 var face: HeroFace = HeroFace.new()
 var _time: float = 0.0
+var _worn: String = ""
 var _sprites: Dictionary = {}
 var _rig: Node2D = Node2D.new()
 var _aura: GearSparks = GearSparks.new()
@@ -84,14 +85,22 @@ func _init() -> void:
 
 ## look = {skin, hair, hair_color}; gear = {slot: item id}.
 func dress(look: Dictionary, gear: Dictionary) -> void:
+	# Picking up loot asks for this too, and loading the big sheets again would freeze the game for a moment.
+	var worn: String = JSON.stringify([look, gear])
+	if worn == _worn:
+		return
+	_worn = worn
+	var old: Array = _sprites.values().map(func(sprite: GearSprite) -> Texture2D: return sprite.texture)
 	for layer: String in LAYERS:
 		_set_layer(layer, "", Color.WHITE)
 	_set_layer("body", "body", SKINS[clampi(int(look.get("skin", 0)), 0, SKINS.size() - 1)])
 	_set_layer("face", "face", Color.WHITE)
 	var hair_color: Color = HAIR_COLORS[clampi(int(look.get("hair_color", 0)), 0, HAIR_COLORS.size() - 1)]
 	_set_layer("hair", "hair_%d" % clampi(int(look.get("hair", 0)), 0, HAIR_STYLES - 1), hair_color)
-	_set_layer("top", "top_shirt", Color("cfc8ba"))
-	_set_layer("bottom", "bottom", Color("8d8577"))
+	if not DB.item(str(gear.get("top", ""))).has("look"):
+		_set_layer("top", "top_shirt", Color("cfc8ba"))
+	if not DB.item(str(gear.get("bottom", ""))).has("look"):
+		_set_layer("bottom", "bottom", Color("8d8577"))
 	for slot: String in gear:
 		if slot in LAYERS:
 			var def: Dictionary = DB.item(str(gear[slot]))
@@ -100,6 +109,7 @@ func dress(look: Dictionary, gear: Dictionary) -> void:
 	var weapon: GearSprite = _sprites["weapon"]
 	_sparks.setup(weapon.gem, weapon.tier, weapon.reach)
 	_aura.setup(_sprites["top"].gem, GearSparks.OUTFIT.map(func(slot: String) -> int: return _sprites[slot].tier).min())
+	old.clear()  # held until now so that sheets still in use stay in memory
 	_show_frame()
 
 

@@ -42,7 +42,7 @@ void fragment() {
 		color += band * shine * smoothstep(0.45, 0.8, high) * 0.8;
 	}
 	float alpha = texel.a;
-	if (glow > 0.0) {
+	if (glow > 0.0 && alpha < 0.996) {
 		float near = 0.0;
 		for (int i = 0; i < 8; i++) {
 			vec2 way = vec2(cos(float(i) * 0.7854), sin(float(i) * 0.7854));

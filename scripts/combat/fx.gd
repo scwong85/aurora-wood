@@ -107,10 +107,10 @@ func _shape_lightning(p: float) -> void:
 		var wide: float = _n("size", 7.0) * (1.0 - 0.5 * p)
 		for fork: int in [3, 5]:
 			var twig: PackedVector2Array = [line[fork], line[fork] + Vector2((_r(fork + beat) - 0.5) * 70.0, 30.0) , line[fork] + Vector2((_r(fork + beat) - 0.5) * 120.0, 56.0)]
-			draw_polyline(twig, Color(tint, alpha * 0.8), wide * 0.55)
-		draw_polyline(line, Color(edge, alpha * 0.6), wide * 2.2)
-		draw_polyline(line, Color(tint, alpha), wide * 1.4)
-		draw_polyline(line, Color(core, alpha), wide * 0.55)
+			_polyline(twig, Color(tint, alpha * 0.8), wide * 0.55)
+		_polyline(line, Color(edge, alpha * 0.6), wide * 2.2)
+		_polyline(line, Color(tint, alpha), wide * 1.4)
+		_polyline(line, Color(core, alpha), wide * 0.55)
 
 
 # --- Sky --------------------------------------------------------------------------------------
@@ -136,9 +136,9 @@ func _shape_moon(p: float) -> void:
 	_halo(Vector2.ZERO, Vector2.ONE * radius * 4.0, Color(tint, 0.6 * alpha))
 	if recipe.get("eclipse", false):
 		var slide: float = (1.0 - _out(p * 3.0)) * radius * 1.6
-		draw_circle(Vector2.ZERO, radius * 1.1, Color(tint, alpha))
-		draw_circle(Vector2.ZERO, radius * 1.03, Color(core, alpha))
-		draw_circle(Vector2(slide, -slide * 0.4), radius, Color(edge, alpha))
+		_circle(Vector2.ZERO, radius * 1.1, Color(tint, alpha))
+		_circle(Vector2.ZERO, radius * 1.03, Color(core, alpha))
+		_circle(Vector2(slide, -slide * 0.4), radius, Color(edge, alpha))
 		return
 	# Two arcs that meet at the horns: the round back, and a flatter one hollowing out the front.
 	for tone: Array in [[edge, 1.09, 0.0], [tint, 1.0, 0.0], [core, 0.93, 0.13]]:
@@ -175,9 +175,9 @@ func _shape_halo(_p: float) -> void:
 	var line: PackedVector2Array = PackedVector2Array()
 	for i: int in 33:
 		line.append(_polar(i * 11.25, _n("r", 16.0), _n("sq", 0.3)) + Vector2(0, sin(_time * 2.5) * 1.5))
-	draw_polyline(line, Color(edge, alpha * 0.8), _n("w", 3.0) + 3.0)
-	draw_polyline(line, Color(tint, alpha), _n("w", 3.0))
-	draw_polyline(line, Color(core, alpha), _n("w", 3.0) * 0.4)
+	_polyline(line, Color(edge, alpha * 0.8), _n("w", 3.0) + 3.0)
+	_polyline(line, Color(tint, alpha), _n("w", 3.0))
+	_polyline(line, Color(core, alpha), _n("w", 3.0) * 0.4)
 
 
 # --- Living things ----------------------------------------------------------------------------
@@ -188,7 +188,7 @@ func _shape_beast(p: float) -> void:
 	var alpha: float = clampf(p / 0.1, 0.0, 1.0) * (1.0 - _in((p - 0.55) / 0.45)) * _n("a", 0.95)
 	var size: float = _n("size", 60.0) * (0.8 + 0.3 * _out(p * 2.0))
 	var at: Vector2 = Vector2(_n("reach", 120.0) * _out(p * 1.5), 0).rotated(deg_to_rad(_n("angle", 0.0)))
-	draw_set_transform(at, deg_to_rad(_n("angle", 0.0)), Vector2.ONE * size / 60.0)
+	_place(at, deg_to_rad(_n("angle", 0.0)), Vector2.ONE * size / 60.0)
 	if kind == "owl":
 		_draw_owl(at, size / 60.0, p, alpha)
 	else:
@@ -206,12 +206,12 @@ func _shape_beast(p: float) -> void:
 		else:
 			_solid([Vector2(-22, -20), Vector2(-26, -48), Vector2(-4, -25)], tint, alpha)
 		_needle(Vector2(2, -18), Vector2(18, -13), 7.0, Color(core, alpha))
-	draw_set_transform(Vector2.ZERO)
+	_place(Vector2.ZERO)
 
 
 ## Owls glide in upright and facing the player, whichever way they travel.
 func _draw_owl(at: Vector2, grow: float, p: float, alpha: float) -> void:
-	draw_set_transform(at, 0.0, Vector2.ONE * grow)
+	_place(at, 0.0, Vector2.ONE * grow)
 	var flap: float = sin(p * 16.0) * 12.0
 	for side: float in [-1.0, 1.0]:
 		for i: int in 5:
@@ -220,12 +220,12 @@ func _draw_owl(at: Vector2, grow: float, p: float, alpha: float) -> void:
 			_needle(Vector2(side * 10.0, -4.0 + i * 4.0), tip, 14.0, Color(tint, alpha), 0.6)
 	_solid([Vector2(-20, -16), Vector2(-22, -40), Vector2(-8, -31), Vector2(8, -31), Vector2(22, -40), Vector2(20, -16), Vector2(19, 12), Vector2(0, 32), Vector2(-19, 12)], tint, alpha)
 	for side: float in [-1.0, 1.0]:
-		draw_circle(Vector2(side * 9.0, -14), 9.5, Color(edge, alpha))
-		draw_circle(Vector2(side * 9.0, -14), 7.5, Color(core, alpha))
-		draw_circle(Vector2(side * 8.0, -13), 3.5, Color("241a2c", alpha))
+		_circle(Vector2(side * 9.0, -14), 9.5, Color(edge, alpha))
+		_circle(Vector2(side * 9.0, -14), 7.5, Color(core, alpha))
+		_circle(Vector2(side * 8.0, -13), 3.5, Color("241a2c", alpha))
 	_fan([Vector2(-4, -8), Vector2(4, -8), Vector2(0, 2)], Color("ffb03c", alpha))
 	for i: int in 3:
-		draw_line(Vector2(-7 + i * 7, 8), Vector2(-4 + i * 7, 12), Color(edge, alpha), 2.0)
+		_line(Vector2(-7 + i * 7, 8), Vector2(-4 + i * 7, 12), Color(edge, alpha), 2.0)
 
 
 ## Curling brambles growing out of the ground. n, w, h.
@@ -240,8 +240,8 @@ func _shape_vines(_p: float) -> void:
 		for step: int in 12:
 			var u: float = step / 11.0 * alpha
 			line.append(foot + Vector2(turn * (sin(u * 5.0 + sin(_time * 2.0 + i) * 0.3) * 17.0 + u * 12.0), -height * (u - 0.35 * u * u * u)))
-		draw_polyline(line, Color(edge, alpha), 8.0)
-		draw_polyline(line, Color(tint, alpha), 4.5)
+		_polyline(line, Color(edge, alpha), 8.0)
+		_polyline(line, Color(tint, alpha), 4.5)
 		for step: int in range(2, 11, 2):
 			var side: Vector2 = (line[step + 1] - line[step - 1]).orthogonal().normalized() * (9.0 if step % 4 == 0 else -9.0)
 			_fan([line[step] - side.orthogonal() * 0.35, line[step] + side, line[step] + side.orthogonal() * 0.35], Color(core, alpha))
@@ -258,8 +258,8 @@ func _shape_smoke(p: float) -> void:
 		var spot: Vector2 = Vector2((_r(i + 7) - 0.5) * _n("w", 80.0) * spread + sin(_time * 1.6 + i) * 8.0, (0.5 - _r(i + 11)) * _n("h", 50.0) - q * 16.0)
 		var size: float = _n("size", 18.0) * (0.6 + 0.7 * _r(i + 19)) * (0.7 + 0.5 * q)
 		var level: float = alpha * _n("a", 0.6) * (sin(PI * q) if loop else 1.0 - _in(p))
-		draw_circle(spot, size, Color(edge, level * 0.8))
-		draw_circle(spot - Vector2(size, size) * 0.16, size * 0.78, Color(tint, level))
+		_circle(spot, size, Color(edge, level * 0.8))
+		_circle(spot - Vector2(size, size) * 0.16, size * 0.78, Color(tint, level))
 
 
 ## A sight that closes in on its mark. r.
@@ -267,10 +267,10 @@ func _shape_reticle(p: float) -> void:
 	var alpha: float = _presence(0.08, 0.2)
 	var radius: float = _n("r", 26.0) * (1.0 if loop else 1.0 + 1.6 * (1.0 - _out(p * 2.2)))
 	for tone: Array in [[edge, 5.5], [tint, 2.5]]:
-		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 40, Color(tone[0], alpha), float(tone[1]))
+		_ring(Vector2.ZERO, radius + float(tone[1]) * 0.5, float(tone[1]), Color(tone[0], alpha))
 		for i: int in 4:
-			draw_line(_polar(i * 90.0 + _time * _n("speed", 60.0), radius * 0.55), _polar(i * 90.0 + _time * _n("speed", 60.0), radius * 1.4), Color(tone[0], alpha), float(tone[1]))
-	draw_circle(Vector2.ZERO, 2.5, Color(core, alpha))
+			_line(_polar(i * 90.0 + _time * _n("speed", 60.0), radius * 0.55), _polar(i * 90.0 + _time * _n("speed", 60.0), radius * 1.4), Color(tone[0], alpha), float(tone[1]))
+	_circle(Vector2.ZERO, 2.5, Color(core, alpha))
 
 
 ## Tall panes of glass standing around the hero. n, r, h.
@@ -283,7 +283,7 @@ func _shape_panes(p: float) -> void:
 		var half: float = _n("h", 60.0) * 0.5
 		var thin: float = _n("w", 13.0) * (0.35 + 0.65 * absf(sin(deg_to_rad(angle))))
 		_solid([spot + Vector2(0, -half), spot + Vector2(thin, -half * 0.4), spot + Vector2(thin, half * 0.4), spot + Vector2(0, half), spot + Vector2(-thin, half * 0.4), spot + Vector2(-thin, -half * 0.4)], tint, alpha * _n("a", 0.5), 1.5)
-		draw_line(spot + Vector2(-thin * 0.4, half * 0.4), spot + Vector2(thin * 0.5, -half * 0.45), Color(core, alpha), 2.0)
+		_line(spot + Vector2(-thin * 0.4, half * 0.4), spot + Vector2(thin * 0.5, -half * 0.45), Color(core, alpha), 2.0)
 
 
 ## A long ribbon trailing behind a dash. len, w, wave.

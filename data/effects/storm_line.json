@@ -97,7 +97,7 @@
     ]
   },
   "skybreak": {
-    "gesture": "raise", "sound": "thunder", "darken": 1.8, "linger": 0.35, "spread": 0.09, "finish_at": 0.75, "finish_sound": "sky_split", "finish_shake": 16, "freeze": 0.1, "impact_sound": "impact_zap",
+    "gesture": "raise", "sound": "thunder", "darken": 1.8, "linger": 0.35, "spread": 0.09, "finish_at": 0.75, "finish_sound": "sky_split", "finish_shake": 16, "freeze": 0.04, "impact_sound": "impact_zap",
     "cast": [
       {"shape": "smoke", "x": 130, "y": -190, "n": 14, "w": 500, "h": 40, "size": 46, "a": 0.9, "life": 1.7, "c": "6a78a8", "edge": "2a2f58"},
       {"shape": "sigil", "on": "feet", "x": 130, "r": 150, "points": 6, "speed": 120, "life": 1.0, "c": "fff6a0", "edge": "6a5a9a"}

@@ -114,7 +114,7 @@
     ]
   },
   "choir_of_dawn": {
-    "gesture": "raise", "sound": "choir", "darken": 1.9, "linger": 0.55, "spread": 0.1, "finish_at": 0.55, "finish_sound": "dawn_burst", "finish_shake": 10, "freeze": 0.1, "impact_sound": "impact_holy",
+    "gesture": "raise", "sound": "choir", "darken": 1.9, "linger": 0.55, "spread": 0.1, "finish_at": 0.55, "finish_sound": "dawn_burst", "finish_shake": 10, "freeze": 0.04, "impact_sound": "impact_holy",
     "cast": [
       {"shape": "wings", "follow": true, "r": 150, "y": -26, "delay": 0.1, "life": 1.6, "c": "fff8d8", "edge": "c9a04a", "core": "ffffff"},
       {"shape": "sigil", "on": "feet", "r": 230, "points": 9, "speed": 30, "life": 1.6, "c": "ffe9a0", "edge": "b98a3c"},

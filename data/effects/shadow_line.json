@@ -127,7 +127,7 @@
     ]
   },
   "eclipse_storm": {
-    "gesture": "raise", "sound": "moon", "darken": 2.0, "linger": 0.5, "spread": 0.08, "finish_at": 1.0, "finish_sound": "eclipse", "finish_shake": 14, "freeze": 0.1, "impact_sound": "impact_shadow",
+    "gesture": "raise", "sound": "moon", "darken": 2.0, "linger": 0.5, "spread": 0.08, "finish_at": 1.0, "finish_sound": "eclipse", "finish_shake": 14, "freeze": 0.04, "impact_sound": "impact_shadow",
     "cast": [
       {"shape": "moon", "x": 60, "y": -170, "r": 66, "eclipse": true, "delay": 0.05, "life": 1.9, "c": "a98cff", "edge": "0c0818", "core": "ffffff"},
       {"shape": "sigil", "on": "feet", "x": 60, "r": 190, "points": 7, "speed": -50, "life": 1.7, "c": "a98cff", "edge": "2a1c5a"},
