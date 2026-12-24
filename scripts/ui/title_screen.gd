@@ -5,10 +5,12 @@ extends CanvasLayer
 signal start_requested(hero: CharacterData, slot: int)
 
 const NAME_LENGTH: int = 14
+const PER_PAGE: int = 4
 
 var _root: Control = Control.new()
 var _center: CenterContainer = CenterContainer.new()
 var _slot: int = 0
+var _slot_page: int = 0
 var _draft: Dictionary = {}
 var _time: float = 0.0
 var _clouds: Array[TextureRect] = []
@@ -44,6 +46,11 @@ func _ready() -> void:
 	_show_slots()
 
 
+## Call before adding to the tree: starts on the page that holds this slot.
+func open_at(slot: int) -> void:
+	_slot_page = floori(float(slot) / PER_PAGE)
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	for i: int in _clouds.size():
@@ -63,9 +70,21 @@ func _page() -> VBoxContainer:
 
 func _show_slots() -> void:
 	var page: VBoxContainer = _page()
-	page.add_child(UiTheme.label("Choose a hero", 24))
+	var heading: HBoxContainer = UiTheme.row(6)
+	var title: Label = UiTheme.label("Choose a hero", 24)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(title)
+	for index: int in ceili(float(SaveManager.SLOTS) / PER_PAGE):
+		var first: int = index * PER_PAGE
+		var last: int = mini(first + PER_PAGE, SaveManager.SLOTS)
+		var tab: Button = UiTheme.button("%d-%d" % [first + 1, last], _open_slot_page.bind(index), 74)
+		tab.toggle_mode = true
+		tab.set_pressed_no_signal(index == _slot_page)
+		tab.tooltip_text = "%d heroes here" % range(first, last).filter(SaveManager.exists).size()
+		heading.add_child(tab)
+	page.add_child(heading)
 	var cards: HBoxContainer = UiTheme.row(14)
-	for slot: int in SaveManager.SLOTS:
+	for slot: int in range(_slot_page * PER_PAGE, mini((_slot_page + 1) * PER_PAGE, SaveManager.SLOTS)):
 		cards.add_child(_slot_card(slot))
 	page.add_child(cards)
 	var tools: HBoxContainer = UiTheme.row()
@@ -76,6 +95,11 @@ func _show_slots() -> void:
 		tools.add_child(UiTheme.button("Quit", func() -> void: get_tree().quit(), 130))
 	page.add_child(tools)
 	UiTheme.focus_first(cards)
+
+
+func _open_slot_page(index: int) -> void:
+	_slot_page = index
+	_show_slots()
 
 
 func _slot_card(slot: int) -> PanelContainer:

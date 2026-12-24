@@ -4,7 +4,7 @@ extends RefCounted
 ## first, and the previous save is kept as a backup for corrupted files.
 
 const VERSION: int = 2
-const SLOTS: int = 3
+const SLOTS: int = 12
 
 static var root: String = "user://saves"
 

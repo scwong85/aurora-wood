@@ -164,9 +164,16 @@ func test_title_screen_pages() -> void:
 	var hero: CharacterData = get_signal_parameters(title, "start_requested")[0]
 	assert_true(hero.permadeath)
 	SaveManager.save(1, hero)
-	title._show_slots()
-	await wait_process_frames(2)
+	SaveManager.save(9, hero)
+	for page: int in 3:
+		title._open_slot_page(page)
+		await wait_process_frames(2)
+		_assert_rect_fits("slots", (title._center.get_child(0) as Control).get_global_rect())
+		var play: Array = title.find_children("*", "Button", true, false).filter(
+			func(b: Button) -> bool: return b.text == "Play")
+		assert_eq(play.size(), [1, 0, 1][page], "hero is on its own page")
 	title._show_credits()
 	SaveManager.delete(1)
+	SaveManager.delete(9)
 	SaveManager.root = "user://saves"
 	title.free()

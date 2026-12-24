@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 12 save slots, up from 3, shown four to a page
 - Moved from Godot 4.6.2 to 4.8
 - Smooth scrolling on every refresh rate: motion is now interpolated between physics steps
 - Optional frame rate display in Settings

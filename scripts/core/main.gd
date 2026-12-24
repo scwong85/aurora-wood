@@ -18,9 +18,10 @@ func show_title() -> void:
 			node.queue_free()
 	_ui = null
 	_world = null
+	_title = TitleScreen.new()
+	_title.open_at(maxi(Game.slot, 0))
 	Game.hero = null
 	Game.slot = -1
-	_title = TitleScreen.new()
 	_title.start_requested.connect(start_game)
 	add_child(_title)
 	Sound.music("title")
