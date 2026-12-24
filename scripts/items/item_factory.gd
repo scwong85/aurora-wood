@@ -1,0 +1,62 @@
+class_name ItemFactory
+extends RefCounted
+## Item instances are plain dictionaries so they serialise directly into saves.
+## Stackable: {id, qty}. Equipment also has {slots, ups, bonus}.
+
+const RARITY_COLORS: Dictionary = {
+	"common": Color("f4ead2"), "uncommon": Color("7cc4ff"),
+	"rare": Color("c99bff"), "unique": Color("ffd257"),
+}
+const STAT_NAMES: Dictionary = {
+	"str": "STR", "dex": "DEX", "int": "INT", "luk": "LUK", "wa": "Weapon Attack",
+	"ma": "Magic Attack", "def": "Defense", "mdef": "Magic Defense", "acc": "Accuracy",
+	"avd": "Avoid", "speed": "Speed", "jump": "Jump", "hp": "Max HP", "mp": "Max MP",
+	"crit_rate": "Crit Rate", "crit_damage": "Crit Damage",
+}
+
+
+static func create(id: String, qty: int = 1) -> Dictionary:
+	var def: Dictionary = DB.item(id)
+	var item: Dictionary = {"id": id, "qty": qty}
+	if def.get("tab", "") == "equip":
+		item["qty"] = 1
+		item["slots"] = int(def.get("upgrade_slots", 0))
+		item["ups"] = 0
+		item["bonus"] = {}
+	return item
+
+
+static func total_stats(item: Dictionary) -> Dictionary:
+	var stats: Dictionary = (DB.item(str(item["id"])).get("stats", {}) as Dictionary).duplicate()
+	var bonus: Dictionary = item.get("bonus", {})
+	for key: String in bonus:
+		stats[key] = float(stats.get(key, 0)) + float(bonus[key])
+	return stats
+
+
+static func display_name(item: Dictionary) -> String:
+	var text: String = DB.item_name(str(item["id"]))
+	var ups: int = int(item.get("ups", 0))
+	return text if ups == 0 else "%s (+%d)" % [text, ups]
+
+
+static func rarity_color(id: String) -> Color:
+	return RARITY_COLORS.get(DB.item(id).get("rarity", "common"), Color.WHITE)
+
+
+static func sell_price(id: String) -> int:
+	return floori(float(DB.item(id).get("price", 0)) * 0.3)
+
+
+static func describe(item: Dictionary) -> String:
+	var def: Dictionary = DB.item(str(item["id"]))
+	var lines: PackedStringArray = []
+	if def.has("desc"):
+		lines.append(str(def["desc"]))
+	if def.get("tab", "") == "equip":
+		var stats: Dictionary = total_stats(item)
+		for key: String in stats:
+			lines.append("%s: %+d" % [STAT_NAMES.get(key, key), int(stats[key])])
+		lines.append("Upgrade slots: %d" % int(item.get("slots", 0)))
+	lines.append("Sells for %d coins" % sell_price(str(item["id"])) if def.get("price", 0) else "Cannot be sold")
+	return "\n".join(lines)

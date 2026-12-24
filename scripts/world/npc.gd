@@ -1,0 +1,64 @@
+class_name Npc
+extends Node2D
+## A villager drawn with the same paper-doll layers as the hero.
+
+var id: String = ""
+var _doll: PaperDoll = PaperDoll.new()
+var _marker: Label = Label.new()
+var _time: float = 0.0
+
+
+func _ready() -> void:
+	z_index = -1
+	var def: Dictionary = DB.npcs[id]
+	add_child(_doll)
+	_doll.dress(def["look"], def["look"])
+	var plate: Label = Label.new()
+	plate.text = str(def["name"])
+	plate.add_theme_font_size_override("font_size", 11)
+	plate.add_theme_color_override("font_color", Color("ffe9a8"))
+	plate.add_theme_color_override("font_outline_color", Color("3a2a22"))
+	plate.add_theme_constant_override("outline_size", 5)
+	plate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	plate.size = Vector2(140, 16)
+	plate.position = Vector2(-70, 3)
+	plate.z_index = 9
+	add_child(plate)
+	_marker.add_theme_font_size_override("font_size", 26)
+	_marker.add_theme_constant_override("outline_size", 8)
+	_marker.add_theme_color_override("font_outline_color", Color("3a2a22"))
+	_marker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_marker.size = Vector2(40, 32)
+	add_child(_marker)
+	for signal_ref: Signal in [Events.quests_changed, Events.inventory_changed, Events.stats_changed]:
+		signal_ref.connect(_refresh)
+	_refresh()
+
+
+## "?" ready to hand in, "!" new quest, grey "?" in progress.
+func _refresh() -> void:
+	_marker.text = ""
+	for quest_id: String in DB.quests:
+		var quest: Dictionary = DB.quests[quest_id]
+		if quest["turn_in"] == id and QuestLog.is_complete(Game.hero, quest_id):
+			_mark("?", Color("ffd84d"))
+			return
+		if quest["giver"] == id and QuestLog.is_available(Game.hero, quest_id):
+			_mark("!", Color("ffd84d"))
+		elif _marker.text == "" and quest["turn_in"] == id and QuestLog.state(Game.hero, quest_id) == "active":
+			_mark("?", Color("b8b8b8"))
+	if _marker.text == "" and "job" in DB.npcs[id].get("services", []) and Game.hero.tier() == 0 \
+			and QuestLog.state(Game.hero, "first_trial") == "done":
+		_mark("!", Color("8fe0ff"))
+
+
+func _mark(text: String, color: Color) -> void:
+	_marker.text = text
+	_marker.add_theme_color_override("font_color", color)
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	_marker.position = Vector2(-20, -100 + sin(_time * 3.0) * 3.0)
+	if Game.player != null and absf(Game.player.global_position.x - global_position.x) < 160.0:
+		_doll.scale.x = 1.0 if Game.player.global_position.x >= global_position.x else -1.0

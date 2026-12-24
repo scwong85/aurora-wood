@@ -1,0 +1,390 @@
+class_name Player
+extends CharacterBody2D
+## Hero controller. The node origin is the point between the hero's feet.
+
+const GRAVITY: float = 1800.0
+const MAX_FALL: float = 900.0
+const GROUND_ACCEL: float = 1400.0
+const AIR_ACCEL: float = 650.0
+const CLIMB_SPEED: float = 100.0
+const COYOTE_TIME: float = 0.08
+const JUMP_BUFFER: float = 0.1
+const DROP_TIME: float = 0.18
+const HURT_INVULNERABLE: float = 1.2
+const REGEN_INTERVAL: float = 4.0
+const LAYER_ONE_WAY: int = 2
+const BODY: Vector2 = Vector2(20, 48)
+
+var status: StatusSet = StatusSet.new()
+var facing: int = 1
+var invulnerable: float = 0.0
+var dead: bool = false
+var cooldowns: Dictionary = {}
+var attack_lock: float = 0.0
+
+var _rope: Dictionary = {}
+var _rope_block: float = 0.0
+var _coyote: float = 0.0
+var _buffer: float = 0.0
+var _drop: float = 0.0
+var _hurt: float = 0.0
+var _dash: float = 0.0
+var _regen: float = REGEN_INTERVAL
+var _auto_potion: float = 0.0
+var _safe_spot: Vector2 = Vector2.ZERO
+
+@onready var doll: PaperDoll = $Doll
+@onready var camera: Camera2D = $Camera
+
+
+func _ready() -> void:
+	refresh_look()
+	Events.inventory_changed.connect(refresh_look)
+	Events.level_up.connect(_on_level_up)
+
+
+func refresh_look() -> void:
+	doll.dress_hero(Game.hero)
+
+
+func center() -> Vector2:
+	return global_position + Vector2(0, -BODY.y * 0.5)
+
+
+func hurt_rect() -> Rect2:
+	var height: float = BODY.y * (0.6 if doll.anim == "crouch" else 1.0)
+	return Rect2(global_position + Vector2(-BODY.x * 0.5, -height), Vector2(BODY.x, height))
+
+
+func place(point: Vector2) -> void:
+	global_position = point
+	velocity = Vector2.ZERO
+	_rope = {}
+	_safe_spot = point
+	camera.reset_smoothing()
+
+
+func is_climbing() -> bool:
+	return not _rope.is_empty()
+
+
+func is_staggered() -> bool:
+	return dead or _hurt > 0.0
+
+
+func can_act() -> bool:
+	return not dead and not status.has("stun") and _hurt <= 0.0 and not Game.world.input_locked()
+
+
+func _physics_process(delta: float) -> void:
+	_tick_timers(delta)
+	if dead:
+		velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
+		velocity.y = minf(velocity.y + GRAVITY * delta, MAX_FALL)
+		move_and_slide()
+		return
+	var act: bool = can_act()
+	var direction: float = Input.get_axis("move_left", "move_right") if act else 0.0
+	var vertical: float = Input.get_axis("move_up", "move_down") if act else 0.0
+	if act:
+		_handle_actions(vertical)
+	if is_climbing():
+		_climb(direction, vertical)
+	else:
+		_move(delta, direction, vertical, act)
+	_animate(direction, vertical)
+	_check_contact()
+	_keep_in_bounds()
+
+
+func _tick_timers(delta: float) -> void:
+	invulnerable = maxf(0.0, invulnerable - delta)
+	attack_lock = maxf(0.0, attack_lock - delta)
+	_rope_block = maxf(0.0, _rope_block - delta)
+	_hurt = maxf(0.0, _hurt - delta)
+	_dash = maxf(0.0, _dash - delta)
+	_buffer = maxf(0.0, _buffer - delta)
+	_auto_potion = maxf(0.0, _auto_potion - delta)
+	if _drop > 0.0:
+		_drop -= delta
+		if _drop <= 0.0 and not is_climbing():
+			set_collision_mask_value(LAYER_ONE_WAY, true)
+	for id: String in cooldowns.keys():
+		cooldowns[id] = float(cooldowns[id]) - delta
+		if float(cooldowns[id]) <= 0.0:
+			cooldowns.erase(id)
+	doll.modulate.a = 0.45 if invulnerable > 0.0 and not dead and fmod(invulnerable, 0.16) > 0.08 else 1.0
+	if dead:
+		return
+	_tick_buffs(delta)
+	var poison: int = status.tick(delta)
+	if poison > 0:
+		_lose_hp(mini(poison, Game.hero.hp - 1), Color("a6e05a"))
+	_regen -= delta
+	if _regen <= 0.0:
+		_regen = REGEN_INTERVAL
+		var resting: float = 0.01 if Game.world.is_town() else 0.0
+		var total: Dictionary = Game.stats()
+		restore(int(total["hp_regen"]) + ceili(resting * 5.0 * float(total["max_hp"])),
+			int(total["mp_regen"]) + ceili((resting * 5.0 + 0.01) * float(total["max_mp"])), false)
+	_try_auto_potion()
+
+
+func _tick_buffs(delta: float) -> void:
+	var expired: bool = false
+	for id: String in Game.hero.buffs.keys():
+		Game.hero.buffs[id]["time"] = float(Game.hero.buffs[id]["time"]) - delta
+		if float(Game.hero.buffs[id]["time"]) <= 0.0:
+			Game.hero.buffs.erase(id)
+			expired = true
+	if expired:
+		Game.hero.clamp_vitals()
+		Events.stats_changed.emit()
+
+
+func _try_auto_potion() -> void:
+	if _auto_potion > 0.0 or Game.world.is_town():
+		return
+	var total: Dictionary = Game.stats()
+	for kind: String in ["hp", "mp"]:
+		var threshold: float = float(Settings.get_value("auto_" + kind))
+		var current: int = Game.hero.hp if kind == "hp" else Game.hero.mp
+		if threshold > 0.0 and current < float(total["max_" + kind]) * threshold:
+			for id: String in Game.hero.item_keys:
+				if id != "" and DB.item(id).get("use", {}).has(kind) and Game.use_item(id):
+					_auto_potion = 0.8
+					return
+
+
+# --- Input ------------------------------------------------------------------------
+
+func _handle_actions(vertical: float) -> void:
+	if Input.is_action_just_pressed("jump"):
+		_buffer = JUMP_BUFFER
+	if Input.is_action_just_pressed("move_up") and not is_climbing() and Game.world.interact(self):
+		return
+	if vertical != 0.0 and not is_climbing() and attack_lock <= 0.0:
+		_try_grab_rope(vertical)
+	if Input.is_action_just_pressed("pickup"):
+		Game.world.pickup_near(self)
+	for i: int in CharacterData.ITEM_SLOTS:
+		if Input.is_action_just_pressed("item_%d" % (i + 1)) and Game.hero.item_keys[i] != "":
+			Game.use_item(Game.hero.item_keys[i])
+	if is_climbing() or attack_lock > 0.0:
+		return
+	if Input.is_action_pressed("attack"):
+		SkillCaster.basic_attack(self)
+		return
+	for i: int in CharacterData.SKILL_SLOTS:
+		var id: String = Game.hero.skill_keys[i]
+		if id != "" and Input.is_action_pressed("skill_%d" % (i + 1)):
+			SkillCaster.cast(self, id, Input.is_action_just_pressed("skill_%d" % (i + 1)))
+			return
+
+
+# --- Movement -----------------------------------------------------------------------
+
+func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
+	var total: Dictionary = Game.stats()
+	var grounded: bool = is_on_floor()
+	if grounded:
+		_coyote = COYOTE_TIME
+		if attack_lock <= 0.0 and _drop <= 0.0:
+			_safe_spot = global_position
+	else:
+		_coyote = maxf(0.0, _coyote - delta)
+		velocity.y = minf(velocity.y + GRAVITY * delta, MAX_FALL)
+	if direction != 0.0 and attack_lock <= 0.0:
+		facing = 1 if direction > 0.0 else -1
+	var crouching: bool = grounded and vertical > 0.5 and act
+	if _dash > 0.0:
+		pass
+	elif grounded and (attack_lock > 0.0 or crouching):
+		velocity.x = move_toward(velocity.x, 0.0, GROUND_ACCEL * delta)
+	elif _hurt <= 0.0:
+		var target: float = direction * float(total["walk"]) * status.speed_mult()
+		velocity.x = move_toward(velocity.x, target, (GROUND_ACCEL if grounded else AIR_ACCEL) * delta)
+	if _buffer > 0.0 and _coyote > 0.0 and act:
+		_buffer = 0.0
+		_coyote = 0.0
+		if crouching and _standing_on_platform():
+			_drop = DROP_TIME
+			set_collision_mask_value(LAYER_ONE_WAY, false)
+			velocity.y = 60.0
+		else:
+			velocity.y = -float(total["jump_velocity"])
+			Sound.play("jump")
+	move_and_slide()
+
+
+func _standing_on_platform() -> bool:
+	for i: int in get_slide_collision_count():
+		var body: Object = get_slide_collision(i).get_collider()
+		if body is CollisionObject2D and (body as CollisionObject2D).get_collision_layer_value(LAYER_ONE_WAY):
+			return true
+	return false
+
+
+func _try_grab_rope(vertical: float) -> void:
+	if _rope_block > 0.0:
+		return
+	var rope: Dictionary = Game.world.rope_at(global_position, vertical > 0.0)
+	if rope.is_empty() or (vertical > 0.0 and is_on_floor() and global_position.y > float(rope["top"]) + 4.0):
+		return
+	_rope = rope
+	velocity = Vector2.ZERO
+	global_position.x = float(rope["x"])
+	if vertical > 0.0:
+		global_position.y = maxf(global_position.y, float(rope["top"]) + 6.0)
+	set_collision_mask_value(LAYER_ONE_WAY, false)
+
+
+func _climb(direction: float, vertical: float) -> void:
+	velocity = Vector2(0, vertical * CLIMB_SPEED * status.speed_mult())
+	if _buffer > 0.0 and direction != 0.0:
+		_buffer = 0.0
+		facing = 1 if direction > 0.0 else -1
+		_release_rope()
+		velocity = Vector2(direction * float(Game.stats()["walk"]), -float(Game.stats()["jump_velocity"]) * 0.75)
+		Sound.play("jump")
+		return
+	move_and_slide()
+	if global_position.y <= float(_rope["top"]):
+		global_position.y = float(_rope["top"]) - 0.5
+		_release_rope()
+		velocity = Vector2.ZERO
+	elif global_position.y >= float(_rope["bottom"]):
+		_release_rope()
+
+
+func _release_rope() -> void:
+	_rope = {}
+	_rope_block = 0.25
+	set_collision_mask_value(LAYER_ONE_WAY, true)
+
+
+## Quick horizontal burst used by movement skills.
+func dash(distance: float, iframes: float) -> void:
+	_dash = 0.18
+	velocity = Vector2(facing * distance / 0.18, minf(velocity.y, 0.0))
+	invulnerable = maxf(invulnerable, iframes)
+
+
+func _keep_in_bounds() -> void:
+	var bounds: Rect2 = Game.world.map.bounds()
+	global_position.x = clampf(global_position.x, bounds.position.x + 12.0, bounds.end.x - 12.0)
+	if global_position.y > bounds.end.y + 40.0:
+		place(_safe_spot)
+
+
+func _animate(direction: float, vertical: float) -> void:
+	doll.scale.x = facing
+	doll.playing = true
+	if is_climbing():
+		doll.play("climb")
+		doll.playing = vertical != 0.0
+	elif _hurt > 0.0 or status.has("stun"):
+		doll.play("hit")
+	elif attack_lock > 0.0:
+		pass
+	elif not is_on_floor():
+		doll.play("jump")
+	elif vertical > 0.5:
+		doll.play("crouch")
+	elif direction != 0.0:
+		doll.play("walk", false, absf(velocity.x) / 140.0)
+	else:
+		doll.play("idle")
+
+
+## Plays an attack animation stretched to `duration` and locks further attacks until it ends.
+func swing(anim: String, duration: float) -> void:
+	attack_lock = duration
+	doll.play(anim, true, doll.length(anim) / duration)
+
+
+# --- Health ---------------------------------------------------------------------------
+
+func restore(hp_gain: int, mp_gain: int, show_numbers: bool = true) -> void:
+	var total: Dictionary = Game.stats()
+	var hp_before: int = Game.hero.hp
+	Game.hero.hp = clampi(Game.hero.hp + hp_gain, 0, int(total["max_hp"]))
+	Game.hero.mp = clampi(Game.hero.mp + mp_gain, 0, int(total["max_mp"]))
+	if show_numbers and Game.hero.hp > hp_before:
+		Game.world.number(center(), str(Game.hero.hp - hp_before), Color("8ff08a"))
+
+
+func _check_contact() -> void:
+	if invulnerable > 0.0:
+		return
+	var mine: Rect2 = hurt_rect()
+	for monster: Monster in Game.world.monsters():
+		if monster.is_dangerous() and mine.intersects(monster.contact_rect()):
+			hurt(monster.def, float(monster.def["attack"]) * monster.status.attack_mult(), monster.global_position.x)
+			return
+
+
+## Resolves an incoming hit from a monster, projectile or hazard. Returns true if it connected.
+func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = false) -> bool:
+	if invulnerable > 0.0 or dead or Game.world.input_locked():
+		return false
+	var total: Dictionary = Game.stats()
+	if Game.rng.randf() > Formulas.hit_chance(float(source["accuracy"]), float(total["avd"])):
+		invulnerable = 0.6
+		Game.world.number(center(), "MISS", Color("cfd8e6"))
+		return false
+	var damage: int = Formulas.contact_damage(attack, float(total["mdef" if magical else "def"]))
+	var barrier: float = clampf(float(total["barrier"]) / 100.0, 0.0, 0.8)
+	if barrier > 0.0:
+		var absorbed: int = mini(floori(damage * barrier), Game.hero.mp)
+		Game.hero.mp -= absorbed
+		damage -= absorbed
+	invulnerable = HURT_INVULNERABLE
+	_hurt = 0.22
+	attack_lock = 0.0
+	if is_climbing():
+		_hurt = 0.0
+	else:
+		velocity = Vector2(120.0 if global_position.x >= from_x else -120.0, -180.0)
+	Sound.play("hurt")
+	_lose_hp(damage, Color("ff6f61"))
+	if not dead and source.has("inflict"):
+		var inflict: Dictionary = source["inflict"]
+		if Game.rng.randf() * 100.0 < float(inflict["chance"]):
+			status.apply(str(inflict["id"]), float(inflict["duration"]), float(inflict.get("power", 0)))
+			Game.toast(str(DB.statuses[inflict["id"]]["name"]) + "!", Color(str(DB.statuses[inflict["id"]]["color"])))
+	return true
+
+
+func _lose_hp(amount: int, color: Color) -> void:
+	if amount <= 0:
+		return
+	Game.hero.hp = maxi(0, Game.hero.hp - amount)
+	Game.world.number(center(), str(amount), color)
+	if Game.hero.hp <= 0:
+		_die()
+
+
+func _die() -> void:
+	dead = true
+	status.clear()
+	_release_rope()
+	doll.play("death", true)
+	Sound.play("death")
+	Game.handle_death()
+	Events.stats_changed.emit()
+
+
+func _on_level_up(_level: int) -> void:
+	Sound.play("level_up")
+	Game.world.vfx("levelup", global_position + Vector2(0, -40), Color("ffe58a"), 1, 1.3)
+	Game.world.number(center() + Vector2(0, -24), "LEVEL UP!", Color("ffe07a"), true)
+
+
+## Accuracy and attack penalties from ailments, applied on top of derived stats.
+func combat_stats() -> Dictionary:
+	var total: Dictionary = Game.stats().duplicate()
+	total["acc"] = float(total["acc"]) * status.accuracy_mult()
+	total["dmg_min"] = float(total["dmg_min"]) * status.attack_mult()
+	total["dmg_max"] = float(total["dmg_max"]) * status.attack_mult()
+	return total

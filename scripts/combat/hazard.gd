@@ -1,0 +1,87 @@
+class_name Hazard
+extends Node2D
+## A telegraphed area attack: shows a warning, then strikes.
+
+const DIR: String = "res://assets/sprites/fx/"
+
+var kind: String = "root"
+var area: Rect2 = Rect2()
+var delay: float = 1.0
+var attack: float = 10.0
+var source: Dictionary = {}
+var _time: float = 0.0
+var _struck: bool = false
+var _done: bool = false
+var _sprite: Sprite2D = Sprite2D.new()
+var _x: float = 0.0
+
+
+func _ready() -> void:
+	_sprite.texture = load(DIR + "hazard_%s.png" % kind)
+	_sprite.visible = false
+	add_child(_sprite)
+	_x = area.position.x
+
+
+func _physics_process(delta: float) -> void:
+	_time += delta
+	queue_redraw()
+	if _time < delay:
+		return
+	if not _struck:
+		_struck = true
+		_sprite.visible = true
+		Sound.play("root" if kind != "acorn" else "drop")
+		if kind == "root":
+			Game.world.shake(3.0)
+	var active: float = _time - delay
+	var hit: Rect2 = area
+	match kind:
+		"root":
+			var rise: float = clampf(active / 0.12, 0.0, 1.0) * clampf((0.85 - active) / 0.25, 0.0, 1.0)
+			_fit(area.size.y)
+			_sprite.scale.y *= maxf(rise, 0.01)
+			_sprite.position = Vector2(area.get_center().x, area.end.y - area.size.y * rise * 0.5)
+			hit = Rect2(area.position.x, area.end.y - area.size.y * rise, area.size.x, area.size.y * rise)
+			_finish(active > 0.85)
+		"acorn":
+			var y: float = area.position.y + 0.5 * 900.0 * active * active
+			_fit(30.0)
+			_sprite.rotation = active * 5.0
+			_sprite.position = Vector2(area.get_center().x, y)
+			hit = Rect2(area.get_center().x - 13.0, y - 13.0, 26.0, 26.0)
+			if y >= area.end.y - 10.0:
+				Game.world.vfx("impact", Vector2(area.get_center().x, area.end.y - 12.0), Color("d9a86a"), 1, 0.7)
+				_finish(true)
+		"wave":
+			_x -= 260.0 * delta
+			_fit(area.size.y * 1.5)
+			_sprite.position = Vector2(_x + area.size.x * 0.5, area.get_center().y - 4.0)
+			hit = Rect2(_x, area.position.y, area.size.x, area.size.y)
+			_finish(_x < 0.0)
+	var player: Player = Game.player
+	if not _done and player != null and hit.intersects(player.hurt_rect()):
+		player.hurt(source, attack, hit.get_center().x)
+
+
+func _fit(height: float) -> void:
+	var factor: float = height / _sprite.texture.get_height()
+	_sprite.scale = Vector2(factor, factor)
+
+
+func _finish(done: bool) -> void:
+	if done:
+		_done = true
+		queue_free()
+
+
+func _draw() -> void:
+	if _time >= delay:
+		return
+	var pulse: float = 0.22 + 0.16 * sin(_time * 14.0)
+	var fill: float = clampf(_time / delay, 0.0, 1.0)
+	if kind == "wave":
+		draw_rect(Rect2(0, area.position.y, area.end.x, area.size.y), Color(1.0, 0.35, 0.2, pulse * 0.6))
+		return
+	draw_rect(area, Color(1.0, 0.35, 0.2, pulse * (0.45 if kind == "acorn" else 0.8)))
+	draw_rect(Rect2(area.position.x, area.end.y - 5.0, area.size.x * fill, 5.0), Color(1.0, 0.55, 0.25, 0.9))

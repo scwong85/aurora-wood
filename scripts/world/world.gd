@@ -1,0 +1,328 @@
+class_name World
+extends Node2D
+## Runs one loaded map: builds it from JSON, spawns and respawns monsters, and offers
+## the services gameplay nodes need (hits, drops, effects, travel).
+
+const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
+const RESPAWN: Vector2 = Vector2(8.0, 15.0)
+const PORTAL_RANGE: float = 30.0
+const NPC_RANGE: float = 46.0
+const PICKUP_RANGE: float = 46.0
+const MAX_NUMBERS: int = 40
+
+signal talk_requested(npc_id: String)
+
+var map: MapData = null
+var view: MapView = null
+var ui_open: bool = false
+var _actors: Node2D = Node2D.new()
+var _fx: Node2D = Node2D.new()
+var _slots: Array[Dictionary] = []
+var _monsters: Array[Monster] = []
+var _travelling: bool = false
+var _input_block: float = 0.0
+var _shake: float = 0.0
+var _fade: ColorRect = ColorRect.new()
+
+
+func _ready() -> void:
+	Game.world = self
+	add_child(_actors)
+	_actors.child_exiting_tree.connect(func(node: Node) -> void:
+		if node is Monster:
+			_monsters.erase(node))
+	_fx.z_index = 20
+	add_child(_fx)
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = 5
+	add_child(layer)
+	_fade.color = Color("1c2a2e")
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_fade)
+	Game.player = PLAYER_SCENE.instantiate()
+	add_child(Game.player)
+	Game.player.z_index = 5
+	_load(Game.hero.map_id, "")
+	_fade_to(0.0)
+
+
+func _exit_tree() -> void:
+	Game.world = null
+	Game.player = null
+
+
+func _physics_process(delta: float) -> void:
+	_input_block = maxf(0.0, _input_block - delta)
+	_tick_spawns(delta)
+	_shake = move_toward(_shake, 0.0, 24.0 * delta)
+	var amount: float = _shake if Settings.get_value("screen_shake") else 0.0
+	Game.player.camera.offset = Vector2(randf_range(-amount, amount), randf_range(-amount, amount))
+
+
+# --- Map loading ------------------------------------------------------------------------
+
+func _load(id: String, portal_id: String) -> void:
+	for node: Node in _actors.get_children() + _fx.get_children():
+		node.queue_free()
+	if view != null:
+		view.queue_free()
+	_monsters.clear()
+	_slots.clear()
+	map = MapData.new(DB.maps[id])
+	view = MapView.new()
+	view.map = map
+	add_child(view)
+	move_child(view, 0)
+
+	var spawn: Vector2 = MapData.feet(float(map.def["start"][0]), float(map.def["start"][1]))
+	for portal: Dictionary in map.def["portals"]:
+		if portal["id"] == portal_id:
+			spawn = MapData.feet(float(portal["x"]), float(portal["y"]))
+	var camera: Camera2D = Game.player.camera
+	camera.limit_left = 0
+	camera.limit_top = -200
+	camera.limit_right = int(map.bounds().end.x)
+	camera.limit_bottom = int(map.bounds().end.y)
+	Game.player.place(spawn)
+	Game.player.invulnerable = 1.5
+
+	for entry: Dictionary in map.def["npcs"]:
+		var npc: Npc = Npc.new()
+		npc.id = str(entry["id"])
+		npc.position = MapData.feet(float(entry["x"]), float(entry["y"]))
+		_actors.add_child(npc)
+	for entry: Dictionary in map.def["portals"]:
+		var gate: Portal = Portal.new()
+		gate.def = entry
+		gate.position = MapData.feet(float(entry["x"]), float(entry["y"]))
+		_actors.add_child(gate)
+	for entry: Dictionary in map.def["spawns"]:
+		for i: int in int(entry.get("max", 1)):
+			_slots.append({"def": entry, "monster": null, "timer": 0.0})
+
+	Game.hero.map_id = id
+	if is_town():
+		Game.hero.town_id = id
+	Game.record_quest("visit", id)
+	Sound.music(str(map.def["bgm"]))
+	Events.map_changed.emit(id)
+
+
+func travel(map_id: String, portal_id: String) -> void:
+	if _travelling:
+		return
+	_travelling = true
+	Sound.play("portal")
+	await _fade_to(1.0).finished
+	_load(map_id, portal_id)
+	Game.save()
+	_travelling = false
+	_fade_to(0.0)
+
+
+func revive() -> void:
+	Game.hero.map_id = Game.hero.town_id
+	Game.hero.hp = maxi(1, floori(float(Game.stats()["max_hp"]) * 0.5))
+	Game.player.dead = false
+	Game.player.doll.play("idle", true)
+	travel(Game.hero.town_id, "")
+
+
+func _fade_to(alpha: float) -> Tween:
+	var tween: Tween = create_tween()
+	tween.tween_property(_fade, "modulate:a", alpha, 0.28)
+	return tween
+
+
+func is_town() -> bool:
+	return map.def.get("town", false)
+
+
+func input_locked() -> bool:
+	return _travelling or ui_open or _input_block > 0.0
+
+
+## Swallows input briefly after a window closes so the closing key is not also a jump or attack.
+func block_input(seconds: float) -> void:
+	_input_block = seconds
+
+
+# --- Monsters ------------------------------------------------------------------------------
+
+func monsters() -> Array[Monster]:
+	return _monsters
+
+
+func boss() -> Monster:
+	for monster: Monster in _monsters:
+		if monster.def.has("boss") and monster.is_hittable() and (monster.aggro > 0.0 or monster.hp < int(monster.def["hp"])):
+			return monster
+	return null
+
+
+func _tick_spawns(delta: float) -> void:
+	for slot: Dictionary in _slots:
+		if slot["monster"] != null and is_instance_valid(slot["monster"]) and slot["monster"].is_hittable():
+			continue
+		slot["timer"] = float(slot["timer"]) - delta
+		if float(slot["timer"]) > 0.0:
+			continue
+		var entry: Dictionary = slot["def"]
+		var id: String = str(entry["monster"])
+		if DB.monsters[id].has("boss") and _boss_wait(id, float(entry.get("respawn", 1200))) > 0.0:
+			slot["timer"] = 5.0
+			continue
+		slot["monster"] = spawn_monster(id, MapData.feet(float(entry["x"]), float(entry["y"])))
+		slot["timer"] = Game.rng.randf_range(RESPAWN.x, RESPAWN.y)
+
+
+## Seconds of play time left before a defeated boss returns.
+func _boss_wait(id: String, respawn: float) -> float:
+	var key: String = "boss_" + id
+	return 0.0 if not Game.hero.flags.has(key) else float(Game.hero.flags[key]) + respawn - Game.hero.playtime
+
+
+func spawn_monster(id: String, feet: Vector2) -> Monster:
+	var monster: Monster = Monster.create(id)
+	monster.place(feet, map.surface_span(Vector2i(floori(feet.x / MapData.TILE), roundi(feet.y / MapData.TILE))))
+	monster.died.connect(_on_monster_died)
+	_monsters.append(monster)
+	_actors.add_child(monster)
+	return monster
+
+
+func _on_monster_died(monster: Monster) -> void:
+	var amount: int = maxi(1, roundi(float(monster.def["exp"]) * Formulas.level_exp_mult(Game.hero.level, int(monster.def["level"]))))
+	Game.give_exp(amount)
+	Game.record_quest("kill", monster.id)
+	Events.monster_killed.emit(monster.id)
+	if monster.def.has("boss"):
+		Game.hero.flags["boss_" + monster.id] = Game.hero.playtime
+		shake(14.0)
+		for minion: Monster in monster.minions:
+			if is_instance_valid(minion) and minion.is_hittable():
+				minion._die.call_deferred()
+		Game.toast(str(monster.def["name"]) + " has been defeated!", Color("ffe07a"))
+	var loot: Dictionary = Loot.roll(DB.drops[monster.id], Game.rng, Game.rules.charm_drop_multiplier)
+	var items: Array = (loot["items"] as Array).duplicate()
+	if int(loot["coins"]) > 0:
+		items.push_front({"id": "", "qty": loot["coins"]})
+	for i: int in items.size():
+		var drop: Drop = Drop.new()
+		drop.item_id = str(items[i]["id"])
+		drop.qty = int(items[i]["qty"])
+		var x: float = clampf(monster.center().x + (i - (items.size() - 1) * 0.5) * 26.0, 16.0, map.bounds().end.x - 16.0)
+		drop.launch(monster.center(), Vector2(x, map.floor_below(Vector2(x, monster.center().y))))
+		_actors.add_child.call_deferred(drop)
+
+
+# --- Interaction ------------------------------------------------------------------------------
+
+## Rope or ladder at a point: {x, top, bottom} in pixels, or {}. `down` also matches standing on its top.
+func rope_at(point: Vector2, down: bool) -> Dictionary:
+	for rope: Array in map.def["ropes"]:
+		var x: float = (float(rope[0]) + 0.5) * MapData.TILE
+		var top: float = float(rope[1]) * MapData.TILE
+		var bottom: float = float(rope[2]) * MapData.TILE
+		var high: float = top - 4.0 if down else top + 4.0
+		if absf(point.x - x) < 16.0 and point.y >= high and point.y <= bottom + 2.0:
+			return {"x": x, "top": top, "bottom": bottom}
+	return {}
+
+
+## Nearest portal or NPC in reach of a point.
+func interactable_near(point: Vector2) -> Node2D:
+	var best: Node2D = null
+	var best_distance: float = INF
+	for node: Node in _actors.get_children():
+		if node is Portal or node is Npc:
+			var offset: Vector2 = (node as Node2D).global_position - point
+			var limit: float = PORTAL_RANGE if node is Portal else NPC_RANGE
+			if absf(offset.x) < limit and absf(offset.y) < 40.0 and absf(offset.x) < best_distance:
+				best_distance = absf(offset.x)
+				best = node
+	return best
+
+
+func interact(player: Player) -> bool:
+	var target: Node2D = interactable_near(player.global_position)
+	if target is Npc:
+		Game.record_quest("talk", (target as Npc).id)
+		talk_requested.emit((target as Npc).id)
+		return true
+	if target is Portal:
+		var portal: Dictionary = (target as Portal).def
+		var needed: int = int(portal.get("requires", {}).get("level", 0))
+		if Game.hero.level < needed:
+			Game.toast("The way is sealed until level %d" % needed)
+			return true
+		travel(str(portal["map"]), str(portal["portal"]))
+		return true
+	return false
+
+
+func pickup_near(player: Player) -> void:
+	for node: Node in _actors.get_children():
+		if node is Drop and (node as Drop).global_position.distance_to(player.global_position) < PICKUP_RANGE:
+			(node as Drop).collect()
+
+
+# --- Combat services ----------------------------------------------------------------------------
+
+func shoot_from_player(player: Player, spec: Dictionary) -> void:
+	var shot: Projectile = Projectile.new()
+	var from: Vector2 = player.center() + Vector2(player.facing * 14.0, -2.0)
+	shot.direction = Projectile.aim(from, player.facing, float(spec["range"]))
+	shot.reach = float(spec["range"])
+	shot.spec = spec
+	shot.shooter = player
+	shot.position = from
+	shot.setup(str(spec["projectile"]), Color(str(spec["tint"])))
+	_fx.add_child(shot)
+
+
+func shoot_from_monster(monster: Monster, direction: Vector2, shot_def: Dictionary) -> void:
+	var shot: Projectile = Projectile.new()
+	shot.direction = direction
+	shot.speed = float(shot_def["speed"])
+	shot.reach = float(shot_def["range"]) * 1.4
+	shot.source = monster.def
+	shot.attack = float(monster.def["attack"]) * monster.status.attack_mult()
+	shot.position = monster.center()
+	shot.setup("orb", Color(str(shot_def["tint"])))
+	_fx.add_child(shot)
+	Sound.play("cast")
+
+
+func add_hazard(kind: String, area: Rect2, delay: float, owner_monster: Monster, attack: float) -> void:
+	var hazard: Hazard = Hazard.new()
+	hazard.kind = kind
+	hazard.area = area
+	hazard.delay = delay
+	hazard.source = owner_monster.def
+	hazard.attack = attack
+	owner_monster.died.connect(hazard.queue_free.unbind(1))
+	_fx.add_child(hazard)
+
+
+func vfx(id: String, point: Vector2, tint: Color, direction: int = 1, size: float = 1.0) -> void:
+	var effect: Vfx = Vfx.new()
+	effect.setup(id, tint, direction, size)
+	effect.position = point
+	_fx.add_child(effect)
+
+
+func number(point: Vector2, text: String, color: Color, big: bool = false) -> void:
+	if not Settings.get_value("damage_numbers") and text.is_valid_int():
+		return
+	if _fx.get_child_count() > MAX_NUMBERS * 2:
+		return
+	var label: FloatingText = FloatingText.new()
+	label.setup(text, color, big)
+	label.position = point
+	_fx.add_child(label)
+
+
+func shake(amount: float) -> void:
+	_shake = maxf(_shake, amount)
