@@ -47,7 +47,7 @@ static func _dialog(parent: Node, mode: FileDialog.FileMode) -> FileDialog:
 	var dialog: FileDialog = FileDialog.new()
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.file_mode = mode
-	dialog.use_native_dialog = true
+	dialog.use_native_dialog = not Settings.using_gamepad  # a pad cannot drive the system's own dialog
 	dialog.filters = ["*.json;Aurora Wood save"]
 	parent.add_child(dialog)
 	dialog.popup_centered(Vector2i(800, 520))

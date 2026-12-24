@@ -525,6 +525,7 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 		attack_lock = 0.0
 		velocity = Vector2(120.0 if global_position.x >= from_x else -120.0, -180.0)
 	Sound.play("hurt")
+	Settings.rumble(0.7, 0.16)
 	dismount()
 	doll.face.express("hurt", HURT_FACE)
 	_lose_hp(damage, Color("ff6f61"))

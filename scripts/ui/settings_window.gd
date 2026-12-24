@@ -2,11 +2,14 @@ class_name SettingsWindow
 extends GameWindow
 ## Options and key rebinding. Also opened from the title screen, without a running game.
 
+const LISTEN_TIME: float = 6.0
+
 var _tab: String = "Options"
 var _tabs: HBoxContainer = UiTheme.row(6)
 var _content: VBoxContainer = UiTheme.column(6)
 var _listening: String = ""
 var _pad: bool = false
+var _left: float = 0.0
 var _prompt: Label = UiTheme.label("", 15, UiTheme.INK_SOFT)
 
 
@@ -16,6 +19,7 @@ func _build() -> void:
 		var button: Button = UiTheme.button(tab, _open_tab.bind(tab), 100)
 		button.toggle_mode = true
 		_tabs.add_child(button)
+	_tabs.add_to_group(PadMenu.TABS)
 	body.add_child(_tabs)
 	body.add_child(UiTheme.scroll(_content, Vector2(600, 400)))
 	body.add_child(_prompt)
@@ -135,45 +139,107 @@ func _toggle(text: String, key: String) -> void:
 	_content.add_child(check)
 
 
+func _fill_pad_options() -> void:
+	var pads: PackedStringArray = []
+	for pad: int in Input.get_connected_joypads():
+		pads.append(Input.get_joy_name(pad))
+	_note("Connected: " + ", ".join(pads) if not pads.is_empty() else "No controller found. Connect one and press any of its buttons.")
+	_choice("Button names", "pad_style", [["Automatic", "auto"], ["Xbox", "xbox"], ["PlayStation", "playstation"], ["Nintendo", "nintendo"]])
+	_choice("Vibration", "rumble", [["Off", 0.0], ["Light", 0.3], ["Normal", 0.6], ["Strong", 1.0]])
+	_choice("Stick dead zone", "stick_deadzone", [["Small", 0.2], ["Normal", 0.4], ["Large", 0.6]])
+	_note("Choose a larger one if your hero walks on their own.")
+	_toggle("Swap the confirm and back buttons", "pad_swap_confirm")
+	var line: HBoxContainer = _line("Walk with")
+	for side: Array in [["Left stick", false], ["Right stick", true]]:
+		var button: Button = UiTheme.button(side[0], func() -> void:
+			Settings.move_with_stick(side[1])
+			refresh(), 110)
+		button.toggle_mode = true
+		button.set_pressed_no_signal(("axis:2-" in Settings.bindings["move_left"]["pad"]) == side[1])
+		line.add_child(button)
+	_note("Hold the Second set button to give the other buttons a second use. To set one, choose an action and press both.")
+
+
 func _fill_bindings() -> void:
+	if _pad:
+		_fill_pad_options()
+	var kind: String = "pad" if _pad else "keys"
 	var group: String = ""
 	for action: String in DB.input_defaults:
 		var def: Dictionary = DB.input_defaults[action]
+		if def.get("pad_only", false) and not _pad:
+			continue
 		if def["group"] != group:
 			group = def["group"]
 			_content.add_child(UiTheme.label(group, 18))
-		var codes: Array = Settings.bindings[action]["pad" if _pad else "keys"]
 		var names: PackedStringArray = []
-		for code: String in codes:
-			names.append(str(Settings.PAD_NAMES.get(code, code)) if _pad else code)
+		for code: String in Settings.bindings[action][kind]:
+			names.append(Settings.pad_name(code) if _pad else code)
 		var text: String = "Press..." if _listening == action else (", ".join(names) if not names.is_empty() else "Not set")
-		_line(str(def["name"])).add_child(UiTheme.button(text, _listen.bind(action), 170))
+		var line: HBoxContainer = _line(str(def["name"]))
+		line.add_child(UiTheme.button(text, _listen.bind(action), 200))
+		var clear: Button = UiTheme.button("Clear", func() -> void:
+			Settings.clear_binding(action, kind)
+			refresh())
+		clear.disabled = names.is_empty() or action == "pause"
+		line.add_child(clear)
 	_content.add_child(UiTheme.button("Reset to defaults", func() -> void:
-		Settings.reset_bindings()
+		Settings.reset_bindings(true, kind)
 		refresh()))
 
 
 func _listen(action: String) -> void:
 	_listening = action
+	busy = true
+	_left = LISTEN_TIME
 	refresh()
+
+
+func _stop_listening(note: String = "") -> void:
+	_listening = ""
+	busy = false
+	refresh()
+	if note != "":
+		_prompt.text = note
+
+
+## A pad may have no button left to cancel with, so waiting ends by itself.
+func _process(delta: float) -> void:
+	if _listening == "":
+		return
+	_left -= delta
+	_prompt.text = "Press the new %s for %s.  %d" % ["button" if _pad else "key", DB.input_defaults[_listening]["name"], ceili(_left)]
+	if _left <= 0.0:
+		_stop_listening()
 
 
 func _input(event: InputEvent) -> void:
 	if _listening == "":
 		return
-	var found: Dictionary = Settings.code_for(event)
 	if event is InputEventMouseButton and event.is_pressed():
-		_listening = ""
-		refresh()
+		_stop_listening.call_deferred()
+		return
+	var found: Dictionary = Settings.code_for(event)
 	if found.is_empty() or event.is_echo():
 		return
+	var code: String = found["code"]
+	if found["kind"] == "pad" and _pad and _listening != "pad_layer":
+		if code in Settings.bindings["pad_layer"]["pad"]:
+			return  # wait for the button that goes with it
+		if Settings.layer_held:
+			code = Settings.HOLD + code
 	get_viewport().set_input_as_handled()
 	# Escape on the keyboard page cancels, except when rebinding Pause itself.
-	if found["kind"] == ("pad" if _pad else "keys") and not (found["code"] == "Escape" and _listening != "pause"):
-		var stolen: String = Settings.rebind(_listening, str(found["kind"]), str(found["code"]))
-		if stolen != "":
-			_prompt.text = "%s no longer has a key." % DB.input_defaults[stolen]["name"]
-	var note: String = _prompt.text
-	_listening = ""
-	refresh.call_deferred()
-	(func() -> void: _prompt.text = note).call_deferred()
+	if found["kind"] != ("pad" if _pad else "keys") or (code == "Escape" and _listening != "pause"):
+		_stop_listening.call_deferred()
+		return
+	if _listening != "pause" and code in Settings.bindings["pause"][found["kind"]] and (Settings.bindings[_listening][found["kind"]] as Array).is_empty():
+		_stop_listening.call_deferred("Pause needs a button. Give Pause another one first.")
+		return
+	var stolen: String = Settings.rebind(_listening, str(found["kind"]), code)
+	var note: String = ""
+	if stolen != "":
+		var left: Array = Settings.bindings[stolen][found["kind"]]
+		note = "%s no longer has a %s." % [DB.input_defaults[stolen]["name"], "button" if _pad else "key"] if left.is_empty() \
+			else "%s is now on %s." % [DB.input_defaults[stolen]["name"], Settings.pad_name(left[-1]) if _pad else str(left[-1])]
+	_stop_listening.call_deferred(note)

@@ -43,6 +43,7 @@ func _fill() -> void:
 		button.toggle_mode = true
 		button.set_pressed_no_signal(tab == _tab)
 		tabs.add_child(button)
+	tabs.add_to_group(PadMenu.TABS)
 	bag.add_child(tabs)
 	var slots: Array = Game.hero.inventory.slots(_tab)
 	for i: int in slots.size():
@@ -56,7 +57,9 @@ func _fill() -> void:
 		text.clip_text = true
 		line.add_child(text)
 		var each: int = ItemFactory.sell_price(str(item["id"]))
-		line.add_child(UiTheme.button("Sell %d" % (each * int(item["qty"])), _sell.bind(i)))
+		var sell: Button = UiTheme.button("Sell %d" % (each * int(item["qty"])), _sell.bind(i))
+		sell.tooltip_text = ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item)
+		line.add_child(sell)
 		bag.add_child(line)
 	_content.add_child(_side("Sell", bag))
 
@@ -79,6 +82,7 @@ func _buy_button(id: String, qty: int) -> Button:
 	var cost: int = int(DB.item(id)["price"]) * qty
 	var button: Button = UiTheme.button("Buy" if qty == 1 else "x%d" % qty, _buy.bind(id, qty, cost))
 	button.disabled = Game.hero.coins < cost
+	button.tooltip_text = DB.item_name(id) + "\n" + ItemFactory.describe(ItemFactory.create(id))
 	return button
 
 

@@ -42,6 +42,9 @@ func _ready() -> void:
 		_menu_bar.add_child(button)
 	_menu_bar.visible = false
 	add_child(_menu_bar)
+	add_child(PadMenu.create(func() -> Control: return _window, func() -> String: return "" if _kind == "death" else "Close",
+		func() -> bool: return MENUS.has(_kind)))
+	Input.joy_connection_changed.connect(_on_pad_connection)
 	world.talk_requested.connect(_open_dialogue)
 	Events.player_died.connect(_on_died)
 	Events.settings_changed.connect(_on_settings)
@@ -57,6 +60,15 @@ func _on_settings() -> void:
 	for button: Button in _menu_bar.get_children():
 		button.custom_minimum_size.y = UiTheme.button_height()
 	_menu_bar.reset_size()
+
+
+## A pad that runs out of power must not leave the hero standing in a fight.
+func _on_pad_connection(device: int, connected: bool) -> void:
+	if connected:
+		Game.toast("Controller connected")
+	elif Settings.using_gamepad and device == Settings.last_pad:
+		Game.toast("Controller disconnected", Color("ff9d8a"))
+		pause_if_playing()
 
 
 func _refresh_window() -> void:
@@ -133,6 +145,10 @@ func close_all() -> void:
 	_dimmer.visible = false
 	world.ui_open = false
 	world.block_input(0.12)
+	# The button that closed the window may also be a skill, so it has to be let go first.
+	for action: String in Settings.bindings:
+		if not action.begins_with("move_") and Input.is_action_pressed(action):
+			Input.action_release(action)
 	get_tree().paused = false
 
 

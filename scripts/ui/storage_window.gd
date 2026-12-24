@@ -26,6 +26,7 @@ func _build() -> void:
 	_trunk_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	left.add_child(_trunk_label)
 	var right: VBoxContainer = UiTheme.column(8)
+	_tabs.add_to_group(PadMenu.TABS)
 	right.add_child(_tabs)
 	for tab: String in ["equip", "use", "misc"]:
 		var button: Button = UiTheme.button(tab.capitalize(), _open_tab.bind(tab), 86)

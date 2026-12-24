@@ -14,6 +14,7 @@ var _coins: Label = UiTheme.label("", 17)
 
 func _build() -> void:
 	set_title("Bag")
+	_tabs.add_to_group(PadMenu.TABS)
 	body.add_child(_tabs)
 	for tab: String in Inventory.TABS:
 		var button: Button = UiTheme.button(tab.capitalize(), _open_tab.bind(tab), 86)

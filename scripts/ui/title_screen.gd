@@ -6,6 +6,7 @@ signal start_requested(hero: CharacterData, slot: int)
 
 const NAME_LENGTH: int = 14
 const PER_PAGE: int = 4
+const NAMES: Array[String] = ["Fern", "Rowan", "Juniper", "Wren", "Alder", "Hazel", "Sorrel", "Linden", "Briar", "Aster"]
 
 var _root: Control = Control.new()
 var _center: CenterContainer = CenterContainer.new()
@@ -14,6 +15,7 @@ var _slot_page: int = 0
 var _draft: Dictionary = {}
 var _time: float = 0.0
 var _clouds: Array[TextureRect] = []
+var _back: Callable = Callable()  # what Escape or the back button does on this page
 
 
 func _ready() -> void:
@@ -43,6 +45,8 @@ func _ready() -> void:
 	_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_center.offset_top = 120
 	_root.add_child(_center)
+	add_child(PadMenu.create(func() -> Control: return _center.get_child(-1) if _center.get_child_count() > 0 else null,
+		func() -> String: return "Back" if _back.is_valid() else ""))
 	_show_slots()
 
 
@@ -57,8 +61,16 @@ func _process(delta: float) -> void:
 		_clouds[i].position.x = -fmod(_time * (6.0 + i * 9.0), _clouds[i].texture.get_width())
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and _back.is_valid():
+		get_viewport().set_input_as_handled()
+		Sound.play("click")
+		_back.call()
+
+
 func _page() -> VBoxContainer:
 	UiTheme.clear(_center)
+	_back = _show_slots
 	var panel: PanelContainer = PanelContainer.new()
 	var column: VBoxContainer = UiTheme.column(10)
 	panel.add_child(FitScroll.new(column, Vector2(60, 180)))
@@ -70,10 +82,13 @@ func _page() -> VBoxContainer:
 
 func _show_slots() -> void:
 	var page: VBoxContainer = _page()
+	_back = Callable()
 	var heading: HBoxContainer = UiTheme.row(6)
 	var title: Label = UiTheme.label("Choose a hero", 24)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_child(title)
+	var tabs: HBoxContainer = UiTheme.row(6)
+	tabs.add_to_group(PadMenu.TABS)
 	for index: int in ceili(float(SaveManager.SLOTS) / PER_PAGE):
 		var first: int = index * PER_PAGE
 		var last: int = mini(first + PER_PAGE, SaveManager.SLOTS)
@@ -81,7 +96,8 @@ func _show_slots() -> void:
 		tab.toggle_mode = true
 		tab.set_pressed_no_signal(index == _slot_page)
 		tab.tooltip_text = "%d heroes here" % range(first, last).filter(SaveManager.exists).size()
-		heading.add_child(tab)
+		tabs.add_child(tab)
+	heading.add_child(tabs)
 	page.add_child(heading)
 	var cards: HBoxContainer = UiTheme.row(14)
 	for slot: int in range(_slot_page * PER_PAGE, mini((_slot_page + 1) * PER_PAGE, SaveManager.SLOTS)):
@@ -173,6 +189,7 @@ func _show_credits() -> void:
 
 func _open_settings() -> void:
 	UiTheme.clear(_center)
+	_back = _show_slots
 	var window: SettingsWindow = SettingsWindow.new()
 	window.top_space = 124.0
 	window.closed.connect(_show_slots)
@@ -222,6 +239,10 @@ func _show_creation() -> void:
 	name_edit.custom_minimum_size = Vector2(300, 40)
 	name_edit.text_changed.connect(func(text: String) -> void: _draft["name"] = text)
 	details.add_child(name_edit)
+	var letters: Button = UiTheme.button("Pick letters", _show_letters)
+	letters.visible = Settings.using_gamepad
+	Events.input_device_changed.connect(letters.set_visible)
+	details.add_child(letters)
 	var points: Label = UiTheme.label("", 15)
 	details.add_child(points)
 	var stat_labels: Dictionary = {}
@@ -287,8 +308,45 @@ func _show_creation() -> void:
 	actions.add_child(UiTheme.button("Back", _show_slots, 120))
 	actions.add_child(UiTheme.button("Begin", _create, 160))
 	page.add_child(actions)
-	if not Settings.touch_active():
+	if Settings.using_gamepad:
+		letters.grab_focus()
+	elif not Settings.touch_active():
 		name_edit.grab_focus()  # on a phone this would open the keyboard over the page
+
+
+## Letters to pick with a pad, for players without a keyboard at hand.
+func _show_letters() -> void:
+	var page: VBoxContainer = _page()
+	_back = _show_creation
+	page.add_child(UiTheme.label("Name your hero", 24))
+	var shown: Label = UiTheme.label("", 26)
+	shown.custom_minimum_size.y = 40
+	page.add_child(shown)
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 9
+	page.add_child(grid)
+	var keys: Array[Button] = []
+	var show_name: Callable = func() -> void:
+		var text: String = _draft["name"]
+		shown.text = text + "_" if text.length() < NAME_LENGTH else text
+		for key: Button in keys:  # a capital first, and after a space
+			key.text = key.text.to_upper() if text == "" or text.ends_with(" ") else key.text.to_lower()
+	var write: Callable = func(text: String) -> void:
+		_draft["name"] = text.left(NAME_LENGTH)
+		show_name.call()
+	for letter: String in "ABCDEFGHIJKLMNOPQRSTUVWXYZ'":
+		var key: Button = UiTheme.button(letter, func() -> void: pass, 52)
+		key.pressed.connect(func() -> void: write.call(str(_draft["name"]) + key.text))
+		keys.append(key)
+		grid.add_child(key)
+	var tools: HBoxContainer = UiTheme.row(8)
+	tools.add_child(UiTheme.button("Space", func() -> void: write.call(str(_draft["name"]) + " "), 100))
+	tools.add_child(UiTheme.button("Delete", func() -> void: write.call(str(_draft["name"]).left(-1)), 100))
+	tools.add_child(UiTheme.button("Suggest", func() -> void: write.call(NAMES[(NAMES.find(_draft["name"]) + 1) % NAMES.size()]), 100))
+	tools.add_child(UiTheme.button("Done", _show_creation, 120))
+	page.add_child(tools)
+	show_name.call()
+	UiTheme.focus_first(grid)
 
 
 func _create() -> void:

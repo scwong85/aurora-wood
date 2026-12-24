@@ -526,3 +526,4 @@ func number(point: Vector2, text: String, color: Color, big: bool = false) -> vo
 
 func shake(amount: float) -> void:
 	_shake = maxf(_shake, amount)
+	Settings.rumble(amount / 10.0, 0.18)

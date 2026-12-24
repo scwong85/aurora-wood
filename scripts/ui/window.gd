@@ -8,6 +8,8 @@ const MARGIN: float = 8.0
 signal closed
 
 var ui: GameUi = null
+## True while the window itself waits for a key or button.
+var busy: bool = false
 ## Height kept free above the window, for the menu bar.
 var top_space: float = 0.0
 var title: String = ""
@@ -25,7 +27,7 @@ func _ready() -> void:
 	var close: Button = UiTheme.button("Close", func() -> void: closed.emit())
 	header.add_child(close)
 	outer.add_child(header)
-	var fit: FitScroll = FitScroll.new(body, Vector2(60, 118 + top_space))
+	var fit: FitScroll = FitScroll.new(body, Vector2(60, 118 + top_space + PadMenu.room()))
 	outer.add_child(fit)
 	_build()
 	refresh()
@@ -44,7 +46,7 @@ func _place() -> void:
 	reset_size()
 	var room: Vector2 = get_viewport().get_visible_rect().size
 	position = ((room - size) * 0.5).round()
-	position.y = maxf(position.y, minf(top_space, room.y - size.y - MARGIN))
+	position.y = maxf(minf(position.y, room.y - size.y - MARGIN - PadMenu.room()), minf(top_space, room.y - size.y - MARGIN))
 
 
 func _build() -> void:

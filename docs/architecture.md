@@ -58,6 +58,17 @@ New interface code gets the accessibility settings for free if it uses `UiTheme`
 `button_height` grow for fingers. `GameWindow` scrolls when its body outgrows the screen. Give meaning a shape or a word, not only
 a colour. `tests/integration/test_touch.gd` opens every window at each text size, so add new windows to its list.
 
+## Controllers
+
+`Settings` turns `data/input_defaults.json` into input actions. A pad code is `btn:N` or `axis:N+`. With `hold:` in front it
+works while the `pad_layer` button is held: `Settings` then swaps the events in the `InputMap`, so gameplay code still only asks
+for actions. Raise `PAD_VERSION` when the default layout changes.
+
+`PadMenu` (`scripts/ui/pad_menu.gd`) serves both `GameUi` and the title screen. It keeps the focus in the open window, repeats held
+directions, scrolls, turns pages and shows the focused control's `tooltip_text`. For a new window, put its tab row in the group
+`PadMenu.TABS` and give buttons a tooltip where the text beside them is not enough. `tests/integration/test_gamepad.gd` checks that
+every button of every window can be reached.
+
 ## Playstyles
 
 A job line gets its own way of playing from a few parts, all driven by data:

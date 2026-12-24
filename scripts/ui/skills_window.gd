@@ -12,6 +12,7 @@ var _detail: VBoxContainer = UiTheme.column(6)
 func _build() -> void:
 	set_title("Skills")
 	_tab = Game.hero.class_id
+	_tabs.add_to_group(PadMenu.TABS)
 	body.add_child(_tabs)
 	body.add_child(_tree)
 	_tree.picked.connect(_pick)

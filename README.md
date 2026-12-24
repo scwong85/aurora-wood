@@ -120,7 +120,8 @@ Test heroes are marked on the title screen. Your other heroes never get these to
 
 ## Controls
 
-Everything can be rebound in Settings, for keyboard and gamepad.
+Everything can be rebound in Settings, for keyboard and gamepad. The gamepad column uses Xbox names; the game shows PlayStation or
+Nintendo names if you have one of those.
 
 | Action | Keyboard | Gamepad |
 | --- | --- | --- |
@@ -129,12 +130,17 @@ Everything can be rebound in Settings, for keyboard and gamepad.
 | Drop through a platform | Down + Space | Down + A |
 | Jump | Space | A |
 | Attack | X | X |
-| Ride or dismount | V | Unset: use the hotbar or bind it |
+| Ride or dismount | V | Left stick click |
 | Pick up | Z | Right stick click |
-| Skills 1 to 8 | Q W E R A S D F | B, Y, RB, RT, left stick click for 1 to 5 |
-| Potions 1 to 4 | 1 2 3 4 | LB, LT for 1 and 2 |
-| Bag, Equipment, Stats, Skills, Quests, Map | I U C K L M | Back, then LB and RB to switch |
+| Skills 1 to 4 | Q W E R | B, Y, RB, RT |
+| Skills 5 to 8 | A S D F | LT + X, LT + Y, LT + B, LT + A |
+| Potions 1 to 4 | 1 2 3 4 | LB, LT + LB, LT + RB, LT + RT |
+| Bag, Equipment, Stats, Skills, Quests, Map | I U C K L M | Back, then LB and RB to switch. LT + Back for the map |
 | Pause | Esc | Start |
+| In windows | Mouse, or arrows, Enter and Esc | A selects, B closes, LT and RT turn pages, right stick scrolls |
+
+To put an action on a combination, choose it in Settings, Gamepad, then hold LT and press the other button. In the browser, press
+any button first so the browser shows the controller to the game. Importing a save there needs a click or a tap.
 
 ### Touch
 

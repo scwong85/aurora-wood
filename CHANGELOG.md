@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.11.1
+
+- **The whole game can be played with a controller.** Before, a controller could move through menus but not press anything
+  - A selects and B closes or goes back, in every window, dialogue and title page. The focus always stays in the open one
+  - Held directions repeat, LT and RT turn pages, LB and RB switch menus, and the right stick scrolls long lists
+  - The selected item, skill or shop button shows its details, and a line at the bottom names the buttons
+  - Pick a hero's name letter by letter, or take a suggestion
+- **All eight skills, four potions, riding and the map have a button.** Hold LT, the Second set button, and the others get a
+  second use. If you never changed your controller layout you get the new one, otherwise yours stays
+- **More mapping options** in Settings, Gamepad: two-button combinations, clear a button, walk with either stick, stick dead
+  zone, swapped confirm and back, vibration, and button names for Xbox, PlayStation or Nintendo. Giving an action a button that
+  is taken swaps the two, and Pause always keeps one
+- Resetting one device's buttons leaves the other's alone
+- Unplugging the controller pauses the game
+
 ## 0.11.0
 
 - **Touch controls.** Touch the screen and a stick and buttons appear: attack, jump, all eight skills with their cooldowns,
