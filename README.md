@@ -198,7 +198,8 @@ Create the output folder first. Android also needs the Android SDK. The web buil
 python3 -m http.server 8000 --directory build/web
 ```
 
-Then open http://localhost:8000. A ready-made web build, `aurora-wood-web`, is on the latest green run on the **Actions** tab.
+Then open http://localhost:8000. A ready-made web build, `aurora-wood-web`, and a test APK,
+`aurora-wood-android`, are on the latest green run on the **Actions** tab.
 
 ## Publish it
 

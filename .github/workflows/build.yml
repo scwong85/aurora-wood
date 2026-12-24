@@ -38,17 +38,46 @@ jobs:
           - { preset: Windows, dir: windows, file: AuroraWood.exe }
           - { preset: Linux, dir: linux, file: AuroraWood.x86_64 }
           - { preset: macOS, dir: macos, file: AuroraWood.zip }
+          - { preset: Android, dir: android, file: AuroraWood-debug.apk, mode: debug }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/godot
         with:
           templates: "true"
+      - name: Set up the Android SDK
+        if: matrix.preset == 'Android'
+        run: |
+          # The runner has an SDK; this adds the exact versions Godot 4.8 asks for.
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platform-tools" "build-tools;36.1.0" "platforms;android-36" > /dev/null || true
+          test -x "$ANDROID_HOME/build-tools/36.1.0/apksigner"
+          test -d "$ANDROID_HOME/platforms/android-36"
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.8.tres <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "$JAVA_HOME_17_X64"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          EOF
+          # The same key every time, so a new test APK installs over the last one.
+          {
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$GITHUB_WORKSPACE/.github/android/debug.keystore"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android"
+          } >> "$GITHUB_ENV"
       - run: godot --headless --import
       - name: Export
         run: |
           mkdir -p "build/${{ matrix.dir }}"
-          godot --headless --export-release "${{ matrix.preset }}" "build/${{ matrix.dir }}/${{ matrix.file }}"
+          godot --headless "--export-${{ matrix.mode || 'release' }}" "${{ matrix.preset }}" "build/${{ matrix.dir }}/${{ matrix.file }}"
           test -s "build/${{ matrix.dir }}/${{ matrix.file }}"
+      - name: Check the APK
+        if: matrix.preset == 'Android'
+        run: |
+          rm -f build/android/*.idsig
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --print-certs build/android/AuroraWood-debug.apk | tee /tmp/certs
+          grep -q "CN=Aurora Wood Debug" /tmp/certs
       - name: Check the web size budget
         if: matrix.preset == 'Web'
         run: |

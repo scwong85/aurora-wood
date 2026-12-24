@@ -181,6 +181,14 @@ To play away from home, [publish it](publishing.md) or build an APK, as below. H
 An APK installs the game on an Android phone or tablet. It runs on Android 7 and later with a 64-bit ARM processor, which is
 nearly every phone since 2017. It is about 57 MB.
 
+### Download a test APK
+
+GitHub builds one on every push, so you do not need Android Studio just to play. Open the latest green run on the **Actions** tab,
+download `aurora-wood-android`, unzip it, and [put it on your phone](#put-it-on-your-phone). A newer one installs over it and keeps
+your heroes. An APK you build yourself has another key and does not, so stay with one of the two or export your heroes first.
+
+The key for these test builds is in `.github/android` with a public password. Never sign a release with it.
+
 ### Set up once
 
 1. Install the Godot 4.8 export templates, as above. They include Android.
