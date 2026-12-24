@@ -86,11 +86,13 @@ python3 -m http.server 8000 --directory build/web
 See [Publishing](docs/publishing.md) for Netlify and GitHub Pages. The web build is single-threaded, so any static host
 works without special headers.
 
-## Ready-made archives
+## Ready-made Windows game
 
-`downloads/` holds packed Windows and Linux games. They do not update by themselves and can be older than the code, so
-building locally is the better choice. `tools/package.sh` rebuilds them on Linux. Each rebuild adds about 80 MB to the
-repository's history. GitHub Actions also tests every push and attaches fresh builds to the run.
+Unzip `downloads/AuroraWood-windows.zip` and double-click `AuroraWood.exe`. The game is not code-signed, so Windows may
+show a SmartScreen box: choose **More info**, then **Run anyway**. On Linux, [build it locally](docs/building.md#linux).
+
+The archive does not update by itself. `tools/package.sh` rebuilds it on Linux. Each rebuild adds about 45 MB to the
+repository's history, so save it for releases. GitHub Actions also attaches fresh builds for every system to each run.
 
 Saves live in the browser or in Godot's user folder. Use Export and Import on the title screen to move or back up a hero.
 

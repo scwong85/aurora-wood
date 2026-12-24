@@ -5,7 +5,7 @@
 - Smooth scrolling on every refresh rate: motion is now interpolated between physics steps
 - Optional frame rate display in Settings
 - Local build guide for Linux and Windows
-- Ready-to-play Windows and Linux archives in `downloads/`, and `tools/package.sh` to rebuild them
+- Ready-to-play Windows archive in `downloads/`, and `tools/package.sh` to rebuild it
 - Guides for running locally and for publishing to Netlify and GitHub Pages
 - Fixed the run-from-source steps, which missed the first import
 
