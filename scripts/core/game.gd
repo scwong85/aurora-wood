@@ -85,6 +85,7 @@ func turn_in_quest(id: String) -> bool:
 		toast(problem)
 		return false
 	Sound.play("quest")
+	_cheer()
 	toast("Quest complete: " + str(DB.quests[id]["name"]), Color("ffe07a"))
 	Events.inventory_changed.emit()
 	Events.quests_changed.emit()
@@ -104,8 +105,14 @@ func advance_job(class_id: String) -> bool:
 	for signal_ref: Signal in [Events.stats_changed, Events.skills_changed, Events.inventory_changed, Events.hotkeys_changed]:
 		signal_ref.emit()
 	Sound.play("level_up")
+	_cheer()
 	save()
 	return true
+
+
+func _cheer() -> void:
+	if is_instance_valid(player):
+		player.doll.face.express("happy", 2.5)
 
 
 ## Coins for a wagon ride between towns.

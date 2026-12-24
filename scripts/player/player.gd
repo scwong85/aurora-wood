@@ -13,6 +13,8 @@ const DROP_TIME: float = 0.18
 const HURT_INVULNERABLE: float = 1.2
 const REGEN_INTERVAL: float = 4.0
 const LAYER_ONE_WAY: int = 2
+const HURT_FACE: float = 0.55
+const LOW_HEALTH: float = 0.25
 const MOUNT_ITEM: String = "strider_whistle"
 const MOUNT_SPEED: float = 1.65
 const SADDLE: float = 30.0
@@ -41,6 +43,7 @@ var _auto_potion: float = 0.0
 var _safe_spot: Vector2 = Vector2.ZERO
 var _strider: Sprite2D = null
 var _stride: float = 0.0
+var _rest: float = 0.0
 
 @onready var doll: PaperDoll = $Doll
 @onready var camera: Camera2D = $Camera
@@ -104,6 +107,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_move(delta, direction, vertical, act)
 	_animate(direction, vertical)
+	_update_mood(delta)
 	_check_contact()
 	_keep_in_bounds()
 
@@ -298,6 +302,15 @@ func _keep_in_bounds() -> void:
 		place(_safe_spot)
 
 
+## Low health shows all the time. Standing about in a town brings a smile now and then.
+func _update_mood(delta: float) -> void:
+	doll.face.mood = "worried" if Game.hero.hp < float(Game.stats()["max_hp"]) * LOW_HEALTH else "calm"
+	_rest = _rest + delta if doll.anim == "idle" and Game.world.is_town() else 0.0
+	if _rest > 7.0:
+		_rest = randf_range(-6.0, 0.0)
+		doll.face.express("happy", 1.8)
+
+
 func _animate(direction: float, vertical: float) -> void:
 	doll.scale.x = facing
 	doll.playing = true
@@ -378,6 +391,7 @@ func combo_step(steps: int) -> int:
 func swing(anim: String, duration: float) -> void:
 	attack_lock = duration
 	doll.play(anim, true, doll.length(anim) / duration)
+	doll.face.express("fierce", duration + 0.3)
 
 
 # --- Health ---------------------------------------------------------------------------
@@ -425,6 +439,7 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 		velocity = Vector2(120.0 if global_position.x >= from_x else -120.0, -180.0)
 	Sound.play("hurt")
 	dismount()
+	doll.face.express("hurt", HURT_FACE)
 	_lose_hp(damage, Color("ff6f61"))
 	if not dead and source.has("inflict"):
 		var inflict: Dictionary = source["inflict"]
@@ -456,6 +471,7 @@ func _die() -> void:
 
 
 func _on_level_up(_level: int) -> void:
+	doll.face.express("happy", 2.5)
 	Sound.play("level_up")
 	Game.world.vfx("levelup", global_position + Vector2(0, -40), Color("ffe58a"), 1, 1.3)
 	Game.world.number(center() + Vector2(0, -24), "LEVEL UP!", Color("ffe07a"), true)

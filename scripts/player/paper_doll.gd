@@ -10,7 +10,7 @@ const LAYERS: Array[String] = [
 	"cape", "shield", "body", "bottom", "shoes", "top", "gloves", "face", "hair", "hat", "weapon",
 ]
 const ANIMS: Dictionary = {
-	"idle": {"frames": [0, 1, 2, 1], "fps": 4.0, "loop": true},
+	"idle": {"frames": [0, 1, 2, 1], "fps": 2.8, "loop": true},
 	"walk": {"frames": [3, 4, 5, 6], "fps": 8.0, "loop": true},
 	"jump": {"frames": [7], "fps": 1.0, "loop": true},
 	"crouch": {"frames": [8], "fps": 1.0, "loop": true},
@@ -63,6 +63,8 @@ const HAIR_STYLES: int = 4
 var anim: String = "idle"
 var speed: float = 1.0
 var playing: bool = true
+## Expressions and blinking. Use `face.express("hurt", 0.5)`.
+var face: HeroFace = HeroFace.new()
 var _time: float = 0.0
 var _sprites: Dictionary = {}
 var _rig: Node2D = Node2D.new()
@@ -139,6 +141,7 @@ func set_flash(amount: float) -> void:
 
 
 func _process(delta: float) -> void:
+	face.advance(delta)
 	if playing:
 		_time += delta * speed
 	_show_frame()
@@ -156,7 +159,9 @@ func _show_frame() -> void:
 	index = index % frames.size() if def["loop"] else mini(index, frames.size() - 1)
 	_move_rig(share)
 	for layer: String in _sprites:
-		_sprites[layer].frame = frames[index]
+		if layer != "face":
+			_sprites[layer].frame = frames[index]
+	face.draw(_sprites["face"], int(frames[index]), SCALE)
 
 
 func _move_rig(share: float) -> void:
@@ -169,6 +174,10 @@ func _move_rig(share: float) -> void:
 			var weight: float = smoothstep(float(from[0]), float(to[0]), share)
 			for part: int in range(1, 6):
 				now[part] = lerpf(float(from[part]), float(to[part]), weight)
+	if anim == "idle":  # a soft breath in time with the frames
+		var breath: float = sin(_time * float(ANIMS["idle"]["fps"]) * TAU / 4.0 + TAU / 8.0)
+		now[4] -= breath * 0.006
+		now[5] += breath * 0.009
 	_rig.position = Vector2(now[1], now[2])
 	_rig.rotation = deg_to_rad(now[3])
 	_rig.scale = Vector2(now[4], now[5])

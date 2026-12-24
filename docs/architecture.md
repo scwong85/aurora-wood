@@ -62,6 +62,13 @@ colour (`c`, `core`, `edge`), size, place, `delay` and `life`. Entries named `we
 attack `combo`. `tests/unit/test_effects.gd` fails if two skills share a picture or the same mix of shapes,
 if any skill has no icon, or if a skill that can be used has no look.
 
+## Faces
+
+Every `PaperDoll` has a `HeroFace` that picks its expression. The strongest wish wins, in the order of `HeroFace.RANK`:
+knocked out, hurt, shouting, attacking, low health, happy, calm. Wishes come from three places: the pose itself, short reactions
+(`doll.face.express("hurt", 0.5)`), and a lasting `mood`. `Player` sets these when it is hit, attacks, levels up or runs
+low on health. Calm and low-health faces blink every 2 to 6 seconds. Each doll has its own dice for that, never `Game.rng`.
+
 ## Saves
 
 `SaveManager` writes JSON to `user://` with a version number. It writes a temporary file first, keeps the previous save as

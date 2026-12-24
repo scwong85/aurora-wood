@@ -237,3 +237,33 @@ func test_leap_skills_reach_higher_than_a_jump() -> void:
 		top = minf(top, player.global_position.y)
 	assert_gt(ground - top, 64.0)
 	assert_true(player.is_on_floor())
+
+
+func test_the_face_follows_the_fight() -> void:
+	await start("orchard_path")
+	clear_monsters()
+	Game.hero.stats["dex"] = 0
+	Game.hero.stats["luk"] = 0
+	Events.stats_changed.emit()
+	player.invulnerable = 0.0
+	assert_true(player.hurt({"accuracy": 9999}, 1.0, 0.0))
+	await wait_physics_frames(20)
+	assert_ne(player.doll.anim, "hit", "the wince outlasts the stagger")
+	assert_eq(player.doll.face.shown, "hurt")
+	await wait_physics_frames(30)
+	assert_ne(player.doll.face.shown, "hurt")
+	Game.hero.hp = 1
+	await wait_physics_frames(3)
+	assert_eq(player.doll.face.mood, "worried")
+	SkillCaster.basic_attack(player)
+	await wait_physics_frames(3)
+	assert_eq(player.doll.face.shown, "fierce")
+	Game.hero.full_heal()
+	await wait_physics_frames(60)
+	Events.level_up.emit(2)
+	await wait_physics_frames(3)
+	assert_eq(player.doll.face.shown, "happy")
+	player.invulnerable = 0.0
+	player.hurt({"accuracy": 9999}, 99999.0, 0.0)
+	await wait_physics_frames(50)
+	assert_eq(player.doll.face.shown, "out")

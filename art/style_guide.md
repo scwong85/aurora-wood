@@ -7,6 +7,7 @@
 | Outline | Dark brown, never pure black, even width |
 | Shading | Two or three flat tones, light from the upper left |
 | Hero | About two heads tall, turned three-quarters to the camera |
+| Faces | Big eyes and bold brows, because a head is only about 35 px wide in the game. Fringes end above the brows |
 | Village | Fresh greens and sky blue |
 | Meadow | Warm gold and olive |
 | Mine | Navy and slate with cyan crystals and lamp light |
@@ -32,3 +33,8 @@ CPU, so no graphics card is needed.
 `toon.py` holds the shared shader, outline and camera. Blender files are saved in `art/src/blender/`.
 
 Hero layers share one camera and frame grid, so any clothes and weapon line up on every frame.
+
+The face is a layer too, but `hero.py OUT face` packs it into one small sheet: one block of cells per expression, plus
+`face.json` with the place of the face in every frame. Back views have none. Expressions are drawn in `hero_face.py`, and
+`eyes=` in a pose names the one that pose wears. `face.png` must stay on lossless import with "Fix Alpha Border" off,
+which is smaller than the lossy setting the other layers use.
