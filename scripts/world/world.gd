@@ -136,6 +136,8 @@ func _gather_art() -> void:
 	for id: String in Game.hero.skills:
 		if DB.skills[id].has("companion"):
 			paths[Monster.DIR + str(DB.skills[id]["companion"]["sprite"]) + ".png"] = true
+		if DB.skills[id].has("pet"):
+			paths[Monster.DIR + str(Pet.SHEETS[DB.skills[id]["pet"]["kind"]]) + ".png"] = true
 	var art: Array[Resource] = []
 	for path: String in paths:
 		art.append(load(path))
@@ -296,10 +298,18 @@ func interact(player: Player) -> bool:
 	return false
 
 
-func pickup_near(player: Player) -> void:
+func drops() -> Array[Drop]:
+	var found: Array[Drop] = []
 	for node: Node in _actors.get_children():
-		if node is Drop and (node as Drop).global_position.distance_to(player.global_position) < PICKUP_RANGE:
-			(node as Drop).collect()
+		if node is Drop:
+			found.append(node)
+	return found
+
+
+func pickup_near(player: Player) -> void:
+	for drop: Drop in drops():
+		if drop.global_position.distance_to(player.global_position) < PICKUP_RANGE:
+			drop.collect()
 
 
 # --- Combat services ----------------------------------------------------------------------------
@@ -326,6 +336,11 @@ func shoot_from_companion(player: Player, from: Vector2, direction: Vector2, spe
 	shot.position = from
 	shot.setup(str(spec["projectile"]), Color(str(spec["tint"])))
 	_fx.add_child(shot)
+
+
+## Sends a parried shot back the way it came.
+func throw_back(player: Player, shot: Projectile, spec: Dictionary) -> void:
+	shoot_from_companion(player, player.center(), -shot.direction, spec)
 
 
 ## Only one companion at a time: calling another sends the first one home.

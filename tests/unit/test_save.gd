@@ -24,6 +24,21 @@ func _hero(mode: String = "classic") -> CharacterData:
 	return hero
 
 
+func test_points_of_retired_skills_come_back() -> void:
+	var data: Dictionary = _hero().to_dict()
+	data["class"] = "wildwarden"
+	data["sp"] = {"0": 0, "1": 0, "2": 1, "3": 0}
+	data["skills"] = {"wild_heart": 15, "arrow_rain": 7, "thorn_snare": 5, "call_owl": 4, "no_such_skill": 3}
+	data["skill_keys"] = ["arrow_rain", "call_owl", "", "", "", "", "", ""]
+	var hero: CharacterData = CharacterData.from_dict(data)
+	assert_eq(int(hero.sp["2"]), 23)
+	assert_eq(int(hero.sp["3"]), 5)
+	assert_eq(hero.skills, {"call_owl": 4})
+	assert_eq(hero.skill_keys[0], "")
+	assert_eq(hero.skill_keys[1], "", "a passive skill needs no key")
+	assert_eq(int(CharacterData.from_dict(hero.to_dict()).sp["2"]), 23, "only paid back once")
+
+
 func test_round_trip() -> void:
 	var hero: CharacterData = _hero()
 	assert_true(SaveManager.save(1, hero))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8ecihffdbhjm"
-path="res://.godot/imported/wild_heart.png-7705dd7cf78fe611d1678ee640a3993d.ctex"
+uid="uid://ceh54uftkrfaw"
+path="res://.godot/imported/steel_mirror.png-4bdd1c8f323273c20d5ba4cd3011b321.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/wild_heart.png"
-dest_files=["res://.godot/imported/wild_heart.png-7705dd7cf78fe611d1678ee640a3993d.ctex"]
+source_file="res://assets/ui/skills/steel_mirror.png"
+dest_files=["res://.godot/imported/steel_mirror.png-4bdd1c8f323273c20d5ba4cd3011b321.ctex"]
 
 [params]
 

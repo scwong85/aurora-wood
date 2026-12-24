@@ -11,6 +11,11 @@ const AP_PER_LEVEL: int = 5
 const SP_PER_LEVEL: int = 3
 const SKILL_SLOTS: int = 8
 const ITEM_SLOTS: int = 4
+## Skills that left the game, with the tier whose points they used. Loading a hero gives those points back.
+const RETIRED: Dictionary = {
+	"lunge": 2, "counter_stance": 2, "sword_garden": 3,
+	"wild_heart": 2, "arrow_rain": 2, "ember_arrow": 2, "nimble_draw": 2, "thorn_snare": 3,
+}
 
 var name: String = "Hero"
 var difficulty: String = "relaxed"
@@ -282,7 +287,7 @@ func derived() -> Dictionary:
 		"wa": 0.0, "ma": 0.0, "def": 0.0, "mdef": 0.0, "acc": 0.0, "avd": 0.0, "speed": 0.0, "jump": 0.0,
 		"hp": 0.0, "mp": 0.0, "crit_rate": 5.0, "crit_damage": 50.0, "mastery": 50.0, "hp_pct": 0.0,
 		"mp_pct": 0.0, "def_pct": 0.0, "hp_regen": 0.0, "mp_regen": 0.0, "barrier": 0.0, "attack_speed": 0.0,
-		"final_attack": 0.0, "coin_find": 0.0,
+		"final_attack": 0.0, "coin_find": 0.0, "edge_power": 0.0, "parry_heal": 0.0, "pet_damage": 0.0,
 	}
 	for stat: String in STATS:
 		total[stat] = float(stats[stat])
@@ -439,11 +444,19 @@ static func from_dict(data: Dictionary) -> CharacterData:
 			hero.equipment[slot] = worn[slot]
 	var known: Dictionary = data.get("skills", {})
 	for id: String in known:
+		var points: int = int(known[id])
 		if DB.skills.has(id):
-			hero.skills[id] = int(known[id])
+			hero.skills[id] = mini(points, int(DB.skills[id]["maxLevel"]))
+			points -= hero.skills[id]
+		elif not RETIRED.has(id):
+			continue
+		if points > 0:
+			var pool: String = str(int(DB.skills[id]["tier"] if DB.skills.has(id) else RETIRED[id]))
+			hero.sp[pool] = int(hero.sp.get(pool, 0)) + points
 	var saved_skill_keys: Array = data.get("skill_keys", [])
 	for i: int in mini(SKILL_SLOTS, saved_skill_keys.size()):
-		hero.skill_keys[i] = saved_skill_keys[i] if hero.skills.has(saved_skill_keys[i]) else ""
+		var key: String = str(saved_skill_keys[i])
+		hero.skill_keys[i] = key if hero.skills.has(key) and DB.skills[key]["type"] != "passive" else ""
 	var saved_item_keys: Array = data.get("item_keys", [])
 	for i: int in mini(ITEM_SLOTS, saved_item_keys.size()):
 		hero.item_keys[i] = saved_item_keys[i] if DB.items.has(saved_item_keys[i]) else ""

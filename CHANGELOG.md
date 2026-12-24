@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.0
+
+Two job lines now have a playstyle of their own, as samples for the rest.
+
+- **Blademaster and Sword Saint: stand your ground.** Parry just before a hit lands: it does nothing, you strike back at
+  once and gain Edge. Charges, shots and boss strikes give two Edge, and shots fly back. Edge Cut and Perfect Draw spend
+  all Edge for more damage, and Blade Oath makes every held Edge strengthen your attacks. Steel Mirror parries everything
+  for a few seconds. This line no longer dashes, and Counter Stance, Lunge and Sword Garden are gone
+- **Hunter and Wildwarden: fight beside your animals.** A grey wolf stays with you for good, and a great owl joins at level
+  60 and also fetches loot. Pack Order switches them between hunting and guarding, Mark Prey names their target, and Pounce
+  and Howl are carried out by the wolf. This line keeps walking while it shoots. Wild Heart, Arrow Rain, Ember Arrow, Nimble
+  Draw and Thorn Snare are gone
+- Edge, or the pack's order and target, shows under the health bar
+- Heroes keep their level and gear, and get back the points of skills that are gone
+- The reminder for unspent skill points now counts every job of the hero
+
 ## 0.5.1
 
 - Fixed the stutter: every coin or item picked up made the game load the hero's clothes again, which froze it for up to

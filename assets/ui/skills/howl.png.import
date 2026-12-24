@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://eq5qbfwmrhkq"
-path="res://.godot/imported/nimble_draw.png-189c080d6412bbeae355b188b7f030a5.ctex"
+uid="uid://cgsr3bh68x40q"
+path="res://.godot/imported/howl.png-ef7cc5fcf04103da03dcd92474c13721.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/nimble_draw.png"
-dest_files=["res://.godot/imported/nimble_draw.png-189c080d6412bbeae355b188b7f030a5.ctex"]
+source_file="res://assets/ui/skills/howl.png"
+dest_files=["res://.godot/imported/howl.png-ef7cc5fcf04103da03dcd92474c13721.ctex"]
 
 [params]
 

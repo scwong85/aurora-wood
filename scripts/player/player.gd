@@ -17,6 +17,7 @@ const HURT_FACE: float = 0.55
 const LOW_HEALTH: float = 0.25
 const MOUNT_ITEM: String = "strider_whistle"
 const MOUNT_SPEED: float = 1.65
+const SHOOTING_PACE: float = 0.7
 const SADDLE: float = 30.0
 const BODY: Vector2 = Vector2(20, 48)
 
@@ -26,6 +27,11 @@ var invulnerable: float = 0.0
 var dead: bool = false
 var cooldowns: Dictionary = {}
 var attack_lock: float = 0.0
+## Counts attacks, so a pending hit can tell that its own swing was given up.
+var swings: int = 0
+var gauge: Gauge = Gauge.new()
+var guard: Guard = Guard.new()
+var pack: Pack = Pack.new()
 var _combo: int = 0
 var _combo_time: float = 0.0
 var mounted: bool = false
@@ -52,6 +58,9 @@ var _rest: float = 0.0
 func _ready() -> void:
 	refresh_look()
 	add_child(BuffAuras.new())
+	guard.player = self
+	pack.player = self
+	add_child(pack)
 	Events.inventory_changed.connect(refresh_look)
 	Events.level_up.connect(_on_level_up)
 
@@ -115,6 +124,8 @@ func _physics_process(delta: float) -> void:
 func _tick_timers(delta: float) -> void:
 	invulnerable = maxf(0.0, invulnerable - delta)
 	attack_lock = maxf(0.0, attack_lock - delta)
+	gauge.tick(delta)
+	guard.tick(delta)
 	_rope_block = maxf(0.0, _rope_block - delta)
 	_hurt = maxf(0.0, _hurt - delta)
 	_dash = maxf(0.0, _dash - delta)
@@ -187,7 +198,7 @@ func _handle_actions(vertical: float) -> void:
 	for i: int in CharacterData.ITEM_SLOTS:
 		if Input.is_action_just_pressed("item_%d" % (i + 1)) and Game.hero.item_keys[i] != "":
 			Game.use_item(Game.hero.item_keys[i])
-	if is_climbing() or attack_lock > 0.0:
+	if is_climbing() or _raise_guard() or attack_lock > 0.0:
 		return
 	if Input.is_action_pressed("attack"):
 		dismount()
@@ -199,6 +210,18 @@ func _handle_actions(vertical: float) -> void:
 			dismount()
 			SkillCaster.cast(self, id, Input.is_action_just_pressed("skill_%d" % (i + 1)))
 			return
+
+
+## A guard may cut a swing short, and wins over a held attack key.
+func _raise_guard() -> bool:
+	if guard.is_up():
+		return true
+	for i: int in CharacterData.SKILL_SLOTS:
+		var id: String = Game.hero.skill_keys[i]
+		if id != "" and DB.skills[id]["type"] == "guard" and Input.is_action_just_pressed("skill_%d" % (i + 1)):
+			dismount()
+			return SkillCaster.cast(self, id)
+	return false
 
 
 # --- Movement -----------------------------------------------------------------------
@@ -222,10 +245,12 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 		# The push ends with the dash. Without this its speed carries on as a long slide.
 		_dashed = false
 		velocity.x = clampf(velocity.x, -60.0, 60.0)
-	elif grounded and (attack_lock > 0.0 or crouching):
+	elif grounded and (crouching or (attack_lock > 0.0 and not _shoots_on_the_move())):
 		velocity.x = move_toward(velocity.x, 0.0, GROUND_ACCEL * delta)
 	elif _hurt <= 0.0:
 		var target: float = direction * float(total["walk"]) * status.speed_mult() * (MOUNT_SPEED if mounted else 1.0)
+		if grounded and attack_lock > 0.0:
+			target *= SHOOTING_PACE
 		velocity.x = move_toward(velocity.x, target, (GROUND_ACCEL if grounded else AIR_ACCEL) * delta)
 	if _buffer > 0.0 and _coyote > 0.0 and act:
 		_buffer = 0.0
@@ -238,6 +263,11 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 			velocity.y = -float(total["jump_velocity"])
 			Sound.play("jump")
 	move_and_slide()
+
+
+## Archers with a pack keep walking while they shoot.
+func _shoots_on_the_move() -> bool:
+	return Game.hero.class_def().get("mobile", false) and Game.hero.weapon_type()["kind"] != "melee"
 
 
 func _standing_on_platform() -> bool:
@@ -314,6 +344,7 @@ func _update_mood(delta: float) -> void:
 func _animate(direction: float, vertical: float) -> void:
 	doll.scale.x = facing
 	doll.playing = true
+	doll.stride = absf(velocity.x) / 140.0 if attack_lock > 0.0 and is_on_floor() and direction != 0.0 and _shoots_on_the_move() else 0.0
 	if mounted:
 		_animate_mount()
 		return
@@ -389,6 +420,7 @@ func combo_step(steps: int) -> int:
 
 
 func swing(anim: String, duration: float) -> void:
+	swings += 1
 	attack_lock = duration
 	doll.play(anim, true, doll.length(anim) / duration)
 	doll.face.express("fierce", duration + 0.3)
@@ -406,18 +438,24 @@ func restore(hp_gain: int, mp_gain: int, show_numbers: bool = true) -> void:
 
 
 func _check_contact() -> void:
-	if invulnerable > 0.0:
+	if guard.safe > 0.0 or (invulnerable > 0.0 and not guard.is_up()):
 		return
 	var mine: Rect2 = hurt_rect()
 	for monster: Monster in Game.world.monsters():
 		if monster.is_dangerous() and mine.intersects(monster.contact_rect()):
-			hurt(monster.def, float(monster.def["attack"]) * monster.status.attack_mult(), monster.global_position.x)
+			hurt(monster.def, float(monster.def["attack"]) * monster.status.attack_mult(), monster.global_position.x, false, monster)
 			return
 
 
 ## Resolves an incoming hit from a monster, projectile or hazard. Returns true if it connected.
-func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = false) -> bool:
-	if invulnerable > 0.0 or dead or Game.world.input_locked():
+## `attacker` is the monster or shot itself; hazards have none.
+func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = false, attacker: Node2D = null) -> bool:
+	if dead or guard.safe > 0.0 or Game.world.input_locked():
+		return false
+	if guard.is_up():
+		guard.parry(from_x, attacker)
+		return false
+	if invulnerable > 0.0:
 		return false
 	var total: Dictionary = Game.stats()
 	if Game.rng.randf() > Formulas.hit_chance(float(source["accuracy"]), float(total["avd"])):
@@ -430,6 +468,7 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 		var absorbed: int = mini(floori(damage * barrier), Game.hero.mp)
 		Game.hero.mp -= absorbed
 		damage -= absorbed
+	damage = ceili(damage * (1.0 - clampf(pack.order_bonus(Pack.GUARD), 0.0, 60.0) / 100.0))
 	invulnerable = HURT_INVULNERABLE
 	_hurt = 0.22
 	attack_lock = 0.0
@@ -461,6 +500,8 @@ func _lose_hp(amount: int, color: Color) -> void:
 
 func _die() -> void:
 	dead = true
+	guard.drop()
+	gauge.spend()
 	status.clear()
 	dismount()
 	_release_rope()
@@ -481,6 +522,7 @@ func _on_level_up(_level: int) -> void:
 func combat_stats() -> Dictionary:
 	var total: Dictionary = Game.stats().duplicate()
 	total["acc"] = float(total["acc"]) * status.accuracy_mult()
-	total["dmg_min"] = float(total["dmg_min"]) * status.attack_mult()
-	total["dmg_max"] = float(total["dmg_max"]) * status.attack_mult()
+	var power: float = status.attack_mult() * (1.0 + gauge.value * float(total["edge_power"]) / 100.0)
+	total["dmg_min"] = float(total["dmg_min"]) * power
+	total["dmg_max"] = float(total["dmg_max"]) * power
 	return total

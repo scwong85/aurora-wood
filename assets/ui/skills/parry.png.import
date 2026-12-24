@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kug4yxnm1naa"
-path="res://.godot/imported/ember_arrow.png-b0445e49ccfe2d1f36977f4135b2b354.ctex"
+uid="uid://cgs001o7gru8a"
+path="res://.godot/imported/parry.png-96978211b2015c2f32f312db52266461.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/ember_arrow.png"
-dest_files=["res://.godot/imported/ember_arrow.png-b0445e49ccfe2d1f36977f4135b2b354.ctex"]
+source_file="res://assets/ui/skills/parry.png"
+dest_files=["res://.godot/imported/parry.png-96978211b2015c2f32f312db52266461.ctex"]
 
 [params]
 

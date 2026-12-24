@@ -79,7 +79,7 @@
     "gain_hp": 28,
     "base_mp": 100,
     "gain_mp": 12,
-    "desc": "Sword and axe combos with rallying buffs.",
+    "desc": "Stands its ground, parries at the last moment and strikes back.", "gauge": {"name": "Edge", "max": 3, "fade": 12, "aura": {"shape": "orbit", "r": 36, "sq": 0.3, "len": 30, "speed": 110, "y": -34, "c": "ffd24a", "edge": "a8641c"}},
     "starter": "fen_greatsword"
   },
   "lancer": {
@@ -163,7 +163,7 @@
     "gain_hp": 22,
     "base_mp": 100,
     "gain_mp": 17,
-    "desc": "Bows and piercing arrow storms.",
+    "desc": "Hunts beside a wolf, and never has to stand still to shoot.", "mobile": true,
     "starter": "fen_bow"
   },
   "marksman": {
@@ -219,7 +219,7 @@
     "gain_hp": 45,
     "base_mp": 250,
     "gain_mp": 17,
-    "desc": "Blade waves, a garden of swords, and one perfect draw.",
+    "desc": "Parry, gather Edge, and end it with one perfect draw.", "gauge": {"name": "Edge", "max": 5, "fade": 12, "aura": {"shape": "orbit", "r": 36, "sq": 0.3, "len": 30, "speed": 110, "y": -34, "c": "ffd24a", "edge": "a8641c"}},
     "starter": "sunweave_greatsword"
   },
   "dragoon": {
@@ -303,7 +303,7 @@
     "gain_hp": 35,
     "base_mp": 250,
     "gain_mp": 24,
-    "desc": "A great owl, thorn snares and a storm of arrows.",
+    "desc": "Leads a wolf and a great owl, and orders them to hunt or to guard.", "mobile": true,
     "starter": "sunweave_bow"
   },
   "hawkshot": {

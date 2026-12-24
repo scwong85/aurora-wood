@@ -27,28 +27,28 @@ func test_field_keeps_striking_and_heals_the_hero() -> void:
 
 
 func test_companion_fights_follows_and_leaves() -> void:
-	await start("orchard_path", "ranger", 60)
+	await start("orchard_path", "vanguard", 60)
 	clear_monsters()
-	Game.hero.advance_job("hunter")
-	Game.hero.advance_job("wildwarden")
+	Game.hero.advance_job("lancer")
+	Game.hero.advance_job("dragoon")
 	Game.hero.stats["dex"] = 400
-	Game.hero.skills["call_owl"] = 1
+	Game.hero.skills["call_wyvern"] = 1
 	Game.hero.mp = 900
 	Events.stats_changed.emit()
-	assert_true(SkillCaster.cast(player, "call_owl"))
-	var owl: Companion = world._companion
-	assert_not_null(owl)
+	assert_true(SkillCaster.cast(player, "call_wyvern"))
+	var wyvern: Companion = world._companion
+	assert_not_null(wyvern)
 	var monster: Monster = await _target("clay_golem", 200.0)
 	monster.hp = 100000000
 	await wait_physics_frames(200)
-	assert_lt(monster.hp, 100000000, "the owl shot it")
+	assert_lt(monster.hp, 100000000, "the wyvern shot it")
 	world._load("hearthwick", "")
 	await wait_physics_frames(60)
-	assert_true(is_instance_valid(owl), "it comes along to the next map")
-	assert_lt(owl.position.distance_to(player.global_position), 160.0)
-	Game.hero.buffs.erase("call_owl")
+	assert_true(is_instance_valid(wyvern), "it comes along to the next map")
+	assert_lt(wyvern.position.distance_to(player.global_position), 160.0)
+	Game.hero.buffs.erase("call_wyvern")
 	await wait_physics_frames(3)
-	assert_false(is_instance_valid(owl))
+	assert_false(is_instance_valid(wyvern))
 
 
 func test_mount_is_faster_and_never_fights() -> void:

@@ -62,10 +62,13 @@ const HAIR_STYLES: int = 4
 var anim: String = "idle"
 var speed: float = 1.0
 var playing: bool = true
+## Above zero the legs walk while the arms do something else. Set every frame by the player.
+var stride: float = 0.0
 ## Expressions and blinking. Use `face.express("hurt", 0.5)`.
 var face: HeroFace = HeroFace.new()
 var _time: float = 0.0
 var _worn: String = ""
+var _steps: float = 0.0
 var _sprites: Dictionary = {}
 var _rig: Node2D = Node2D.new()
 var _aura: GearSparks = GearSparks.new()
@@ -151,6 +154,7 @@ func _process(delta: float) -> void:
 	face.advance(delta)
 	if playing:
 		_time += delta * speed
+	_steps += delta * stride
 	_show_frame()
 
 
@@ -164,10 +168,11 @@ func _show_frame() -> void:
 		while index < frames.size() - 1 and share >= float(def["beats"][index]):
 			index += 1
 	index = index % frames.size() if def["loop"] else mini(index, frames.size() - 1)
+	var legs: int = 3 + floori(_steps * 8.0) % 4 if stride > 0.0 else int(frames[index])
 	_move_rig(share)
 	for layer: String in _sprites:
 		if layer != "face":
-			_sprites[layer].show_frame(frames[index])
+			_sprites[layer].show_frame(legs if layer in ["shoes", "bottom"] else int(frames[index]))
 	face.draw(_sprites["face"], int(frames[index]), SCALE)
 
 

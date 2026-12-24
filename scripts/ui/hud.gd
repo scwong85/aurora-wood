@@ -56,7 +56,7 @@ func _build_vitals() -> void:
 	var column: VBoxContainer = UiTheme.column(4)
 	column.set_anchors_and_offsets_preset(PRESET_TOP_LEFT, PRESET_MODE_MINSIZE, 16)
 	column.mouse_filter = MOUSE_FILTER_IGNORE
-	for node: Control in [_name, _hp, _mp, _status, _alerts, _fps]:
+	for node: Control in [_name, _hp, _mp, LineGauge.new(), _status, _alerts, _fps]:
 		column.add_child(node)
 	add_child(column)
 
@@ -183,9 +183,11 @@ func _refresh_alerts() -> void:
 	if Game.hero.ap > 0:
 		lines.append("%d ability points  [%s]" % [Game.hero.ap, Settings.glyph("menu_stats")] if Settings.glyph("menu_stats") != "" else "%d ability points" % Game.hero.ap)
 	var points: int = 0
-	for skill: Dictionary in DB.skills_for(Game.hero.class_id):
-		if Game.hero.can_learn(skill["id"]):
-			points = Game.hero.skill_points_for(skill)
+	for job: String in Game.hero.class_chain():
+		for skill: Dictionary in DB.skills_for(job):
+			if Game.hero.can_learn(skill["id"]):
+				points += Game.hero.skill_points_for(skill)
+				break
 	if points > 0:
 		lines.append("%d skill points  [%s]" % [points, Settings.glyph("menu_skills")] if Settings.glyph("menu_skills") != "" else "%d skill points" % points)
 	for line: String in lines:

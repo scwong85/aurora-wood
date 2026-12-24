@@ -280,6 +280,12 @@ func take_hit(result: Dictionary, direction: int, index: int = 0) -> void:
 			set_state(State.HIT)
 
 
+## Pushes it away; it slides to a stop. Bosses stand firm.
+func shove(speed: float) -> void:
+	if state != State.DEAD and not def.has("boss"):
+		_knock = speed
+
+
 func _damage(amount: int, color: Color, spot: Vector2 = Vector2.INF, big: bool = false) -> void:
 	hp = maxi(0, hp - amount)
 	_flash = 1.0

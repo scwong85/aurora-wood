@@ -74,21 +74,20 @@
     "tint": "ffb3a0"
   },
   "dash_guard": {
-    "name": "Dash Guard",
+    "name": "Brace",
     "class": "vanguard",
     "tier": 1,
     "type": "buff",
     "maxLevel": 15,
-    "desc": "Lunge forward and brace, raising defense.",
+    "desc": "Plant your feet behind a wall of light. Much higher defense for a while.",
     "mpCost": [8, 9, 9, 10, 10, 11, 11, 12, 13, 13, 14, 14, 15, 15, 16],
     "duration": "8 + lvl",
     "cooldown": 18,
     "stats": {"def_pct": "15 + 2*lvl"},
-    "dash": 190,
     "anim": "cast",
     "vfx": "aura",
     "requires": {"skill": "iron_body", "level": 3},
-    "icon": "dash",
+    "icon": "shield",
     "tint": "8fc1ff"
   }
 }

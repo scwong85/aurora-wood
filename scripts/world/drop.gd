@@ -51,6 +51,10 @@ func _physics_process(delta: float) -> void:
 		collect()
 
 
+func is_ready_to_take() -> bool:
+	return not _taken and _time >= FLIGHT
+
+
 func collect() -> void:
 	if _taken or _time < FLIGHT:
 		return

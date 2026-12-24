@@ -49,6 +49,8 @@ func _count_hits(id: String, apart: bool) -> void:
 	Game.hero.mp = 9999
 	Game.hero.stats["dex"] = 9999
 	assert_true(SkillCaster.cast(player, id, true), id)
+	for pet: Variant in player.pack.pets.values():
+		(pet as Pet)._wait = 99.0  # only the skill's own hits count
 	var last: int = monster.hp
 	for i: int in 130:
 		await wait_physics_frames(1)

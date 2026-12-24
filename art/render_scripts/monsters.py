@@ -1216,10 +1216,58 @@ def sand_strider(c):
     return dict(ortho=2.9, animate=animate, yaw=-22)
 
 
+def grey_wolf(c):
+    """The hunter's wolf. `windup` is the crouch before a leap, `attack` the leap and bite, `hit` the howl, `dead` a rest."""
+    fur, dark, pale = "8f9fb4", "56657f", "eef2f4"
+    body = c.joint("body", (0, 0, 0.66))
+    ball(fur, (-0.18, 0, 0.0), (0.44, 0.24, 0.25), parent=body)
+    ball(fur, (0.2, 0, 0.05), (0.34, 0.28, 0.32), parent=body)
+    ball(pale, (0.26, 0, -0.08), (0.27, 0.23, 0.22), parent=body, outline=0)
+    for i, (x, z) in enumerate(((0.28, 0.32), (0.12, 0.29), (-0.04, 0.24), (-0.2, 0.2))):
+        cone(dark, (x, 0, z), 0.13, 0.0, 0.26, (0, -58, 0), parent=body, outline=0.024)
+    # A leaf-green scarf shows whose wolf this is.
+    torus("5fae4a", (0.3, 0, 0.2), 0.27, 0.075, (0, 52, 0), parent=body, outline=0.024)
+    extrude("5fae4a", [(-0.12, 0), (0.12, 0), (0.0, -0.32)], 0.05, (0.4, -0.27, 0.06), (0, 0, 30), parent=body, outline=0.022, bevel=0.01)
+    tail = c.joint("tail", (-0.56, 0, 0.08), "body")
+    curve(fur, [(0.02, 0, 0), (-0.14, 0, 0.12), (-0.3, 0, 0.14), (-0.4, 0, 0.36)], 0.13, [0.5, 1.1, 1.2, 0.2], parent=tail, outline=0.03)
+    ball(pale, (-0.38, 0, 0.3), (0.09, 0.08, 0.1), parent=tail, outline=0)
+    head = c.joint("head", (0.46, 0, 0.32), "body")
+    ball(fur, (0.02, 0, 0.06), (0.27, 0.26, 0.24), parent=head)
+    ball(pale, (0.15, 0, -0.02), (0.18, 0.21, 0.15), parent=head, outline=0)
+    ball(fur, (0.29, 0, 0.0), (0.2, 0.115, 0.095), parent=head, outline=0.026)
+    ball("2a2433", (0.48, 0, 0.045), (0.05, 0.055, 0.045), parent=head, outline=0, flat=True)
+    jaw = c.joint("jaw", (0.14, 0, -0.07), "head")
+    ball(pale, (0.13, 0, -0.02), (0.18, 0.09, 0.055), parent=jaw, outline=0.022)
+    for s in (-1, 1):
+        extrude(fur, [(-0.1, 0), (0.0, 0.32), (0.1, 0)], 0.07, (-0.05, s * 0.14, 0.22), (s * -14, 0, 58), parent=head, bevel=0.02)
+        extrude("e8a9a0", [(-0.05, 0), (0.0, 0.2), (0.05, 0)], 0.02, (0.0, s * 0.14 - 0.035, 0.24), (s * -14, 0, 58), parent=head, outline=0, bevel=0.005)
+        cone("ffffff", (0.42, s * 0.05, -0.07), 0.02, 0.0, 0.07, (180, 0, 0), parent=head, outline=0)
+    for name, x, s in (("fr", 0.26, -1), ("fl", 0.26, 1), ("br", -0.42, -1), ("bl", -0.42, 1)):
+        leg = c.joint(name, (x, s * 0.15, -0.12), "body")
+        ball(fur, (0, 0, -0.06), (0.13, 0.1, 0.18), parent=leg)
+        tube(fur, (0.0, 0, -0.27), 0.062, 0.34, parent=leg, bevel=0.02)
+        ball(pale, (0.04, 0, -0.45), (0.105, 0.075, 0.06), parent=leg)
+    c.eye_pair(head, 0.235, 0.12, 0.13, 0.07, iris="2f2410")
+
+    def legs(front, back):
+        for name, a in (("fr", front), ("fl", front - 14), ("br", back), ("bl", back + 14)): c.set(name, ry=a)
+
+    def animate(pose, f):
+        s, k = cycle(f)
+        if pose == "idle": c.set("body", dz=0.01 * s); c.set("tail", rz=16 * s); c.set("head", ry=2 * s)
+        elif pose == "move":  # a bounding run
+            c.set("body", dz=0.06 + 0.07 * k, ry=-7 * s); legs(46 * s, -46 * s); c.set("tail", ry=12 * k); c.set("head", ry=6 * s)
+        elif pose == "windup": c.set("body", dz=-0.16, dx=-0.08, ry=6); legs(-34, 26); c.set("tail", ry=-18); c.set("jaw", ry=8)
+        elif pose == "attack": c.set("body", dz=0.18, dx=0.05, ry=-6); legs(-72, 66); c.set("jaw", ry=34); c.set("head", ry=-10); c.set("tail", ry=20)
+        elif pose == "hit": c.set("head", ry=-58, dx=-0.06, dz=0.06); c.set("jaw", ry=26); c.set("tail", ry=-20)
+        else: c.set("body", dz=-0.3); legs(-84, -80); c.set("head", ry=14, dz=-0.14); c.set("tail", rz=60)
+    return dict(ortho=2.1, animate=animate, yaw=-30, world=74)
+
+
 CREATURES = {f.__name__: f for f in (mossling, pip_boar, capshroom, honey_wasp, coal_mite, clay_golem, lantern_wisp, reed_wraith, old_tusker, grandmother_oak,
                                     bog_toad, mire_snapper, gloom_moth, mire_shaman, frost_hare, drift_yeti, glacier_owl, rime_sentinel, tidemother, aurora_king,
                                     dune_skitter, dust_djinn, cinder_imp, cloud_ram, kite_spirit, storm_cogling, rune_tablet, hollow_armor, star_gargoyle,
-                                    sunback, nimbus, stargazer, sand_strider)}
+                                    sunback, nimbus, stargazer, sand_strider, grey_wolf)}
 
 
 def build(name, out):

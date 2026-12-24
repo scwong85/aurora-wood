@@ -418,9 +418,8 @@ def hp_recovery(p):
     p.heart(24, -20, 11, "#ff6f7f")
 
 def dash_guard(p):
-    for y in (-16, 2, 20):
-        p.line([(-42, y), (-24, y)], "#cfe6ff", 5)
-    p.shield(8, -2, 30, "#5fa0f0", "#3a70c4"); p.poly([(2, -14), (18, 0), (2, 14)], "#ffffff", 0)
+    p.glow(0, 0, 46, "#7fb8ff"); p.shield(0, -4, 36, "#5fa0f0", "#3a70c4")
+    p.poly([(-20, 32), (20, 32), (28, 42), (-28, 42)], "#cfe6ff"); p.star(0, -4, 13, "#ffffff")
 
 def rising_arc(p):
     p.crescent(-22, -12, 54, 16, 80, -30, "#ffd45e"); p.sword(-12, 34, -72, 60)
@@ -434,12 +433,10 @@ def rally(p):
     p.rays(4, -10, 60, "#ffd45e"); p.line([(-22, 38), (-22, -34)], "#9a6a3c", 5)
     p.poly([(-20, -34), (32, -28), (20, -12), (32, 6), (-20, 4)], "#f0563c"); p.star(0, -14, 11, "#ffe9a0", 5, .45, 0); p.disc(-22, -37, 5, "#ffd24a")
 
-def lunge(p):
-    for x, r in ((-22, 24), (-2, 17)):
-        path = skia.Path().addOval(skia.Rect(x - r * .4, -r, x + r * .4, r))
-        for c, w in ((OUT, 9), ("#a9dcff", 4)):
-            p.c.drawPath(path, skia.Paint(Color=col(c), Style=skia.Paint.kStroke_Style, StrokeWidth=w, AntiAlias=True))
-    p.sword(-26, 0, 0, 68)
+def edge_cut(p):
+    p.crescent(-26, 26, 72, 24, -88, 4, "#ffd24a"); p.sword(-32, 34, -45, 66, "#fff6d8", "#f0c65a", "#a8641c", 7)
+    for x, y in ((-30, -26), (-14, -36), (4, -40)):
+        p.poly([(x, y - 8), (x + 4, y), (x, y + 8), (x - 4, y)], "#ffffff", 2.5)
 
 def sword_storm(p):
     for i in range(3):
@@ -455,8 +452,10 @@ def quick_blades(p):
         p.sword(x - 6, 26, -62, 56, *(("#8fb8dc", "#6a90b8"), ("#bcd8ee", "#8fb0cc"), ("#f4faff", "#b9cde0"))[i], width=5)
     p.poly([(24, -8), (40, -8), (31, 4), (40, 4), (22, 28), (27, 10), (18, 10)], "#ffe04a")
 
-def counter_stance(p):
-    p.shield(0, 0, 34, "#3f6fae", "#28508a"); p.sword(-26, 28, -45, 74); p.crescent(4, 0, 42, 8, 120, 230, "#ffd45e")
+def parry(p):
+    p.star(6, -8, 42, "#ff8a3c", 8, .42, 3, 12); p.star(6, -8, 28, "#ffe9a0", 8, .42, 0, 12)
+    p.sword(-34, 34, -48, 82, "#f4faff", "#b0c4e0"); p.sword(40, 26, -148, 74, "#8a94ac", "#5f6a84", "#5a3a4a", 6)
+    p.star(6, -8, 15, "#ffffff", 4, .3, 0)
 
 def crescent_wave(p):
     p.glow(4, 0, 48, "#ffd86b", .8)
@@ -485,10 +484,10 @@ def unbroken(p):
         p.line([(-28, y + 9), (-9, y + 3)], "#c9b0e8", 7); p.line([(9, y - 3), (28, y - 9)], "#c9b0e8", 7)
     p.star(0, -32, 10, "#ffffff", 4, .3, 2)
 
-def sword_garden(p):
-    p.shape(skia.Path().addOval(skia.Rect(-44, 16, 44, 42)), "#c78a2c"); p.shape(skia.Path().addOval(skia.Rect(-34, 20, 34, 37)), "#ffe08a", 0)
-    for x, y, a, l in ((-26, -14, 98, 42), (26, -14, 82, 42), (0, -26, 90, 58)):
-        p.sword(x, y, a, l, "#fff6d8", "#f0c65a", "#a8641c", 6)
+def steel_mirror(p):
+    p.disc(0, 0, 40, "#a8641c"); p.disc(0, 0, 34, "#8fb8e0", 2); p.disc(-3, -3, 27, "#dff0ff", 0)
+    p.poly([(-26, 6), (8, -32), (16, -28), (-20, 14)], "#ffffff", 0); p.poly([(-12, 20), (24, -20), (28, -14), (-4, 26)], "#ffffff", 0)
+    p.sword(0, -34, 90, 66, "#fff6d8", "#f0c65a", "#a8641c", 7)
 
 
 # --- Frame ------------------------------------------------------------------------------------
@@ -497,8 +496,10 @@ def frame_path(kind, inset):
     k = 46 - inset
     if kind == "passive":
         return skia.Path().addCircle(0, 0, k)
-    if kind == "buff":
+    if kind in ("buff", "order"):
         return poly([(-k * .55, -k), (k * .55, -k), (k, -k * .45), (k, k * .45), (k * .55, k), (-k * .55, k), (-k, k * .45), (-k, -k * .45)])
+    if kind == "guard":
+        return poly([(-k * .8, -k), (k * .8, -k), (k, -k * .7), (k, k * .35), (0, k), (-k, k * .35), (-k, -k * .7)])
     if kind in ("movement", "heal"):
         return poly([(0, -k), (k * .85, -k * .72), (k, 0), (k * .85, k * .72), (0, k), (-k * .85, k * .72), (-k, 0), (-k * .85, -k * .72)])
     return skia.Path().addRoundRect(skia.Rect(-k, -k, k, k), 9, 9)

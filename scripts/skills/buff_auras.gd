@@ -3,9 +3,12 @@ extends Node2D
 ## Keeps each active buff's small aura on the hero, and lets it fade when the buff ends.
 
 var _shown: Dictionary = {}
+var _gauge: Fx = null
+var _level: int = 0
 
 
 func _process(_delta: float) -> void:
+	_show_gauge()
 	var buffs: Dictionary = Game.hero.buffs if Game.hero != null else {}
 	for id: String in _shown.keys():
 		if not buffs.has(id) or not Fx.full():
@@ -27,3 +30,21 @@ func _process(_delta: float) -> void:
 			layer.show_behind_parent = bool(data.get("behind", false))
 			add_child(layer)
 			_shown[id].append(layer)
+
+
+## Whatever fills the job's gauge also circles the hero, so nobody has to look away from the fight.
+func _show_gauge() -> void:
+	var gauge: Gauge = (get_parent() as Player).gauge
+	if gauge.value == _level:
+		return
+	_level = gauge.value
+	if _gauge != null:
+		_gauge.queue_free()
+		_gauge = null
+	if _level == 0:
+		return
+	var recipe: Dictionary = gauge.rules()["aura"]
+	_gauge = Fx.new()
+	_gauge.setup(recipe.merged({"n": _level, "loop": true}), Color(str(recipe["c"])))
+	_gauge.position.y = float(recipe.get("y", -30))
+	add_child(_gauge)

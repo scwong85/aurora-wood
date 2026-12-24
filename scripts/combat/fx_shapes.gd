@@ -82,6 +82,40 @@ func _shape_orbit(_p: float) -> void:
 			_sword(spot + Vector2(0, _n("len", 24.0) * 0.4), -90.0 if recipe.get("up", true) else angle + 90.0, _n("len", 24.0) * depth, alpha * (0.55 + 0.45 * depth))
 
 
+## A great sword held upright, point down, that everything breaks on. r is half its height.
+func _shape_sword_guard(p: float) -> void:
+	var alpha: float = _presence(0.05, 0.12)
+	var size: float = _n("r", 44.0)
+	_halo(Vector2.ZERO, Vector2(size * 1.5, size * 2.6), Color(tint, alpha * 0.45))
+	_sword(Vector2(0, -size * 0.75), 90.0, size * 1.75, alpha * 0.92)
+	var shine: float = lerpf(-size * 0.7, size * 0.9, fmod(p * 1.6, 1.0))
+	_glint(Vector2(0, shine), size * 0.3 * alpha, Color(core, alpha))
+
+
+## The flash of steel on steel: a long four-pointed star. r.
+func _shape_star_flash(p: float) -> void:
+	var reach: float = _n("r", 60.0) * (0.55 + 0.45 * _out(p * 3.0)) * (1.0 - _in(p) * 0.4)
+	var alpha: float = 1.0 - _in(p)
+	for tone: Array in [[tint, 1.0], [core, 0.6]]:
+		var size: float = reach * float(tone[1])
+		for turn: float in [0.0, 90.0, 180.0, 270.0]:
+			_needle(Vector2.ZERO, _polar(turn - 8.0, size), size * 0.26, Color(tone[0], alpha), 0.12)
+			_needle(Vector2.ZERO, _polar(turn + 37.0, size * 0.5), size * 0.18, Color(tone[0], alpha), 0.12)
+
+
+## Parallel gashes from a paw or jaws. n, len, w.
+func _shape_claws(p: float) -> void:
+	var count: int = int(recipe.get("n", 3))
+	var size: float = _n("len", 60.0)
+	var alpha: float = 1.0 - _in(p)
+	for i: int in count:
+		var lane: float = i - (count - 1) * 0.5
+		var top: Vector2 = Vector2(lane * size * 0.26 - size * 0.24, -size * 0.5 + absf(lane) * size * 0.08)
+		var tip: Vector2 = top + Vector2(size * 0.42, size) * _out(p * 3.0 - i * 0.12)
+		_needle(top, tip, _n("w", 8.0) + 5.0, Color(edge, alpha), 0.45)
+		_needle(top, tip, _n("w", 8.0), Color(tint, alpha), 0.45)
+
+
 ## Swords that drop from above and stay planted in the ground, across width w.
 func _shape_garden(_p: float) -> void:
 	var count: int = int(recipe.get("n", 7))

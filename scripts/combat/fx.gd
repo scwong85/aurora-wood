@@ -228,6 +228,20 @@ func _draw_owl(at: Vector2, grow: float, p: float, alpha: float) -> void:
 		_line(Vector2(-7 + i * 7, 8), Vector2(-4 + i * 7, 12), Color(edge, alpha), 2.0)
 
 
+## A beast's paw print. As a mark it hangs in the air and beats. size.
+func _shape_paw(p: float) -> void:
+	var alpha: float = _presence(0.12, 0.3)
+	var grow: float = _n("size", 16.0) * ((1.0 + 0.1 * sin(_time * 7.0)) if loop else 1.5 - 0.5 * _out(p * 3.0))
+	var bob: Vector2 = Vector2(0, sin(_time * 3.0) * 2.5) if loop else Vector2.ZERO
+	for tone: Array in [[edge, 2.5], [tint, 0.0]]:
+		var color: Color = Color(tone[0], alpha)
+		_circle(bob + Vector2(0, grow * 0.3), grow * 0.52 + float(tone[1]), color)
+		for side: float in [-1.0, 1.0]:
+			_circle(bob + Vector2(side * grow * 0.72, -grow * 0.2), grow * 0.24 + float(tone[1]), color)
+			_circle(bob + Vector2(side * grow * 0.28, -grow * 0.58), grow * 0.26 + float(tone[1]), color)
+	_circle(bob + Vector2(-grow * 0.12, grow * 0.16), grow * 0.16, Color(core, alpha * 0.8))
+
+
 ## Curling brambles growing out of the ground. n, w, h.
 func _shape_vines(_p: float) -> void:
 	var alpha: float = _presence(0.2, 0.3)

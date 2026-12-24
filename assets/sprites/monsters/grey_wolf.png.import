@@ -2,29 +2,29 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duxoe4mauua38"
-path="res://.godot/imported/sword_garden.png-20b1ca59fac444a479ab63a88cec0e88.ctex"
+uid="uid://byc0i3eh1ukge"
+path="res://.godot/imported/grey_wolf.png-ca627e1f9f0460c64856726a9379f6fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/sword_garden.png"
-dest_files=["res://.godot/imported/sword_garden.png-20b1ca59fac444a479ab63a88cec0e88.ctex"]
+source_file="res://assets/sprites/monsters/grey_wolf.png"
+dest_files=["res://.godot/imported/grey_wolf.png-ca627e1f9f0460c64856726a9379f6fe.ctex"]
 
 [params]
 
 compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.8
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

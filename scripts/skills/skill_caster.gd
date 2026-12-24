@@ -48,7 +48,10 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 	var delay: float = float(Game.stats()["attack_delay"]) * 1.05
 	var tint: Color = Color(str(skill["tint"]))
 	var look: Dictionary = DB.effects.get(id, {})
-	player.swing(str(look.get("gesture", skill["anim"])), delay if skill["type"] == "active" else (0.55 if look.has("gesture") else 0.35))
+	var used: int = player.gauge.spend() if skill.has("spends") else 0
+	if used > 0 and used == player.gauge.most() and look.has("charged"):
+		Game.world.fx(look["charged"], player.global_position, tint, player.facing, player)
+	player.swing(str(look.get("gesture", skill["anim"])), delay if skill["type"] == "active" else Scaling.value(skill["window"], level) * 2.5 if skill["type"] == "guard" else (0.55 if look.has("gesture") else 0.35))
 	if look.has("cast"):
 		Game.world.fx(look["cast"], player.global_position, tint, player.facing, player)
 	if look.has("ghosts"):
@@ -58,7 +61,13 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 	match str(skill["type"]):
 		"active":
 			Sound.play(str(look["sound"]) if look.has("sound") else {"projectile": "shoot", "aoe": "burst", "field": "burst"}.get(skill["kind"], "swing") if skill.get("projectile", "") != "bolt" else "cast")
-			var spec: Dictionary = _spec(skill, level)
+			var spec: Dictionary = spec_for(skill, level)
+			if skill.has("spends"):
+				spec["percent"] = float(spec["percent"]) * (1.0 + used * float(skill["spends"]["percent"]) / 100.0)
+				if cooldown > 0.0:
+					player.cooldowns[id] = maxf(0.5, cooldown - used * float(skill["spends"].get("cooldown", 0.0)))
+			if skill.has("frenzy"):
+				player.pack.frenzy = float(skill["frenzy"])
 			if skill["kind"] == "field":
 				spec["life"] = Scaling.value(skill["duration"], level)
 				spec["every"] = float(skill["every"])
@@ -66,9 +75,15 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 			if skill.has("dash"):
 				spec["from"] = player.global_position.x
 			_after(player, delay * HIT_POINT, func() -> void: _strike(player, spec))
+		"guard":
+			Sound.play(str(look.get("sound", "guard")))
+			player.guard.raise(id, Scaling.value(skill["window"], level), skill.get("hold", false), spec_for(skill, level))
+		"order":
+			Sound.play(str(look.get("sound", "wolf")))
+			player.pack.change_order()
 		"buff":
 			if skill.has("companion"):
-				Game.world.call_companion(player, id, _spec(skill, level), float(skill["every"]))
+				Game.world.call_companion(player, id, spec_for(skill, level), float(skill["every"]))
 			Game.hero.buffs[id] = {
 				"time": Scaling.value(skill["duration"], level), "stats": CharacterData.scaled_stats(skill, level),
 			}
@@ -92,23 +107,47 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 	return true
 
 
-static func _spec(skill: Dictionary, level: int) -> Dictionary:
+static func spec_for(skill: Dictionary, level: int) -> Dictionary:
 	return {
 		"kind": skill.get("kind", "projectile"), "range": Scaling.value(skill.get("range"), level),
 		"percent": Scaling.value(skill["damagePercent"], level), "hits": int(Scaling.value(skill.get("hits", 1), level)),
 		"targets": int(Scaling.value(skill.get("targets", 1), level)), "projectile": skill.get("projectile", ""),
 		"element": skill.get("element", "neutral"), "tint": skill["tint"], "vfx": skill["vfx"],
-		"aoe": skill.get("aoe", {}), "status": skill.get("status", {}), "level": level,
+		"aoe": skill.get("aoe", {}), "status": skill.get("status", {}), "level": level, "mark": skill.get("mark", {}),
 		"fx": DB.effects.get(str(skill["id"]), {}),
 	}
+
+
+## The answer to a parried hit: everything close by is struck, and a shot flies back where it came from.
+static func counter(player: Player, base: Dictionary, heavy: bool, attacker: Node2D) -> void:
+	var spec: Dictionary = base.duplicate()
+	var look: Dictionary = spec["fx"]
+	var tint: Color = Color(str(spec["tint"]))
+	spec["kind"] = "aoe"
+	if heavy:
+		spec["hits"] = int(spec["hits"]) * (1 if player.guard.holding else 2)
+		spec["status"] = {"id": "stun", "chance": 100, "duration": 1.6}
+		Game.world.freeze(0.05)
+	Game.world.fx(look["answer"], player.global_position, tint, player.facing, player)
+	Game.world.shake(6.0 if heavy else 3.0)
+	if attacker is Projectile:
+		var back: Dictionary = spec.duplicate()
+		back["range"] = 420.0
+		back["targets"] = 3
+		back["fx"] = look["thrown"]
+		Game.world.throw_back(player, attacker as Projectile, back)
+	var size: Vector2 = Vector2(float(spec["aoe"]["w"]), float(spec["aoe"]["h"]))
+	hit_area(player, Rect2(player.center() - size * 0.5, size), spec)
 
 
 ## The tween belongs to the player, so a pending hit disappears with them on quit or map unload.
 static func _after(player: Player, delay: float, action: Callable) -> void:
 	var tween: Tween = player.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_interval(delay)
+	# Raising the guard gives up a swing that has not landed yet.
+	var swings: int = player.swings
 	tween.tween_callback(func() -> void:
-		if not player.is_staggered():
+		if not player.is_staggered() and player.swings == swings:
 			action.call())
 
 
@@ -146,6 +185,10 @@ static func _strike(player: Player, spec: Dictionary) -> void:
 			Game.world.leave_field(player, Rect2(ground - Vector2(extent.x * 0.5, extent.y), extent), spec)
 		"projectile":
 			Game.world.shoot_from_player(player, spec)
+		"pounce":
+			player.pack.pounce(spec)
+		"howl":
+			player.pack.howl(spec)
 
 
 ## The last beat of a showpiece, `finish_at` seconds after the strike.
@@ -222,7 +265,7 @@ static func _land(player: Player, monster: Monster, spec: Dictionary, direction:
 	if not monster.is_hittable():
 		return
 	var result: Dictionary = Formulas.roll_hit(player.combat_stats(), Game.hero.level, monster.def,
-		float(spec["percent"]), str(spec["element"]), Game.rng)
+		float(spec["percent"]) * player.pack.damage_mult(monster), str(spec["element"]), Game.rng)
 	var look: Dictionary = spec.get("fx", {})
 	if look.has("impact"):
 		result["fx"] = look["impact"]
@@ -239,6 +282,9 @@ static func _after_hits(player: Player, monster: Monster, spec: Dictionary, dire
 		result["fx"] = DB.effects["follow_up"]["impact"]
 		result["tint"] = "ff9a7a"
 		monster.take_hit(result, direction, int(spec["hits"]))
+	var mark: Dictionary = spec.get("mark", {})
+	if not mark.is_empty() and monster.is_hittable():
+		player.pack.set_mark(monster, float(mark["duration"]), Scaling.value(mark["bonus"], int(spec["level"])))
 	var status: Dictionary = spec.get("status", {})
 	if not status.is_empty() and monster.is_hittable():
 		var level: int = int(spec["level"])

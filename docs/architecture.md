@@ -22,6 +22,7 @@ never reference the interface. An open window pauses the scene tree.
 - **Monster**: add it to `monsters.json` and `drops.json`, then to a map's `spawns`. `ai` selects the behaviour.
 - **Skill**: add it to `data/skills/<class>.json`. Arrays such as `mpCost` hold one value per skill level. `kind: "field"`
   leaves a `SkillField` that strikes every `every` seconds, and a buff with a `companion` block calls a `Companion`.
+  See "Playstyles" below for parries, gauges and pets.
 - **Skill look**: add an entry with the skill's id in `data/effects/`. See "Skill looks" below.
 - **Gear set**: list its pieces and the bonus for each number of pieces in `sets.json`.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
@@ -30,11 +31,29 @@ never reference the interface. An open window pauses the scene tree.
 - **Quest**: add it to `quests.json` with its giver, objectives and rewards.
 - **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on.
 
+To remove a skill, delete its data, look and icon, and add its id and tier to `CharacterData.RETIRED`, so saved heroes get
+their points back.
+
 `tests/unit/test_content.gd` catches broken references, missing art, unreachable platforms or portals, and level ranges
 where fights would be too long or too deadly.
 
 Maps use a small JSON format of rectangles, platforms and ropes instead of Tiled's `.tmj`. It is easy to write by hand and
 to check for reachability.
+
+## Playstyles
+
+A job line gets its own way of playing from a few parts, all driven by data:
+
+- **Gauge** (`scripts/player/gauge.gd`): a `gauge` block in `classes.json` gives a job a small resource with a name, a limit,
+  a fade time and an `aura` that circles the hero. A skill with `spends` empties it for `percent` more damage each and a
+  shorter `cooldown`. The stat `edge_power` adds damage for what is held. `LineGauge` draws it under the health bar.
+- **Guard** (`scripts/player/guard.gd`): a skill of type `guard` raises the sword for `window` seconds. `Player.hurt` asks the
+  guard first. A parried hit does nothing, fills the gauge and runs `SkillCaster.counter`. With `hold` the guard stays up and
+  parries again and again. In the look, `answer` is the counter and `thrown` the shot that flies back.
+- **Pack** (`scripts/skills/pack.gd`): every learned skill with a `pet` block keeps one `Pet` beside the hero. `PetWolf` runs and
+  leaps on the ground, `PetOwl` flies, shoots and fetches loot. A skill of type `order` switches between hunt and guard, a
+  `mark` block names the pack's target, and the kinds `pounce` and `howl` are carried out by the wolf (`land` in the look).
+- `mobile` in `classes.json` lets a job walk while it shoots.
 
 ## Combat
 

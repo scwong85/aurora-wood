@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sfrsvhajsqge"
-path="res://.godot/imported/lunge.png-73dbc0988f670ad4a5ba64980bcd31df.ctex"
+uid="uid://chiwg2wprm4k"
+path="res://.godot/imported/pounce.png-dc6d147f61f8281b541d9f6d3424a02d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/lunge.png"
-dest_files=["res://.godot/imported/lunge.png-73dbc0988f670ad4a5ba64980bcd31df.ctex"]
+source_file="res://assets/ui/skills/pounce.png"
+dest_files=["res://.godot/imported/pounce.png-dc6d147f61f8281b541d9f6d3424a02d.ctex"]
 
 [params]
 

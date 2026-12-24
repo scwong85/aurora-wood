@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdv8hngkroq1t"
-path="res://.godot/imported/counter_stance.png-7a8b65dedaa0c8458eef825b0613f0e5.ctex"
+uid="uid://bxqcxnwbowuma"
+path="res://.godot/imported/pack_order.png-e84572928d458f132e55fe8134640985.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/counter_stance.png"
-dest_files=["res://.godot/imported/counter_stance.png-7a8b65dedaa0c8458eef825b0613f0e5.ctex"]
+source_file="res://assets/ui/skills/pack_order.png"
+dest_files=["res://.godot/imported/pack_order.png-e84572928d458f132e55fe8134640985.ctex"]
 
 [params]
 

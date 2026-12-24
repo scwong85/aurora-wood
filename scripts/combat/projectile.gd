@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 	if shooter != null:
 		_check_monsters(path)
 	elif Game.player != null and path.intersects(Game.player.hurt_rect()):
-		Game.player.hurt(source, attack, from.x, true)
+		Game.player.hurt(source, attack, from.x - direction.x * 40.0, true, self)
 		queue_free()
 	if _travelled >= reach or Game.world.map.is_solid(Vector2i((global_position / MapData.TILE).floor())):
 		queue_free()

@@ -123,9 +123,10 @@ static func describe(skill: Dictionary, level: int) -> String:
 		"def_pct": "Defense %", "hp_pct": "Max HP %", "mp_pct": "Max MP %", "hp_regen": "HP every 4s",
 		"mp_regen": "MP every 4s", "mastery": "Mastery %", "barrier": "% damage taken as MP", "attack_speed": "Attack Speed %",
 		"final_attack": "% chance of an extra hit", "coin_find": "% coins from monsters",
+		"edge_power": "% damage for each Edge held", "parry_heal": "% HP on a parry", "pet_damage": "% pet damage",
 	}
 	for key: String in stats:
-		parts.append("%+d %s" % [int(stats[key]), names.get(key, ItemFactory.STAT_NAMES.get(key, key))])
+		parts.append(("%+d %s" % [int(stats[key]), names.get(key, ItemFactory.STAT_NAMES.get(key, key))]).replace(" % ", "% "))
 	if skill.has("status"):
 		parts.append("%d%% chance to %s" % [int(Scaling.value(skill["status"]["chance"], level)), str(skill["status"]["id"])])
 	if skill.has("weapon"):
@@ -135,6 +136,16 @@ static func describe(skill: Dictionary, level: int) -> String:
 			if not (label in kinds):
 				kinds.append(label)
 		parts.append("only with a " + " or ".join(kinds))
+	if skill.has("spends"):
+		parts.append("+%d%% for each Edge spent" % int(skill["spends"]["percent"]))
+	if skill.has("window"):
+		parts.append("sword up for %.2fs" % Scaling.value(skill["window"], level))
+	if skill.has("mark"):
+		parts.append("%d%% more damage to the marked enemy for %ds" % [int(Scaling.value(skill["mark"]["bonus"], level)), int(skill["mark"]["duration"])])
+	if skill.has("orders"):
+		parts.append("Hunt: %+d%% pet damage. Guard: %d%% less damage taken" % [int(Scaling.value(skill["orders"]["hunt"], level)), int(Scaling.value(skill["orders"]["guard"], level))])
+	if skill.has("pet"):
+		parts.append("every %.1fs" % float(skill["pet"]["every"]))
 	if skill.has("every"):
 		parts.append("every %.1fs" % float(skill["every"]))
 	if skill.has("duration"):

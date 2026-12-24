@@ -1,7 +1,7 @@
 extends GutTest
 ## Skill looks are data, so this checks that the data is complete and that no two skills look alike.
 
-const PARTS: Array = ["cast", "strike", "impact", "shot", "field", "tick", "aura", "finish"]
+const PARTS: Array = ["cast", "strike", "impact", "shot", "field", "tick", "aura", "finish", "answer", "charged", "land"]
 
 
 func _entries() -> Dictionary:
@@ -10,6 +10,8 @@ func _entries() -> Dictionary:
 		out[id] = DB.effects[id]
 		for i: int in (DB.effects[id].get("combo", []) as Array).size():
 			out["%s#%d" % [id, i]] = DB.effects[id]["combo"][i]
+		if DB.effects[id].has("thrown"):
+			out[id + "#thrown"] = DB.effects[id]["thrown"]
 	return out
 
 
@@ -17,7 +19,7 @@ func test_every_name_in_a_recipe_exists() -> void:
 	var probe: Fx = autofree(Fx.new())
 	var entries: Dictionary = _entries()
 	for id: String in entries:
-		if not id.contains(":") and id != "follow_up":
+		if not id.contains(":") and not id.contains("#") and id != "follow_up":
 			assert_true(DB.skills.has(id), id + " is a skill")
 		var look: Dictionary = entries[id]
 		if look.has("gesture"):

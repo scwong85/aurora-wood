@@ -57,6 +57,13 @@ far left of the village. At level 60 Isolde has a third trial, behind the portal
 Each third job adds six skills, one of them a signature skill. Some leave a field that keeps striking, and some call a
 companion that fights beside you.
 
+Two lines already have a playstyle of their own; the others will follow:
+
+- **Blademaster, Sword Saint**: use Parry just before a hit lands. You take no damage, strike back and gain Edge, shown as
+  swords under the health bar. Then spend it with Edge Cut or Perfect Draw.
+- **Hunter, Wildwarden**: a wolf, and later an owl, fight at your side. Hold the attack key and walk back while you shoot.
+  Pack Order switches the animals between hunting and guarding, and Mark Prey tells them whom to attack first.
+
 ## Getting around
 
 - The fen starts behind a portal at the end of the Wraith Tunnels.

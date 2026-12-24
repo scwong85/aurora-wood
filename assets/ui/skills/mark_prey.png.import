@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7t0pbpnt8y8r"
-path="res://.godot/imported/thorn_snare.png-be5c431a9e25537345f8d2ca078b0c4e.ctex"
+uid="uid://dckx8lgqeavgu"
+path="res://.godot/imported/mark_prey.png-aedf6b7c15c48d9a782d557b58c96b3d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/skills/thorn_snare.png"
-dest_files=["res://.godot/imported/thorn_snare.png-be5c431a9e25537345f8d2ca078b0c4e.ctex"]
+source_file="res://assets/ui/skills/mark_prey.png"
+dest_files=["res://.godot/imported/mark_prey.png-aedf6b7c15c48d9a782d557b58c96b3d.ctex"]
 
 [params]
 
