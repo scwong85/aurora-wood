@@ -8,7 +8,7 @@
     "desc": "A swing the size of a house. Hold to charge it; pillars in the way burst.",
     "kind": "melee",
     "mpCost": "40 + 2*lvl",
-    "damagePercent": "340 + 14*lvl",
+    "damagePercent": "427 + 18*lvl",
     "hits": 2,
     "targets": 10,
     "range": 270,
@@ -62,7 +62,7 @@
     "kind": "aoe",
     "aoe": {"w": 720, "h": 260},
     "mpCost": "150 + 15*lvl",
-    "damagePercent": "900 + 80*lvl",
+    "damagePercent": "1035 + 92*lvl",
     "hits": 5,
     "targets": 15,
     "range": 0,
@@ -83,7 +83,7 @@
     "type": "passive",
     "maxLevel": 5,
     "desc": "Charge faster, keep more pillars standing, and shatter them harder.",
-    "stats": {"pillar_power": "10*lvl", "requires": 0},
+    "stats": {"pillar_power": "10*lvl"},
     "icon": "shield",
     "tint": "ffd8a0"
   }

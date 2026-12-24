@@ -82,7 +82,7 @@
     "type": "passive",
     "maxLevel": 5,
     "desc": "You can hold more Edge, and each one counts for more.",
-    "stats": {"gauge_bonus": "0.6*lvl", "edge_power": "0.4*lvl", "requires": 0},
+    "stats": {"gauge_bonus": "0.6*lvl", "edge_power": "0.4*lvl"},
     "icon": "star",
     "tint": "ffd24a"
   }

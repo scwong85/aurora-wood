@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.9.0
+
+The balance pass. All ten job lines were played by a bot at levels 28, 48, 78 and 98, against groups and against bosses.
+
+- **Job lines are much closer together.** Against a boss, the strongest third and fourth jobs used to do up to ten times the
+  damage of the weakest. Now it is about two times
+  - Stronger: Lancer, Crusher, Frostcaller and Cleric lines. The Lancer line's extra power is mostly in its dives
+  - Weaker: Duelist, Hunter, Marksman and Nightblade lines, from the third job on
+  - Archer and rogue third and fourth jobs get more of their power from their main attack and less from passive skills. Arrow
+    Tempest and Ghost Flurry are now a real step up from the second job
+- **Skills that were not worth pressing are stronger:** Ice Bolt, Volley, Venom Edge, Ember Burst, Frost Arrow, Hallowed Ground
+  and Stone Garden. Arcane Bolt now passes through to a second target
+- **Levelling is slower from level 20 on**, to fit the planned 20 to 40 hours to level 100. It took about four hours of
+  fighting, now about 14, plus quests, bosses and travel. The first 20 levels are as quick as before. Quests and bosses give
+  the same EXP as before, so they matter more
+- **Bosses from the Tidemother on have more health.** Most fell in about a minute, now they take two to four
+- Monsters from level 31 on drop gear, scrolls and potions less often, because each level takes more of them. From level 60
+  they drop a quarter fewer coins
+- Red and Blue Potions are cheaper, and the first two monsters drop more coins
+
 ## 0.8.0
 
 Chapter four: the Aurora Wood itself.

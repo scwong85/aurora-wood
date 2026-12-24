@@ -8,7 +8,7 @@
     "desc": "Four stars that burn black. They come back almost as sharp as they left.",
     "kind": "projectile",
     "mpCost": "48 + 2*lvl",
-    "damagePercent": "156 + 6*lvl",
+    "damagePercent": "132 + 3*lvl",
     "hits": 4,
     "targets": 6,
     "range": 390,

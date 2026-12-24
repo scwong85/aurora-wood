@@ -55,10 +55,11 @@ func test_shop_buy_and_sell() -> void:
 	var before: int = Game.hero.inventory.count("red_potion")
 	_button("Buy").pressed.emit()
 	assert_eq(Game.hero.inventory.count("red_potion"), before + 1)
-	assert_eq(Game.hero.coins, 970)
+	var left: int = 1000 - int(DB.item("red_potion")["price"])
+	assert_eq(Game.hero.coins, left)
 	(ui._window as ShopWindow)._open_tab("use")
 	(ui._window as ShopWindow)._sell(0)
-	assert_eq(Game.hero.coins, 970 + 9 * (before + 1))
+	assert_eq(Game.hero.coins, left + ItemFactory.sell_price("red_potion") * (before + 1))
 
 
 func test_quest_dialogue_from_offer_to_reward() -> void:

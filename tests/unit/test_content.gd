@@ -183,6 +183,31 @@ func test_third_jobs() -> void:
 	assert_eq(seconds.size(), 10, "every second job leads somewhere")
 
 
+## Level 100 should take 20 to 40 hours of play. About two thirds of that is fighting, at some 25 kills a minute.
+func test_time_to_level_100() -> void:
+	var hero: CharacterData = CharacterData.create("Pace", "relaxed")
+	var hours: float = 0.0
+	var marks: Dictionary = {}
+	for level: int in range(1, 100):
+		hero.level = level
+		var best: float = 0.0
+		for id: String in DB.monsters:
+			var monster: Dictionary = DB.monsters[id]
+			if not monster.has("boss") and int(monster["level"]) <= level + 2 and int(monster["level"]) >= level - 8:
+				best = maxf(best, float(monster["exp"]))
+		var need: float = hero.exp_needed()
+		for id: String in DB.quests:
+			if int(DB.quests[id].get("level", 1)) == level:
+				need -= float(DB.quests[id]["rewards"].get("exp", 0))
+		hours += maxf(need, 0.0) / best / 25.0 / 60.0
+		marks[level + 1] = hours
+		if (level + 1) % 10 == 0:
+			gut.p("level %d after %.1f hours of fighting" % [level + 1, hours])
+	assert_lt(marks[30], 3.0, "the start stays quick")
+	assert_between(hours, 10.0, 26.0)
+	assert_lt(marks[60], hours * 0.5, "the climb gets longer towards the end")
+
+
 func test_fourth_job_balance_curve() -> void:
 	for branch: String in _jobs(4):
 		var kind: String = str(DB.classes[branch]["starter"]).trim_prefix("dawnwood_")
@@ -312,7 +337,7 @@ func _check_fight(first: String, class_id: String, weapons: Dictionary, monster_
 	gut.p("%-12s L%d %-13s casts %.1f  survives %.1f  kills/level %.0f" % [class_id, hero.level, monster_id, casts, survive, kills])
 	assert_between(casts, 1.2, 6.5, class_id + " vs " + monster_id)
 	assert_between(survive, 4.0, 40.0, class_id + " vs " + monster_id)
-	assert_between(kills, 10.0, 60.0, monster_id)
+	assert_between(kills, 10.0, 540.0, monster_id)
 	assert_gte(Formulas.hit_chance(stats["acc"], monster["avoid"], hero.level, monster["level"]), 0.8)
 
 

@@ -38,7 +38,7 @@
     "type": "passive",
     "maxLevel": 20,
     "desc": "A grey wolf joins you for good. It runs, leaps and bites beside you.",
-    "damagePercent": "150 + 10*lvl",
+    "damagePercent": "135 + 9*lvl",
     "hits": 1,
     "targets": 1,
     "range": 0,

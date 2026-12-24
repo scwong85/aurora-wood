@@ -8,7 +8,7 @@
     "desc": "A flare off the sun's own edge. It gathers two Heat at a time.",
     "kind": "projectile",
     "mpCost": "56 + 3*lvl",
-    "damagePercent": "305 + 12*lvl",
+    "damagePercent": "332 + 9*lvl",
     "hits": 2,
     "targets": 8,
     "range": 420,
@@ -89,7 +89,7 @@
     "type": "passive",
     "maxLevel": 5,
     "desc": "At full Heat your spells burn hotter, and burn you far less.",
-    "stats": {"edge_power": "0.2*lvl", "requires": 0},
+    "stats": {"edge_power": "0.2*lvl"},
     "icon": "flame",
     "tint": "fff6e0"
   }
