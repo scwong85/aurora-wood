@@ -1,0 +1,172 @@
+extends WorldTest
+
+var ui: GameUi = null
+
+
+func _open(level: int = 12, class_id: String = "ranger") -> void:
+	await start("hearthwick", class_id, level)
+	ui = GameUi.new()
+	ui.world = world
+	add_child(ui)
+	await wait_process_frames(2)
+
+
+func after_each() -> void:
+	if is_instance_valid(ui):
+		ui.free()
+	await super()
+
+
+func _button(text: String) -> Button:
+	for node: Node in ui.find_children("*", "Button", true, false):
+		if (node as Button).text == text and (node as Button).is_visible_in_tree():
+			return node
+	return null
+
+
+## Headless viewports are square, so the 720 px height is checked separately.
+func _assert_fits(label: String) -> void:
+	_assert_rect_fits(label, ui._window.get_global_rect())
+
+
+func _assert_rect_fits(label: String, rect: Rect2) -> void:
+	assert_true(get_viewport().get_visible_rect().encloses(rect) and rect.size.y <= 720.0, "%s fits: %s" % [label, rect])
+
+
+func test_every_menu_opens_pauses_and_fits_the_screen() -> void:
+	await _open()
+	Game.hero.inventory.add_id("weapon_scroll_60", 3)
+	Game.hero.inventory.add_id("iron_sword")
+	for action: String in GameUi.MENUS:
+		ui._toggle(action)
+		await wait_process_frames(3)
+		assert_true(get_tree().paused, action)
+		_assert_fits(action)
+		ui._toggle(action)
+		assert_false(get_tree().paused, action)
+
+
+func test_shop_buy_and_sell() -> void:
+	await _open()
+	Game.hero.coins = 1000
+	ui.open_shop("bram")
+	await wait_process_frames(2)
+	_assert_fits(ui._kind)
+	var before: int = Game.hero.inventory.count("red_potion")
+	_button("Buy").pressed.emit()
+	assert_eq(Game.hero.inventory.count("red_potion"), before + 1)
+	assert_eq(Game.hero.coins, 970)
+	(ui._window as ShopWindow)._open_tab("use")
+	(ui._window as ShopWindow)._sell(0)
+	assert_eq(Game.hero.coins, 970 + 9 * (before + 1))
+
+
+func test_quest_dialogue_from_offer_to_reward() -> void:
+	await _open(1, "novice")
+	ui._open_dialogue("elder_maren")
+	_button("! First Steps").pressed.emit()
+	_button("Accept").pressed.emit()
+	assert_eq(QuestLog.state(Game.hero, "first_steps"), "active")
+	Game.record_quest("visit", "orchard_path")
+	ui._open_dialogue("elder_maren")
+	_button("? First Steps").pressed.emit()
+	assert_eq(QuestLog.state(Game.hero, "first_steps"), "done")
+	assert_eq(Game.hero.coins, 60)
+
+
+func test_job_advancement_window() -> void:
+	await _open(10, "novice")
+	Game.hero.quests["first_trial"] = {"state": "done", "progress": [10]}
+	ui._open_dialogue("mentor_isolde")
+	_button("Choose a class").pressed.emit()
+	await wait_process_frames(2)
+	_assert_fits(ui._kind)
+	_button("Become a Shade").pressed.emit()
+	assert_eq(Game.hero.class_id, "shade")
+	assert_eq(Game.hero.inventory.count("iron_claw"), 1)
+	assert_false(get_tree().paused)
+	ui.open_job()
+	await wait_process_frames(2)
+	assert_true(_button("Coming soon").disabled, "second job is visible but locked")
+
+
+func test_upgrade_window_uses_scrolls() -> void:
+	await _open()
+	Game.hero.inventory.add_id("weapon_scroll_100", 2)
+	ui.open_upgrade("weapon_scroll_100")
+	_button("Upgrade").pressed.emit()
+	_button("Upgrade").pressed.emit()
+	assert_eq(int(Game.hero.equipment["weapon"]["ups"]), 2)
+	assert_eq(ui._kind, "", "closes when the scrolls run out")
+
+
+func test_respec_prices_follow_difficulty() -> void:
+	await _open()
+	Game.hero.coins = 5000
+	Game.hero.learn("double_shot")
+	ui._open_dialogue("sister_wren")
+	_button("Start over").pressed.emit()
+	_button("Pay 600 coins").pressed.emit()
+	assert_eq(Game.hero.skill_level("double_shot"), 0)
+	assert_eq(Game.hero.coins, 4400)
+	Game.rules = DifficultyRules.load_mode("hardcore")
+	ui._open_dialogue("sister_wren")
+	_button("Start over").pressed.emit()
+	assert_null(_button("Pay 600 coins"))
+	Game.hero.inventory.add_id("mirror_tonic")
+	assert_false(Game.use_item("mirror_tonic"))
+
+
+func test_consumables() -> void:
+	await _open()
+	Game.hero.hp = 10
+	assert_true(Game.use_item("red_potion"))
+	assert_eq(Game.hero.hp, 60)
+	Game.hero.hp = int(Game.stats()["max_hp"])
+	assert_false(Game.use_item("red_potion"), "not wasted at full health")
+	Game.hero.inventory.add_id("hearty_stew")
+	var before: float = Game.stats()["wa"]
+	assert_true(Game.use_item("hearty_stew"))
+	assert_eq(float(Game.stats()["wa"]), before + 8.0)
+	assert_false(Game.use_item("town_scroll"))
+
+
+func test_rebinding_moves_the_key() -> void:
+	await _open()
+	Settings.path = "user://test_settings.json"
+	var saved: Dictionary = Settings.bindings.duplicate(true)
+	assert_eq(Settings.rebind("attack", "keys", "Q"), "skill_1")
+	assert_eq(Settings.glyph("attack"), "Q")
+	assert_eq(Settings.glyph("skill_1"), "")
+	var event: InputEventKey = InputEventKey.new()
+	event.physical_keycode = KEY_Q
+	assert_true(InputMap.event_is_action(event, "attack"))
+	assert_false(InputMap.event_is_action(event, "skill_1"))
+	Settings.bindings = saved
+	Settings.apply_bindings()
+	Settings.path = "user://settings.json"
+
+
+func test_title_screen_pages() -> void:
+	SaveManager.root = "user://test_saves_ui"
+	var title: TitleScreen = TitleScreen.new()
+	add_child(title)
+	watch_signals(title)
+	await wait_process_frames(2)
+	title._begin_creation(1)
+	await wait_process_frames(3)
+	var panel: Control = title._center.get_child(0)
+	_assert_rect_fits("creation", panel.get_global_rect())
+	title._draft["mode"] = "hardcore"
+	title._draft["permadeath"] = true
+	title._create()
+	assert_signal_emitted(title, "start_requested")
+	var hero: CharacterData = get_signal_parameters(title, "start_requested")[0]
+	assert_true(hero.permadeath)
+	SaveManager.save(1, hero)
+	title._show_slots()
+	await wait_process_frames(2)
+	title._show_credits()
+	SaveManager.delete(1)
+	SaveManager.root = "user://saves"
+	title.free()

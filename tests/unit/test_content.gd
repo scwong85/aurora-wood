@@ -1,0 +1,160 @@
+extends GutTest
+## Lints the shipped JSON: every reference resolves, every map is completable,
+## and the difficulty curve stays inside sane bounds.
+
+
+func test_mvp_content_budget() -> void:
+	assert_gte(DB.maps.size(), 12)
+	assert_gte(DB.quests.size(), 10)
+	var gear: int = DB.items.values().filter(func(d: Dictionary) -> bool: return d["tab"] == "equip").size()
+	var scrolls: int = DB.items.values().filter(func(d: Dictionary) -> bool: return d.has("scroll")).size()
+	assert_gte(gear, 40)
+	assert_eq(scrolls, 10)
+	for class_id: String in ["vanguard", "spellweaver", "ranger", "shade"]:
+		assert_between(DB.skills_for(class_id).size(), 5, 6, class_id)
+
+
+func test_item_references() -> void:
+	for id: String in DB.monsters:
+		assert_true(DB.drops.has(id), id + " has drops")
+	for table: String in DB.drops:
+		assert_true(DB.monsters.has(table), table)
+		for entry: Dictionary in DB.drops[table]["items"]:
+			assert_true(DB.items.has(entry["id"]), "%s drops %s" % [table, entry["id"]])
+		for pool: Array in DB.drops[table].get("pools", []):
+			for id: String in pool:
+				assert_true(DB.items.has(id), id)
+	for shop: String in DB.shops:
+		for id: String in DB.shops[shop]:
+			assert_gt(int(DB.item(id).get("price", 0)), 0, "%s sells %s" % [shop, id])
+	for id: String in DB.items:
+		var item: Dictionary = DB.items[id]
+		if item.has("weapon_type"):
+			assert_true(DB.weapon_types.has(item["weapon_type"]), id)
+		for class_id: String in item.get("classes", []):
+			assert_true(DB.classes.has(class_id), id)
+
+
+func test_skill_definitions() -> void:
+	for id: String in DB.skills:
+		var skill: Dictionary = DB.skills[id]
+		assert_true(DB.classes.has(skill["class"]), id)
+		if skill.has("requires"):
+			assert_true(DB.skills.has(skill["requires"]["skill"]), id)
+		if skill.has("status"):
+			assert_true(DB.statuses.has(skill["status"]["id"]), id)
+		for level: int in [1, int(skill["maxLevel"])]:
+			if skill["type"] == "active":
+				assert_gt(Scaling.value(skill["damagePercent"], level), 0.0, id)
+		for key: String in ["mpCost", "damagePercent"]:
+			if skill.get(key) is Array:
+				assert_eq((skill[key] as Array).size(), int(skill["maxLevel"]), "%s %s" % [id, key])
+
+
+func test_quests_and_npcs() -> void:
+	var placed: Array = []
+	for map: Dictionary in DB.maps.values():
+		for npc: Dictionary in map["npcs"]:
+			placed.append(npc["id"])
+	for id: String in DB.npcs:
+		assert_true(id in placed, id + " stands on a map")
+		if DB.npcs[id].has("shop"):
+			assert_true(DB.shops.has(DB.npcs[id]["shop"]), id)
+	for id: String in DB.quests:
+		var quest: Dictionary = DB.quests[id]
+		assert_true(quest["giver"] in placed and quest["turn_in"] in placed, id)
+		for before: String in quest["after"]:
+			assert_true(DB.quests.has(before), id)
+		for reward: Dictionary in quest["rewards"]["items"]:
+			assert_true(DB.items.has(reward["id"]), id)
+		for goal: Dictionary in quest["objectives"]:
+			var tables: Dictionary = {"kill": DB.monsters, "collect": DB.items, "visit": DB.maps, "talk": DB.npcs}
+			assert_true(tables[goal["type"]].has(goal["target"]), id)
+
+
+## Flood fill over standable cells using conservative jump limits.
+func _reachable(map: MapData, start: Vector2i) -> Dictionary:
+	var seen: Dictionary = {start: true}
+	var queue: Array[Vector2i] = [start]
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_back()
+		var next: Array[Vector2i] = []
+		for dx: int in range(-3, 4):
+			for dy: int in range(-2, map.height):
+				var reach: int = [2, 3, 3][dy + 2] if dy <= 0 else 3
+				if absi(dx) <= reach:
+					next.append(cell + Vector2i(dx, dy))
+		for rope: Array in map.def["ropes"]:
+			var x: int = int(rope[0])
+			if absi(cell.x - x) <= 1 and cell.y >= int(rope[1]) and cell.y <= int(rope[2]) + 1:
+				for y: int in range(int(rope[1]), int(rope[2]) + 1):
+					for dx: int in range(-1, 2):
+						next.append(Vector2i(x + dx, y))
+		for target: Vector2i in next:
+			if not seen.has(target) and map.is_surface(target):
+				seen[target] = true
+				queue.append(target)
+	return seen
+
+
+func test_every_map_is_completable() -> void:
+	for id: String in DB.maps:
+		var map: MapData = MapData.new(DB.maps[id])
+		var start: Vector2i = Vector2i(int(map.def["start"][0]), int(map.def["start"][1]))
+		assert_true(map.is_surface(start), id + " start stands on ground")
+		var seen: Dictionary = _reachable(map, start)
+		for kind: String in ["portals", "spawns", "npcs", "props"]:
+			for thing: Dictionary in map.def[kind]:
+				var cell: Vector2i = Vector2i(int(thing["x"]), int(thing["y"]))
+				assert_true(seen.has(cell), "%s: %s %s at %s is reachable" % [id, kind, thing.get("id", thing.get("monster", "")), cell])
+		for spawn: Dictionary in map.def["spawns"]:
+			assert_true(DB.monsters.has(spawn["monster"]), id)
+		for portal: Dictionary in map.def["portals"]:
+			var back: Array = DB.maps[portal["map"]]["portals"].filter(
+				func(p: Dictionary) -> bool: return p["id"] == portal["portal"])
+			assert_eq(back.size(), 1, "%s -> %s" % [id, portal["map"]])
+			assert_eq(back[0]["map"], id, "portals are two-way")
+
+
+## A plausibly geared hero per level should need a few hits per kill and survive several.
+func test_balance_curve() -> void:
+	var weapons: Dictionary = {
+		"vanguard": {10: "iron_sword", 15: "orchard_axe", 20: "steel_greatsword", 25: "crystal_blade"},
+		"spellweaver": {10: "willow_wand", 15: "reed_staff", 20: "ember_staff", 25: "crystal_wand"},
+		"ranger": {10: "hunting_bow", 15: "reed_bow", 20: "oak_crossbow", 25: "crystal_bow"},
+		"shade": {10: "iron_claw", 15: "bronze_dagger", 20: "dusk_claw", 25: "crystal_dagger"},
+	}
+	var main_skill: Dictionary = {
+		"vanguard": "slash_burst", "spellweaver": "arcane_bolt", "ranger": "double_shot", "shade": "triple_throw",
+	}
+	for class_id: String in weapons:
+		for monster_id: String in ["honey_wasp", "coal_mite", "clay_golem", "lantern_wisp", "reed_wraith"]:
+			var monster: Dictionary = DB.monsters[monster_id]
+			var hero: CharacterData = CharacterData.create("Sim", "relaxed")
+			while hero.level < int(monster["level"]):
+				hero.gain_exp(hero.exp_needed())
+				if hero.level == 10:
+					hero.advance_job(class_id)
+			hero.auto_assign()
+			for tier: int in weapons[class_id]:
+				if hero.level >= tier:
+					hero.equipment["weapon"] = ItemFactory.create(weapons[class_id][tier])
+			if hero.level >= 15:
+				hero.equipment["top"] = ItemFactory.create("padded_coat")
+				hero.equipment["hat"] = ItemFactory.create("miner_helmet")
+			while hero.skill_level(main_skill[class_id]) < 20 and hero.learn(main_skill[class_id]):
+				pass
+			var stats: Dictionary = hero.derived()
+			var skill: Dictionary = DB.skills[main_skill[class_id]]
+			var percent: float = Scaling.value(skill["damagePercent"], hero.skill_level(skill["id"]))
+			var average: float = (float(stats["dmg_min"]) + float(stats["dmg_max"])) / 2.0
+			var per_cast: float = Formulas.final_damage(average, percent, monster["defense"]) * float(skill["hits"])
+			var casts: float = float(monster["hp"]) / per_cast
+			var contact: float = Formulas.contact_damage(monster["attack"], stats["def"])
+			var survive: float = float(stats["max_hp"]) / contact
+			var kills: float = hero.exp_needed() / float(monster["exp"])
+			gut.p("%-12s L%d %-13s casts %.1f  survives %.1f  kills/level %.0f" % [class_id, hero.level, monster_id, casts, survive, kills])
+			assert_between(casts, 1.2, 6.5, class_id + " vs " + monster_id)
+			assert_between(survive, 4.0, 40.0, class_id + " vs " + monster_id)
+			assert_between(kills, 10.0, 60.0, monster_id)
+			assert_gte(Formulas.hit_chance(stats["acc"], monster["avoid"], hero.level, monster["level"]), 0.8)
