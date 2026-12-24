@@ -1264,10 +1264,379 @@ def grey_wolf(c):
     return dict(ortho=2.1, animate=animate, yaw=-30, world=74)
 
 
+def star_points(outer, inner, points=5):
+    return [(math.sin(math.pi * a / points) * (outer if a % 2 == 0 else inner), math.cos(math.pi * a / points) * (outer if a % 2 == 0 else inner)) for a in range(points * 2)]
+
+
+def glow_fawn(c):
+    """A small deer with leaves for ears and lights along its back."""
+    fur, dark, pale, light = "5f8f8a", "3a5f6b", "d9f5e4", "9ff5c8"
+    body = c.joint("body", (0, 0, 0.88))
+    ball(fur, (-0.16, 0, 0.0), (0.42, 0.25, 0.27), parent=body)
+    ball(fur, (0.18, 0, 0.03), (0.32, 0.25, 0.29), parent=body)
+    ball(pale, (0.16, 0, -0.12), (0.34, 0.2, 0.18), parent=body, outline=0)
+    for x, y, z in ((-0.42, -0.14, 0.12), (-0.24, -0.2, 0.16), (-0.05, -0.2, 0.17), (-0.32, -0.24, 0.0), (-0.12, -0.25, 0.04), (0.12, -0.18, 0.18)): ball(light, (x, y, z), 0.042, parent=body, outline=0, flat=True)
+    tail = c.joint("tail", (-0.54, 0, 0.12), "body")
+    ball(pale, (-0.08, 0, 0.06), (0.14, 0.1, 0.13), parent=tail, outline=0.026)
+    neck = c.joint("neck", (0.38, 0, 0.14), "body")
+    curve(fur, [(-0.04, 0, -0.08), (0.1, 0, 0.2), (0.14, 0, 0.42)], 0.16, [1.2, 0.9, 0.85], parent=neck)
+    ball(pale, (0.12, 0, 0.12), (0.1, 0.1, 0.2), (0, 12, 0), parent=neck, outline=0)
+    head = c.joint("head", (0.16, 0, 0.5), "neck")
+    ball(fur, (0.02, 0, 0.04), (0.25, 0.22, 0.21), parent=head)
+    ball(pale, (0.22, 0, -0.05), (0.15, 0.13, 0.11), parent=head, outline=0.024)
+    ball("2a2433", (0.35, 0, -0.01), (0.045, 0.06, 0.04), parent=head, outline=0, flat=True)
+    for s in (-1, 1):
+        extrude("7fd99a", [(0, 0), (0.13, 0.16), (0.06, 0.4), (-0.1, 0.18)], 0.05, (-0.08, s * 0.17, 0.12), (s * -52, 0, 40), parent=head, bevel=0.015, outline=0.026)
+        curve("c9a878", [(0, s * 0.08, 0.2), (-0.08, s * 0.16, 0.4), (0.0, s * 0.22, 0.58)], 0.034, [1, 0.8, 0.4], parent=head, outline=0.02)
+        curve("c9a878", [(-0.07, s * 0.15, 0.38), (-0.2, s * 0.19, 0.5)], 0.028, [1, 0.4], parent=head, outline=0.018)
+        ball(light, (0.0, s * 0.22, 0.6), 0.075, parent=head, outline=0.02, flat=True)
+        ball(light, (-0.21, s * 0.19, 0.52), 0.055, parent=head, outline=0.018, flat=True)
+    for name, x, s in (("fr", 0.26, -1), ("fl", 0.26, 1), ("br", -0.36, -1), ("bl", -0.36, 1)):
+        leg = c.joint(name, (x, s * 0.14, -0.16), "body")
+        ball(fur, (0, 0, -0.04), (0.11, 0.09, 0.17), parent=leg)
+        tube(fur, (0.0, 0, -0.34), 0.05, 0.48, parent=leg, bevel=0.015)
+        cone(dark, (0.02, 0, -0.62), 0.085, 0.05, 0.14, parent=leg, outline=0.024)
+    c.eye_pair(head, 0.17, 0.08, 0.14, 0.085, iris="22323a")
+
+    def legs(front, back):
+        for name, a in (("fr", front), ("fl", front - 16), ("br", back), ("bl", back + 16)): c.set(name, ry=a)
+
+    def animate(pose, f):
+        s, k = cycle(f)
+        if pose == "idle": c.set("body", dz=0.01 * s); c.set("neck", ry=3 * s); c.set("tail", rz=18 * s)
+        elif pose == "move": c.set("body", dz=0.08 + 0.09 * k, ry=-6 * s); legs(44 * s, -44 * s); c.set("neck", ry=6 * s)
+        elif pose == "windup": c.set("body", dz=-0.04, dx=-0.1, ry=8); c.set("neck", ry=52); c.set("head", ry=20); legs(-14, 20)
+        elif pose == "attack": c.set("body", dx=-0.06, dz=0.1, ry=4); c.set("neck", ry=64); c.set("head", ry=22); legs(-66, 60)
+        elif pose == "hit": c.set("body", ry=-14, dx=-0.06); c.set("neck", ry=-22); legs(-26, 8)
+        else: c.set("body", rx=80, dz=-0.62); c.set("neck", ry=24)
+    return dict(ortho=3.0, animate=animate, yaw=-34)
+
+
+def bramble_knight(c):
+    """A knight's armour that a rose bush moved into."""
+    steel, vine, thorn, rose = "6f8f7a", "4f7a45", "2f5238", "ff6f9f"
+    body = c.joint("body", (0, 0, 1.0))
+    cone(steel, (0, 0, 0.08), 0.34, 0.44, 0.6, parent=body, bevel=0.08)
+    extrude("8fb59a", [(-0.2, 0.24), (0.2, 0.24), (0.14, -0.12), (0, -0.24), (-0.14, -0.12)], 0.06, (0.4, 0, 0.12), (0, 0, 90), parent=body, outline=0.024, bevel=0.015)
+    for i, (a, z) in enumerate(((20, 0.26), (200, 0.06), (30, -0.14))):
+        torus(vine, (0, 0, z), 0.42 - i * 0.02, 0.055, (14 * (1 if i % 2 else -1), 10, a), parent=body, outline=0.024)
+    for x, y, z, r in ((0.42, -0.2, 0.3, 0.12), (0.36, 0.26, -0.04, 0.09), (0.2, -0.4, -0.1, 0.1)):
+        ball(rose, (x, y, z), r, parent=body, outline=0.024); ball("ffd0de", (x + 0.05, y - 0.03, z + 0.03), r * 0.45, parent=body, outline=0)
+    cone(thorn, (0, 0, -0.32), 0.42, 0.28, 0.34, vertices=7, parent=body, bevel=0.02)
+    head = c.joint("head", (0.04, 0, 0.6), "body")
+    ball(steel, (0, 0, 0), (0.29, 0.28, 0.32), parent=head)
+    box("1f2e28", (0.2, 0, 0.0), (0.18, 0.44, 0.13), parent=head, outline=0, bevel=0.03)
+    extrude("8fb59a", [(-0.05, -0.3), (0.05, -0.3), (0.04, 0.22), (-0.04, 0.22)], 0.05, (0.3, 0, 0.0), (0, 0, 90), parent=head, outline=0.016, bevel=0.01)
+    for s in (-1, 1): curve(thorn, [(0, s * 0.2, 0.16), (-0.06, s * 0.36, 0.36), (0.08, s * 0.36, 0.56)], 0.06, [1, 0.8, 0.06], parent=head, outline=0.026)
+    ball(rose, (-0.02, -0.04, 0.36), 0.15, parent=head, outline=0.028); ball("ffd0de", (0.05, -0.1, 0.4), 0.07, parent=head, outline=0)
+    for g in (-50, 50): extrude("6fae5a", [(0, 0), (0.1, 0.1), (0.04, 0.28), (-0.08, 0.12)], 0.03, (-0.04, 0, 0.32), (0, g, 0), parent=head, outline=0.02, bevel=0.01)
+    for s in (-1, 1):
+        ball("ffe07a", (0.3, s * 0.1, 0.0), (0.03, 0.055, 0.035), parent=head, outline=0, flat=True)
+        ball("8fb59a", (0, s * 0.46, 0.3), (0.2, 0.18, 0.18), parent=body)
+        cone(thorn, (0, s * 0.56, 0.44), 0.07, 0, 0.22, (s * -34, 0, 0), parent=body, outline=0.022)
+        arm = c.joint("arm%d" % s, (0.02, s * 0.5, 0.24), "body")
+        curve(vine, [(0, 0, 0), (0.12, s * 0.1, -0.24), (0.32, s * 0.02, -0.34)], 0.1, [1, 0.9, 1], parent=arm)
+        ball(steel, (0.35, s * 0.02, -0.34), 0.13, parent=arm)
+        leg = c.joint("leg%d" % s, (0, s * 0.18, -0.42), "body")
+        tube(vine, (0, 0, -0.14), 0.1, 0.34, parent=leg)
+        ball(steel, (0.05, 0, -0.4), (0.2, 0.14, 0.12), parent=leg)
+    lance = c.joint("lance", (0.36, -0.02, -0.34), "arm-1")
+    cone(thorn, (0.42, 0, 0), 0.13, 0.0, 1.5, (0, 90, 0), parent=lance, outline=0.034)
+    curve("7fbf5a", [(-0.2, -0.1, 0.08), (0.1, 0.1, 0.08), (0.36, -0.08, -0.08), (0.66, 0.06, 0.06)], 0.035, parent=lance, outline=0.018)
+    torus(steel, (-0.26, 0, 0), 0.17, 0.05, (0, 90, 0), parent=lance, outline=0.024)
+    shield = c.joint("shield", (0.42, 0.06, -0.3), "arm1")
+    extrude("7fbf5a", [(0, 0.44), (0.32, 0.16), (0.22, -0.26), (0, -0.46), (-0.22, -0.26), (-0.32, 0.16)], 0.08, (0.06, 0.04, 0), (0, 0, 78), parent=shield, outline=0.034, bevel=0.025)
+    curve("d9f5a8", [(0.12, 0.04, -0.4), (0.13, 0.02, 0), (0.12, 0.04, 0.38)], 0.022, parent=shield, outline=0, flat=True)
+
+    def animate(pose, f):
+        s, k = cycle(f)
+        if pose == "idle": c.set("body", dz=0.02 * s); c.set("arm-1", ry=3 * s); c.set("arm1", ry=-3 * s)
+        elif pose == "move":
+            c.set("body", dz=0.04 * abs(k), ry=5)
+            for g in (-1, 1): c.set("leg%d" % g, ry=30 * s * g); c.set("arm%d" % g, ry=-12 * s * g)
+        elif pose == "windup": c.set("body", ry=-10, dx=-0.08); c.set("arm-1", ry=10, dx=-0.34, dz=0.1); c.set("arm1", ry=-16)
+        elif pose == "attack": c.set("body", ry=12, dx=0.1); c.set("arm-1", ry=-12, dx=0.34, dz=0.06); c.set("leg1", ry=-28); c.set("leg-1", ry=24)
+        elif pose == "hit": c.set("body", ry=-16, dx=-0.08); c.set("head", ry=-14); c.set("arm1", ry=-40)
+        else: c.set("body", rx=74, dz=-0.5); c.set("head", ry=20, dx=0.1); c.set("arm-1", ry=50)
+    return dict(ortho=3.1, animate=animate, yaw=-42)
+
+
+def chimebloom(c):
+    """A flower that rings. Its shots are notes."""
+    stem, bell, inner = "4f9a72", "7f9fff", "fff0a8"
+    root = c.joint("foot", (0, 0, 0.1))
+    ball("6a4f3f", (0, 0, 0.04), (0.4, 0.38, 0.2), parent=root)
+    for a in range(0, 360, 60):
+        t = math.radians(a + 14); curve("6a4f3f", [(0, 0, 0.06), (math.cos(t) * 0.42, math.sin(t) * 0.42, 0.04), (math.cos(t) * 0.6, math.sin(t) * 0.6, -0.08)], 0.08, [1.2, 0.9, 0.2], parent=root, outline=0.026)
+    for s in (-1, 1):
+        leaf = c.joint("leaf%d" % s, (0, s * 0.16, 0.22), "foot")
+        extrude("6fc48a", [(0, 0), (0.16, 0.2), (0.12, 0.54), (0, 0.72), (-0.12, 0.5), (-0.14, 0.18)], 0.05, (0, 0, 0), (s * -58, 0, 90), parent=leaf, bevel=0.015, outline=0.028)
+    body = c.joint("body", (0, 0, 0.16))
+    curve(stem, [(0, 0, 0), (-0.14, 0, 0.42), (-0.08, 0, 0.86), (0.2, 0, 1.12), (0.42, 0, 1.06)], 0.085, [1.2, 1, 0.9, 0.8, 0.7], parent=body)
+    head = c.joint("head", (0.42, 0, 1.06), "body")
+    cone(bell, (0.02, 0, -0.32), 0.44, 0.16, 0.6, parent=head, bevel=0.06, outline=0.036)
+    ball(bell, (0.02, 0, -0.04), (0.2, 0.2, 0.14), parent=head, outline=0.03)
+    for a in range(0, 360, 60):
+        t = math.radians(a); cone("a8c0ff", (0.02 + math.cos(t) * 0.42, math.sin(t) * 0.42, -0.64), 0.13, 0.03, 0.2, (0, 180 - 0, 0), parent=head, outline=0.024)
+    torus(inner, (0.02, 0, -0.42), 0.36, 0.03, parent=head, outline=0)
+    clapper = c.joint("clapper", (0.02, 0, -0.5), "head")
+    ball(inner, (0, 0, -0.26), 0.14, parent=clapper, outline=0.028, flat=True)
+    for x, z, y, r in ((-0.22, 0.6, -0.16, 0.17), (-0.16, 0.92, 0.16, 0.13)):
+        bud = c.joint("bud%d" % (1 if y > 0 else 0), (x, y, z), "body")
+        curve(stem, [(0.1, -y, 0), (0, 0, 0.06), (-0.12, y, 0.0)], 0.04, parent=bud, outline=0.02)
+        cone(bell, (-0.14, y, -0.12), r, 0.05, r * 1.7, parent=bud, bevel=0.02, outline=0.026)
+        ball(inner, (-0.14, y, -0.12 - r), r * 0.36, parent=bud, outline=0.016, flat=True)
+    c.eye_pair(head, 0.3, -0.24, 0.13, 0.085, iris="26305a")
+    ball("ff9fc0", (0.33, -0.25, -0.36), (0.03, 0.055, 0.035), parent=head, outline=0, flat=True)
+
+    def animate(pose, f):
+        s, k = cycle(f)
+        if pose in ("idle", "move"):
+            a = 5 if pose == "idle" else 11
+            c.set("body", ry=a * 0.5 * s); c.set("head", ry=a * k); c.set("clapper", ry=-a * 2.6 * k); [c.set("bud%d" % g, ry=a * s) for g in (0, 1)]; [c.set("leaf%d" % g, rx=5 * s * g) for g in (-1, 1)]
+            if pose == "move": c.set("foot", dz=0.05 * abs(s))
+        elif pose == "windup": c.set("body", ry=-18); c.set("head", ry=-34); c.set("clapper", ry=30)
+        elif pose == "attack": c.set("body", ry=16); c.set("head", ry=-48, dx=0.08); c.set("clapper", ry=-24, dz=-0.1); [c.set("leaf%d" % g, rx=-24 * g) for g in (-1, 1)]
+        elif pose == "hit": c.set("body", ry=-22); c.set("head", ry=22); c.set("clapper", ry=-34)
+        else: c.set("body", ry=46, dz=0.04, dx=-0.16); c.set("head", ry=26); [c.set("leaf%d" % g, rx=-26 * g) for g in (-1, 1)]
+    return dict(ortho=2.8, animate=animate, yaw=-40)
+
+
+def owlbear(c):
+    """All the worst parts of an owl and of a bear, and very soft."""
+    fur, feather, pale, beak = "5a6f9f", "3f4f80", "dfe6f5", "ffb84d"
+    body = c.joint("body", (0, 0, 0.98))
+    ball(fur, (-0.04, 0, 0), (0.66, 0.62, 0.72), parent=body, outline=0.042)
+    ball(pale, (0.2, 0, -0.08), (0.5, 0.48, 0.54), parent=body, outline=0)
+    for r, z in ((0, 0.16), (1, -0.06), (2, -0.28)):
+        for i in range(-1, 1 + (r + 1) % 2):
+            extrude("a9b8d9", [(-0.09, 0.05), (0.09, 0.05), (0, -0.11)], 0.03, (0.69 - abs(i) * 0.05 - r * 0.02, (i + (0.5 if r % 2 else 0)) * 0.24, z), (0, 0, 90 + i * 16), parent=body, outline=0, bevel=0.01)
+    head = c.joint("head", (0.14, 0, 0.72), "body")
+    ball(fur, (0, 0, 0.1), (0.5, 0.52, 0.42), parent=head, outline=0.04)
+    for s in (-1, 1):
+        ball(pale, (0.3, s * 0.2, 0.12), (0.22, 0.24, 0.24), parent=head, outline=0.026)
+        curve(feather, [(0.2, s * 0.2, 0.36), (0.06, s * 0.4, 0.5), (-0.1, s * 0.52, 0.74)], 0.12, [1, 0.9, 0.08], parent=head, outline=0.034)
+        ball("ffd76b", (0.47, s * 0.2, 0.13), (0.06, 0.15, 0.15), parent=head, outline=0.018, flat=True)
+    cone(beak, (0.55, 0, -0.03), 0.12, 0.0, 0.3, (0, 158, 0), parent=head, outline=0.028)
+    for s in (-1, 1):
+        arm = c.joint("arm%d" % s, (0.04, s * 0.56, 0.3), "body")
+        for i, l in enumerate((0.86, 0.74, 0.6)): curve(feather if i % 2 == 0 else fur, [(0.02 - i * 0.12, 0, 0.02), (0.1 - i * 0.14, s * 0.14, -l * 0.5), (0.16 - i * 0.16, s * 0.04, -l)], 0.16 - i * 0.02, [1, 1, 0.35], parent=arm, outline=0.034)
+        for g in (-1, 0, 1): cone("f4ead2", (0.24, s * 0.04 + g * 0.09, -0.88), 0.045, 0, 0.18, (0, 150, 0), parent=arm, outline=0.018)
+        leg = c.joint("leg%d" % s, (0.02, s * 0.3, -0.56), "body")
+        ball(fur, (0, 0, -0.08), (0.26, 0.22, 0.24), parent=leg)
+        ball(beak, (0.12, 0, -0.3), (0.22, 0.18, 0.09), parent=leg, outline=0.028)
+        for g in (-1, 0, 1): cone("4a3a3a", (0.33, g * 0.1, -0.33), 0.04, 0, 0.13, (0, 96, 0), parent=leg, outline=0.014)
+    c.eye_pair(head, 0.51, 0.13, 0.2, 0.085, iris="1f1a2e", tilt=-14)
+    for x, z in ((-0.4, 0.42), (-0.5, 0.1), (-0.2, 0.62)): ball("9ff5c8", (x, -0.5 + abs(x) * 0.36, z), 0.05, parent=body, outline=0, flat=True)
+
+    def animate(pose, f):
+        s, k = cycle(f)
+        if pose == "idle": c.set("body", dz=0.025 * s, sz=1 + 0.015 * s); c.set("head", ry=3 * k); [c.set("arm%d" % g, rx=-4 * s * g) for g in (-1, 1)]
+        elif pose == "move":
+            c.set("body", rx=5 * s, dz=0.05 * abs(k), ry=6)
+            for g in (-1, 1): c.set("leg%d" % g, ry=32 * s * g); c.set("arm%d" % g, ry=-24 * s * g)
+        elif pose == "windup": c.set("body", ry=-14, dz=0.08); [c.set("arm%d" % g, ry=-146, rx=-16 * g) for g in (-1, 1)]; c.set("head", ry=-10)
+        elif pose == "attack": c.set("body", ry=20, dx=0.1); [c.set("arm%d" % g, ry=-52, dx=0.14) for g in (-1, 1)]; c.set("head", ry=6, dx=0.06)
+        elif pose == "hit": c.set("body", ry=-14, dx=-0.08); c.set("head", ry=-12); [c.set("arm%d" % g, ry=-30, rx=-34 * g) for g in (-1, 1)]
+        else: c.set("body", ry=78, dz=-0.42, dx=-0.1); c.set("head", ry=-20); [c.set("arm%d" % g, rx=-40 * g) for g in (-1, 1)]
+    return dict(ortho=3.3, animate=animate, yaw=-44, size=176)
+
+
+def prism_dragonfly(c):
+    """A dragonfly with a body of glass."""
+    a, b, d, gem = "7fe0e6", "b09cff", "3f5f9f", "ff9fd8"
+    body = c.joint("body", (0, 0, 0.86))
+    ball(a, (0.06, 0, 0), (0.29, 0.24, 0.24), parent=body)
+    ball(gem, (0.14, -0.14, 0.1), (0.09, 0.06, 0.09), parent=body, outline=0.016, flat=True)
+    head = c.joint("head", (0.36, 0, 0.04), "body")
+    ball(d, (0, 0, 0), (0.18, 0.2, 0.17), parent=head)
+    for s in (-1, 1):
+        ball("ff7fc4", (0.05, s * 0.15, 0.06), (0.15, 0.13, 0.16), parent=head, outline=0.026)
+        ball("ffe0f4", (0.13, s * 0.2 - 0.03, 0.12), (0.045, 0.045, 0.055), parent=head, outline=0, flat=True)
+        curve(d, [(0.1, s * 0.05, -0.1), (0.2, s * 0.08, -0.18), (0.24, s * 0.02, -0.24)], 0.03, [1, 0.8, 0.2], parent=head, outline=0.014)
+    x, z = -0.2, 0.02
+    parent = "body"
+    for i in range(6):
+        tail = c.joint("tail%d" % i, (-0.24 if i == 0 else -0.21, 0, 0.0), parent)
+        ball((a, b)[i % 2], (-0.05, 0, 0), (0.15, 0.13 - i * 0.012, 0.13 - i * 0.012), parent=tail, outline=0.026)
+        parent = "tail%d" % i
+    for g in (-1, 0, 1): cone(gem, (-0.24, g * 0.07, 0.03), 0.05, 0, 0.26, (0, -90 + abs(g) * 0, g * -24), parent=c.joints["tail5"], outline=0.02)
+    for s in (-1, 1):
+        for i, (px, l, turn) in enumerate(((0.12, 1.02, -14), (-0.1, 0.86, 16))):
+            wing = c.joint("wing%d%d" % (s, i), (px, s * 0.12, 0.2), "body")
+            extrude("d9f7ff" if i == 0 else "e6dcff", [(0, 0), (0.12, 0.3), (0.13, l * 0.8), (0.02, l), (-0.12, l * 0.86), (-0.12, 0.3)], 0.02, (0, 0, 0), (s * -46, 0, turn), parent=wing, outline=0.02, bevel=0.005)
+            extrude((b, a)[i], [(0, 0.1), (0.05, 0.4), (0.05, l * 0.74), (-0.03, l * 0.8), (-0.05, 0.4)], 0.03, (0, -0.015, 0), (s * -46, 0, turn), parent=wing, outline=0, bevel=0.003, flat=True)
+        for i in range(2): curve(d, [(0.14 - i * 0.16, s * 0.1, -0.16), (0.2 - i * 0.16, s * 0.2, -0.3), (0.12 - i * 0.16, s * 0.18, -0.44)], 0.026, [1, 0.9, 0.4], parent=body, outline=0.014)
+
+    def animate(pose, f):
+        s, k = cycle(f)
+        flap = (30, -16, 30, -16)[f]
+        for g in (-1, 1):
+            c.set("wing%d0" % g, rx=-flap * g); c.set("wing%d1" % g, rx=flap * 0.8 * g)
+        bend = 3 * s if pose in ("idle", "move") else 0
+        if pose in ("idle", "move"): c.set("body", dz=0.05 * k, ry=9 if pose == "move" else 0)
+        elif pose == "windup": c.set("body", ry=-26, dz=0.08); bend = -7
+        elif pose == "attack": c.set("body", ry=20, dx=0.16); bend = 15
+        elif pose == "hit": c.set("body", ry=-20, dx=-0.1); bend = 12
+        else: c.set("body", rx=100, dz=-0.2, dx=0.1); bend = -5
+        for i in range(6): c.set("tail%d" % i, ry=bend + (2 if pose == "idle" else 0))
+    return dict(ortho=3.0, animate=animate, yaw=-44)
+
+
+def the_unchosen(c):
+    """Every path the hero did not take, in one coat."""
+    coat, dark, pale, gold = "4a4470", "2a2748", "e6e0f5", "f2c14b"
+    body = c.joint("body", (0, 0, 1.1))
+    cone(coat, (0, 0, -0.2), 0.92, 0.3, 1.8, vertices=9, parent=body, bevel=0.06, outline=0.045)
+    for a, tone in ((0, "c9584f"), (40, "5f8fd9"), (-40, "6fae5a"), (78, "9f6fd0"), (-78, "c9584f")):
+        t = math.radians(a)
+        extrude(tone, [(-0.1, 0.5), (0.1, 0.5), (0.2, -0.86), (0.06, -0.72), (-0.06, -0.9), (-0.2, -0.74)], 0.05, (math.cos(t) * 0.62, math.sin(t) * 0.62, -0.12), (0, -21, 90 + a), parent=body, outline=0.022, bevel=0.01)
+    ball(dark, (0, 0, 0.62), (0.44, 0.52, 0.26), parent=body, outline=0.04)
+    torus(gold, (0, 0, 0.72), 0.34, 0.07, parent=body, outline=0.03)
+    head = c.joint("head", (0.04, 0, 1.06), "body")
+    ball(dark, (-0.04, 0, 0), (0.38, 0.38, 0.4), parent=head, outline=0.045)
+    masks = c.joint("masks", (0, 0, 0), "head")
+    for i, (a, tone, mark) in enumerate(((0, pale, "4a4470"), (118, "f5cfc4", "c9584f"), (-118, "cfe0f5", "3f6fb0"))):
+        face = c.joint("mask%d" % i, (0, 0, 0), "masks"); t = math.radians(a)
+        n = [ball(tone, (0.32, 0, 0), (0.13, 0.27, 0.34), parent=face, outline=0.035)]
+        for s in (-1, 1):
+            n.append(box(mark, (0.45, s * 0.12, 0.05), (0.03, 0.13, 0.05 if i else 0.09), (s * (18 if i == 1 else -14 if i == 2 else 0), 0, 0), parent=face, outline=0, flat=True, bevel=0))
+        n.append(box(mark, (0.43, 0, -0.15), (0.03, 0.12, 0.025), parent=face, outline=0, flat=True, bevel=0))
+        n.append(extrude(gold, star_points(0.09, 0.04, 4), 0.03, (0.43, 0, 0.21), (0, -14, 90), parent=face, outline=0, bevel=0, flat=True))
+        face.rotation_euler = (0, 0, t); c.rest["mask%d" % i] = (0, 0, 0)
+    for k in range(5):
+        h = -44 + k * 22; t = math.radians(h)
+        cone(gold, (-0.04 + math.cos(t) * 0.0, math.sin(t) * 0.38, 0.32 + math.cos(t) * 0.16), 0.06, 0.0, 0.4, (-h * 0.8, 0, 0), parent=head, outline=0.026)
+    arms = (("sword", -1, 0.3), ("staff", 1, 0.3), ("bow", -1, -0.06), ("dagger", 1, -0.06))
+    for name, s, z in arms:
+        arm = c.joint(name, (0.0, s * 0.44, z + 0.26), "body")
+        reach = 0.62 if z > 0 else 0.5
+        curve(coat, [(0, 0, 0), (0.18, s * 0.3, -0.1), (reach, s * (0.46 if z > 0 else 0.34), 0.02)], 0.13, [1, 1, 1.25], parent=arm, outline=0.04)
+        ball(pale, (reach + 0.1, s * (0.46 if z > 0 else 0.34), 0.03), 0.11, parent=arm, outline=0.032)
+        px, py = reach + 0.12, s * (0.48 if z > 0 else 0.36)
+        if name == "sword":
+            extrude("ffb0a0", [(-0.07, 0), (0.07, 0), (0.085, 1.1), (0, 1.36), (-0.085, 1.1)], 0.05, (px, py, 0.1), (0, 26, 60), parent=arm, outline=0.03, bevel=0.012); box(gold, (px, py, 0.1), (0.12, 0.42, 0.08), (0, 26, 0), parent=arm, outline=0.026, bevel=0.02)
+        elif name == "staff":
+            tube("8a6a4f", (px, py, 0.24), 0.045, 1.9, parent=arm, outline=0.03); ball("8fd0ff", (px, py, 1.3), 0.19, parent=arm, outline=0.03, flat=True); torus(gold, (px, py, 1.3), 0.28, 0.035, (74, 0, 20), parent=arm, outline=0.02)
+        elif name == "bow":
+            curve("9fe08a", [(px - 0.12, py, -0.7), (px + 0.14, py, -0.3), (px + 0.14, py, 0.36), (px - 0.12, py, 0.76)], 0.05, [0.5, 1, 1, 0.5], parent=arm, outline=0.028); tube("ffffff", (px - 0.12, py, 0.03), 0.012, 1.44, parent=arm, outline=0, flat=True)
+        else:
+            extrude("d0a8ff", [(-0.055, 0), (0.055, 0), (0.06, 0.42), (0, 0.62), (-0.06, 0.42)], 0.04, (px, py, 0.02), (0, 104, 0), parent=arm, outline=0.026, bevel=0.01)
+
+    def animate(pose, f):
+        s, k = cycle(f)
+        turn = f * 30 if pose == "move" else 0
+        c.set("masks", rz=turn)
+        for i, a in enumerate((0, 118, -118)): c.set("mask%d" % i, rz=a, dz=0.03 * math.sin((f + i) * 1.6))
+        if pose in ("idle", "move"):
+            c.set("body", dz=0.07 * s + (0.05 if pose == "move" else 0), ry=7 if pose == "move" else 0)
+            for i, (n, g, _) in enumerate(arms): c.set(n, ry=5 * math.sin((f + i) * math.pi / 2))
+        elif pose == "windup": c.set("body", ry=-8, dz=0.12); c.set("sword", ry=-50); c.set("staff", ry=-14, dz=0.2); c.set("bow", ry=-14); c.set("dagger", ry=-46)
+        elif pose == "attack": c.set("body", ry=12, dx=0.08); c.set("sword", ry=42); c.set("staff", ry=14, dx=0.12); c.set("bow", dx=0.1); c.set("dagger", ry=20, dx=0.16)
+        elif pose == "hit": c.set("body", ry=-10, dx=-0.06); c.set("masks", rz=46); c.set("head", ry=-10)
+        else: c.set("body", dz=-0.42, sz=0.7, ry=10); c.set("head", ry=26, dx=0.12); c.set("masks", rz=20); [c.set(n, ry=36) for n, _, _ in arms]
+    return dict(ortho=4.4, animate=animate, world=205, size=384, yaw=-36)
+
+
+def nidra(c):
+    """A wyrm as old as the wood, asleep among its roots until somebody steps on her."""
+    scale, belly, moss, bark = "3f7f8f", "bfe8d0", "6fae5a", "6a4f3f"
+    ground = c.joint("ground", (0, 0, 0))
+    for x, y, r in ((-1.5, 0.1, 0.44), (-0.95, 0.3, 0.54), (0.95, 0.24, 0.4), (1.45, 0.0, 0.3), (-0.7, -0.62, 0.34), (0.1, -0.72, 0.36), (0.75, -0.58, 0.32)): ball(bark, (x, y, 0.02), (r * 1.3, r, r * 0.6), parent=ground, outline=0.04)
+    for x, y, z, h in ((-1.3, -0.2, 0.0, 0.9), (1.2, -0.24, 0.0, 0.7), (-0.6, -0.5, 0.0, 0.5), (0.7, -0.5, 0.0, 0.46)): curve(bark, [(x, y, z), (x * 1.16, y - 0.12, h * 0.6), (x * 0.92, y - 0.1, h)], 0.15, [1.3, 0.9, 0.1], parent=ground, outline=0.034)
+    coil = c.joint("coil", (0, 0, 0))
+    curve(scale, [(-1.7, 0.2, -0.3), (-1.44, 0.1, 0.62), (-0.86, 0.06, 0.94), (-0.32, 0.0, 0.5), (-0.16, 0, -0.3)], 0.4, [0.7, 0.95, 1.05, 1.1, 1.1], parent=coil, outline=0.05)
+    for i, (x, z, a) in enumerate(((-1.5, 0.86, -44), (-1.16, 1.2, -22), (-0.78, 1.3, 8), (-0.42, 1.04, 38))): extrude(moss, [(-0.17, 0), (0.17, 0), (-0.04, 0.4)], 0.07, (x, 0, z - 0.04), (0, a, 0), parent=coil, outline=0.032, bevel=0.015)
+    for x, z in ((-1.44, 0.44), (-1.02, 0.72), (-0.56, 0.58)): ball("9ff5c8", (x, -0.4, z), 0.075, parent=coil, outline=0.016, flat=True)
+    neck = c.joint("neck", (0.2, 0, 0.0))
+    curve(scale, [(0, 0, -0.3), (0.16, 0, 0.6), (-0.02, 0, 1.3), (0.06, 0, 1.9), (0.42, 0, 2.2)], 0.44, [1.15, 1.05, 0.92, 0.8, 0.74], parent=neck, outline=0.05)
+    curve(belly, [(0.26, -0.1, -0.2), (0.42, -0.08, 0.6), (0.24, -0.08, 1.3), (0.3, -0.06, 1.8)], 0.28, [1, 1, 0.9, 0.7], parent=neck, outline=0)
+    for i in range(5): curve("8fc9b8", [(0.62 - abs(i - 1.4) * 0.05, -0.26, 0.16 + i * 0.36), (0.7 - abs(i - 1.2) * 0.06, 0, 0.12 + i * 0.36), (0.62 - abs(i - 1.4) * 0.05, 0.26, 0.16 + i * 0.36)], 0.026, parent=neck, outline=0)
+    for x, z, a in ((-0.28, 0.5, -84), (-0.4, 1.0, -78), (-0.42, 1.5, -66), (-0.24, 1.98, -44)): extrude(moss, [(-0.16, 0), (0.16, 0), (-0.04, 0.42)], 0.07, (x, 0, z), (0, a, 0), parent=neck, outline=0.032, bevel=0.015)
+    head = c.joint("head", (0.5, 0, 2.24), "neck")
+    ball(scale, (0.02, 0, 0.04), (0.5, 0.46, 0.4), parent=head, outline=0.05)
+    ball(scale, (0.5, 0, -0.02), (0.46, 0.32, 0.23), parent=head, outline=0.045)
+    ball("63a8b0", (0.52, 0, 0.1), (0.36, 0.2, 0.13), parent=head, outline=0)
+    jaw = c.joint("jaw", (0.16, 0, -0.18), "head")
+    ball(belly, (0.38, 0, -0.03), (0.44, 0.26, 0.12), parent=jaw, outline=0.04)
+    for s in (-1, 1):
+        curve(bark, [(-0.1, s * 0.24, 0.3), (-0.4, s * 0.44, 0.66), (-0.36, s * 0.56, 1.06), (-0.62, s * 0.6, 1.3)], 0.105, [1.1, 0.9, 0.6, 0.06], parent=head, outline=0.036)
+        curve(bark, [(-0.38, s * 0.48, 0.78), (-0.66, s * 0.6, 0.84), (-0.8, s * 0.6, 1.0)], 0.07, [1, 0.8, 0.06], parent=head, outline=0.03)
+        for x, y, z in ((-0.62, 0.6, 1.26), (-0.8, 0.6, 1.0)): ball(moss, (x, s * y, z), 0.13, parent=head, outline=0.03)
+        extrude("7fd99a", [(0, 0), (0.1, 0.26), (-0.04, 0.6), (-0.18, 0.24)], 0.05, (-0.2, s * 0.4, 0.06), (s * -70, -50, 0), parent=head, outline=0.03, bevel=0.015)
+        ball("26323f", (0.88, s * 0.11, 0.08), (0.05, 0.05, 0.04), parent=head, outline=0, flat=True)
+        curve("d9f5e4", [(0.7, s * 0.24, -0.04), (0.84, s * 0.5, -0.24), (0.6, s * 0.62, -0.6)], 0.03, [1, 0.8, 0.2], parent=head, outline=0.018)
+        for x in (0.52, 0.68, 0.82): cone("ffffff", (x, s * (0.24 - (x - 0.5) * 0.3), -0.16), 0.035, 0, 0.13, (180, 0, 0), parent=head, outline=0.012)
+    c.eye_pair(head, 0.33, 0.14, 0.29, 0.125, iris="ffe07a", tilt=-14)
+
+    def animate(pose, f):
+        s, k = cycle(f)
+        if pose in ("idle", "move"): c.set("neck", ry=2.4 * s, sz=1 + 0.012 * k); c.set("head", ry=3.4 * k); c.set("jaw", ry=3 + 3 * s); c.set("coil", dz=0.05 * k)
+        elif pose == "windup": c.set("neck", ry=-16); c.set("head", ry=-14); c.set("jaw", ry=26); c.set("coil", dz=0.12)
+        elif pose == "attack": c.set("neck", ry=20); c.set("head", ry=-6, dx=0.14); c.set("jaw", ry=38); c.set("coil", dz=-0.1)
+        elif pose == "hit": c.set("neck", ry=-12); c.set("head", ry=-24); c.set("jaw", ry=16)
+        else: c.set("neck", ry=46, dz=-0.3, dx=-0.44); c.set("head", ry=-20); c.set("jaw", ry=6); c.set("coil", dz=-0.34)
+    return dict(ortho=5.4, animate=animate, world=330, size=384, yaw=-30)
+
+
+def aurelion(c):
+    """The stag the wood is named after. He carries the northern lights home every morning."""
+    coat, mane, light, gold, hoof = "3a4a86", "e6f2ff", "9ff5d8", "ffe08a", "f2c14b"
+    body = c.joint("body", (0, 0, 1.5))
+    ball(coat, (-0.42, 0, 0.0), (0.74, 0.46, 0.5), parent=body, outline=0.05)
+    ball(coat, (0.24, 0, 0.06), (0.62, 0.5, 0.58), parent=body, outline=0.05)
+    ball("5f78b8", (-0.1, 0, -0.2), (0.86, 0.4, 0.34), parent=body, outline=0)
+    for x, y, z, r in ((-0.86, -0.24, 0.2, 0.05), (-0.62, -0.4, 0.1, 0.07), (-0.36, -0.42, 0.24, 0.05), (-0.5, -0.36, 0.34, 0.045), (-0.14, -0.44, 0.1, 0.06), (0.0, -0.42, 0.34, 0.05), (-0.74, -0.34, -0.1, 0.045)):
+        extrude(gold, star_points(r * 1.7, r * 0.7, 4), 0.02, (x, y - 0.06, z), parent=body, outline=0, bevel=0, flat=True)
+    tail = c.joint("tail", (-1.1, 0, 0.16), "body")
+    for i, tone in enumerate((light, "b09cff", "8fd8ff")): curve(tone, [(0, 0, 0), (-0.3, i * 0.06 - 0.06, 0.1 - i * 0.1), (-0.56, i * 0.1 - 0.1, -0.14 - i * 0.16), (-0.86, 0, -0.1 - i * 0.24)], 0.1, [0.6, 1.1, 0.9, 0.05], parent=tail, outline=0.03)
+    neck = c.joint("neck", (0.6, 0, 0.3), "body")
+    curve(coat, [(-0.16, 0, -0.2), (0.16, 0, 0.32), (0.26, 0, 0.84)], 0.34, [1.25, 0.95, 0.78], parent=neck, outline=0.048)
+    for i, (x, z, l) in enumerate(((0.3, -0.22, 0.5), (0.4, 0.06, 0.44), (0.46, 0.34, 0.36))):
+        for s in (-1, 0, 1): curve(mane, [(x - 0.14, s * 0.2, z + 0.16), (x + 0.12, s * 0.24, z - 0.04), (x + 0.02, s * 0.14, z - l)], 0.13, [1, 1, 0.06], parent=neck, outline=0.03)
+    for i in range(4): curve((light, "8fd8ff", "b09cff", light)[i], [(0.08 - i * 0.05, 0, 0.98 - i * 0.26), (-0.24 - i * 0.05, 0.04, 1.0 - i * 0.28), (-0.56 - i * 0.04, 0, 0.78 - i * 0.28)], 0.13, [1.1, 1, 0.05], parent=neck, outline=0.032)
+    head = c.joint("head", (0.32, 0, 0.98), "neck")
+    ball(coat, (0.02, 0, 0.02), (0.36, 0.3, 0.3), parent=head, outline=0.044)
+    ball(coat, (0.36, 0, -0.12), (0.3, 0.19, 0.18), (0, 18, 0), parent=head, outline=0.038)
+    ball(mane, (0.5, 0, -0.17), (0.16, 0.15, 0.12), parent=head, outline=0)
+    ball("22284a", (0.64, 0, -0.14), (0.06, 0.09, 0.06), parent=head, outline=0, flat=True)
+    extrude(gold, star_points(0.16, 0.06, 4), 0.05, (0.3, 0, 0.18), (0, -34, 90), parent=head, outline=0.022, bevel=0, flat=True)
+    lights = c.joint("lights", (0, 0, 0), "head")
+    for s in (-1, 1):
+        extrude(coat, [(0, 0), (0.1, 0.16), (0.02, 0.4), (-0.1, 0.16)], 0.06, (-0.12, s * 0.26, 0.12), (s * -72, 0, 24), parent=head, outline=0.03, bevel=0.015)
+        curve(gold, [(-0.04, s * 0.14, 0.26), (-0.3, s * 0.46, 0.66), (-0.2, s * 0.92, 1.14), (0.06, s * 1.08, 1.66)], 0.075, [1.3, 1.05, 0.85, 0.3], parent=head, outline=0.032)
+        for (x, y, z), (x2, y2, z2) in (((-0.24, 0.4, 0.58), (0.16, 0.56, 0.86)), ((-0.28, 0.66, 0.86), (-0.6, 0.76, 1.3)), ((-0.22, 0.88, 1.1), (0.22, 1.24, 1.3)), ((-0.1, 0.98, 1.34), (-0.36, 1.12, 1.76))):
+            curve(gold, [(x, s * y, z), ((x + x2) / 2, s * (y + y2) / 2 + s * 0.04, (z + z2) / 2 - 0.05), (x2, s * y2, z2)], 0.055, [1.1, 0.9, 0.3], parent=head, outline=0.028)
+        for i, (x, y, z) in enumerate(((0.06, 1.08, 1.7), (0.17, 0.57, 0.92), (-0.62, 0.77, 1.37), (0.25, 1.27, 1.35), (-0.38, 1.13, 1.82))):
+            ball((light, "8fd8ff", "ff9fd8", gold, "b09cff")[i], (x, s * y, z), 0.13 if i else 0.16, parent=lights, outline=0.03, flat=True)
+    for name, x, s in (("fr", 0.42, -1), ("fl", 0.42, 1), ("br", -0.72, -1), ("bl", -0.72, 1)):
+        leg = c.joint(name, (x, s * 0.26, -0.3), "body")
+        ball(coat, (0, 0, -0.06), (0.2, 0.17, 0.32), parent=leg, outline=0.04)
+        shin = c.joint("s" + name, (0, 0, -0.34), name)
+        tube(coat, (0.0, 0, -0.24), 0.09, 0.56, parent=shin, bevel=0.03, outline=0.036)
+        ball(mane, (0, 0, -0.5), (0.14, 0.13, 0.13), parent=shin, outline=0.03)
+        cone(hoof, (0.03, 0, -0.68), 0.15, 0.1, 0.2, parent=shin, outline=0.032)
+    c.eye_pair(head, 0.27, 0.06, 0.2, 0.1, iris="ffe9a0", tilt=-8)
+
+    def legs(front, back, bend=0):
+        for name, a in (("fr", front), ("fl", front - 18), ("br", back), ("bl", back + 18)): c.set(name, ry=a); c.set("s" + name, ry=bend * (1 if name[0] == "f" else 0.6))
+
+    def animate(pose, f):
+        s, k = cycle(f)
+        if pose == "idle": c.set("body", dz=0.02 * s); c.set("neck", ry=2 * s); c.set("tail", ry=6 * k); c.set("lights", dz=0.02 * k)
+        elif pose == "move": c.set("body", dz=0.1 + 0.1 * k, ry=-5 * s); legs(36 * s, -36 * s, 16 + 14 * k); c.set("tail", ry=14 * k); c.set("neck", ry=5 * s)
+        elif pose == "windup": c.set("body", ry=-20, dz=0.24); legs(-62, 22, 66); c.set("neck", ry=-6); c.set("tail", ry=-20)
+        elif pose == "attack": c.set("body", ry=7, dx=-0.36, dz=0.02); legs(-30, 34); c.set("neck", ry=46); c.set("head", ry=8); c.set("tail", ry=24)
+        elif pose == "hit": c.set("body", ry=-7, dx=-0.08); c.set("neck", ry=-16); c.set("head", ry=-10)
+        else: c.set("body", dz=-0.86, dx=-0.3); legs(-78, -74, 130); c.set("neck", ry=34); c.set("head", ry=12); c.set("lights", dz=-0.04)
+    return dict(ortho=5.9, animate=animate, world=350, size=416, yaw=-32)
+
+
 CREATURES = {f.__name__: f for f in (mossling, pip_boar, capshroom, honey_wasp, coal_mite, clay_golem, lantern_wisp, reed_wraith, old_tusker, grandmother_oak,
                                     bog_toad, mire_snapper, gloom_moth, mire_shaman, frost_hare, drift_yeti, glacier_owl, rime_sentinel, tidemother, aurora_king,
                                     dune_skitter, dust_djinn, cinder_imp, cloud_ram, kite_spirit, storm_cogling, rune_tablet, hollow_armor, star_gargoyle,
-                                    sunback, nimbus, stargazer, sand_strider, grey_wolf)}
+                                    sunback, nimbus, stargazer, sand_strider, grey_wolf,
+                                    glow_fawn, bramble_knight, chimebloom, owlbear, prism_dragonfly, the_unchosen, nidra, aurelion)}
 
 
 def build(name, out):

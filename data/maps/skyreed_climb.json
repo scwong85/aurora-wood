@@ -6,7 +6,7 @@
   "bgm": "village",
   "town": false,
   "size": [40, 60],
-  "world_pos": [2, 1],
+  "world_pos": [2.15, 1],
   "start": [4, 58],
   "solids": [[0, 58, 40, 2]],
   "platforms": [

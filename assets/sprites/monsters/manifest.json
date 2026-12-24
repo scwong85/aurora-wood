@@ -1,21 +1,42 @@
 {
+  "aurelion": {
+    "world": 350
+  },
   "aurora_king": {
     "world": 205
   },
   "bog_toad": {
     "world": 62
   },
+  "bramble_knight": {
+    "world": 99
+  },
   "capshroom": {
     "world": 62
   },
+  "chimebloom": {
+    "world": 90
+  },
+  "cinder_imp": {
+    "world": 67
+  },
   "clay_golem": {
     "world": 75
+  },
+  "cloud_ram": {
+    "world": 74
   },
   "coal_mite": {
     "world": 58
   },
   "drift_yeti": {
     "world": 83
+  },
+  "dune_skitter": {
+    "world": 70
+  },
+  "dust_djinn": {
+    "world": 74
   },
   "frost_hare": {
     "world": 64
@@ -26,11 +47,23 @@
   "gloom_moth": {
     "world": 70
   },
+  "glow_fawn": {
+    "world": 96
+  },
   "grandmother_oak": {
     "world": 300
   },
+  "grey_wolf": {
+    "world": 74
+  },
+  "hollow_armor": {
+    "world": 93
+  },
   "honey_wasp": {
     "world": 61
+  },
+  "kite_spirit": {
+    "world": 77
   },
   "lantern_wisp": {
     "world": 64
@@ -44,11 +77,23 @@
   "mossling": {
     "world": 56
   },
+  "nidra": {
+    "world": 330
+  },
+  "nimbus": {
+    "world": 290
+  },
   "old_tusker": {
     "world": 150
   },
+  "owlbear": {
+    "world": 106
+  },
   "pip_boar": {
     "world": 64
+  },
+  "prism_dragonfly": {
+    "world": 96
   },
   "reed_wraith": {
     "world": 80
@@ -56,49 +101,28 @@
   "rime_sentinel": {
     "world": 93
   },
-  "tidemother": {
-    "world": 250
-  },
-  "sunback": {
-    "world": 230
-  },
-  "kite_spirit": {
+  "rune_tablet": {
     "world": 77
   },
   "sand_strider": {
     "world": 93
   },
-  "stargazer": {
-    "world": 215
-  },
-  "cloud_ram": {
-    "world": 74
-  },
   "star_gargoyle": {
     "world": 80
   },
-  "cinder_imp": {
-    "world": 67
-  },
-  "grey_wolf": {
-    "world": 74
-  },
-  "hollow_armor": {
-    "world": 93
-  },
-  "nimbus": {
-    "world": 290
-  },
-  "dune_skitter": {
-    "world": 70
+  "stargazer": {
+    "world": 215
   },
   "storm_cogling": {
     "world": 74
   },
-  "dust_djinn": {
-    "world": 74
+  "sunback": {
+    "world": 230
   },
-  "rune_tablet": {
-    "world": 77
+  "the_unchosen": {
+    "world": 205
+  },
+  "tidemother": {
+    "world": 250
   }
 }

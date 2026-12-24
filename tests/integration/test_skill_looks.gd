@@ -22,15 +22,19 @@ func _dummy(offset: float) -> Monster:
 	return monster
 
 
-## Every skill whose hits are delayed or spread out, for every third job and the jobs before it.
+## Every skill whose hits are delayed or spread out, for every fourth job and the jobs before it.
 func test_spread_hits_all_land() -> void:
 	await _sword_saint()
 	var done: Dictionary = {}
 	for job: String in DB.classes:
-		if int(DB.classes[job]["tier"]) != 3:
+		if int(DB.classes[job]["tier"]) != 4:
 			continue
-		TestBench.rebuild(Game.hero, job, 75, true, true)
+		TestBench.rebuild(Game.hero, job, 100, true, true)
 		for id: String in Game.hero.skills:
+			if DB.skills[id].get("kind", "") == "dance":
+				continue  # moves from one enemy to the next; see test_fourth_jobs
+			if DB.skills[id]["type"] == "passive":
+				continue
 			var look: Dictionary = DB.effects.get(id, {})
 			if done.has(id) or not (look.has("spread") or look.has("linger")) or not DB.skills[id].has("hits"):
 				continue
@@ -52,7 +56,7 @@ func _count_hits(id: String, apart: bool) -> void:
 	for pet: Variant in player.pack.pets.values():
 		(pet as Pet)._wait = 99.0  # only the skill's own hits count
 	var last: int = monster.hp
-	for i: int in 130:
+	for i: int in 150:
 		await wait_physics_frames(1)
 		if monster.hp < last:
 			numbers += 1

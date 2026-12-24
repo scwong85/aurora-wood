@@ -183,6 +183,47 @@ func test_third_jobs() -> void:
 	assert_eq(seconds.size(), 10, "every second job leads somewhere")
 
 
+func test_fourth_job_balance_curve() -> void:
+	for branch: String in _jobs(4):
+		var kind: String = str(DB.classes[branch]["starter"]).trim_prefix("dawnwood_")
+		var weapons: Dictionary = {60: "sunweave_" + kind, 70: "stormglass_" + kind, 80: "starforged_" + kind, 90: "dawnwood_" + kind}
+		for monster_id: String in ["glow_fawn", "bramble_knight", "chimebloom", "owlbear", "prism_dragonfly"]:
+			_check_fight(TestBench.path_to(branch)[0], branch, weapons, monster_id)
+
+
+## Fourth jobs: five skills each. A stronger main attack, a mastery, a second tool, a rule change and an ultimate.
+func test_fourth_jobs() -> void:
+	assert_eq(_jobs(4).size(), 10)
+	var thirds: Dictionary = {}
+	for job: String in _jobs(4):
+		var from: String = DB.classes[job]["from"]
+		thirds[from] = true
+		var kind: String = str(DB.classes[job]["starter"]).trim_prefix("dawnwood_")
+		assert_eq(str(DB.classes[from]["starter"]), "sunweave_" + kind, job)
+		for tier: String in ["dawnwood", "dreamroot", "dawncrown"]:
+			assert_eq(DB.item("%s_%s" % [tier, kind]).get("weapon_type", ""), kind, tier + " " + kind)
+		assert_eq(DB.classes[job].get("style", ""), DB.classes[from].get("style", ""), job + " plays on from its third job")
+		var points: int = 0
+		var ultimates: Array = []
+		var skills: Array[Dictionary] = DB.skills_for(job)
+		assert_eq(skills.size(), 5, job)
+		for skill: Dictionary in skills:
+			points += int(skill["maxLevel"])
+			assert_true(ResourceLoader.exists("res://assets/ui/icons/%s.png" % skill["icon"]), "%s %s" % [skill["id"], skill["icon"]])
+			if skill.get("ultimate", false):
+				ultimates.append(skill["id"])
+				assert_gte(float(skill["cooldown"]), 60.0)
+				assert_eq(str(skill["requires"]["skill"]), _first_attack(job))
+		assert_eq(points, 40, job + " cannot learn everything by level 100")
+		assert_eq(ultimates.size(), 1, job)
+		assert_gt(_worth(_first_attack(job), 1), _worth(_first_attack(from), 20), job + " starts above its third job")
+	assert_eq(thirds.size(), 10, "every third job leads somewhere")
+
+
+func _worth(id: String, level: int) -> float:
+	return Scaling.value(DB.skills[id]["damagePercent"], level) * float(DB.skills[id]["hits"])
+
+
 ## Ids are shared by all skill files, so a repeated one would silently replace another skill.
 func test_skill_ids_are_unique() -> void:
 	var seen: Dictionary = {}
@@ -234,6 +275,8 @@ func _check_fight(first: String, class_id: String, weapons: Dictionary, monster_
 			hero.advance_job(path[1])
 		elif hero.level == 60 and path.size() > 2:
 			hero.advance_job(path[2])
+		elif hero.level == 90 and path.size() > 3:
+			hero.advance_job(path[3])
 	hero.auto_assign()
 	for tier: int in weapons:
 		if hero.level >= tier:
@@ -276,7 +319,7 @@ func _check_fight(first: String, class_id: String, weapons: Dictionary, monster_
 ## Shop gear of the hero's own level.
 func _dress(hero: CharacterData, first: String) -> void:
 	var line: String = {"vanguard": "heavy", "spellweaver": "cloth", "ranger": "light", "shade": "light"}[first]
-	var set_name: String = "starforged" if hero.level >= 80 else "stormglass" if hero.level >= 70 else "sunweave" if hero.level >= 60 else "aurora" if hero.level >= 50 else ("frost" if hero.level >= 40 else "fen")
+	var set_name: String = "dawnwood" if hero.level >= 90 else "starforged" if hero.level >= 80 else "stormglass" if hero.level >= 70 else "sunweave" if hero.level >= 60 else "aurora" if hero.level >= 50 else ("frost" if hero.level >= 40 else "fen")
 	for slot: String in ["hat", "top"]:
 		hero.equipment[slot] = ItemFactory.create("%s_%s_%s" % [set_name, line, slot])
 	for piece: Array in [["bottom", "trousers"], ["shoes", "boots"], ["gloves", "gloves"]]:

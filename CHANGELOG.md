@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.8.0
+
+Chapter four: the Aurora Wood itself.
+
+- Level cap raised from 90 to 100
+- **Ten fourth jobs at level 90**, one for each third job. Each has five skills: a stronger main attack, a mastery, a second
+  tool, a passive skill that changes a rule of the playstyle, and an ultimate. Isolde in Hearthwick has the trial, behind a new
+  portal to the Hall of Tomorrows
+- Ultimates can be used once a minute and show the hero's face across the screen
+- **A new region of 8 maps behind the Observatory**, with a town, Firstlight Hollow, on the wagon route, and five new
+  kinds of monsters
+- Three new bosses: the Unchosen in the trial, Nidra under the roots and Aurelion on the Antler Crown. The last two have four
+  phases, and three new attacks: rings of shots, a cage of pillars, and three waves in a row
+- Three new gear sets and 54 new pieces of equipment, with a sixth and grandest look for the best of them
+- 8 new quests and two new pieces of music
+- **Slip Through and other blinks no longer hold the hero still**: an attack can follow at once, and the enemy needs longer to
+  turn round. With nobody near, Slip Through is now a short dash
+- Test Tools goes up to level 100 and offers the fourth jobs
+
 ## 0.7.0
 
 The other eight job lines now have a playstyle of their own too. Every line has its own gauge under the health bar, and at

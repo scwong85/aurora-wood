@@ -290,6 +290,7 @@ func derived() -> Dictionary:
 		"mp_pct": 0.0, "def_pct": 0.0, "hp_regen": 0.0, "mp_regen": 0.0, "barrier": 0.0, "attack_speed": 0.0,
 		"final_attack": 0.0, "coin_find": 0.0, "edge_power": 0.0, "parry_heal": 0.0, "pet_damage": 0.0,
 		"pillar_power": 0.0, "shatter_power": 0.0, "far_power": 0.0, "shadow_power": 0.0, "back_power": 0.0,
+		"gauge_bonus": 0.0,
 	}
 	for stat: String in STATS:
 		total[stat] = float(stats[stat])

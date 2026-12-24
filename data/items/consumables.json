@@ -216,5 +216,55 @@
     "tint": "f0b45a",
     "desc": "Calls your sand strider, or sends it away. Not used up. Works from the hotbar too.",
     "use": {"mount": true}
+  },
+  "dewdrop_tonic": {
+    "name": "Dewdrop Tonic",
+    "tab": "use",
+    "rarity": "common",
+    "price": 2400,
+    "icon": "potion",
+    "tint": "8fe0c4",
+    "desc": "Restores 3,600 HP.",
+    "use": {"hp": 3600}
+  },
+  "starflower_tea": {
+    "name": "Starflower Tea",
+    "tab": "use",
+    "rarity": "common",
+    "price": 2500,
+    "icon": "potion",
+    "tint": "b9a6ff",
+    "desc": "Restores 2,200 MP.",
+    "use": {"mp": 2200}
+  },
+  "dawn_elixir": {
+    "name": "Dawn Elixir",
+    "tab": "use",
+    "rarity": "rare",
+    "price": 15000,
+    "icon": "potion",
+    "tint": "6fffd8",
+    "desc": "Restores all your HP and MP.",
+    "use": {"hp_pct": 100, "mp_pct": 100}
+  },
+  "honeylight_loaf": {
+    "name": "Honeylight Loaf",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 9500,
+    "icon": "bun",
+    "tint": "ffd86b",
+    "desc": "+50 Weapon and Magic Attack for 3 minutes.",
+    "use": {"buff": {"wa": 50, "ma": 50}, "duration": 180}
+  },
+  "bark_broth": {
+    "name": "Bark Broth",
+    "tab": "use",
+    "rarity": "uncommon",
+    "price": 11000,
+    "icon": "stew",
+    "tint": "8fae6a",
+    "desc": "+140 Defense and Magic Defense for 5 minutes.",
+    "use": {"buff": {"def": 140, "mdef": 140}, "duration": 300}
   }
 }

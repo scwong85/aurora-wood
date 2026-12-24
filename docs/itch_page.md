@@ -11,14 +11,14 @@
 
 The wood around Hearthwick has turned restless. Take up a wooden sword, help your neighbours, and follow the trouble from
 the orchard to the bottom of the old mine, across the misty Mirefen, over the Aurora Peaks, and
-on to a desert, a harbor in the clouds and a city that counted stars.
+on to a desert, a harbor in the clouds, a city that counted stars, and at last into the Aurora Wood itself.
 
-- Choose one of four classes at level 10, then one of ten second jobs at level 30, and master it at level 60
+- Choose one of four classes at level 10, then one of ten second jobs at level 30, master it at level 60 and finish it at level 90
 - Ten lines that each play their own way: parry, dive, charge, burn, shatter, shield, hunt, aim, swap or backstab
-- Explore 45 hand-laid maps with ropes, ladders and hidden ledges
+- Explore 54 hand-laid maps with ropes, ladders and hidden ledges
 - Find gear that shows on your hero, and risk upgrade scrolls on it
 - Wear gear sets, and ride a sand strider
-- Face Grandmother Oak, the Aurora King, the Weather Whale and four more bosses in three-phase fights
+- Face Grandmother Oak, the Aurora King, the Weather Whale and seven more bosses in fights of three or four phases
 - Play Relaxed, Classic or Hardcore
 
 Works with keyboard or gamepad. Your save stays in your browser, and you can export it as a file.
@@ -26,4 +26,5 @@ Works with keyboard or gamepad. Your save stays in your browser, and you can exp
 **Tags:** 2D, action-rpg, cozy, godot, platformer, side-scroller, singleplayer
 
 **Images:** `docs/media/title.png`, `docs/media/village.png`, `docs/media/meadow.gif`, `docs/media/boss.gif`,
-`docs/media/fen.png`, `docs/media/throne.png`, `docs/media/oasis.png`, `docs/media/observatory.png`
+`docs/media/fen.png`, `docs/media/throne.png`, `docs/media/oasis.png`, `docs/media/observatory.png`,
+`docs/media/firstlight.png`, `docs/media/antler_crown.png`

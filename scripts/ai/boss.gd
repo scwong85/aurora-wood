@@ -1,6 +1,6 @@
 class_name Boss
 extends Monster
-## A three-phase boss driven by the "script" block in monsters.json. Every attack is telegraphed.
+## A boss of three or four phases, driven by the "script" block in monsters.json. Every attack is telegraphed.
 ## `patterns` lists the attack cycle of each phase; `pillar`, `fall` and `wave` name the hazard art.
 ## Rooted bosses stay where they stand. Bosses with "roams" glide after the hero.
 
@@ -40,7 +40,7 @@ func _think(delta: float) -> void:
 	if _timer <= 0.0:
 		set_state(State.WINDUP)
 		_attack(player)
-		_timer = [3.0, 2.6, 2.0][phase - 1]
+		_timer = [3.0, 2.6, 2.0, 1.75][phase - 1]
 
 
 func _glide(player: Player, delta: float) -> void:
@@ -102,6 +102,20 @@ func _attack(player: Player) -> void:
 			var aim: Vector2 = from.direction_to(player.center())
 			for i: int in range(-phase, phase + 1):
 				Game.world.shoot_from_monster(self, aim.rotated(i * 0.22), def["script"]["shot"])
+		"spiral":
+			_spiral()
+		"cage":
+			# Walls rise on both sides, then the middle goes too: stay in for one beat and leave on the next.
+			for side: float in [-1.0, 1.0]:
+				_pillar(player.global_position.x + side * 92.0, 0.85)
+				_pillar(player.global_position.x + side * 148.0, 0.85)
+			for i: int in range(-1, 2):
+				_pillar(player.global_position.x + i * 50.0, 2.1)
+		"stampede":
+			# Three waves from the far side, one jump each.
+			var side: int = 1 if player.global_position.x > (span.x + span.y) * 0.5 else -1
+			for i: int in 3:
+				_hazard("wave", Rect2(span.x if side > 0 else span.y - 46.0, home.y - 30.0, 46.0, 30.0), 0.9 + i * 0.95, 0.9, side)
 		"blink":
 			_blink(player)
 
@@ -118,6 +132,18 @@ func _downpour(player: Player) -> void:
 			if absf(x - dry) > 62.0:
 				_hazard("fall", Rect2(x - 20.0, home.y - 340.0, 40.0, 340.0), 1.25 + beat * 1.35, 0.85)
 			x += RAIN_STEP
+
+
+## Three rings of shots, each turned a little from the last, with room to stand between them.
+func _spiral() -> void:
+	var tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	for ring: int in 3:
+		tween.tween_interval(0.5)
+		tween.tween_callback(func() -> void:
+			if state == State.DEAD:
+				return
+			for i: int in 10:
+				Game.world.shoot_from_monster(self, Vector2.from_angle((i + ring / 3.0) * TAU / 10.0), def["script"]["shot"]))
 
 
 ## Fades out and reappears on the hero's other side. Harmless until fully visible again.
@@ -141,4 +167,4 @@ func _pillar(x: float, delay: float) -> void:
 
 func _hazard(shape: String, area: Rect2, delay: float, power: float, direction: int = 0) -> void:
 	Game.world.add_hazard(str(def["script"][shape]), area, delay, self,
-		float(def["attack"]) * power * (1.15 if phase == 3 else 1.0), direction)
+		float(def["attack"]) * power * (1.15 if phase >= 3 else 1.0), direction)

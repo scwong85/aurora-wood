@@ -77,9 +77,9 @@ func _main_menu() -> void:
 	for service: String in npc.get("services", []):
 		if service == "job":
 			if hero.tier() < JobWindow.TRIALS.size() and JobWindow.locked_reason() == "":
-				options.append([["Choose a class", "Choose a second job", "Take the third job"][hero.tier()], ui.open_job])
-			elif hero.tier() in [1, 2]:
-				options.append(["About second jobs" if hero.tier() == 1 else "About the third job", ui.open_job])
+				options.append([["Choose a class", "Choose a second job", "Take the third job", "Take the fourth job"][hero.tier()], ui.open_job])
+			elif hero.tier() in [1, 2, 3]:
+				options.append([["About second jobs", "About the third job", "About the fourth job"][hero.tier() - 1], ui.open_job])
 		elif service == "travel":
 			options.append(["Take the wagon", _offer_travel])
 		elif service == "respec":

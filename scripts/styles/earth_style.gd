@@ -60,7 +60,7 @@ func tick(delta: float) -> void:
 		_id = ""
 		player.gauge.value = 0
 		return
-	_time += delta
+	_time += delta * (1.0 + 0.08 * Game.hero.skill_level("mountain_king"))
 	player.attack_lock = maxf(player.attack_lock, 0.1)
 	if stage() > player.gauge.value:
 		player.gauge.value = stage()
@@ -117,13 +117,17 @@ func standing() -> Array[RockPillar]:
 	return found
 
 
+func most_pillars() -> int:
+	return [1, 1, 1, 3, 5][rank()] + ceili(Game.hero.skill_level("mountain_king") * 0.5)
+
+
 func raise_pillar(spot: Vector2) -> void:
 	var map: MapData = Game.world.map
 	var ground: float = map.floor_below(spot - Vector2(0, 8))
 	if absf(ground - spot.y) > 40.0 or map.is_solid(Vector2i(((spot - Vector2(0, 14)) / MapData.TILE).floor())):
 		return
 	pillars = standing()
-	if pillars.size() >= (3 if rank() == 3 else 1):
+	if pillars.size() >= most_pillars():
 		pillars.pop_front().crumble()
 	var pillar: RockPillar = RockPillar.new()
 	pillar.position = Vector2(spot.x, ground)

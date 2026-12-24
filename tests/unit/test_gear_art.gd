@@ -16,6 +16,11 @@ func _design(look: String) -> int:
 	return int(look.right(1)) if look.right(1).is_valid_int() else 1
 
 
+## Weapons have six designs. Clothes keep the fourth one at tier 5, and what shows most gets a fifth at tier 6.
+func _design_for(slot: String, tier: int) -> int:
+	return tier if slot == "weapon" else mini(tier, 4) + int(tier == 6 and slot in ["hat", "top", "cape", "shield"])
+
+
 func test_every_piece_has_its_pictures() -> void:
 	for id: String in DB.items:
 		var def: Dictionary = DB.items[id]
@@ -24,7 +29,7 @@ func test_every_piece_has_its_pictures() -> void:
 		assert_true(ResourceLoader.exists(ICONS % def["icon"]), id + " icon")
 		for key: String in ["tint", "trim", "gem"]:
 			assert_true(Color.html_is_valid(str(def.get(key, ""))), "%s %s" % [id, key])
-		assert_between(int(def.get("art_tier", 0)), 1, 5, id)
+		assert_between(int(def.get("art_tier", 0)), 1, 6, id)
 		if def["slot"] in PaperDoll.LAYERS:
 			assert_true(ResourceLoader.exists(SHEETS % def.get("look", "")), id + " look")
 
@@ -40,8 +45,8 @@ func test_better_gear_looks_better() -> void:
 			tier = int(def["art_tier"])
 			design = _design(def["look"])
 			looks[def["look"]] = true
-			assert_eq(design, 1 if def["look"] == "hat_wizard" else mini(tier, 5 if slot == "weapon" else 4), str(def["name"]))
-		assert_eq(tier, 5, slot + " reaches the top tier")
+			assert_eq(design, 1 if def["look"] == "hat_wizard" else _design_for(slot, tier), str(def["name"]))
+		assert_eq(tier, 6, slot + " reaches the top tier")
 		assert_gte(looks.size(), 4, slot + " has a look per tier")
 	for def: Dictionary in _worn("weapon"):
 		assert_true(str(def["look"]).begins_with(str(def["weapon_type"])), str(def["name"]))

@@ -53,9 +53,11 @@ jobs:
         if: matrix.preset == 'Web'
         run: |
           test -s build/web/index.pck
-          size=$(du -sm build/web | cut -f1)
-          echo "Web build: ${size} MB"
-          test "$size" -lt 50
+          # Hosts send these files compressed, so the budget is for what a player downloads.
+          size=0
+          for file in build/web/*; do size=$((size + $(gzip -6 -c "$file" | wc -c))); done
+          echo "Web build: $((size / 1000000)) MB to download, $(du -sm build/web | cut -f1) MB unpacked"
+          test "$size" -lt 50000000
       - uses: actions/upload-artifact@v4
         with:
           name: aurora-wood-${{ matrix.dir }}

@@ -198,5 +198,29 @@
   "camp_tent": {
     "world": 124.8,
     "anchor": 0.88
+  },
+  "glow_tree": {
+    "world": 156.8,
+    "anchor": 0.88
+  },
+  "lantern_lily": {
+    "world": 80.0,
+    "anchor": 0.88
+  },
+  "root_gate": {
+    "world": 124.8,
+    "anchor": 0.88
+  },
+  "tree_house": {
+    "world": 156.8,
+    "anchor": 0.88
+  },
+  "moss_stone": {
+    "world": 80.0,
+    "anchor": 0.88
+  },
+  "first_tree": {
+    "world": 265.6,
+    "anchor": 0.88
   }
 }

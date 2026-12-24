@@ -38,11 +38,31 @@ func act(skill: Dictionary, level: int) -> void:
 		player.cooldowns["shadow_twin"] = 0.4
 		return
 	var there: Vector2 = shadow.global_position
+	_cut_between(player.global_position, there)
 	shadow.global_position = player.global_position
 	shadow.reset_physics_interpolation()
 	show_fx("shadow_twin", "cast", player.global_position, player.facing)
 	jump_to(there)
 	player.invulnerable = maxf(player.invulnerable, 0.45)
+
+
+## Crossing Blades: changing places cuts everything on the way.
+func _cut_between(from: Vector2, to: Vector2) -> void:
+	var level: int = Game.hero.skill_level("crossing_blades")
+	if level <= 0:
+		return
+	var spec: Dictionary = SkillCaster.spec_for(DB.skills["crossing_blades"], level)
+	var line: Vector2 = to - from
+	for part: float in [0.25, 0.75]:
+		Game.world.fx(DB.effects["crossing_blades"]["burst"], from + line * part + Vector2(0, -30), Color(str(spec["tint"])), 1 if line.x >= 0.0 else -1)
+	Sound.play("blade_finish")
+	SkillCaster.hit_area(player, Rect2(from, Vector2.ZERO).expand(to).grow_individual(20, 64, 20, 10), spec)
+
+
+## Endless Night brings its own shadow.
+func prepare(spec: Dictionary) -> void:
+	if spec["skill"].get("leaves_shadow", false):
+		leave_shadow(12.0)
 
 
 ## Moonlit Step leaves the shadow where the step began.

@@ -15,9 +15,10 @@ func prepare(spec: Dictionary) -> void:
 			var share: float = COOL * int(spec["spent"])
 			player.restore(ceili(share * float(Game.stats()["max_hp"])) if skill["kind"] == "vent" else 0, ceili(share * float(Game.stats()["max_mp"])))
 		return
+	var white: int = Game.hero.skill_level("white_fire")
 	if player.gauge.value == player.gauge.most():
-		spec["percent"] = float(spec["percent"]) * SCORCH_BONUS
-		player.scorch(ceili(float(Game.stats()["max_hp"]) * SCORCH))
+		spec["percent"] = float(spec["percent"]) * (SCORCH_BONUS + 0.06 * white)
+		player.scorch(ceili(float(Game.stats()["max_hp"]) * SCORCH * (1.0 - 0.14 * white)))
 	player.gauge.gain(1)
 	if player.gauge.value == player.gauge.most():
 		say("Too hot!", "ff8a4c")

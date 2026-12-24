@@ -1,13 +1,13 @@
 class_name JobWindow
 extends GameWindow
-## Job choice at levels 10, 30 and 60. Opened early, the next job is a preview.
+## Job choice at levels 10, 30, 60 and 90. Opened early, the next job is a preview.
 
-const TRIALS: Array[String] = ["first_trial", "second_trial", "third_trial"]
-const LEVELS: Array[int] = [10, 30, 60]
-const ORDINALS: Array[String] = ["First", "Second", "Third"]
+const TRIALS: Array[String] = ["first_trial", "second_trial", "third_trial", "fourth_trial"]
+const LEVELS: Array[int] = [10, 30, 60, 90]
+const ORDINALS: Array[String] = ["First", "Second", "Third", "Fourth"]
 
 
-const OUTFITS: Array[String] = ["leather_vest", "leather_vest", "sunweave_light_top"]
+const OUTFITS: Array[String] = ["leather_vest", "leather_vest", "sunweave_light_top", "dawnwood_light_top"]
 
 
 func _build() -> void:

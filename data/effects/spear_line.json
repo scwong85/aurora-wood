@@ -100,5 +100,58 @@
       {"shape": "twister", "on": "feet", "w": 110, "h": 150, "n": 7, "life": 0.6, "c": "ffd0a0", "edge": "a85a3c"},
       {"shape": "dust", "on": "feet", "r": 90, "size": 13, "n": 9, "life": 0.6, "c": "e9d9b8"}
     ]
+  },
+  "skyrend": {
+    "gesture": "rise", "sound": "blade_rise", "spread": 0.07, "shake": 3, "ghosts": 3, "impact_sound": "impact_blade",
+    "strike": [
+      {"shape": "crescent", "r": 140, "w": 44, "from": 70, "to": -100, "x": 36, "life": 0.36, "c": "8fd8ff", "edge": "1f4a8a", "core": "ffffff"},
+      {"shape": "twister", "on": "feet", "x": 90, "w": 100, "h": 190, "n": 7, "life": 0.5, "c": "dff4ff", "edge": "1f4a8a"},
+      {"shape": "wind", "n": 9, "w": 160, "h": 170, "len": 50, "size": 5, "x": 70, "y": -40, "life": 0.45, "c": "dff4ff"}
+    ],
+    "impact": [
+      {"shape": "cuts", "len": 96, "w": 9, "angle": -74, "life": 0.2, "c": "8fd8ff"},
+      {"shape": "wind", "n": 4, "w": 50, "h": 50, "len": 30, "size": 4, "life": 0.3, "c": "ffffff"}
+    ]
+  },
+  "wyrm_breath": {
+    "gesture": "blast", "sound": "dragon", "spread": 0.1, "shake": 6, "impact_sound": "impact_fire",
+    "cast": [
+      {"shape": "beast", "follow": true, "kind": "dragon", "size": 66, "reach": 30, "x": 20, "y": -26, "life": 0.8, "c": "ff9a4c", "edge": "8a2a1c", "core": "fff0b0"}
+    ],
+    "strike": [
+      {"shape": "flames", "x": 150, "y": 20, "w": 230, "h": 130, "n": 9, "life": 0.8, "c": "ff8a3c", "edge": "8a1f1c", "core": "fff0b0"},
+      {"shape": "flames", "x": 250, "y": 80, "delay": 0.1, "w": 260, "h": 170, "n": 10, "life": 0.7, "c": "ffb04a", "edge": "a8281c", "core": "fffbd0"},
+      {"shape": "burst", "x": 50, "n": 14, "r": 300, "w": 26, "arc": 50, "angle": 16, "life": 0.45, "c": "ffcf6b"},
+      {"shape": "smoke", "x": 230, "y": 30, "n": 9, "w": 280, "h": 120, "size": 20, "extra": true, "life": 0.9, "c": "8a6a64", "edge": "3a2a2c"}
+    ],
+    "impact": [
+      {"shape": "flames", "w": 50, "h": 60, "n": 4, "y": 20, "life": 0.35, "c": "ff9a4c", "edge": "8a1f1c"},
+      {"shape": "burst", "n": 5, "r": 34, "w": 8, "life": 0.2, "c": "ffcf6b"}
+    ]
+  },
+  "dragonfall": {
+    "gesture": "dive", "sound": "roar", "ghosts": 12, "darken": 2.6, "spread": 0.08, "freeze": 0.05, "impact_sound": "impact_heavy", "land_sound": "nova_burst", "land_shake": 22,
+    "cast": [
+      {"shape": "wings", "follow": true, "r": 170, "y": -20, "life": 1.2, "c": "8fd8ff", "edge": "1f4a8a", "core": "ffffff"},
+      {"shape": "twister", "on": "feet", "w": 170, "h": 260, "n": 9, "life": 0.8, "c": "dff4ff", "edge": "1f4a8a"}
+    ],
+    "strike": [
+      {"shape": "beast", "kind": "dragon", "size": 120, "reach": 260, "angle": 72, "y": -300, "x": 20, "follow": true, "life": 0.9, "c": "8fd8ff", "edge": "1f4a8a", "core": "ffffff"},
+      {"shape": "ribbon", "follow": true, "n": 4, "len": 300, "w": 20, "wave": 16, "life": 0.8, "c": "ffffff", "edge": "8fd8ff"}
+    ],
+    "impact": [
+      {"shape": "beast", "kind": "dragon", "size": 34, "reach": 40, "angle": -90, "life": 0.4, "c": "8fd8ff", "edge": "1f4a8a", "core": "ffffff"},
+      {"shape": "burst", "n": 9, "r": 70, "w": 13, "life": 0.25, "c": "dff4ff"}
+    ],
+    "land": [
+      {"shape": "glow", "r": 340, "sq": 0.5, "y": -40, "a": 1.0, "add": true, "life": 0.45, "c": "d9f2ff"},
+      {"shape": "beast", "kind": "dragon", "size": 110, "reach": 300, "y": -60, "life": 0.9, "c": "8fd8ff", "edge": "1f4a8a", "core": "ffffff"},
+      {"shape": "pillar", "w": 200, "h": 420, "life": 0.8, "c": "8fd8ff", "core": "ffffff"},
+      {"shape": "ring", "r": 350, "sq": 0.28, "w": 36, "life": 0.6, "c": "bfe9ff"},
+      {"shape": "ring", "r": 250, "sq": 0.28, "w": 22, "delay": 0.12, "life": 0.6, "c": "ffffff"},
+      {"shape": "flames", "w": 620, "h": 150, "n": 16, "life": 1.0, "c": "7fc8ff", "edge": "1f4a8a", "core": "f0faff"},
+      {"shape": "cracks", "n": 13, "r": 330, "w": 18, "life": 1.1, "c": "8fd8ff", "edge": "1f3a6a"},
+      {"shape": "debris", "n": 22, "sw": 460, "speed": 520, "size": 14, "life": 1.1, "c": "a9c0d4", "edge": "3a4a60"}
+    ]
   }
 }

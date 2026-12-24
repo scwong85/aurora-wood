@@ -16,14 +16,19 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 | --- | --- |
 | ![A dragoon riding a sand strider through the oasis](docs/media/oasis.png) | ![The Stargazer](docs/media/observatory.png) |
 
+| Firstlight Hollow | The Antler Crown |
+| --- | --- |
+| ![The town at the edge of the Aurora Wood](docs/media/firstlight.png) | ![Aurelion on the Antler Crown](docs/media/antler_crown.png) |
+
 ## What is in it
 
-- Levels 1 to 90: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, pick one of ten second
-  jobs at level 30, and master it as a third job at level 60.
-- 45 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky and a ruined
-  city, with ropes, ladders, one-way platforms and portals.
-- 46 monsters, including seven bosses that fight in three phases with telegraphed attacks.
-- 236 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 45 quests and random
+- Levels 1 to 100: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, pick one of ten second
+  jobs at level 30, master it as a third job at level 60, and
+  finish it as a fourth job at level 90.
+- 54 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky, a ruined
+  city and the Aurora Wood itself, with ropes, ladders, one-way platforms and portals.
+- 57 monsters, including ten bosses that fight in three or four phases with telegraphed attacks.
+- 290 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 53 quests and random
   item stats.
 - A sand strider to ride.
 - 12 save slots.
@@ -36,25 +41,27 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 | Respec | Costs coins | Needs a rare Mirror Tonic | Not possible |
 | Heroes | Any | Any | One at a time, optional permadeath |
 
-## Second and third jobs
+## Second, third and fourth jobs
 
 Reach level 30, then talk to Isolde in Hearthwick. The trial sends you through the Hall of Echoes, the portal at the
-far left of the village. At level 60 Isolde has a third trial, behind the portal beside it: the Mirror Halls.
+far left of the village. At level 60 Isolde has a third trial, behind the portal beside it: the Mirror Halls. The fourth, at
+level 90, is behind the next one: the Hall of Tomorrows.
 
-| First job | Second job | Third job |
-| --- | --- | --- |
-| Vanguard | Blademaster | Sword Saint |
-| Vanguard | Lancer | Dragoon |
-| Vanguard | Crusher | Earthbreaker |
-| Spellweaver | Pyromancer | Emberlord |
-| Spellweaver | Frostcaller | Stormsage |
-| Spellweaver | Cleric | Lightbringer |
-| Ranger | Hunter | Wildwarden |
-| Ranger | Marksman | Hawkshot |
-| Shade | Nightblade | Moonshade |
-| Shade | Duelist | Phantom |
+| First job | Second job | Third job | Fourth job |
+| --- | --- | --- | --- |
+| Vanguard | Blademaster | Sword Saint | Blade Sovereign |
+| Vanguard | Lancer | Dragoon | Wyrmlord |
+| Vanguard | Crusher | Earthbreaker | Titan |
+| Spellweaver | Pyromancer | Emberlord | Sunheart |
+| Spellweaver | Frostcaller | Stormsage | Stormcrown |
+| Spellweaver | Cleric | Lightbringer | Dawnkeeper |
+| Ranger | Hunter | Wildwarden | Wildheart |
+| Ranger | Marksman | Hawkshot | Starpiercer |
+| Shade | Nightblade | Moonshade | Nightweaver |
+| Shade | Duelist | Phantom | Wraithdancer |
 
-Each third job adds six skills, one of them a signature skill. Every line has its own way of fighting, and its own gauge
+Each third job adds six skills, one of them a signature skill. Each fourth job adds five: among them a passive skill that
+changes how the line plays, and an ultimate you can use once a minute. Every line has its own way of fighting, and its own gauge
 under the health bar:
 
 - **Blademaster, Sword Saint**: use Parry just before a hit lands. You take no damage, strike back and gain Edge, shown as
@@ -82,6 +89,7 @@ under the health bar:
 - The fen starts behind a portal at the end of the Wraith Tunnels.
 - The desert starts behind a gate at the west end of the Sentinel Stair, and opens at level 60. The sky and the ruins
   follow from there.
+- The Aurora Wood starts behind the Observatory, and opens at level 90.
 - Juni in Saltwell Oasis gives you a sand strider for a small favour. Press V, or put the Strider Whistle on your hotbar,
   to ride 65% faster. Attacking, climbing or getting hit makes you dismount.
 
@@ -168,7 +176,7 @@ works without special headers.
 Unzip `downloads/AuroraWood-windows.zip` and double-click `AuroraWood.exe`. The game is not code-signed, so Windows may
 show a SmartScreen box: choose **More info**, then **Run anyway**. On Linux, [build it locally](docs/building.md#linux).
 
-The archive does not update by itself. `tools/package.sh` rebuilds it on Linux. Each rebuild adds about 50 MB to the
+The archive does not update by itself. `tools/package.sh` rebuilds it on Linux. Each rebuild adds about 60 MB to the
 repository's history, so save it for releases. GitHub Actions also attaches fresh builds for every system to each run.
 
 Saves live in the browser or in Godot's user folder. Use Export and Import on the title screen to move or back up a hero.

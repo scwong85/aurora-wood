@@ -2,7 +2,7 @@ class_name TestWindow
 extends GameWindow
 ## Build switcher and shortcuts, only offered to test heroes.
 
-const PRESETS: Array[int] = [10, 30, 60, 75, 90]
+const PRESETS: Array[int] = [10, 30, 60, 90, 100]
 
 var _class: String = ""
 var _level: int = 1
@@ -48,24 +48,30 @@ func _fill_build() -> void:
 		line.add_child(UiTheme.button("Lv %d" % preset, _set_level.bind(preset), 58))
 	_build_box.add_child(line)
 	for first: String in DB.classes:
-		if int(DB.classes[first]["tier"]) > 1:
+		if int(DB.classes[first]["tier"]) != 1:
 			continue
 		var group: HBoxContainer = UiTheme.row(6)
-		group.add_child(_class_button(first))
+		var start: VBoxContainer = UiTheme.column(2)
+		start.add_child(_class_button(first))
+		if first == "vanguard":
+			start.add_child(_class_button("novice"))
+		group.add_child(start)
 		for second: String in _next_jobs(first):
 			if int(DB.classes[second]["tier"]) != 2:
 				continue
-			# A second job and the third job it leads to share a column.
-			var branch: VBoxContainer = UiTheme.column(3)
+			# A second job and the jobs it leads to share a column.
+			var branch: VBoxContainer = UiTheme.column(2)
 			branch.add_child(_class_button(second))
 			for third: String in _next_jobs(second):
 				branch.add_child(_class_button(third))
+				for fourth: String in _next_jobs(third):
+					branch.add_child(_class_button(fourth))
 			group.add_child(branch)
 		_build_box.add_child(group)
 	_build_box.add_child(_check("Spend ability and skill points for me", _spend, func(on: bool) -> void: _spend = on))
 	_build_box.add_child(_check("Wear the best shop gear for the level", _gear, func(on: bool) -> void: _gear = on))
 	_build_box.add_child(UiTheme.button("Become a level %d %s" % [_level, DB.classes[_class]["name"]], _apply))
-	_build_box.add_child(UiTheme.wrapped("Resets level, points and skills. With the gear option on, what you are wearing is replaced. Bag, coins and quests stay.", 560, 14, UiTheme.INK_SOFT))
+	_build_box.add_child(UiTheme.wrapped("Resets level, points, skills and, if chosen, what you wear.", 560, 14, UiTheme.INK_SOFT))
 
 
 static func _next_jobs(id: String) -> Array:
@@ -74,6 +80,12 @@ static func _next_jobs(id: String) -> Array:
 
 func _class_button(id: String) -> Button:
 	var button: Button = UiTheme.button(str(DB.classes[id]["name"]), _set_class.bind(id), 132)
+	button.custom_minimum_size.y = 30
+	for state: String in ["normal", "hover", "pressed", "focus"]:
+		var box: StyleBox = UiTheme.shared().get_stylebox(state, "Button").duplicate()
+		box.content_margin_top = 2
+		box.content_margin_bottom = 2
+		button.add_theme_stylebox_override(state, box)
 	button.toggle_mode = true
 	button.set_pressed_no_signal(id == _class)
 	return button

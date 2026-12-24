@@ -35,6 +35,16 @@ JOBS = {  # frame, background light, background dark
     "moonshade": ("#d9c9ff", "#3a2f80", "#0c0a28"),
     "duelist": ("#ff8fb0", "#a84a70", "#401830"),
     "phantom": ("#bfe9ff", "#5a7a9a", "#1c2838"),
+    "blade_sovereign": ("#fff0b0", "#c04858", "#3c0c28"),
+    "wyrmlord": ("#e0f4ff", "#2f8ab8", "#0c1c48"),
+    "titan": ("#ffd08a", "#6a4a8a", "#20122c"),
+    "sunheart": ("#fff0a0", "#e06a2c", "#5a0c2c"),
+    "stormcrown": ("#e6f0ff", "#4a5ae0", "#10104a"),
+    "dawnkeeper": ("#ffffff", "#e8908a", "#6a3058"),
+    "wildheart": ("#f0ffc0", "#3a9a4a", "#0c3a3c"),
+    "starpiercer": ("#dff0ff", "#3a4ab0", "#0c1040"),
+    "nightweaver": ("#f0e0ff", "#6a2f9a", "#160828"),
+    "wraithdancer": ("#ffd9f0", "#5a4aa0", "#201040"),
 }
 OUT = "#241a2c"
 

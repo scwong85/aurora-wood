@@ -7,14 +7,15 @@
   "town": true,
   "size": [64, 24],
   "world_pos": [0, 2],
-  "start": [8, 20],
+  "start": [15, 20],
   "solids": [[0, 20, 64, 4]],
   "platforms": [[24, 18, 5], [30, 16, 6], [37, 18, 5]],
   "ropes": [],
   "portals": [
     {"id": "east", "x": 61, "y": 20, "map": "orchard_path", "portal": "west"},
     {"id": "trial", "x": 2, "y": 20, "map": "hall_of_echoes", "portal": "out", "requires": {"level": 30}},
-    {"id": "mirror", "x": 6, "y": 20, "map": "mirror_halls", "portal": "out", "requires": {"level": 60}}
+    {"id": "mirror", "x": 6, "y": 20, "map": "mirror_halls", "portal": "out", "requires": {"level": 60}},
+    {"id": "tomorrow", "x": 10, "y": 20, "map": "hall_of_tomorrows", "portal": "out", "requires": {"level": 90}}
   ],
   "spawns": [],
   "npcs": [

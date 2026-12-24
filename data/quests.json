@@ -534,5 +534,123 @@
       "coins": 600000,
       "items": [{"id": "weapon_scroll_10", "qty": 5}, {"id": "mirror_tonic", "qty": 1}, {"id": "starlight_elixir", "qty": 10}]
     }
+  },
+  "fourth_trial": {
+    "name": "The Fourth Trial",
+    "giver": "mentor_isolde",
+    "turn_in": "mentor_isolde",
+    "level": 90,
+    "after": [],
+    "desc": "I told you there was nothing left to teach, and I was right. This one you teach me. Behind the third gate stand all the people you chose not to be. Gather twenty-five of their pages and face the one who carries the rest. Then ask Professor Quill and Old Gale what a person is for. I would like to know.",
+    "done_text": "So that is your answer. No, do not tell me. I can see it from here. Go on, then. There is no one ahead of you now.",
+    "objectives": [
+      {"type": "collect", "target": "unwalked_page", "count": 25},
+      {"type": "kill", "target": "the_unchosen", "count": 1},
+      {"type": "talk", "target": "professor_quill", "count": 1},
+      {"type": "talk", "target": "old_gale", "count": 1}
+    ],
+    "rewards": {
+      "exp": 900000,
+      "coins": 700000,
+      "items": [
+        {"id": "dewdrop_tonic", "qty": 20},
+        {"id": "starflower_tea", "qty": 20},
+        {"id": "weapon_scroll_10", "qty": 2}
+      ]
+    },
+    "class_tier": 3
+  },
+  "where_lights_begin": {
+    "name": "Where Lights Begin",
+    "giver": "professor_quill",
+    "turn_in": "keeper_ashlin",
+    "level": 90,
+    "after": ["the_last_star"],
+    "desc": "The stars are all back, and every one of them came from the same place: a wood below the Observatory that is on none of my maps. A door has opened in the east wall of the dome. Somebody down there has been lighting lamps for a very long time. Go and say thank you.",
+    "done_text": "Thank us? Oh. Nobody has ever... Sit down. Have some bread. I am afraid you came at a bad time.",
+    "objectives": [{"type": "talk", "target": "keeper_ashlin"}],
+    "rewards": {"exp": 1000000, "coins": 500000, "items": [{"id": "dawn_elixir", "qty": 3}]}
+  },
+  "lanterns_out": {
+    "name": "Lanterns Out",
+    "giver": "keeper_ashlin",
+    "turn_in": "keeper_ashlin",
+    "level": 91,
+    "after": ["where_lights_begin"],
+    "desc": "The fawns carry the lights from tree to tree. Now they charge at anyone who comes near, and the lanterns fall and go cold. Bring me twenty-five before they go out.",
+    "done_text": "Still warm. They are not angry, you know. They are having a nightmare, and so is everything else here.",
+    "objectives": [{"type": "collect", "target": "fawn_lantern", "count": 25}],
+    "rewards": {"exp": 1500000, "coins": 560000, "items": [{"id": "dawnwood_boots", "qty": 1}]}
+  },
+  "thorns_with_manners": {
+    "name": "Thorns with Manners",
+    "giver": "rowan",
+    "turn_in": "rowan",
+    "level": 93,
+    "after": ["lanterns_out"],
+    "desc": "The hedges used to bow when I walked past. Now they have armour, and opinions. Trim thirty of them for me. Politely.",
+    "done_text": "They bowed? Even a little? Then it is not too late.",
+    "objectives": [{"type": "kill", "target": "bramble_knight", "count": 30}],
+    "rewards": {"exp": 2100000, "coins": 620000, "items": [{"id": "bramble_shield", "qty": 1}]}
+  },
+  "what_sleeps_below": {
+    "name": "What Sleeps Below",
+    "giver": "keeper_ashlin",
+    "turn_in": "keeper_ashlin",
+    "level": 95,
+    "after": ["thorns_with_manners"],
+    "desc": "The oldest root in the world is called Nidra. She dreams, and the wood is what she dreams about. Lately she dreams of the dark. The way down opens at the bottom of Heartroot Deep. Do not try to be gentle. She sleeps very deeply. Bring friends, or bring patience.",
+    "done_text": "She turned over? She smiled? Then she will sleep well now. We may have a spring this year.",
+    "objectives": [{"type": "kill", "target": "nidra", "count": 1}],
+    "rewards": {
+      "exp": 3400000,
+      "coins": 900000,
+      "items": [{"id": "weapon_scroll_10", "qty": 5}, {"id": "dawn_elixir", "qty": 10}]
+    }
+  },
+  "four_times_chased": {
+    "name": "Four Times Chased",
+    "giver": "little_bee",
+    "turn_in": "little_bee",
+    "level": 96,
+    "after": ["lanterns_out"],
+    "desc": "I need twenty owlbear feathers for a hat. I had a plan, but the plan was 'ask nicely', and that is how I got chased four times.",
+    "done_text": "It is the best hat in the world. You can have this ring. It fell out of an owlbear, so it is lucky.",
+    "objectives": [{"type": "collect", "target": "owlbear_plume", "count": 20}],
+    "rewards": {"exp": 2600000, "coins": 680000, "items": [{"id": "chime_ring", "qty": 1}]}
+  },
+  "the_colour_without_a_name": {
+    "name": "The Colour Without a Name",
+    "giver": "thimble",
+    "turn_in": "thimble",
+    "level": 98,
+    "after": ["four_times_chased"],
+    "desc": "Dragonflies at the crown have eight colours in their wings, and there are only seven colours. Bring me twenty wings. I am going to bake with it.",
+    "done_text": "It tastes like the end of summer holidays. I will call it 'nearly'.",
+    "objectives": [{"type": "collect", "target": "prism_wing", "count": 20}],
+    "rewards": {
+      "exp": 3600000,
+      "coins": 760000,
+      "items": [{"id": "honeylight_loaf", "qty": 10}, {"id": "bark_broth", "qty": 5}]
+    }
+  },
+  "who_carries_the_morning": {
+    "name": "Who Carries the Morning",
+    "giver": "keeper_ashlin",
+    "turn_in": "keeper_ashlin",
+    "level": 98,
+    "after": ["what_sleeps_below"],
+    "desc": "There is one light left to wake. Aurelion carries the morning on his antlers, and he has carried it alone since before there were names. He will not put it down for anyone who cannot help to hold it. Climb to the Antler Crown and show him that you can.",
+    "done_text": "You felt how heavy it is? Good. Tomorrow you carry it, and the day after that he does. That is how a morning works. Thank you, dear. Look, it is getting light.",
+    "objectives": [{"type": "kill", "target": "aurelion", "count": 1}],
+    "rewards": {
+      "exp": 6000000,
+      "coins": 1500000,
+      "items": [
+        {"id": "weapon_scroll_10", "qty": 10},
+        {"id": "mirror_tonic", "qty": 3},
+        {"id": "dawn_elixir", "qty": 20}
+      ]
+    }
   }
 }

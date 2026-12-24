@@ -7,9 +7,9 @@ const DIR: String = "res://assets/sprites/hero/"
 const SHADER: Shader = preload("res://scripts/player/gear.gdshader")
 const MASK: Texture2D = preload("res://assets/sprites/hero/gear_mask.png")
 const FRAME: float = 160.0
-## Glint and halo strength by art tier, 1 to 5.
-const SHINE: Array[float] = [0.0, 0.0, 0.25, 0.45, 0.6]
-const GLOW: Array[float] = [0.0, 0.0, 0.0, 0.45, 0.75]
+## Glint and halo strength by art tier, 1 to 6.
+const SHINE: Array[float] = [0.0, 0.0, 0.25, 0.45, 0.6, 0.75]
+const GLOW: Array[float] = [0.0, 0.0, 0.0, 0.45, 0.75, 1.0]
 
 static var _poses: Dictionary = {}
 static var _icon_paint: Dictionary = {}

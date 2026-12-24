@@ -43,6 +43,7 @@ func _ready() -> void:
 	_prompt.grow_horizontal = GROW_DIRECTION_BOTH
 	add_child(_prompt)
 	Events.toast.connect(_toast)
+	Events.ultimate_cast.connect(func(id: String) -> void: add_child(CutIn.create(DB.skills[id])))
 	Events.exp_gained.connect(func(amount: int) -> void: _toast("+%d EXP" % amount, Color("ffe58a")))
 	Events.map_changed.connect(func(_id: String) -> void: _refresh_map())
 	for signal_ref: Signal in [Events.quests_changed, Events.inventory_changed, Events.hotkeys_changed, Events.skills_changed, Events.stats_changed, Events.settings_changed]:

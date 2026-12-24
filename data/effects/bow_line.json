@@ -173,5 +173,64 @@
       {"shape": "ring", "r": 34, "w": 7, "life": 0.3, "c": "cfe0ff"},
       {"shape": "motes", "kind": "glint", "n": 4, "w": 36, "h": 40, "size": 7, "life": 0.35, "c": "dff0ff"}
     ]
+  },
+  "storm_of_feathers": {
+    "gesture": "rapid", "sound": "volley", "speed": 820, "spread": 0.06, "shake": 3,
+    "strike": [
+      {"shape": "motes", "kind": "feather", "n": 14, "w": 130, "h": 100, "x": 50, "size": 12, "life": 0.6, "c": "f4ffe0", "edge": "2f5a34"},
+      {"shape": "wings", "r": 80, "y": -10, "life": 0.45, "c": "d8f5b0", "edge": "2f5a34", "core": "ffffff"}
+    ],
+    "shot": [
+      {"shape": "missile", "kind": "arrow", "n": 5, "gap": 15, "lag": 26, "wave": 7, "len": 44, "trail": 100, "c": "d8f5b0", "edge": "2f5a34", "core": "ffffff"},
+      {"shape": "beast", "kind": "owl", "size": 34, "reach": 0, "a": 0.8, "life": 60, "c": "d8f5b0", "edge": "2f5a34", "core": "ffffff"},
+      {"shape": "motes", "kind": "feather", "n": 8, "w": 190, "h": 80, "x": -90, "size": 11, "c": "ffffff", "edge": "2f5a34"}
+    ],
+    "impact": [
+      {"shape": "cuts", "n": 3, "stagger": 0.03, "len": 80, "w": 6, "sh": 30, "tilt": 20, "life": 0.22, "c": "d8f5b0"},
+      {"shape": "motes", "kind": "feather", "n": 5, "w": 44, "h": 44, "size": 9, "life": 0.5, "c": "ffffff", "edge": "2f5a34"}
+    ]
+  },
+  "stampede": {
+    "gesture": "back", "sound": "wild_hunt", "linger": 0.25, "spread": 0.12, "shake": 9, "impact_sound": "impact_heavy",
+    "cast": [
+      {"shape": "dust", "on": "feet", "x": -60, "r": 120, "size": 18, "n": 12, "life": 0.7, "c": "e6dcc0"}
+    ],
+    "strike": [
+      {"shape": "beast", "on": "feet", "kind": "wolf", "size": 58, "reach": 560, "x": -80, "y": -44, "delay": 0, "life": 0.95, "c": "b4e88a", "edge": "2f5a34", "core": "ffffff"},
+      {"shape": "beast", "on": "feet", "kind": "wolf", "size": 46, "reach": 560, "x": -130, "y": -30, "delay": 0.1, "life": 0.95, "c": "8fcf7a", "edge": "2f5a34", "core": "ffffff"},
+      {"shape": "beast", "on": "feet", "kind": "wolf", "size": 52, "reach": 560, "x": -60, "y": -60, "delay": 0.2, "life": 0.95, "c": "d8f5b0", "edge": "2f5a34", "core": "ffffff"},
+      {"shape": "beast", "on": "feet", "kind": "wolf", "size": 44, "reach": 560, "x": -150, "y": -36, "delay": 0.3, "life": 0.95, "c": "9bd98a", "edge": "2f5a34", "core": "ffffff"},
+      {"shape": "dust", "on": "feet", "x": 260, "r": 320, "size": 22, "n": 22, "life": 1.2, "c": "e6dcc0"},
+      {"shape": "debris", "on": "feet", "x": 260, "n": 16, "sw": 520, "speed": 260, "size": 8, "life": 0.9, "c": "8a7a4a", "edge": "4a3a24"},
+      {"shape": "wind", "on": "feet", "x": 260, "y": -50, "n": 12, "w": 560, "h": 90, "len": 80, "size": 6, "life": 0.9, "c": "f4ffe0"}
+    ],
+    "impact": [
+      {"shape": "paw", "size": 22, "life": 0.35, "c": "f4ffe0", "edge": "2f5a34"},
+      {"shape": "burst", "n": 7, "r": 46, "w": 10, "life": 0.22, "c": "e4ffb0"}
+    ]
+  },
+  "heart_of_the_wood": {
+    "gesture": "raise", "sound": "roar", "darken": 3.0, "linger": 0.6, "spread": 0.12, "finish_at": 1.1, "finish_sound": "wild_hunt", "finish_shake": 20, "freeze": 0.05,
+    "cast": [
+      {"shape": "vines", "on": "feet", "n": 16, "w": 640, "h": 170, "life": 2.0, "c": "7ac05a", "edge": "2f5a34", "core": "e4ffb0"},
+      {"shape": "sigil", "on": "feet", "r": 300, "points": 7, "speed": 26, "life": 1.9, "c": "b4e88a", "edge": "2f5a34"},
+      {"shape": "motes", "kind": "glint", "n": 30, "w": 640, "h": 300, "size": 11, "y": -60, "life": 1.9, "c": "d8f5b0"}
+    ],
+    "strike": [
+      {"shape": "beast", "kind": "wolf_face", "size": 115, "reach": 0, "y": -165, "a": 0.92, "delay": 0.85, "life": 1.5, "c": "9adf78", "edge": "2f5a34", "core": "f0ffd8"},
+      {"shape": "vines", "on": "feet", "x": 90, "n": 14, "w": 620, "h": 240, "delay": 0.3, "life": 1.6, "c": "9be86a", "edge": "2f5a34", "core": "f4ffc0"},
+      {"shape": "fall", "on": "feet", "x": 80, "kind": "arrow", "n": 26, "w": 620, "len": 50, "h": 380, "stagger": 0.035, "delay": 0.3, "life": 1.5, "c": "e4ffb0", "edge": "2f5a34"}
+    ],
+    "finish": [
+      {"shape": "claws", "x": 80, "y": -60, "n": 4, "len": 330, "w": 34, "life": 0.5, "c": "e4ffb0", "edge": "2f5a34"},
+      {"shape": "ring", "x": 80, "r": 370, "sq": 0.26, "w": 36, "life": 0.6, "c": "d8f5b0"},
+      {"shape": "glow", "x": 80, "y": -60, "r": 360, "a": 0.8, "add": true, "life": 0.4, "c": "e4ffb0"},
+      {"shape": "spikes", "x": 80, "kind": "thorn", "n": 22, "w": 640, "h": 170, "life": 1.0, "c": "6a9a4a", "edge": "2a4a24", "core": "d8f5b0"},
+      {"shape": "motes", "x": 80, "y": -80, "kind": "leaf", "n": 36, "w": 660, "h": 280, "size": 14, "life": 1.6, "c": "b4e88a", "edge": "2f5a34"}
+    ],
+    "impact": [
+      {"shape": "claws", "n": 3, "len": 74, "w": 10, "life": 0.3, "c": "e4ffb0", "edge": "2f5a34"},
+      {"shape": "motes", "kind": "leaf", "n": 4, "w": 40, "h": 40, "size": 10, "life": 0.4, "c": "b4e88a", "edge": "2f5a34"}
+    ]
   }
 }

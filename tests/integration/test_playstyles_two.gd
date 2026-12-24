@@ -321,6 +321,30 @@ func test_blink_lands_behind_and_backstabs_score_twice() -> void:
 	assert_eq(player.gauge.value, 0, "the finisher spends them")
 
 
+## A blink that leaves the hero standing there would give the enemy time to turn round.
+func test_a_strike_can_follow_a_blink_at_once() -> void:
+	await _hero("phantom")
+	var monster: Monster = _dummy(150.0)
+	monster.facing = -1
+	monster.set_physics_process(true)
+	Game.hero.skill_keys[0] = "slip_through"
+	Game.hero.skill_keys[1] = "ghost_flurry"
+	await tap("skill_1")
+	await wait_physics_frames(4)
+	assert_eq(player.attack_lock, 0.0, "free to act")
+	assert_eq(_loss(monster), 0)
+	await tap("skill_2")
+	await wait_physics_frames(30)
+	assert_gt(_loss(monster), 0)
+	assert_eq(player.gauge.value, 2, "in the back")
+
+
+func test_a_blink_with_nobody_near_is_a_short_dash() -> void:
+	await _hero("phantom")
+	_cast("slip_through")
+	assert_lt(player.attack_lock, 0.25)
+
+
 func test_vanish_hides_until_the_next_strike() -> void:
 	await _hero("phantom")
 	var monster: Monster = _dummy(40.0)

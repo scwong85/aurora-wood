@@ -13,7 +13,8 @@ func rules() -> Dictionary:
 
 
 func most() -> int:
-	return int(rules().get("max", 0))
+	var base: int = int(rules().get("max", 0))
+	return base + floori(float(Game.stats()["gauge_bonus"]) + 0.01) if base > 0 else 0
 
 
 func gain(amount: int) -> void:

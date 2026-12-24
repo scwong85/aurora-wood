@@ -63,5 +63,52 @@
       "2": {"str": 15, "dex": 15, "int": 15, "luk": 15, "crit_rate": 5},
       "3": {"wa": 25, "ma": 25, "crit_damage": 30, "final_attack": 10}
     }
+  },
+  "dawnwood": {
+    "name": "Dawnwood Set",
+    "pieces": [
+      "dawnwood_heavy_hat",
+      "dawnwood_heavy_top",
+      "dawnwood_cloth_hat",
+      "dawnwood_cloth_top",
+      "dawnwood_light_hat",
+      "dawnwood_light_top",
+      "dawnwood_trousers",
+      "dawnwood_boots",
+      "dawnwood_gloves"
+    ],
+    "bonus": {
+      "2": {"hp_pct": 8, "mdef": 60},
+      "3": {"str": 22, "dex": 22, "int": 22, "luk": 22, "crit_rate": 5},
+      "4": {"wa": 32, "ma": 32, "crit_damage": 25}
+    }
+  },
+  "dawncrown": {
+    "name": "Dawncrown Set",
+    "pieces": [
+      "dawncrown_heavy_hat",
+      "dawncrown_heavy_top",
+      "dawncrown_cloth_hat",
+      "dawncrown_cloth_top",
+      "dawncrown_light_hat",
+      "dawncrown_light_top",
+      "dawncrown_trousers",
+      "dawncrown_boots",
+      "dawncrown_gloves"
+    ],
+    "bonus": {
+      "2": {"hp_pct": 12, "def_pct": 10},
+      "3": {"str": 35, "dex": 35, "int": 35, "luk": 35, "attack_speed": 6},
+      "4": {"wa": 50, "ma": 50, "final_attack": 15},
+      "5": {"crit_rate": 8, "crit_damage": 40}
+    }
+  },
+  "woods_blessing": {
+    "name": "The Wood's Blessing",
+    "pieces": ["dreamers_ring", "aurora_mantle", "heart_of_dawn"],
+    "bonus": {
+      "2": {"str": 22, "dex": 22, "int": 22, "luk": 22, "crit_rate": 6},
+      "3": {"wa": 36, "ma": 36, "crit_damage": 35, "final_attack": 12}
+    }
   }
 }

@@ -26,8 +26,8 @@ func test_level_up_gives_points_and_carries_exp() -> void:
 	assert_eq(hero.gain_exp(16), 1)
 	assert_eq(hero.exp_points, 1)
 	assert_eq(hero.ap, 14)
-	assert_eq(hero.gain_exp(100000000), 88)
-	assert_eq(hero.level, 90)
+	assert_eq(hero.gain_exp(1000000000), 98)
+	assert_eq(hero.level, 100)
 	assert_eq(hero.exp_points, 0)
 	assert_eq(hero.gain_exp(5000), 0)
 
@@ -231,8 +231,8 @@ func test_bench_builds_every_class_at_any_level() -> void:
 
 func test_bench_can_leave_points_and_gear_alone() -> void:
 	var hero: CharacterData = CharacterData.create("Testa", "relaxed")
-	TestBench.rebuild(hero, "cleric", 90, false, false)
-	assert_eq(hero.ap, 9 + 89 * 5)
+	TestBench.rebuild(hero, "cleric", 100, false, false)
+	assert_eq(hero.ap, 9 + 99 * 5)
 	assert_eq(int(hero.sp["2"]), 91)
 	assert_true(hero.skills.is_empty())
 	assert_eq(str(hero.equipment["weapon"]["id"]), "wooden_sword")

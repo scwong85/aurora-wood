@@ -6,14 +6,16 @@ const DIR: String = "res://assets/sprites/fx/"
 ## Each art has one of three shapes: pillars rise, falls drop, waves roll along the floor.
 const SHAPES: Dictionary = {
 	"root": "pillar", "geyser": "pillar", "ice": "pillar", "spout": "pillar", "lightning": "pillar", "beam": "pillar",
+	"thorn": "pillar", "antler": "pillar", "seed": "fall", "lightdrop": "fall", "petals": "wave", "aurora": "wave",
 	"acorn": "fall", "bubble": "fall", "icicle": "fall", "sunstone": "fall", "hail": "fall", "comet": "fall",
 	"wave": "wave", "tide": "wave", "frostwave": "wave", "dune": "wave", "gust": "wave", "eclipse": "wave",
 }
 const SPLASH: Dictionary = {
 	"acorn": Color("d9a86a"), "bubble": Color("9fe4f0"), "icicle": Color("cfeeff"),
 	"sunstone": Color("ffb45e"), "hail": Color("d6f0ff"), "comet": Color("ffe07a"),
+	"seed": Color("d9b8ff"), "lightdrop": Color("8fffe0"),
 }
-const SPINNING: Array[String] = ["acorn", "sunstone", "hail"]
+const SPINNING: Array[String] = ["acorn", "sunstone", "hail", "lightdrop"]
 
 var kind: String = "root"
 var area: Rect2 = Rect2()

@@ -105,5 +105,57 @@
       {"shape": "ring", "on": "feet", "r": 80, "sq": 0.28, "w": 12, "life": 0.4, "c": "d9d4f0"},
       {"shape": "motes", "kind": "glint", "n": 8, "w": 100, "h": 90, "size": 7, "life": 0.8, "c": "f0ecff", "extra": true}
     ]
+  },
+  "phantom_edge": {
+    "gesture": "flurry", "sound": "dagger_many", "spread": 0.05, "shake": 3, "ghosts": 4,
+    "strike": [
+      {"shape": "cuts", "x": 70, "n": 6, "stagger": 0.03, "sw": 90, "sh": 60, "len": 150, "w": 8, "tilt": 55, "life": 0.4, "c": "d0b8ff"},
+      {"shape": "crescent", "r": 100, "w": 22, "x": 20, "from": 60, "to": -80, "life": 0.3, "c": "f0e6ff", "edge": "4a3a7a"},
+      {"shape": "panes", "follow": true, "n": 4, "r": 60, "h": 74, "speed": 420, "life": 0.45, "c": "d0b8ff", "edge": "4a3a7a"}
+    ],
+    "impact": [
+      {"shape": "cuts", "n": 2, "stagger": 0.02, "len": 70, "w": 6, "sh": 20, "tilt": 60, "life": 0.16, "c": "d0b8ff"},
+      {"shape": "motes", "kind": "petal", "n": 3, "w": 30, "h": 30, "size": 7, "life": 0.3, "c": "f0e6ff"}
+    ]
+  },
+  "danse_macabre": {
+    "gesture": "spin", "sound": "waltz", "spread": 0.04, "darken": 1.4, "impact_sound": "impact_blade",
+    "cast": [
+      {"shape": "ribbon", "follow": true, "n": 3, "len": 200, "w": 12, "wave": 18, "life": 0.7, "c": "ff9fd0", "edge": "7a2a5a"},
+      {"shape": "motes", "follow": true, "kind": "note", "n": 9, "w": 130, "h": 100, "size": 10, "life": 0.9, "c": "ffc0e0"},
+      {"shape": "sigil", "on": "feet", "r": 110, "points": 6, "speed": 240, "life": 0.8, "c": "ff9fd0", "edge": "7a2a5a"}
+    ],
+    "stand": [
+      {"shape": "panes", "n": 5, "r": 44, "h": 70, "speed": 500, "life": 0.4, "c": "ffc0e0", "edge": "7a2a5a"},
+      {"shape": "crescent", "r": 78, "w": 20, "x": 14, "from": -140, "to": 60, "life": 0.24, "c": "ffffff", "edge": "7a2a5a"},
+      {"shape": "motes", "kind": "petal", "n": 7, "w": 80, "h": 70, "size": 8, "life": 0.7, "c": "ff9fd0"}
+    ],
+    "impact": [
+      {"shape": "cuts", "len": 110, "w": 9, "angle": -42, "life": 0.18, "c": "ffc0e0"},
+      {"shape": "star_flash", "r": 34, "life": 0.16, "c": "ffffff"}
+    ]
+  },
+  "final_curtain": {
+    "gesture": "cross", "sound": "shadow", "darken": 3.0, "linger": 0.7, "spread": 0.07, "ghosts": 14, "finish_at": 1.45, "finish_sound": "glass_burst", "finish_shake": 18, "freeze": 0.06, "impact_sound": "impact_blade",
+    "cast": [
+      {"shape": "smoke", "on": "feet", "y": -60, "n": 16, "w": 620, "h": 160, "size": 48, "a": 0.8, "life": 1.6, "c": "6a5a98", "edge": "1c1638"},
+      {"shape": "panes", "follow": true, "n": 9, "r": 120, "h": 150, "w": 22, "speed": 160, "life": 1.5, "c": "d0b8ff", "edge": "4a3a7a"}
+    ],
+    "strike": [
+      {"shape": "cuts", "y": -30, "n": 22, "stagger": 0.045, "sw": 560, "sh": 170, "len": 340, "w": 7, "tilt": 65, "life": 1.4, "c": "f0e6ff"},
+      {"shape": "orbit", "kind": "dart", "n": 10, "r": 260, "len": 48, "spin": 700, "sq": 0.34, "speed": 460, "y": -30, "life": 1.4, "c": "d0b8ff", "edge": "4a3a7a", "core": "ffffff"},
+      {"shape": "motes", "kind": "petal", "n": 30, "w": 600, "h": 240, "size": 11, "y": -60, "sink": true, "life": 1.6, "c": "ffb0d8"}
+    ],
+    "finish": [
+      {"shape": "cuts", "y": -40, "len": 660, "w": 24, "angle": -5, "life": 0.5, "c": "ffffff"},
+      {"shape": "panes", "y": -40, "n": 12, "r": 320, "h": 190, "w": 30, "speed": 60, "life": 0.6, "c": "f0e6ff", "edge": "4a3a7a"},
+      {"shape": "debris", "y": -50, "n": 28, "sw": 540, "speed": 460, "size": 14, "life": 1.1, "c": "e6d8ff", "edge": "4a3a7a"},
+      {"shape": "glow", "y": -50, "r": 360, "sq": 0.6, "a": 1.0, "add": true, "life": 0.4, "c": "f0e6ff"},
+      {"shape": "burst", "y": -40, "n": 22, "r": 330, "w": 17, "life": 0.5, "c": "d0b8ff"}
+    ],
+    "impact": [
+      {"shape": "cuts", "n": 2, "stagger": 0.02, "len": 110, "w": 7, "sh": 24, "tilt": 80, "life": 0.17, "c": "ffffff"},
+      {"shape": "motes", "kind": "petal", "n": 3, "w": 34, "h": 34, "size": 8, "life": 0.35, "c": "ffb0d8"}
+    ]
   }
 }

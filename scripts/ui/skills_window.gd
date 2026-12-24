@@ -125,7 +125,7 @@ static func describe(skill: Dictionary, level: int) -> String:
 		"final_attack": "% chance of an extra hit", "coin_find": "% coins from monsters",
 		"edge_power": "%% damage for each %s" % _pip(skill), "pillar_power": "% shattered pillar damage",
 		"shatter_power": "% shatter damage", "far_power": "% damage to far enemies", "shadow_power": "% shadow strength", "back_power": "% backstab damage",
-	 "parry_heal": "% HP on a parry", "pet_damage": "% pet damage",
+		"parry_heal": "% HP on a parry", "pet_damage": "% pet damage", "gauge_bonus": "more %s at most" % _pip(skill),
 	}
 	for key: String in stats:
 		parts.append(("%+d %s" % [int(stats[key]), names.get(key, ItemFactory.STAT_NAMES.get(key, key))]).replace(" % ", "% "))
@@ -140,6 +140,12 @@ static func describe(skill: Dictionary, level: int) -> String:
 		parts.append("only with a " + " or ".join(kinds))
 	if skill.has("spends"):
 		parts.append("+%d%% for each %s spent" % [int(skill["spends"]["percent"]), _pip(skill)])
+	if skill.has("shield_pct"):
+		parts.append("shield of %d%% HP" % int(Scaling.value(skill["shield_pct"], level)))
+	if skill.has("builds"):
+		parts.append("+%d %s on a hit" % [int(skill["builds"]), _pip(skill)])
+	if skill.has("fills"):
+		parts.append("fills your " + str(DB.classes[skill["class"]].get("gauge", {}).get("name", "gauge")))
 	if skill.has("charge"):
 		parts.append("+%d%% for each stage held" % int(skill["charge"]))
 	if skill.has("returns"):

@@ -31,6 +31,8 @@ THEMES = {
                 grass=("a5e6b4", "7ccf9c", "4fa77f"), dirt=("c8cfe6", "aab4d3", "8a94b8"), wood=("dcc08a", "b2935c")),
     "ruins": dict(sky=("2c1f55", "e58f8c"), far=("8b629a", "74508a"), mid=("6a4a84", "543a70"), near=("43305f", "33244c"),
                   grass=("86c6a4", "5fa389", "417a6e"), dirt=("8f82aa", "75698f", "5a5075"), wood=("a08a78", "7d6a5c")),
+    "aurora": dict(sky=("101a4a", "4fb3a8"), far=("3f8f96", "2f6f86"), mid=("2b5a78", "214564"), near=("1c3a58", "142a45"),
+                   grass=("8ff5cf", "4fcfa8", "2f8f86"), dirt=("5f6a9a", "4a5282", "373d66"), wood=("a88fd0", "7f6aac")),
 }
 BARE = {"mine", "snow", "desert"}  # regions without grass tufts
 
@@ -276,7 +278,7 @@ def backgrounds(theme):
         for _ in range(90):
             x, y, r = rnd.uniform(0, BW), rnd.uniform(0, BH * 0.8), rnd.uniform(1, 2.6)
             draw.ellipse((x - r, y - r, x + r, y + r), fill=mix(tone["sky"][1], rgb("9fe3ff"), rnd.uniform(0.3, 0.9)))
-    elif theme == "snow":
+    elif theme in ("snow", "aurora"):
         sky = aurora(sky, rnd)
     elif theme == "ruins":
         draw = ImageDraw.Draw(sky)
@@ -297,8 +299,8 @@ def backgrounds(theme):
 
     if theme == "mine":
         return cave(tone, rnd)
-    if theme in ("desert", "sky", "ruins"):
-        return {"desert": dunes, "sky": cloudscape, "ruins": broken_city}[theme](tone, rnd)
+    if theme in ("desert", "sky", "ruins", "aurora"):
+        return {"desert": dunes, "sky": cloudscape, "ruins": broken_city, "aurora": great_wood}[theme](tone, rnd)
     pale = (255, 255, 255, 255)
     far, line = ridge(theme + "f2", 560, 80, (1, 2, 3, 5), mix(tone["far"][0], tone["sky"][1], 0.55), tone["sky"][1])
     front, line = ridge(theme + "f1", 650, 60, (1, 2, 4), tone["far"][0], tone["far"][1], mix(tone["far"][0], pale, 0.25))
@@ -337,6 +339,88 @@ def backgrounds(theme):
     ground, _ = ridge(theme + "n", 905, 18, (1, 2, 5), tone["near"][0], tone["near"][1])
     near.alpha_composite(ground)
     save(near, "backgrounds", theme + "_near.png")
+
+
+def great_tree(size, leaf, shade, trunk, lights, seed):
+    """An old tree with a wide crown, roots like fingers and lights hanging from its branches."""
+    w, h = int(size * 1.3), int(size * 1.7)
+    image, draw = canvas(w, h)
+    s, rnd = size, random.Random(seed)
+    m = w / 2
+    draw.polygon(sc(m - s * 0.09, s * 0.55, m + s * 0.09, s * 0.55, m + s * 0.1, s * 1.3, m + s * 0.3, h, m + s * 0.12, h - s * 0.1, m, h, m - s * 0.14, h - s * 0.1, m - s * 0.3, h, m - s * 0.1, s * 1.3), fill=trunk)
+    for side in (-1, 1):
+        draw.line(sc(m, s * 0.95, m + side * s * 0.2, s * 0.72, m + side * s * 0.42, s * 0.6), fill=trunk, width=int(s * 0.07 * SS))
+    puffs = [(0, 0.3, 0.3), (-0.3, 0.42, 0.24), (0.3, 0.4, 0.25), (-0.12, 0.5, 0.24), (0.16, 0.52, 0.22), (-0.46, 0.56, 0.15), (0.47, 0.55, 0.16)]
+    for x, y, r in puffs:
+        blob(draw, m + x * s, y * s, r * s, r * s * 0.86, shade)
+    for x, y, r in puffs[:5]:
+        blob(draw, m + (x - 0.05) * s, (y - 0.05) * s, r * s * 0.72, r * s * 0.6, leaf)
+    for i in range(7):
+        x, top = m + s * (-0.48 + 0.16 * i), s * (0.6 + 0.08 * rnd.random())
+        drop = top + s * rnd.uniform(0.08, 0.26)
+        draw.line(sc(x, top, x, drop), fill=mix(lights, shade, 0.5), width=int(1.4 * SS))
+        blob(draw, x, drop, s * 0.034, s * 0.034, mix(lights, shade, 0.4))
+        blob(draw, x, drop, s * 0.022, s * 0.022, lights)
+    return reduce(image)
+
+
+def glow_dots(layer, count, y0, y1, tints, rnd, big=4.2):
+    """Soft specks of light, bright in the middle."""
+    dots = Image.new("RGBA", layer.size)
+    draw = ImageDraw.Draw(dots)
+    spots = [(rnd.uniform(12, BW - 12), rnd.uniform(y0, y1), rnd.uniform(1.6, big), rgb(rnd.choice(tints))) for _ in range(count)]
+    for x, y, r, tint in spots:
+        draw.ellipse((x - r * 3, y - r * 3, x + r * 3, y + r * 3), fill=tint[:3] + (70,))
+    dots = dots.filter(ImageFilter.GaussianBlur(3))
+    draw = ImageDraw.Draw(dots)
+    for x, y, r, tint in spots:
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=mix(tint, (255, 255, 255, 255), 0.45))
+    layer.alpha_composite(dots)
+
+
+def great_wood(tone, rnd):
+    """The Aurora Wood: trees as tall as hills, with the northern lights caught in their branches."""
+    pale, tints = (255, 255, 255, 255), ("9ff5d0", "8fd8ff", "ffd0f0", "fff0a8")
+    far, line = ridge("auroraf2", 600, 60, (1, 2, 3), mix(tone["far"][0], tone["sky"][1], 0.55), mix(tone["far"][0], tone["sky"][1], 0.75))
+    for i in range(9):
+        x = i * BW / 9 + rnd.uniform(-40, 40)
+        stamp(far, great_tree(rnd.randint(170, 250), mix(tone["far"][0], tone["sky"][1], 0.45), mix(tone["far"][0], tone["sky"][1], 0.2), mix(tone["far"][1], tone["sky"][1], 0.3), rgb("c9ffe9"), i), x, line[int(x) % BW] + 40)
+    front, line = ridge("auroraf1", 700, 40, (1, 2, 4), tone["far"][0], tone["far"][1], mix(tone["far"][0], pale, 0.25))
+    for i in range(16):
+        x = rnd.uniform(0, BW)
+        stamp(front, round_tree(rnd.randint(60, 100), mix(tone["far"][0], pale, 0.1), tone["far"][1], tone["mid"][0]), x, line[int(x) % BW] + 20)
+    haze(far, 660, 0.55)
+    far.alpha_composite(front)
+    save(far, "backgrounds", "aurora_far.png")
+
+    mid, line = ridge("auroram", 790, 34, (1, 2, 3, 5), tone["mid"][0], tone["mid"][1], mix(tone["mid"][0], pale, 0.25))
+    for i in range(6):
+        x = i * BW / 6 + rnd.uniform(-60, 60)
+        stamp(mid, great_tree(rnd.randint(250, 380), mix(tone["mid"][0], rgb("6fd8c0"), 0.32), mix(tone["mid"][0], tone["mid"][1], 0.3), mix(tone["mid"][1], INK + (255,), 0.25), rgb(tints[i % 4]), i + 20), x, line[int(x) % BW] + 46)
+    glow_dots(mid, 46, 480, 860, tints, rnd)
+    save(mid, "backgrounds", "aurora_mid.png")
+
+    near = Image.new("RGBA", (BW, BH))
+    line = 900 + wave("auroran", BW, (1, 2, 5), 18)
+    for i in range(30):  # ferns and tall glowing caps
+        x = i * BW / 30 + rnd.uniform(-14, 14)
+        size = rnd.randint(70, 130)
+        image, draw = canvas(size, size)
+        if i % 5 == 2:
+            draw.line(sc(size * 0.5, size, size * 0.46, size * 0.4), fill=tone["near"][1], width=int(size * 0.09 * SS))
+            blob(draw, size * 0.46, size * 0.36, size * 0.3, size * 0.2, mix(tone["near"][0], rgb("6fe0ff"), 0.4))
+            draw.rectangle(sc(0, size * 0.42, size, size * 0.6), fill=(0, 0, 0, 0))
+            draw.line(sc(size * 0.5, size, size * 0.46, size * 0.42), fill=tone["near"][1], width=int(size * 0.09 * SS))
+        else:
+            for a in range(-70, 71, 20):
+                tip = (size * 0.5 + math.sin(math.radians(a)) * size * 0.46, size - math.cos(math.radians(a)) * size * rnd.uniform(0.6, 0.85))
+                bend = (size * 0.5 + math.sin(math.radians(a)) * size * 0.2, size * 0.45)
+                draw.polygon(sc(size * 0.46, size, *bend, *tip, bend[0] + size * 0.07, bend[1] + size * 0.05, size * 0.54, size), fill=mix(tone["near"][0], tone["near"][1], rnd.random()))
+        stamp(near, reduce(image), x, line[int(x) % BW] + 24)
+    ground, _ = ridge("auroran", 908, 16, (1, 2, 5), tone["near"][0], tone["near"][1], mix(tone["near"][0], rgb("6fe0d0"), 0.35))
+    near.alpha_composite(ground)
+    glow_dots(near, 26, 800, 930, tints, rnd, 3.4)
+    save(near, "backgrounds", "aurora_near.png")
 
 
 def ringed_planet():
@@ -940,6 +1024,50 @@ def fx():
         for x, y in ((20, 40), (38, 14), (66, 14), (86, 40)):
             star(d, x, y, 6, (255, 244, 196, 255), 4, 0.4)
 
+    def thorn(d):
+        for k, c in ((0, ink), (4, (92, 70, 130, 255))):
+            d.polygon(sc(14 + k, 164, 26 + k, 96, 34 + k, 50, 60, 2 + k * 2.4, 58 - k * 0.4, 52, 70 - k, 104, 84 - k, 164), fill=c)
+            for x, y, s in ((30, 104, -1), (64, 82, 1), (28, 140, -1), (74, 128, 1), (40, 52, -1)):
+                d.polygon(sc(x, y + 12 - k, x + s * (25 - k * 1.6), y - 12 + k * 1.4, x, y - 8 + k), fill=c)
+        d.polygon(sc(36, 160, 42, 96, 47, 50, 58, 20, 50, 60, 50, 110, 52, 160), fill=(150, 122, 196, 255))
+        for x, y in ((58, 116), (38, 76), (64, 146)):
+            blob(d, x, y, 5, 5, (150, 255, 214, 255))
+
+    def antler(d):
+        limbs = (((48, 166), (46, 110), (50, 60), (44, 8)), ((46, 122), (22, 100), (16, 66)), ((49, 96), (76, 78), (82, 44)), ((49, 62), (28, 46), (24, 22)), ((50, 44), (66, 30), (68, 8)))
+        for w, c in ((17, ink), (10, (255, 206, 92, 255)), (4, (255, 246, 206, 255))):
+            for limb in limbs:
+                d.line([(x * SS, y * SS) for x, y in limb], fill=c, width=int((w + (4 if limb is limbs[0] and w > 4 else 0)) * SS), joint="curve")
+                blob(d, *limb[-1], w * 0.5, w * 0.5, c)
+        for x, y in ((16, 62), (82, 40), (24, 18), (44, 8), (68, 8)):
+            blob(d, x, y, 9, 9, ink)
+            blob(d, x, y, 6.2, 6.2, (120, 255, 222, 255))
+
+    def seed(d):
+        d.polygon(sc(24, 0, 44, 26, 24, 50, 4, 26), fill=ink)
+        d.polygon(sc(24, 5, 39.5, 26, 24, 45, 8.5, 26), fill=(178, 140, 236, 255))
+        d.polygon(sc(24, 9, 24, 41, 12, 26), fill=(214, 190, 255, 255))
+        blob(d, 24, 27, 5.5, 7, (150, 255, 214, 255))
+
+    def lightdrop(d):
+        star(d, 24, 25, 24, ink, 8, 0.6)
+        star(d, 24, 25, 19, (120, 255, 222, 255), 8, 0.56)
+        blob(d, 24, 25, 9, 9, (244, 255, 250, 255))
+
+    def petals(d):
+        for x, y, r, a in ((14, 40, 15, 20), (34, 24, 18, -10), (58, 14, 16, 30), (52, 40, 17, 160), (76, 30, 17, 60), (92, 44, 12, 110)):
+            for k, c in ((0, ink), (3.4, (255, 176, 224, 255)), (8, (255, 226, 244, 255))):
+                t = math.radians(a)
+                pts = [(math.cos(i * math.tau / 16) * (r - k), math.sin(i * math.tau / 16) * (r - k) * 0.55) for i in range(16)]
+                d.polygon([((x + px * math.cos(t) - py * math.sin(t)) * SS, (y + px * math.sin(t) + py * math.cos(t)) * SS) for px, py in pts], fill=c)
+
+    def aurora_wave(d):
+        for k, c in ((0, ink), (4, (70, 196, 190, 255)), (12, (150, 255, 224, 255)), (21, (255, 246, 206, 255))):
+            d.polygon(sc(0 + k * 1.4, 54, 12 + k, 26 + k * 0.7, 30 + k * 0.5, 34 + k * 0.5, 44, 2 + k * 1.5, 62, 20 + k * 0.8, 76 - k * 0.3, 8 + k * 1.3, 90 - k, 32 + k * 0.6, 104 - k * 1.4, 54), fill=c)
+
+    for name, size, painter in (("thorn", (96, 160), thorn), ("antler", (96, 160), antler), ("seed", (48, 50), seed),
+                                ("lightdrop", (48, 50), lightdrop), ("petals", (104, 54), petals), ("aurora", (104, 54), aurora_wave)):
+        single("hazard_" + name, *size, painter)
     for name, painter in (("spout", swirl), ("lightning", lightning), ("beam", beam)):
         single("hazard_" + name, 96, 160, painter)
     for name, painter in (("sunstone", sunstone), ("hail", hail), ("comet", comet)):

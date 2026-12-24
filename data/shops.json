@@ -260,5 +260,42 @@
     "starforged_trousers",
     "starforged_boots",
     "starforged_gloves"
+  ],
+  "firstlight_goods": [
+    "dewdrop_tonic",
+    "starflower_tea",
+    "starlight_elixir",
+    "dawn_elixir",
+    "clear_tonic",
+    "town_scroll",
+    "respawn_charm",
+    "honeylight_loaf",
+    "bark_broth",
+    "bramble_shield",
+    "chime_ring",
+    "weapon_scroll_60",
+    "armor_scroll_60",
+    "accessory_scroll_60"
+  ],
+  "firstlight_smith": [
+    "dawnwood_sword",
+    "dawnwood_greatsword",
+    "dawnwood_spear",
+    "dawnwood_mace",
+    "dawnwood_wand",
+    "dawnwood_staff",
+    "dawnwood_bow",
+    "dawnwood_crossbow",
+    "dawnwood_claw",
+    "dawnwood_dagger",
+    "dawnwood_heavy_hat",
+    "dawnwood_heavy_top",
+    "dawnwood_cloth_hat",
+    "dawnwood_cloth_top",
+    "dawnwood_light_hat",
+    "dawnwood_light_top",
+    "dawnwood_trousers",
+    "dawnwood_boots",
+    "dawnwood_gloves"
   ]
 }

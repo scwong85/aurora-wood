@@ -39,6 +39,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		Game.world.vfx(str(spec["vfx"]), spot, Color(str(spec["tint"])), 1, area.size.x / 260.0)
 	SkillCaster.hit_area(player, area, spec)
+	var pull: float = float((spec.get("skill", {}) as Dictionary).get("pull", 0.0))
+	if pull > 0.0:
+		for monster: Monster in Game.world.monsters():
+			var gap: float = area.get_center().x - monster.global_position.x
+			if monster.is_hittable() and absf(gap) > 20.0 and area.grow(90.0).intersects(monster.hurt_rect()):
+				monster.shove(signf(gap) * minf(pull, absf(gap) * 5.0))
 	if float(spec.get("heal_pct", 0.0)) > 0.0 and area.intersects(player.hurt_rect()):
 		player.restore(ceili(float(spec["heal_pct"]) / 100.0 * float(Game.stats()["max_hp"])), 0)
 

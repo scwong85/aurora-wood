@@ -35,7 +35,7 @@ func note() -> String:
 
 func tick(delta: float) -> void:
 	var still: bool = absf(player.velocity.x) < 12.0 and player.is_on_floor() and not player.is_staggered()
-	aim = clampf(aim + (delta / AIM_TIME if still else -delta * 2.2), 0.0, 1.0)
+	aim = clampf(aim + (delta / AIM_TIME if still else -delta * (2.2 - 0.3 * _unblinking())), 0.0, 1.0)
 	_idle += delta
 	if reload > 0.0:
 		reload -= delta
@@ -69,7 +69,9 @@ func prepare(spec: Dictionary) -> void:
 	if player.gauge.value > 0:
 		reload = 0.0
 	spec["aim"] = aim
-	aim *= KEEP
+	if spec["skill"].get("sure", false):
+		spec["aim"] = 1.0
+	aim *= KEEP + 0.06 * _unblinking()
 	if spec["skill"].get("loads", false):
 		_load_up()
 	elif not spec["skill"].has("spends"):
@@ -77,6 +79,11 @@ func prepare(spec: Dictionary) -> void:
 		player.gauge.value = maxi(0, player.gauge.value - 1)
 		if spec["last"]:
 			say("Last bolt", "ffd86b")
+
+
+## Unblinking: the aim outlasts shots and footsteps.
+func _unblinking() -> int:
+	return Game.hero.skill_level("unblinking")
 
 
 func damage_mult(monster: Monster, spec: Dictionary) -> float:

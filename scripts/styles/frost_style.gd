@@ -28,6 +28,8 @@ func landed(monster: Monster, spec: Dictionary) -> void:
 		chill(monster, int((spec.get("skill", {}) as Dictionary).get("chill", 1)))
 	elif spec["element"] == "lightning" and monster.status.has("frozen"):
 		_shatter(monster, spec)
+	elif spec["element"] == "lightning" and (spec.get("skill", {}) as Dictionary).has("chill"):
+		chill(monster, int(spec["skill"]["chill"]))
 
 
 func chill(monster: Monster, amount: int) -> void:
@@ -47,12 +49,16 @@ func chill(monster: Monster, amount: int) -> void:
 func _shatter(monster: Monster, spec: Dictionary) -> void:
 	monster.status.cure(["frozen", "stun"])
 	player.gauge.gain(1)
+	# Splinters: every shatter carries further, and brings Skybreak closer.
+	var splinters: int = Game.hero.skill_level("splinters")
+	if player.cooldowns.has("skybreak"):
+		player.cooldowns["skybreak"] = maxf(0.1, float(player.cooldowns["skybreak"]) - 0.3 * splinters)
 	Game.world.number(monster.center() - Vector2(0, monster.size().y * 0.5 + 22.0), "SHATTER", Color("bfeaff"), true)
 	show_fx("deep_freeze", "shatter", monster.center())
 	Game.world.shake(5.0)
 	Sound.play("glass_burst")
 	var shards: Dictionary = spec.duplicate()
-	shards.merge({"percent": float(spec["percent"]) * int(spec["hits"]) * 0.45, "hits": 1, "element": "ice", "targets": 6, "follow_up": false, "status": {}, "skill": {"chill": 1}}, true)
+	shards.merge({"percent": float(spec["percent"]) * int(spec["hits"]) * 0.45, "hits": 1, "element": "ice", "targets": 6, "follow_up": false, "status": {}, "skill": {"chill": 1 + ceili(splinters * 0.6)}}, true)
 	for near: Monster in Game.world.monsters().duplicate():
 		if near != monster and near.is_hittable() and Rect2(monster.center() - SPLASH * 0.5, SPLASH).intersects(near.hurt_rect()):
 			SkillCaster.hit_monster(player, near, shards)

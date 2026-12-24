@@ -14,9 +14,14 @@ var _following: bool = false
 
 
 func _home() -> Vector2:
-	var back: float = player.global_position.x - player.facing * 46.0
+	var back: float = player.global_position.x - player.facing * _heel()
 	var here: Vector2 = Vector2(back, _floor(Vector2(back, player.global_position.y)))
 	return here if absf(here.y - player.global_position.y) < 60.0 else player.global_position
+
+
+## A second wolf runs a little further back.
+func _heel() -> float:
+	return float(def.get("heel", 46.0))
 
 
 func _floor(point: Vector2) -> float:
@@ -41,7 +46,7 @@ func _live(delta: float) -> void:
 	elif player.is_on_floor():
 		# Sets off when the hero has gone some way, then keeps going until it is back at the hero's heel. Stopping and
 		# starting at one and the same distance would make it stutter.
-		if absf(player.global_position.x - position.x) > 78.0 or absf(player.global_position.y - position.y) > STEP:
+		if absf(player.global_position.x - position.x) > _heel() + 32.0 or absf(player.global_position.y - position.y) > STEP:
 			_following = true
 		if _following:
 			goal = _home()

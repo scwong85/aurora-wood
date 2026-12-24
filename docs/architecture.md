@@ -26,7 +26,7 @@ never reference the interface. An open window pauses the scene tree.
 - **Skill look**: add an entry with the skill's id in `data/effects/`. See "Skill looks" below.
 - **Gear set**: list its pieces and the bonus for each number of pieces in `sets.json`.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
-  weapon. Second and third jobs open at the levels in `JobWindow.LEVELS`, after the quests in
+  weapon. Later jobs open at the levels in `JobWindow.LEVELS`, after the quests in
   `JobWindow.TRIALS`.
 - **Quest**: add it to `quests.json` with its giver, objectives and rewards.
 - **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on.
@@ -58,6 +58,9 @@ A job line gets its own way of playing from a few parts, all driven by data:
   hooks: `press` and `allows` before a cast, `prepare` to change the attack, `strike`, `act` and `move` for skill kinds and
   types only that line has, `damage_mult` and `landed` for each hit, `soften` and `overheal` for damage taken and healing.
   The base class changes nothing. A gauge with `fade` 0 is kept up to date by its style, and `icon` picks its picture.
+- **Fourth jobs** keep the style of the third job. Their passive skills change its rules through stats the style asks for, such as
+  `endless_sky` or `crossing_blades`, and `gauge_bonus` raises the gauge's limit. A skill with `builds` adds to the gauge once
+  per cast, and one with `fills` fills it. `ultimate` skills send `Events.ultimate_cast`, which shows the `CutIn` banner.
 - `mobile` in `classes.json` lets a job walk while it shoots.
 
 ## Combat
@@ -67,7 +70,7 @@ platform. `Formulas` turns stats into damage, hit chance and critical chance. `S
 it. All rolls use `Game.rng`, which tests seed.
 
 Ground monsters stay on the surface they spawned on. States run idle, chase, wind-up, attack, hurt, dead. `Boss` runs the big
-fights from the `script` block in `monsters.json`: which attacks each phase uses, their art, the helpers they call and
+fights from the `script` block in `monsters.json`: three or four phases, which attacks each phase uses, their art, the helpers they call and
 what they shout. `Hazard` draws the warning before each area attack.
 
 ### Skill looks
@@ -104,7 +107,7 @@ These fields only change the picture, never the stats:
 
 - `look` and `icon`: the picture names. Names end in the tier, such as `sword_4` or `top_heavy_3`.
 - `tint`, `trim`, `gem`: the three colours `gear.gdshader` paints onto the grey, gold and pink parts.
-- `art_tier`: 1 to 5. Sets the glint, the weapon's halo and, from 4 up, the sparks.
+- `art_tier`: 1 to 6. Sets the glint, the weapon's halo and, from 4 up, the sparks.
 
 `GearSprite` is one layer of the paper doll. Clothes are full sheets with 96 frames. Weapons, hats, capes and shields do not
 bend, so each has only a few pictures and `poses.json` says where they go on every frame. This keeps a new weapon at about

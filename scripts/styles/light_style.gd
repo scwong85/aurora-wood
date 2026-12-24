@@ -5,10 +5,12 @@ extends Playstyle
 
 const PER_HIT: float = 0.004
 const FADE: float = 0.012  # share of the largest shield lost each second
+const BURST_REST: float = 6.0
 const HOLY_GROUND: float = 1.2
 
 var shield: float = 0.0
 var zone: SkillField = null
+var _burst_wait: float = 0.0
 
 
 func clear() -> void:
@@ -17,14 +19,21 @@ func clear() -> void:
 
 
 func most() -> float:
-	return float(Game.stats()["max_hp"]) * (0.5 if rank() == 3 else 0.3)
+	return float(Game.stats()["max_hp"]) * ((0.5 if rank() >= 3 else 0.3) + 0.06 * Game.hero.skill_level("unbreaking_light"))
 
 
 func overheal(amount: int) -> void:
 	shield = minf(shield + amount, most())
 
 
+## First Morning fills the whole shield.
+func fill() -> void:
+	shield = most()
+	player.restore(int(Game.stats()["max_hp"]), 0)
+
+
 func tick(delta: float) -> void:
+	_burst_wait = maxf(0.0, _burst_wait - delta)
 	shield = clampf(shield - most() * FADE * delta, 0.0, most())
 	player.gauge.value = ceili(shield / most() * player.gauge.most())
 
@@ -46,7 +55,20 @@ func soften(damage: int, _attacker: Node2D) -> int:
 		shield = maxf(0.0, shield - taken)
 		Sound.play("guard")
 		Game.world.fx(DB.effects["mend"]["shield"], player.center(), Color("fff0b8"))
+		if shield <= 0.0 and _burst_wait <= 0.0 and Game.hero.skill_level("unbreaking_light") > 0:
+			_burst()
 	return damage - taken
+
+
+## Unbreaking Light: a shield that is broken through goes off in the attacker's face.
+func _burst() -> void:
+	_burst_wait = BURST_REST
+	player.invulnerable = maxf(player.invulnerable, 1.0)
+	var spec: Dictionary = SkillCaster.spec_for(DB.skills["unbreaking_light"], Game.hero.skill_level("unbreaking_light"))
+	show_fx("unbreaking_light", "burst", player.center(), player.facing)
+	Game.world.shake(8.0)
+	Sound.play("dawn_burst")
+	SkillCaster.hit_area(player, Rect2(player.center() - Vector2(210, 120), Vector2(420, 240)), spec)
 
 
 func on_ground() -> bool:

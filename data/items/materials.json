@@ -304,5 +304,77 @@
     "icon": "gem",
     "tint": "bfeaff",
     "desc": "The you in it is a moment ahead."
+  },
+  "fawn_lantern": {
+    "name": "Fawn Lantern",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 2800,
+    "icon": "star",
+    "tint": "ffe9a0",
+    "desc": "Still lit. It is waiting for somebody."
+  },
+  "bramble_pin": {
+    "name": "Bramble Pin",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 3050,
+    "icon": "fang",
+    "tint": "7fae6a",
+    "desc": "A medal for standing very still."
+  },
+  "chime_petal": {
+    "name": "Chime Petal",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 3300,
+    "icon": "feather",
+    "tint": "ffc4ec",
+    "desc": "One clear note, slightly flat."
+  },
+  "owlbear_plume": {
+    "name": "Owlbear Plume",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 3600,
+    "icon": "feather",
+    "tint": "c9a27a",
+    "desc": "Owl at one end, bear at the other."
+  },
+  "prism_wing": {
+    "name": "Prism Wing",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 3900,
+    "icon": "wing",
+    "tint": "bfeaff",
+    "desc": "Seven colours, and one nobody has named."
+  },
+  "dream_seed": {
+    "name": "Dream Seed",
+    "tab": "misc",
+    "rarity": "rare",
+    "price": 90000,
+    "icon": "heart",
+    "tint": "b9a6ff",
+    "desc": "Plant it under your pillow."
+  },
+  "first_light": {
+    "name": "First Light",
+    "tab": "misc",
+    "rarity": "rare",
+    "price": 140000,
+    "icon": "sun",
+    "tint": "fff0a8",
+    "desc": "It was here before the sun was."
+  },
+  "unwalked_page": {
+    "name": "Unwalked Page",
+    "tab": "quest",
+    "rarity": "common",
+    "price": 0,
+    "icon": "scroll",
+    "tint": "d9c9ff",
+    "desc": "A day from a life you did not live."
   }
 }

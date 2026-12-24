@@ -33,7 +33,7 @@
       "Four paths leave this village: Vanguard, Spellweaver, Ranger and Shade.",
       "Come to me at level 10 and we will talk about your future.",
       "At level 30 the Hall of Echoes opens, at the west end of the village. It shows you who you have been.",
-      "At level 60 a second gate opens beside the first. Behind it are mirrors, and one of them has opinions."
+      "At level 60 a second gate opens beside the first. Behind it are mirrors, and one of them has opinions.", "At level 90 a third gate opens. I have never been through it. Nobody taught me that one."
     ],
     "services": ["job"]
   },
@@ -469,5 +469,68 @@
     },
     "lines": ["Fallen stars are heavy. So are the stories that come with them."],
     "shop": "camp_smith"
+  },
+  "keeper_ashlin": {
+    "name": "Ashlin",
+    "role": "Lampkeeper",
+    "look": {
+      "skin": 2,
+      "hair": 2,
+      "hair_color": 5,
+      "top": "dawnwood_cloth_top",
+      "bottom": "dawnwood_trousers",
+      "shoes": "dawnwood_boots",
+      "hat": "dawnwood_cloth_hat",
+      "weapon": "dawnwood_staff"
+    },
+    "lines": [
+      "Every light in the sky was lit here first. Somebody has to keep the matches dry.",
+      "Walk softly. The wood is asleep, and it has been dreaming badly."
+    ]
+  },
+  "thimble": {
+    "name": "Thimble",
+    "role": "Hollow Goods",
+    "look": {
+      "skin": 0,
+      "hair": 3,
+      "hair_color": 3,
+      "top": "dawnwood_light_top",
+      "bottom": "dawnwood_trousers",
+      "shoes": "dawnwood_boots"
+    },
+    "lines": [
+      "Everything here is either edible or a lamp. A few things are both.",
+      "The loaves glow. That is how you know they are done."
+    ],
+    "shop": "firstlight_goods"
+  },
+  "rowan": {
+    "name": "Rowan",
+    "role": "Dawnwood Smith",
+    "look": {
+      "skin": 1,
+      "hair": 1,
+      "hair_color": 1,
+      "top": "dawnwood_heavy_top",
+      "bottom": "dawnwood_trousers",
+      "shoes": "dawnwood_boots",
+      "weapon": "dawnwood_mace"
+    },
+    "lines": ["I do not hammer this wood. I hum, and we meet in the middle."],
+    "shop": "firstlight_smith"
+  },
+  "little_bee": {
+    "name": "Bee",
+    "role": "Collector of Feathers",
+    "look": {
+      "skin": 3,
+      "hair": 0,
+      "hair_color": 4,
+      "top": "dawnwood_light_top",
+      "bottom": "linen_trousers",
+      "shoes": "plain_shoes"
+    },
+    "lines": ["I have been chased by an owlbear four times. Four!", "When I grow up I will be a fourth job."]
   }
 }

@@ -35,7 +35,8 @@ func _ready() -> void:
 	_sprite.texture = load(Monster.DIR + SHEETS[kind] + ".png")
 	_sprite.hframes = 6
 	_sprite.vframes = 2
-	_sprite.self_modulate = Color(str(def.get("tint", "ffffff")))
+	_sprite.self_modulate = Color(str(def.get("tint", "ffffff"))) * float(def.get("bright", 1.0))
+	_sprite.self_modulate.a = 1.0
 	var frame: float = _sprite.texture.get_width() / 6.0
 	var factor: float = float(def["size"]) / frame
 	_sprite.scale = Vector2(factor, factor)

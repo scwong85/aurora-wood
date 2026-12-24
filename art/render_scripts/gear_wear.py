@@ -225,6 +225,46 @@ def hat_light_4(p, ol):
     return made + stud((0.47, 0, 0.74), 0.085, p)
 
 
+def lit_antlers(p, start, reach, height, thick, back=-0.10):
+    """Golden antlers with a light on every point, like the stag's."""
+    made = []
+    for s in (-1, 1):
+        x, y, z = start
+        beam = [(x, s * y, z), (x + back * 0.8, s * (y + reach * 0.45), z + height * 0.38), (x + back, s * (y + reach * 0.9), z + height * 0.72), (x + back * 0.2, s * (y + reach), z + height)]
+        made.append(curve(GOLD, beam, thick, [1.3, 1.1, 0.9, 0.3], parent=p, outline=OLT))
+        for (a, b, c), (dx, dy, dz) in ((beam[1], (0.20, 0.03, 0.17)), (beam[1], (-0.18, 0.06, 0.16)), (beam[2], (0.15, 0.12, 0.10)), (beam[2], (-0.17, 0.06, 0.18))):
+            tip = (a + dx, b + s * dy, c + dz)
+            made.append(curve(GOLD, [(a, b, c), (a + dx * 0.6, b + s * dy * 0.7, c + dz * 0.35), tip], thick * 0.72, [1.1, 0.9, 0.3], parent=p, outline=0.016))
+            made.append(ball(GEM, tip, thick * 1.05, parent=p, outline=0.014))
+        made.append(ball(GEM, beam[3], thick * 1.35, parent=p, outline=0.016))
+    return made
+
+
+def ray_ring(p, at, radius, rays=10, tilt=8):
+    """A standing ring of light with rays, seen from the front."""
+    made = [torus(GOLD, at, radius, 0.026, (0, 90 - tilt, 0), parent=p, outline=0.014), torus(GEM, (at[0] - 0.01, at[1], at[2]), radius * 0.87, 0.015, (0, 90 - tilt, 0), parent=p, outline=0.006)]
+    for i in range(rays):
+        a = math.tau * i / rays
+        obj = bladed(GEM if i % 2 else GOLD, [(0, 0.022), (radius * 0.16, 0.036), (radius * (0.52 if i % 2 == 0 else 0.34), 0)], (0, 0), math.degrees(a), ridge=0.4, outline=0.015)
+        obj.rotation_euler = (0, math.radians(tilt), math.radians(90))
+        obj.location = (at[0] + math.sin(a) * radius * 1.04 * math.sin(math.radians(tilt)), at[1] + math.cos(a) * radius * 1.04, at[2] + math.sin(a) * radius * 1.04)
+        obj.parent = p
+        made.append(obj)
+    return made
+
+
+def hat_heavy_5(p, ol):
+    return hat_heavy_4(p, ol) + lit_antlers(p, (0.06, 0.30, 0.86), 0.52, 0.74, 0.056)
+
+
+def hat_cloth_5(p, ol):
+    return hat_cloth_4(p, ol) + ray_ring(p, (-0.24, 0, 0.98), 0.62, 12) + lit_antlers(p, (0.02, 0.36, 0.72), 0.40, 0.46, 0.042)
+
+
+def hat_light_5(p, ol):
+    return hat_light_4(p, ol) + lit_antlers(p, (0.14, 0.26, 0.86), 0.36, 0.60, 0.046) + ray_ring(p, (-0.20, 0, 0.92), 0.44, 8)
+
+
 # ---- Capes: hang from the shoulders behind the body --------------------------------------------------
 def cloth(color, points, p, ol, x=-0.19, tilt=14, depth=0.05, z=0.13):
     """A sheet that hangs from the shoulders and leans back by `tilt` degrees."""
@@ -284,6 +324,15 @@ def cape_4(p, ol):
     return made + stud((0.19, 0, 0.12), 0.07, p)
 
 
+def cape_5(p, ol):
+    """The great cape with a night sky of lights and a ring of rays between the shoulders."""
+    made = cape_4(p, ol) + ray_ring(p, (-0.34, 0, 0.34), 0.40, 12, 12)
+    for y, z in ((-0.40, -0.44), (-0.16, -0.40), (0.12, -0.48), (0.38, -0.40), (-0.28, -0.72), (0.02, -0.74), (0.30, -0.70)):
+        a = math.radians(27)
+        made.append(star(GOLD, (-0.30 + z * math.sin(a), y, 0.13 + z * math.cos(a)), 0.055, p, 90))
+    return made
+
+
 # ---- Shields: strapped to the far forearm ---------------------------------------------------------
 AT = (0.06, 0.12, 0.02)
 
@@ -330,6 +379,24 @@ def shield_4(p, ol):
 
 
 # ---- Clothes --------------------------------------------------------------------------------------
+def shield_5(p, ol):
+    made = shield_4(p, ol)
+    for i in range(12):
+        a = 30 * i
+        x, z = math.cos(math.radians(a)) * 0.46, math.sin(math.radians(a)) * 0.50
+        made.append(feather(GEM if i % 2 else GOLD, (AT[0] + x, AT[2] + z - 0.04), a, 0.24 if i % 2 else 0.17, 0.045, p, y=AT[1] - 0.05))
+    return made + [torus(GOLD, (AT[0], AT[1] - 0.05, AT[2] - 0.04), 0.49, 0.024, (90, 0, 0), parent=p, outline=0.014)]
+
+
+def crowned(rig, ol, make):
+    """A fifth-step coat: the fourth step with a ring of rays behind it and crystals growing from the shoulders."""
+    made = make(rig, ol, True) + ray_ring(rig.chest, (-0.30, 0, 0.16), 0.46, 12, 6)
+    for side, s in (("r", -1), ("l", 1)):
+        for i, (angle, size) in enumerate(((64, 0.34), (88, 0.42), (114, 0.32))):
+            made.append(feather(GEM, (0.05 - 0.06 * i, 0.06), angle, size, 0.06, rig.arm[side], y=s * 0.10, lean=-s * 30))
+    return made
+
+
 def top_shirt(rig, ol):
     made = [cone(N, (0, 0, -0.06), 0.232, 0.165, 0.42, parent=rig.chest, scale=(0.88, 1, 1), outline=ol, bevel=0.05),
             tube(D, (0, 0, -0.20), 0.225, 0.05, parent=rig.chest, scale=(0.9, 1, 1), outline=0.012),
@@ -587,14 +654,15 @@ def fancy_gloves(rig, ol, big):
     return made
 
 
-HATS = {"hat_" + n: globals()["hat_" + n] for n in ("straw", "cap", "helmet", "wizard", "heavy_2", "heavy_3", "heavy_4", "cloth_3", "cloth_4", "light_2", "light_3", "light_4")}
-CAPES = {"cape": cape, "cape_2": cape_2, "cape_3": cape_3, "cape_4": cape_4}
-SHIELDS = {"shield": shield, "shield_2": shield_2, "shield_3": shield_3, "shield_4": shield_4}
+HATS = {"hat_" + n: globals()["hat_" + n] for n in ("straw", "cap", "helmet", "wizard", "heavy_2", "heavy_3", "heavy_4", "cloth_3", "cloth_4", "light_2", "light_3", "light_4", "heavy_5", "cloth_5", "light_5")}
+CAPES = {"cape": cape, "cape_2": cape_2, "cape_3": cape_3, "cape_4": cape_4, "cape_5": cape_5}
+SHIELDS = {"shield": shield, "shield_2": shield_2, "shield_3": shield_3, "shield_4": shield_4, "shield_5": shield_5}
 CLOTHES = {
     "top_shirt": top_shirt, "top_coat": top_coat, "bottom": bottom, "shoes": shoes, "gloves": gloves,
     "top_heavy_3": lambda r, o: plate(r, o, False), "top_heavy_4": lambda r, o: plate(r, o, True),
     "top_cloth_3": lambda r, o: robe(r, o, False), "top_cloth_4": lambda r, o: robe(r, o, True),
     "top_light_3": lambda r, o: longcoat(r, o, False), "top_light_4": lambda r, o: longcoat(r, o, True),
+    "top_heavy_5": lambda r, o: crowned(r, o, plate), "top_cloth_5": lambda r, o: crowned(r, o, robe), "top_light_5": lambda r, o: crowned(r, o, longcoat),
     "top_coat_2": top_coat_2, "bottom_2": bottom_2, "shoes_2": shoes_2, "gloves_2": gloves_2,
     "bottom_3": lambda r, o: fancy_bottom(r, o, False), "bottom_4": lambda r, o: fancy_bottom(r, o, True),
     "shoes_3": lambda r, o: fancy_shoes(r, o, False), "shoes_4": lambda r, o: fancy_shoes(r, o, True),

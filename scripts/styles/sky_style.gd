@@ -9,6 +9,7 @@ const HANG_TIME: float = 2.6
 const DIVE_SPEED: float = 1150.0
 const DIVE_DRIFT: float = 220.0
 const PER_PIP: float = 0.16
+const ENDLESS: float = 640.0
 const REACH_DOWN: float = 170.0
 
 var _hang: float = HANG_TIME
@@ -97,8 +98,10 @@ func _land() -> void:
 	var area: Rect2 = Rect2(player.global_position - Vector2(size.x * 0.5, size.y - 12.0), size)
 	var met: bool = Game.world.monsters().any(func(m: Monster) -> bool: return m.is_hittable() and area.intersects(m.hurt_rect()))
 	SkillCaster.hit_area(player, area, spec)
-	if met and float(spec["skill"].get("bounce", 0.0)) > 0.0:
-		player.velocity.y = -float(spec["skill"]["bounce"])
+	# Endless Sky turns every dive into the start of the next one.
+	var bounce: float = float(spec["skill"].get("bounce", ENDLESS if Game.hero.skill_level("endless_sky") > 0 else 0.0))
+	if met and bounce > 0.0:
+		player.velocity.y = -bounce
 		player.cooldowns.erase("vault")
 		player.attack_lock = 0.1
 

@@ -5,7 +5,7 @@ extends Node2D
 const TILE: int = MapData.TILE
 const TEXTURE_TILE: int = 64
 const PARALLAX: Array = [["sky", 0.0], ["far", 0.2], ["mid", 0.5], ["near", 0.8]]
-const GLOWING: Array = ["lamp", "campfire", "crystal", "glowcap", "ice_spires", "star_lamp", "orrery"]
+const GLOWING: Array = ["lamp", "campfire", "crystal", "glowcap", "ice_spires", "star_lamp", "orrery", "glow_tree", "lantern_lily", "root_gate", "tree_house", "first_tree"]
 
 static var _tilesets: Dictionary = {}
 static var _props: Dictionary = {}

@@ -1,4 +1,4 @@
-"""Weapon designs in five tiers: simple, fine, heroic, legendary, mythic.
+"""Weapon designs in six tiers: simple, fine, heroic, legendary, mythic, radiant.
 
 A weapon is flat and rigid, so one still picture per design is enough: the engine moves it with the hand. Every design
 points along +X with the fist at the origin. Colour keys: near-white and grey parts take the item's tint, GOLD parts its
@@ -20,6 +20,11 @@ OL = 0.026
 OLT = 0.02
 WEAPONS = ["sword", "greatsword", "dagger", "axe", "mace", "spear", "wand", "staff", "bow", "crossbow", "claw"]
 FIRST = {"greatsword": 2, "mace": 2, "spear": 2, "crossbow": 2}  # no item below level 20 uses these, so tier 1 is skipped
+
+
+def tiers(kind):
+    """Axes end at the fifth step: no late weapon is an axe."""
+    return range(FIRST.get(kind, 1), 6 if kind == "axe" else 7)
 
 
 def spin(x, z, angle):
@@ -441,5 +446,71 @@ def claw(t):
     return out
 
 
+
+# ---- The sixth step: weapons of the Aurora Wood ---------------------------------------------------
+def antler(at, angle, length, side, y=0.03, thick=0.03):
+    """A golden antler with a light on every point."""
+    a = math.radians(angle)
+
+    def spot(along, out):
+        return (at[0] + math.cos(a) * along * length - math.sin(a) * out * length * side, y, at[1] + math.sin(a) * along * length + math.cos(a) * out * length * side)
+
+    made = [curve(GOLD, [spot(0, 0), spot(0.35, 0.16), spot(0.7, 0.13), spot(1.0, 0.30)], thick, [1.3, 1.1, 0.9, 0.25], outline=OLT)]
+    for along, out in ((0.38, 0.17), (0.68, 0.14)):
+        made.append(curve(GOLD, [spot(along, out), spot(along + 0.05, out + 0.17), spot(along + 0.17, out + 0.30)], thick * 0.8, [1.1, 0.9, 0.2], outline=OLT))
+    for along, out, size in ((1.02, 0.33, 0.044), (0.56, 0.49, 0.036), (0.86, 0.46, 0.036)):
+        made.append(ball(GEM, spot(along, out), size, outline=0.013))
+    return made
+
+
+def halo(at, radius, points=8, y=0.09):
+    """A ring of light with rays, behind everything else."""
+    made = [torus(GOLD, (at[0], y, at[1]), radius, 0.018, (90, 0, 0), outline=0.013), torus(GEM, (at[0], y + 0.01, at[1]), radius * 0.86, 0.011, (90, 0, 0), outline=0.006)]
+    for i in range(points):
+        a = 360 / points * (i + 0.5)
+        x, z = spin(radius * 1.04, 0, a)
+        made.append(leaf(GOLD if i % 2 else GEM, (at[0] + x, at[1] + z), a, radius * (0.34 if i % 2 else 0.52), 0.028, y=y, outline=0.013))
+    return made
+
+
+def radiant(name):
+    if name in ("sword", "greatsword", "dagger"):
+        s, size = {"sword": (0.13, 1.0), "greatsword": (0.17, 1.3), "dagger": (0.10, 0.78)}[name]
+        extra = halo((s, 0), 0.24 * size)
+        for z in (-1, 1):
+            extra += antler((s + 0.05, z * 0.10 * size), z * 16, 0.62 * size, z, thick=0.032 * size)
+        return extra
+    if name == "spear":
+        extra = halo((0.70, 0), 0.32, 10)
+        for z in (-1, 1):
+            extra += antler((0.72, z * 0.10), z * 26, 0.60, z)
+        return extra
+    if name == "mace":
+        extra = halo((0.74, 0), 0.50, 12, y=0.16)
+        for z in (-1, 1):
+            extra += antler((0.62, z * 0.36), z * 62, 0.40, -z)
+        return extra
+    if name in ("wand", "staff"):
+        x, size = (0.52, 0.72) if name == "wand" else (0.86, 1.0)
+        extra = halo((x, 0), 0.40 * size, 10)
+        for z in (-1, 1):
+            extra += antler((x - 0.12 * size, z * 0.14 * size), z * 34, 0.70 * size, z, thick=0.03 * size)
+        return extra
+    if name == "bow":
+        extra = halo((0.08, 0), 0.17)
+        for z in (-1, 1):
+            extra += antler((0.10, z * 0.30), z * 60, 0.46, -z)
+        return extra
+    if name == "crossbow":
+        extra = halo((0, -0.52), 0.20)
+        for s in (-1, 1):
+            extra += antler((s * 0.16, -0.50), -90 + s * 48, 0.42, s, thick=0.026)
+        return extra
+    extra = halo((-0.02, 0), 0.20)  # claw
+    for z in (-1, 1):
+        extra += antler((0.0, z * 0.14), z * 34, 0.46, z, thick=0.026)
+    return extra
+
+
 def build(name, tier):
-    return globals()[name](tier)
+    return globals()[name](min(tier, 5)) + (radiant(name) if tier == 6 else [])

@@ -45,7 +45,7 @@ func test_every_skill_of_every_class() -> void:
 		if tier == 0:
 			continue
 		var path: Array[String] = TestBench.path_to(class_id)
-		await start("orchard_path", path[0], [30, 30, 60][tier - 1])
+		await start("orchard_path", path[0], [30, 30, 60, 90][tier - 1])
 		for step: String in path.slice(1):
 			assert_true(Game.hero.advance_job(step), step)
 		clear_monsters()
@@ -55,7 +55,7 @@ func test_every_skill_of_every_class() -> void:
 				Game.hero.skills[skill["id"]] = 1
 				if skill["type"] == "passive":
 					continue
-				Game.hero.mp = 900
+				Game.hero.mp = 2000
 				player.velocity = Vector2.ZERO
 				player.place(MapData.feet(20, 20))
 				player.cooldowns.clear()
@@ -70,9 +70,10 @@ func test_every_skill_of_every_class() -> void:
 				player.style.clear()
 				if skill.get("kind", "") == "detonate":
 					monster.inflict("burn", 5.0, 1.0)
+				monster.hp = 100000000  # must outlive an ultimate
 				var before: int = monster.hp
 				assert_true(SkillCaster.cast(player, skill["id"]), skill["id"])
-				await wait_physics_frames(90 if skill.get("kind", "") == "dive" else 50)
+				await wait_physics_frames(110 if skill.get("ultimate", false) else 90 if skill.get("kind", "") in ["dive", "aoe"] else 50)
 				match str(skill["type"]):
 					"active": assert_lt(monster.hp, before, "%s deals damage" % skill["id"])
 					"buff": assert_true(Game.hero.buffs.has(skill["id"]), skill["id"])

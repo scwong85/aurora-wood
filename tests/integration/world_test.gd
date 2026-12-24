@@ -65,7 +65,8 @@ func run_boss(map_id: String, feet: Vector2) -> Dictionary:
 	var boss: Boss = world.monsters().filter(func(m: Monster) -> bool: return m is Boss)[0]
 	player.place(feet)
 	var kinds: Dictionary = {}
-	for step: int in 3:
+	var steps: Array = (boss.def["phases"] as Array).slice(1).map(func(share: float) -> float: return share - 0.03) + [0.0001]
+	for step: int in steps.size():
 		assert_eq(boss.phase, step + 1, boss.id)
 		for i: int in 900:
 			if i % 20 == 0:
@@ -79,7 +80,7 @@ func run_boss(map_id: String, feet: Vector2) -> Dictionary:
 					kinds["shot"] = true
 			if i % 100 == 0:
 				assert_between(boss.position.x, boss.span.x, boss.span.y)
-		boss.hp = int(float(boss.def["hp"]) * [0.6, 0.3, 0.0001][step])
+		boss.hp = int(float(boss.def["hp"]) * float(steps[step]))
 		await wait_physics_frames(3)
 	boss.take_hit({"miss": false, "crit": false, "damage": 9999999}, 1)
 	await wait_physics_frames(60)

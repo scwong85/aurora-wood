@@ -11,7 +11,10 @@
   "solids": [[0, 20, 58, 4]],
   "platforms": [[8, 18, 5], [15, 16, 6], [25, 14, 7], [36, 16, 6], [45, 18, 5]],
   "ropes": [],
-  "portals": [{"id": "west", "x": 2, "y": 20, "map": "comet_road", "portal": "dome"}],
+  "portals": [
+    {"id": "west", "x": 2, "y": 20, "map": "comet_road", "portal": "dome"},
+    {"id": "dawn", "x": 55, "y": 20, "map": "firstlight", "portal": "north", "requires": {"level": 90}}
+  ],
   "spawns": [{"monster": "stargazer", "x": 44, "y": 20, "max": 1, "respawn": 1200}],
   "npcs": [],
   "props": [

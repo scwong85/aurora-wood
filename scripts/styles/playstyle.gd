@@ -66,6 +66,11 @@ func spend() -> int:
 	return player.gauge.spend()
 
 
+## What a skill with `fills` does: the gauge is full at once.
+func fill() -> void:
+	player.gauge.gain(player.gauge.most())
+
+
 ## Last changes to an attack before it is made.
 func prepare(_spec: Dictionary) -> void:
 	pass

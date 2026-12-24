@@ -198,7 +198,7 @@ func _shape_halo(_p: float) -> void:
 
 # --- Living things ----------------------------------------------------------------------------
 
-## A spirit head that lunges forward with open jaws. kind: dragon, wolf or owl; size, reach.
+## A spirit head that lunges forward with open jaws. kind: dragon, wolf, owl or wolf_face; size, reach.
 func _shape_beast(p: float) -> void:
 	var kind: String = str(recipe.get("kind", "dragon"))
 	var alpha: float = clampf(p / 0.1, 0.0, 1.0) * (1.0 - _in((p - 0.55) / 0.45)) * _n("a", 0.95)
@@ -207,6 +207,8 @@ func _shape_beast(p: float) -> void:
 	_place(at, deg_to_rad(_n("angle", 0.0)), Vector2.ONE * size / 60.0)
 	if kind == "owl":
 		_draw_owl(at, size / 60.0, p, alpha)
+	elif kind == "wolf_face":
+		_draw_wolf_face(at, size / 60.0, p, alpha)
 	else:
 		var gape: float = 8.0 + 14.0 * sin(PI * clampf(p * 1.3, 0.0, 1.0))
 		# A streaming neck, the lower jaw, the upper jaw, then horns or ears.
@@ -242,6 +244,27 @@ func _draw_owl(at: Vector2, grow: float, p: float, alpha: float) -> void:
 	_fan([Vector2(-4, -8), Vector2(4, -8), Vector2(0, 2)], Color("ffb03c", alpha))
 	for i: int in 3:
 		_line(Vector2(-7 + i * 7, 8), Vector2(-4 + i * 7, 12), Color(edge, alpha), 2.0)
+
+
+## A great wolf looking straight at the player, howling as it fades.
+func _draw_wolf_face(at: Vector2, grow: float, p: float, alpha: float) -> void:
+	_place(at, 0.0, Vector2.ONE * grow)
+	var gape: float = 15.0 * _out(clampf((p - 0.25) * 4.0, 0.0, 1.0))
+	for side: float in [-1.0, 1.0]:
+		for i: int in 5:  # the ruff
+			var tip: Vector2 = Vector2(side * (62.0 - i * 8.0), -8.0 + i * 15.0 + sin(_time * 9.0 + i) * 3.0)
+			_needle(Vector2(side * 14.0, -8.0 + i * 5.0), tip, 19.0, Color(edge if i % 2 == 0 else tint, alpha * 0.9), 0.4)
+		_solid([Vector2(side * 10, -28), Vector2(side * 27, -62), Vector2(side * 36, -14)], tint, alpha)
+		_fan([Vector2(side * 18, -28), Vector2(side * 27, -52), Vector2(side * 31, -20)], Color(edge, alpha))
+	_solid([Vector2(-10, 18), Vector2(10, 18), Vector2(8, 26 + gape), Vector2(0, 30 + gape), Vector2(-8, 26 + gape)], tint, alpha)
+	_fan([Vector2(-7, 18), Vector2(7, 18), Vector2(5, 22 + gape), Vector2(-5, 22 + gape)], Color(edge, alpha))
+	_solid([Vector2(-36, -14), Vector2(-18, -34), Vector2(18, -34), Vector2(36, -14), Vector2(30, 6), Vector2(15, 20), Vector2(-15, 20), Vector2(-30, 6)], tint, alpha)
+	_fan([Vector2(-11, 0), Vector2(0, -8), Vector2(11, 0), Vector2(15, 18), Vector2(0, 25), Vector2(-15, 18)], Color(core, alpha))
+	_fan([Vector2(-6, 6), Vector2(6, 6), Vector2(0, 14)], Color("241a2c", alpha))
+	for side: float in [-1.0, 1.0]:
+		_fan([Vector2(side * 9, -7), Vector2(side * 14, -14), Vector2(side * 26, -17), Vector2(side * 20, -7)], Color("241a2c", alpha))
+		_circle(Vector2(side * 17, -11), 3.0, Color("ffe27a", alpha))
+		_fan([Vector2(side * 5, 20), Vector2(side * 11, 18), Vector2(side * 8, 32)], Color("ffffff", alpha))
 
 
 ## A beast's paw print. As a mark it hangs in the air and beats. size.

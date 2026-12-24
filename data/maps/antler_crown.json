@@ -1,0 +1,37 @@
+{
+  "id": "antler_crown",
+  "name": "The Antler Crown",
+  "region": "The Aurora Wood",
+  "theme": "aurora",
+  "bgm": "dreamer",
+  "town": false,
+  "size": [66, 24],
+  "world_pos": [4, 7],
+  "start": [61, 20],
+  "solids": [[0, 20, 66, 4]],
+  "platforms": [[10, 18, 5], [17, 16, 7], [29, 14, 8], [42, 16, 7], [51, 18, 5]],
+  "ropes": [],
+  "portals": [
+    {"id": "down", "x": 63, "y": 20, "map": "crown_of_lights", "portal": "crown"}
+  ],
+  "spawns": [
+    {"monster": "aurelion", "x": 22, "y": 20, "max": 1, "respawn": 1500}
+  ],
+  "npcs": [],
+  "props": [
+    {"id": "first_tree", "x": 33, "y": 20, "scale": 1.25},
+    {"id": "glow_tree", "x": 10, "y": 20, "scale": 1.2},
+    {"id": "glow_tree", "x": 54, "y": 20, "scale": 1.2},
+    {"id": "star_lamp", "x": 6, "y": 20},
+    {"id": "star_lamp", "x": 18, "y": 20},
+    {"id": "star_lamp", "x": 46, "y": 20},
+    {"id": "star_lamp", "x": 59, "y": 20},
+    {"id": "lantern_lily", "x": 14, "y": 20},
+    {"id": "lantern_lily", "x": 25, "y": 20},
+    {"id": "lantern_lily", "x": 41, "y": 20},
+    {"id": "lantern_lily", "x": 50, "y": 20},
+    {"id": "crystal", "x": 3, "y": 20},
+    {"id": "crystal", "x": 29, "y": 20},
+    {"id": "crystal", "x": 37, "y": 20}
+  ]
+}

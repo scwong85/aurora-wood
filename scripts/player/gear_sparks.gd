@@ -6,7 +6,7 @@ extends DrawBatch
 const OUTFIT: Array[String] = ["hat", "top", "bottom", "shoes", "gloves", "weapon"]
 
 var color: Color = Color.WHITE
-var strength: int = 0  # 4 legendary, 5 mythic
+var strength: int = 0  # 4 legendary, 5 mythic, 6 radiant
 var along: float = 0.0  # weapon length; 0 draws the aura instead
 var _time: float = randf() * 10.0
 

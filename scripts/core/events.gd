@@ -13,6 +13,7 @@ signal level_up(level: int)
 signal exp_gained(amount: int)
 signal monster_killed(monster_id: String)
 signal map_changed(map_id: String)
+signal ultimate_cast(skill_id: String)
 signal player_died(lost_exp: int, lost_item: String)
 signal boss_started(monster: Node)
 signal boss_ended

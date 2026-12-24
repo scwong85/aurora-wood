@@ -69,6 +69,8 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 		Game.world.ghosts(player, tint, int(look["ghosts"]))
 	if look.has("darken"):
 		Game.world.darken(float(look["darken"]))
+	if skill.get("ultimate", false):
+		Events.ultimate_cast.emit(id)
 	match str(skill["type"]):
 		"active":
 			Sound.play(str(look["sound"]) if look.has("sound") else {"projectile": "shoot", "aoe": "burst", "field": "burst"}.get(skill["kind"], "swing") if skill.get("projectile", "") != "bolt" else "cast")
@@ -106,6 +108,9 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 			Sound.play(str(look.get("sound", "heal")))
 			var share: float = Scaling.value(skill.get("heal_pct"), level) / 100.0
 			player.restore(int(Scaling.value(skill.get("heal"), level) + share * float(Game.stats()["max_hp"])), 0)
+			if skill.has("shield_pct"):
+				player.style.overheal(int(Scaling.value(skill["shield_pct"], level) / 100.0 * float(Game.stats()["max_hp"])))
+				player.status.clear()
 			if not look.has("cast"):
 				Game.world.vfx(str(skill["vfx"]), player.center(), tint, 1, 1.0)
 		"movement":
@@ -113,7 +118,11 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 			if not look.has("cast"):
 				Game.world.vfx(str(skill["vfx"]), player.center(), tint, player.facing, 1.0)
 			if player.style.move(skill, level):
+				# The hero has already arrived, so the next strike may follow at once.
+				player.attack_lock = minf(player.attack_lock, 0.05)
 				return true
+			if skill.has("blink"):
+				player.attack_lock = minf(player.attack_lock, 0.2)
 		_:
 			Sound.play(str(look.get("sound", "buff")))
 			player.style.act(skill, level)
@@ -171,6 +180,8 @@ static func _strike(player: Player, spec: Dictionary) -> void:
 	var tint: Color = Color(str(spec["tint"]))
 	var look: Dictionary = spec.get("fx", {})
 	player.style.striking(spec)
+	if (spec["skill"] as Dictionary).get("fills", false):
+		player.style.fill()
 	if look.has("strike"):
 		Game.world.fx(look["strike"], player.global_position, tint, player.facing, player)
 	if look.has("shake"):
@@ -298,6 +309,9 @@ static func _land(player: Player, monster: Monster, spec: Dictionary, direction:
 	monster.take_hit(result, direction, index)
 	if not result["miss"]:
 		player.style.landed(monster, spec)
+		if not spec.get("built", false):
+			spec["built"] = true
+			player.gauge.gain(int((spec.get("skill", {}) as Dictionary).get("builds", 0)))
 
 
 ## Follow-up strikes from passives and buffs, then status effects.

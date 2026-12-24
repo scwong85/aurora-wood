@@ -115,7 +115,7 @@ def stills(out, wanted):
     os.makedirs(out, exist_ok=True)
     manifest = load_manifest(out)
     for kind in weapons.WEAPONS:
-        for tier in range(weapons.FIRST.get(kind, 1), 6):
+        for tier in weapons.tiers(kind):
             name = "%s_%d" % (kind, tier)
             if wanted and name not in wanted and kind not in wanted:
                 continue
@@ -266,7 +266,7 @@ def icons(out, wanted):
     # Weapons: tilted towards the upper right, long hafts cut short so the head fills the slot.
     shown = {"spear": 1.0, "staff": 1.0, "greatsword": 1.75, "axe": 0.85, "mace": 0.85}
     for kind in weapons.WEAPONS:
-        for tier in range(weapons.FIRST.get(kind, 1), 6):
+        for tier in weapons.tiers(kind):
             name = "%s_%d" % (kind, tier)
             if skip(name):
                 continue
@@ -282,7 +282,7 @@ def icons(out, wanted):
                 image = image.transpose(Image.FLIP_LEFT_RIGHT) if kind == "bow" else image
             box_ = image.getchannel("A").getbbox()
             if kind in shown:  # keep the business end, which points to the upper right
-                size = int(shown[kind] * 125 * (0.98, 1.04, 1.12, 1.45, 1.62)[tier - 1])
+                size = int(shown[kind] * 125 * (0.98, 1.04, 1.12, 1.45, 1.62, 2.4)[tier - 1])
                 box_ = (max(box_[0], box_[2] - size), box_[1], box_[2], min(box_[3], box_[1] + size))
             pack(fit(image.crop(box_))).save(os.path.join(out, name + ".png"), optimize=True)
             print("icon", name, flush=True)

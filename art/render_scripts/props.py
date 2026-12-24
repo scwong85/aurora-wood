@@ -537,7 +537,7 @@ def arch():
             continue
         box(("b3a8cc", "a79cc2")[(a // 24) % 2], (math.cos(t) * 1.2, 0, 2.02 + math.sin(t) * 1.15), (0.6, 0.74, 0.52), (0, 90 - a - 6, 0), bevel=0.05, outline=0.045)
     extrude("ffe08a", [(math.sin(math.radians(a * 36)) * (0.24 if a % 2 == 0 else 0.1), math.cos(math.radians(a * 36)) * (0.24 if a % 2 == 0 else 0.1)) for a in range(10)], 0.08, (0.05, -0.42, 3.17), bevel=0.01, outline=0.03, flat=True)
-    return 3.8, 4.0
+    return 4.2, 4.6
 
 
 def orrery():
@@ -601,7 +601,87 @@ def cart():
     return 3.9, 1.7
 
 
-PROPS = {f.__name__: f for f in (palm_tree, cactus, adobe_house, awning, obelisk, cloud_puff, windsock, sky_house, airship, pillar, pillar_broken, arch, orrery, telescope, star_lamp, camp_tent, willow, lilypads, cattails, stilt_hut, glowcap, snow_pine, snowdrift, snowman, lodge, ice_spires, cart, tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones)}
+def glow_tree():
+    """A young tree of the Aurora Wood, with lights for fruit."""
+    curve("6a5a8f", [(0, 0, -0.1), (0.1, 0, 0.8), (-0.06, 0, 1.7), (0.06, 0, 2.4)], 0.24, [1.5, 0.9, 0.75, 0.6], outline=0.05)
+    for s in (-1, 1):
+        curve("6a5a8f", [(0, 0, 1.3 + 0.2 * s), (s * 0.45, 0, 1.75), (s * 0.95, 0, 2.0)], 0.12, [1, 0.8, 0.5], outline=0.045)
+        curve("6a5a8f", [(s * 0.1, -0.1, 0.12), (s * 0.4, -0.2, 0.06), (s * 0.7, -0.2, -0.06)], 0.13, [1, 0.8, 0.2], outline=0.04)
+    for x, y, z, r, c in ((0, 0.2, 3.1, 0.95, "2f9f94"), (-0.95, 0, 2.5, 0.68, "38ac9c"), (0.98, 0, 2.55, 0.7, "2f9f94"), (-0.42, -0.3, 3.0, 0.72, "4fcfb0"), (0.42, -0.4, 2.8, 0.66, "5fdcba"), (0.05, -0.2, 3.65, 0.6, "4fcfb0")):
+        ball(c, (x, y, z), (r, r, r * 0.8), outline=0.055)
+    for x, z, l, c in ((-1.25, 2.05, 0.34, "fff0a8"), (-0.62, 2.25, 0.5, "9fe8ff"), (0.5, 2.15, 0.42, "ffc4ec"), (1.2, 2.1, 0.3, "fff0a8"), (0.0, 2.3, 0.3, "c9ffe0")):
+        tube("d9fff0", (x, -0.75, z - l * 0.5), 0.012, l, outline=0)
+        ball(c, (x, -0.75, z - l - 0.1), 0.13, outline=0.03, flat=True)
+    return 4.2, 4.6
+
+
+def lantern_lily():
+    for x, h, lean, c in ((-0.4, 0.9, -0.3, "ffc4ec"), (0.1, 1.35, 0.35, "9fe8ff"), (0.55, 0.7, 0.3, "fff0a8")):
+        curve("3f9f86", [(x * 0.4, 0, -0.05), (x * 0.7, 0, h * 0.7), (x + lean * 0.4, 0, h), (x + lean, 0, h - 0.06)], 0.05, [1.2, 1, 0.8, 0.6], outline=0.03)
+        cone(c, (x + lean, 0, h - 0.22), 0.21, 0.08, 0.3, bevel=0.03, outline=0.035)
+        for a in (-1, 0, 1): cone(c, (x + lean + a * 0.13, -0.1, h - 0.4), 0.075, 0.01, 0.13, (180, 0, 0), outline=0.02)
+        ball("ffffff", (x + lean, -0.02, h - 0.4), 0.075, outline=0.016, flat=True)
+    for a, l in ((-60, 0.6), (-20, 0.5), (32, 0.55), (68, 0.62)):
+        extrude("5fcfa8", [(0, 0), (0.1, l * 0.5), (0, l), (-0.1, l * 0.5)], 0.04, (0, -0.1, 0), (0, a, 0), bevel=0.01, outline=0.025)
+    return 2.2, 1.7
+
+
+def root_gate():
+    """Two roots that grew into an archway."""
+    for s in (-1, 1):
+        curve("6a5a8f", [(s * 1.15, 0, -0.15), (s * 1.3, 0, 1.1), (s * 0.95, 0, 2.2), (s * 0.1, 0, 2.75), (-s * 0.5, 0, 2.6)], 0.27, [1.4, 1.05, 0.95, 0.75, 0.2], outline=0.055)
+        curve("7d6ba6", [(s * 1.5, -0.1, -0.1), (s * 1.5, -0.12, 0.9), (s * 1.15, -0.12, 1.9)], 0.13, [1.3, 0.9, 0.3], outline=0.04)
+        for z, x in ((0.5, 1.28), (1.3, 1.26), (2.1, 0.98)): ball("4fcfb0", (s * x, -0.26, z), (0.2, 0.1, 0.1), outline=0.03)
+    for x, l, c in ((-0.5, 0.5, "9fe8ff"), (0.0, 0.75, "fff0a8"), (0.5, 0.45, "ffc4ec")):
+        tube("d9fff0", (x, -0.2, 2.45 - l * 0.5), 0.014, l, outline=0)
+        ball(c, (x, -0.2, 2.4 - l), 0.13, outline=0.03, flat=True)
+    return 3.6, 3.1
+
+
+def tree_house():
+    """A home in a living stump, with a round door."""
+    cone("7d6ba6", (0, 0, 0.85), 1.3, 0.98, 1.9, vertices=14, bevel=0.08, outline=0.055)
+    for x in (-1.2, -0.5, 0.5, 1.2): curve("7d6ba6", [(x * 0.7, -0.6, 0.4), (x, -0.8, 0.1), (x * 1.35, -0.85, -0.06)], 0.17, [1, 0.9, 0.2], outline=0.04)
+    for x, y, z, r, c in ((0, 0.1, 2.15, 1.2, "2f9f94"), (-0.75, -0.2, 2.0, 0.72, "38ac9c"), (0.78, -0.2, 2.0, 0.7, "2f9f94"), (0.0, -0.5, 2.35, 0.8, "4fcfb0"), (0.25, 0, 2.85, 0.7, "5fdcba")):
+        ball(c, (x, y, z), (r, r, r * 0.62), outline=0.055)
+    tube("4a3d66", (0.0, -1.06, 0.62), 0.52, 0.12, (90, 0, 0), outline=0.045)
+    tube("c98a5a", (0.0, -1.13, 0.6), 0.42, 0.08, (90, 0, 0), outline=0.03)
+    box("c98a5a", (0.0, -1.2, 0.3), (0.84, 0.3, 0.62), outline=0.03, bevel=0.02)
+    ball("ffe08a", (0.24, -1.4, 0.5), 0.05, outline=0.018)
+    for x, z in ((-0.72, 1.12), (0.72, 1.12)):
+        tube("4a3d66", (x, -0.9, z), 0.2, 0.1, (90, 0, 0), outline=0.035); tube("ffe9a0", (x, -0.97, z), 0.145, 0.06, (90, 0, 0), outline=0, flat=True)
+    curve("6a5a8f", [(0.8, 0, 2.5), (1.0, 0, 3.0), (0.92, 0, 3.3)], 0.12, [1.2, 1, 0.9], outline=0.04)
+    for x, z, r in ((0.95, 3.55, 0.13), (1.08, 3.8, 0.18)): ball("e6f2ff", (x, 0, z), r, outline=0.03)
+    return 4.2, 4.6
+
+
+def moss_stone():
+    for x, z, sx, sz, r in ((0, 0.42, 1.1, 0.9, 8), (0.66, 0.2, 0.56, 0.46, -14), (-0.62, 0.18, 0.5, 0.4, 20)):
+        box("5f6a9a", (x, 0, z), (sx, 0.8, sz), (8, r, r), bevel=0.14, outline=0.05)
+    for x, z, r in ((-0.2, 0.86, 0.34), (0.22, 0.88, 0.28), (0.66, 0.42, 0.22), (-0.62, 0.36, 0.2)): ball("4fcfb0", (x, -0.1, z), (r, 0.4, r * 0.42), outline=0.035)
+    for a in range(5):
+        t = math.radians(a * 72 + 18); ball("c9ffe0", (0.04 + math.cos(t) * 0.17, -0.5, 0.42 + math.sin(t) * 0.17), 0.045, outline=0, flat=True)
+    torus("c9ffe0", (0.04, -0.47, 0.42), 0.26, 0.026, (90, 0, 0), outline=0, flat=True)
+    return 2.2, 1.4
+
+
+def first_tree():
+    """The oldest tree of all. Lights run up its bark."""
+    curve("8f7fc4", [(0, 0, -0.2), (0.14, 0, 1.5), (-0.1, 0, 3.2), (0.06, 0, 4.4)], 0.62, [1.5, 0.95, 0.8, 0.7], outline=0.06)
+    for s in (-1, 1):
+        curve("8f7fc4", [(s * 0.3, 0, 0.7), (s * 1.0, -0.1, 0.24), (s * 1.75, -0.15, -0.1)], 0.3, [1.2, 0.9, 0.2], outline=0.055)
+        curve("8f7fc4", [(0, 0, 2.7), (s * 0.9, 0, 3.5), (s * 1.7, 0, 3.9)], 0.26, [1.1, 0.8, 0.5], outline=0.055)
+    curve("c9ffe0", [(0.1, -0.86, 0.1), (0.3, -0.66, 1.0), (-0.12, -0.6, 1.9), (0.16, -0.55, 2.8)], 0.05, outline=0, flat=True)
+    curve("c9ffe0", [(-0.3, -0.8, 0.3), (-0.2, -0.64, 1.2), (0.2, -0.6, 2.0)], 0.032, outline=0, flat=True)
+    for x, y, z, r, c in ((0, 0.3, 5.3, 1.6, "2f9f94"), (-1.7, 0, 4.4, 1.05, "38ac9c"), (1.75, 0, 4.45, 1.05, "2f9f94"), (-0.8, -0.4, 5.1, 1.2, "4fcfb0"), (0.8, -0.5, 4.9, 1.1, "5fdcba"), (0.1, -0.3, 6.2, 1.0, "7ff0cf")):
+        ball(c, (x, y, z), (r, r, r * 0.8), outline=0.06)
+    for i, (x, z, l) in enumerate(((-2.2, 3.7, 0.7), (-1.5, 3.6, 1.0), (-0.8, 4.0, 0.7), (0.9, 3.9, 0.8), (1.5, 3.7, 1.1), (2.2, 3.8, 0.6))):
+        tube("d9fff0", (x, -1.1, z - l * 0.5), 0.016, l, outline=0)
+        ball(("fff0a8", "9fe8ff", "ffc4ec")[i % 3], (x, -1.1, z - l - 0.12), 0.18, outline=0.035, flat=True)
+    return 6.4, 8.0
+
+
+PROPS = {f.__name__: f for f in (palm_tree, cactus, adobe_house, awning, obelisk, cloud_puff, windsock, sky_house, airship, pillar, pillar_broken, arch, orrery, telescope, star_lamp, camp_tent, willow, lilypads, cattails, stilt_hut, glowcap, snow_pine, snowdrift, snowman, lodge, ice_spires, cart, tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones, glow_tree, lantern_lily, root_gate, tree_house, moss_stone, first_tree)}
 PROPS["house_red"] = lambda: house("f7e7c8", "d9604a")
 PROPS["house_blue"] = lambda: house("fff3dc", "5f8fc9")
 
