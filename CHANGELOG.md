@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.1
+
+- **Two new costumes** at Stylist Lark. As always, for looks only, and for every class, level and gender
+  - **Lantern Festival**, 10,000 coins: a pine green kimono, striped hakama and straw sandals, with paper lanterns on a carved frame
+  - **Storm Flight**, 25,000 coins: a long slate-blue coat with a hem of barred feathers, flying goggles and a scarf that is always in the wind
+
 ## 0.25.0
 
 - **Costumes:** wear what you like over your real gear. A costume only changes how you look. Your stats keep coming from the gear underneath, and it

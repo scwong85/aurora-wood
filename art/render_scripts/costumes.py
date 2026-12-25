@@ -10,7 +10,7 @@ import bpy
 
 import gear_wear
 from gear_wear import OLT, brim, cloth, feather, hem, plume, star
-from toon import ball, box, cone, curve, extrude, finish, torus, tube
+from toon import ball, box, cone, curve, empty, extrude, finish, torus, tube
 
 
 # ---- Helpers ---------------------------------------------------------------------------------------
@@ -558,7 +558,163 @@ def cape_diver(p, ol):
     return made + [cone(GLEAM, (-0.40, 0, -0.42), 0.10, 0.045, 0.13, parent=p, outline=OLT, bevel=0.02), ball(LEAD, (-0.40, 0, -0.49), 0.035, parent=p, outline=0.012)]
 
 
-NAMES = ("blossom", "opening", "honey", "field", "moth", "snow", "diver")
+# ---- Lantern Festival: a pine green kimono, wide striped trousers and a frame hung with lanterns -------
+FOREST, OAT, SUN, CLAY, BARK, PAPER = "3f7a5c", "e9dcc0", "efb743", "b85f3a", "6b3a2c", "ffd98a"
+
+
+def quill(color, parent, at, angle, length, width, turn=(0, 0, 0)):
+    """A kestrel feather with two dark bars, lying in the XZ plane."""
+    root = empty("quill", at, parent)
+    root.rotation_euler = [math.radians(v) for v in (turn[0], -angle, turn[2])]
+    made = [extrude(color, [(0, -width * 0.35), (length * 0.35, -width), (length * 0.75, -width * 0.8), (length, 0), (length * 0.75, width * 0.8), (length * 0.35, width), (0, width * 0.35)], 0.03, parent=root, outline=0.014)]
+    for x in (0.42, 0.66):
+        made.append(box(BARK, (length * x, 0, 0), (length * 0.09, 0.045, width * 1.7), parent=root, outline=0, bevel=0))
+    return made
+
+
+def lantern(at, size, parent):
+    x, y, z = at
+    return [ball(PAPER, at, (size, size, size * 1.12), parent=parent, outline=0.018, flat=True), torus(SUN, at, size * 1.0, 0.011, parent=parent, outline=0),
+            torus(SUN, (x, y, z + size * 0.55), size * 0.84, 0.010, parent=parent, outline=0), torus(SUN, (x, y, z - size * 0.55), size * 0.84, 0.010, parent=parent, outline=0),
+            tube(CLAY, (x, y, z + size * 1.12), size * 0.5, size * 0.28, parent=parent, outline=0.014), tube(CLAY, (x, y, z - size * 1.12), size * 0.5, size * 0.28, parent=parent, outline=0.014),
+            curve(CLAY, [(x, y, z - size * 1.2), (x - 0.01, y, z - size * 1.9)], size * 0.14, [1, 1.7], parent=parent, outline=0.010)]
+
+
+def hat_festival(p, ol):
+    """A twisted cord round the head, with feathers and a small lantern at the ear."""
+    made = [torus(color, (-0.03, 0, z), 0.462, 0.034, (0, -10, 0), parent=p, outline=0.016, scale=(1, 1.04, 1)) for color, z in ((SUN, 0.65), (FOREST, 0.70))]
+    for i, color in enumerate((CLAY, OAT, CLAY)):
+        made += quill(color, p, (-0.12 - 0.03 * i, -0.52 - 0.012 * i, 0.70), 150 - 30 * i, 0.36, 0.055)
+    made.append(ball(SUN, (-0.10, -0.53, 0.68), 0.06, parent=p, outline=0.014))
+    made.append(curve(BARK, [(-0.10, -0.54, 0.66), (-0.13, -0.56, 0.52)], 0.012, parent=p, outline=0.008))
+    return made + lantern((-0.13, -0.57, 0.40), 0.088, p)
+
+
+def top_festival(rig, ol):
+    chest = rig.chest
+    made = [cone(FOREST, (0, 0, -0.07), 0.25, 0.175, 0.46, parent=chest, scale=(0.92, 1, 1), outline=ol, bevel=0.05)]
+    for side in "rl":
+        made += [cone(FOREST, (0, 0, -0.075), 0.112, 0.105, 0.22, parent=rig.arm[side], outline=ol, bevel=0.04), cone(FOREST, (-0.02, 0, -0.075), 0.165, 0.105, 0.20, parent=rig.fore[side], outline=ol, bevel=0.03),
+                 torus(MILK, (-0.02, 0, -0.165), 0.15, 0.022, parent=rig.fore[side], outline=0.010)]
+    for s in (1, -1):  # the crossed collar
+        made.append(curve(MILK, [(0.09, s * 0.12, 0.13), (0.185, s * 0.04, 0.02), (0.21, -0.05, -0.12)], 0.028, parent=chest, outline=0.010))
+    made.append(tube(SUN, (0, 0, -0.21), 0.252, 0.12, parent=chest, scale=(0.93, 1, 1), outline=0.014))
+    for a, (x, y, z) in around(14, 0.248, -0.21):  # the woven pattern of the sash
+        made.append(box(BARK, (x * 0.94, y, z), (0.02, 0.04, 0.05), (45, 0, math.degrees(a)), parent=chest, outline=0, bevel=0))
+    made.append(ball(CLAY, (0.235, -0.06, -0.21), 0.048, parent=chest, outline=0.012))
+    made += [curve(CLAY, [(0.235, -0.06, -0.22), (0.25, -0.06 + d, -0.33), (0.23, -0.06 + 1.6 * d, -0.43)], 0.02, [1, 1, 1.7], parent=chest, outline=0.010) for d in (-0.03, 0.04)]
+    return made
+
+
+def bottom_festival(rig, ol):
+    made = [ball(OAT, (0, 0, 0), (0.18, 0.21, 0.14), parent=rig.hips, outline=ol)]
+    for side in "rl":
+        leg, shin = rig.leg[side], rig.shin[side]
+        made += [cone(OAT, (0, 0, -0.12), 0.175, 0.125, 0.30, parent=leg, outline=ol, bevel=0.03), cone(OAT, (0, 0, -0.05), 0.20, 0.165, 0.20, parent=shin, outline=ol, bevel=0.03)]
+        for degrees in range(-110, 81, 32):
+            x, y = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+            made.append(curve(CLAY, [(x * 0.168, y * 0.168, 0.03), (x * 0.203, y * 0.203, -0.13)], 0.013, parent=shin, outline=0))
+        # White socks in straw sandals
+        made += [cone(MILK, (0, 0, -0.16), 0.078, 0.078, 0.14, parent=shin, outline=ol), ball(MILK, (0.05, 0, -0.235), (0.14, 0.092, 0.066), parent=shin, outline=ol), ball("d8b56a", (0.05, 0, -0.295), (0.17, 0.11, 0.028), parent=shin, outline=0.016)]
+        made += [curve("b98a42", [(0.17, 0, -0.175), (0.08, s * 0.08, -0.18), (-0.03, s * 0.08, -0.23)], 0.018, parent=shin, outline=0.008) for s in (-1, 1)]
+    return made
+
+
+def cape_festival(p, ol):
+    """A carved carrying frame with rope straps and a bough of paper lanterns."""
+    made = []
+    for s in (-1, 1):
+        made += [curve("8a5a3a", [(-0.33, s * 0.17, 0.30), (-0.33, s * 0.17, -0.42)], 0.034, parent=p, outline=OLT), curve("d8bd85", [(-0.28, s * 0.16, 0.14), (-0.05, s * 0.20, 0.18), (0.08, s * 0.18, 0.10)], 0.030, parent=p, outline=0.012)]
+    made += [curve("a87146", [(-0.33, -0.23, z), (-0.33, 0.23, z)], 0.032, parent=p, outline=OLT) for z in (-0.32, -0.06, 0.20)]
+    # The bough leans back, so that the lanterns stay clear of the head
+    made.append(curve("8a5a3a", [(-0.36, 0, -0.30), (-0.44, 0, 0.18), (-0.68, 0, 0.58), (-1.02, 0, 0.72)], 0.036, [1.1, 1, 0.9, 0.6], parent=p, outline=OLT))
+    for x, y, top, z, size in ((-0.62, -0.09, 0.50, 0.24, 0.125), (-0.99, 0.05, 0.71, 0.40, 0.145), (-0.80, -0.05, 0.64, -0.02, 0.105)):
+        made.append(curve(BARK, [(x, 0, top), (x, y, z + size)], 0.010, parent=p, outline=0.006))
+        made += lantern((x, y, z), size, p)
+    for x, z, turn in ((-0.50, 0.34, 40), (-0.90, 0.72, -10), (-1.02, 0.74, 30)):  # a few leaves still on it
+        made.append(ball("7fa05a", (x, -0.02, z + 0.04), (0.075, 0.03, 0.035), (0, turn, 0), parent=p, outline=0.012, segments=16))
+    return made
+
+
+# ---- Storm Flight: a long flyer's coat with a hem of barred feathers -----------------------------------
+SQUALL, SQUALL_D, UMBER = "5f7898", "3d4d68", "6b4a38"
+
+
+def hat_storm(p, ol):
+    """Flying goggles pushed up on the hair, and two feathers."""
+    made = [torus("5a4032", (-0.02, 0, 0.66), 0.462, 0.034, (0, -10, 0), parent=p, outline=0.016, scale=(1, 1.04, 1))]
+    for y in (-0.17, 0.11):
+        turn = y * 60
+        made += [tube("5a4032", (0.44 - abs(y) * 0.12, y, 0.755), 0.128, 0.09, (0, 72, turn), parent=p, outline=OLT), torus(SUN, (0.475 - abs(y) * 0.12, y, 0.765), 0.115, 0.026, (0, 72, turn), parent=p, outline=0.012),
+                 tube(PAPER, (0.47 - abs(y) * 0.12, y, 0.765), 0.10, 0.05, (0, 72, turn), parent=p, outline=0, flat=True), ball("ffffff", (0.50 - abs(y) * 0.12, y - 0.03, 0.81), 0.024, parent=p, outline=0, flat=True)]
+    for i, color in enumerate((CLAY, SQUALL)):
+        made += quill(color, p, (-0.16 - 0.04 * i, -0.52 - 0.012 * i, 0.68), 158 - 32 * i, 0.40, 0.06)
+    return made + [ball(SUN, (-0.14, -0.53, 0.67), 0.058, parent=p, outline=0.014)]
+
+
+def coat_tails(parent, color, count, length, flare, start, end, width, z, radius, bars=False):
+    """Pointed panels round the hips that hang outwards, like the tail of a kestrel."""
+    made = []
+    for i in range(count):
+        a = math.radians(start + (end - start) * i / (count - 1))
+        size = length * (1 if i % 2 else 0.88)
+        root = empty("panel", (math.cos(a) * radius, math.sin(a) * radius * 1.12, z), parent)
+        root.rotation_euler = (math.radians(-flare), 0, a + math.pi / 2)
+        made.append(extrude(color, [(-width, 0.05), (width, 0.05), (width * 1.1, -size * 0.65), (0, -size), (-width * 1.1, -size * 0.65)], 0.04, bevel=0.012, parent=root, outline=0.026))
+        if bars:
+            for q in (0.30, 0.55):
+                made.append(extrude(BARK, [(-width * 1.02, -size * q), (width * 1.02, -size * q), (width * 0.95, -size * q - 0.05), (0, -size * q - 0.09), (-width * 0.95, -size * q - 0.05)], 0.055, bevel=0, parent=root, outline=0))
+    return made
+
+
+def top_storm(rig, ol):
+    chest = rig.chest
+    made = [cone(MILK, (0, 0, -0.07), 0.235, 0.165, 0.44, parent=chest, scale=(0.92, 1, 1), outline=ol, bevel=0.05)] + sleeves(rig, ol, SQUALL)
+    # The coat is open in front and shows the shirt
+    coat = cone(SQUALL, (0, 0, -0.09), 0.275, 0.19, 0.48, parent=chest, scale=(0.92, 1.04, 1), outline=0, bevel=0.04)
+    edit = bmesh.new()
+    edit.from_mesh(coat.data)
+    bmesh.ops.triangulate(edit, faces=edit.faces[:])
+    bmesh.ops.subdivide_edges(edit, edges=edit.edges[:], cuts=3, use_grid_fill=True)
+    gap = [f for f in edit.faces if f.calc_center_median().x > 0.06 and abs(f.calc_center_median().y) < 0.10 - 0.12 * f.calc_center_median().z]
+    bmesh.ops.delete(edit, geom=gap, context="FACES")
+    edit.to_mesh(coat.data)
+    edit.free()
+    thick = coat.modifiers.new("Thick", "SOLIDIFY")
+    thick.thickness, thick.offset = 0.03, 1
+    made.append(finish(coat, SQUALL, outline=ol, parent=chest))
+    for s in (-1, 1):
+        made.append(curve(SUN, [(0.12, s * 0.09, 0.13), (0.195, s * 0.115, -0.02), (0.23, s * 0.15, -0.18), (0.22, s * 0.17, -0.32)], 0.022, parent=chest, outline=0.010))
+        made += [ball("b9803f", (0.225 - 0.2 * (z + 0.15), s * 0.185, z), 0.028, parent=chest, outline=0.008) for z in (-0.04, -0.15)]
+    made += [tube(UMBER, (0, 0, -0.19), 0.258, 0.05, parent=chest, scale=(0.92, 1, 1), outline=0.012), box(SUN, (0.238, 0, -0.19), (0.03, 0.08, 0.07), parent=chest, outline=0.010, bevel=0.01)]
+    made += coat_tails(chest, MILK, 7, 0.50, 20, 72, 288, 0.115, -0.27, 0.235) + coat_tails(chest, SQUALL, 8, 0.60, 26, 66, 294, 0.115, -0.26, 0.262, True)
+    for side, s in (("r", -1), ("l", 1)):  # small feathers over both shoulders
+        for i in range(4):
+            made.append(feather((SQUALL_D, CLAY)[i % 2], (0.09 - 0.05 * i, 0.07), -60 - 20 * i, 0.21, 0.062, rig.arm[side], y=s * 0.09, outline=0.012))
+        made.append(torus(SUN, (0, 0, -0.135), 0.098, 0.022, parent=rig.fore[side], outline=0.012))
+    made += [torus(SUN, (0, 0, z), r, m, (0, 6, 0), parent=chest, outline=ol) for z, r, m in ((0.135, 0.165, 0.075), (0.075, 0.19, 0.06))]
+    for _, (x, y, z) in around(8, 0.236, 0.13, 10):  # the scarf has the spots of the bird
+        made.append(ball(BARK, (x, y, z), (0.022, 0.022, 0.05), parent=chest, outline=0))
+    return made + mitts(rig, ol, SQUALL_D, 0.10)
+
+
+def bottom_storm(rig, ol):
+    made = trousers(rig, ol, "4c4350") + boots(rig, ol, UMBER, "43302a", high=0.04)
+    return made + [torus(SUN, (0, 0, -0.03), 0.115, 0.024, parent=rig.shin[side], outline=0.012) for side in "rl"]
+
+
+def cape_storm(p, ol):
+    """The two long ends of the scarf, always in the wind."""
+    made = []
+    for s, length, lift in ((1, 0.86, 24), (-1, 0.70, 2)):
+        root = empty("end", (-0.15, s * 0.10, 0.12), p)
+        root.rotation_euler = (0, math.radians(lift), math.radians(-14 * s))
+        made.append(extrude(SUN, [(-0.02, 0.055), (-length * 0.5, 0.09), (-length, 0.125), (-length * 0.92, 0.0), (-length, -0.115), (-length * 0.5, -0.08), (-0.02, -0.055)], 0.045, bevel=0.01, parent=root, outline=OLT))
+        made += [box(BARK, (-length * q, 0, 0), (0.055, 0.056, 0.10 + 0.13 * q), parent=root, outline=0, bevel=0) for q in (0.36, 0.60, 0.80)]
+    return made
+
+
+NAMES = ("blossom", "opening", "honey", "field", "moth", "snow", "diver", "festival", "storm")
 PIECES = {part + n for n in NAMES for part in ("hat_", "cape_", "top_", "bottom_")}
 for prefix, table in (("hat_", gear_wear.HATS), ("cape_", gear_wear.CAPES), ("top_", gear_wear.CLOTHES), ("bottom_", gear_wear.CLOTHES)):
     table.update({prefix + n: globals()[prefix + n] for n in NAMES})

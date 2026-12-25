@@ -269,7 +269,9 @@ Equipment window, or talk to Stylist Lark. Every hero can wear every costume, at
 | --- | --- | --- |
 | Field Watcher | A scarecrow with a crow on the hat | Lark, 1,200 coins |
 | Honey Keeper | A beekeeper with a veil and a hive on the back | Lark, 6,000 coins |
+| Lantern Festival | A pine green kimono with straw sandals and paper lanterns on the back | Lark, 10,000 coins |
 | Blossom Dance | A festival dress with a crown of flowers | Lark, 15,000 coins |
+| Storm Flight | A long flyer's coat with a feathered hem, goggles and a scarf in the wind | Lark, 25,000 coins |
 | Opening Night | A tailcoat, ruffles and a tall hat | Lark, 40,000 coins |
 | First Snow | A quilted winter coat with a rucksack | Achievement: see 15 places |
 | Lantern Moth | A dusky gown with moth wings | Achievement: your first run of the Shifting Wood |

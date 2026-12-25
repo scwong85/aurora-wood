@@ -38,7 +38,7 @@ GDScript.
   item stats.
 - A sand strider to ride on land, and a seahorse to ride under water, where jumping is swimming.
 - Goals: 44 achievements with titles, a monster book, three tasks a day, best times and a Wood of the Day.
-- Seven costumes to wear over your gear, for looks only. Every hero can wear them.
+- Nine costumes to wear over your gear, for looks only. Every hero can wear them.
 - A shared trunk in every town, stylists, and a timed jump quest.
 - 12 save slots.
 - Keyboard, gamepad and touch controls, and accessibility settings.
