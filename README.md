@@ -34,7 +34,7 @@ GDScript.
 - The Shifting Wood: random dungeons from level 30, with an endless one at level 100.
 - Co-op: up to four heroes share the whole world, over the internet or the same Wi-Fi. Trade, dance, and beat bosses that need all of you.
 - Crafting: gear, scrolls, potions and ten class sets.
-- 344 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 68 quests and random
+- 344 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 104 quests and random
   item stats.
 - A sand strider to ride on land, and a seahorse to ride under water, where jumping is swimming.
 - A shared trunk in every town, stylists, and a timed jump quest.

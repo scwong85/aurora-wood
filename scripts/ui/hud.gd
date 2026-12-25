@@ -3,6 +3,7 @@ extends Control
 ## Always-visible overlay: vitals, hotbar, minimap, quest tracker, boss bar and toasts.
 
 const TOAST_LIMIT: int = 6
+const TRACKED: int = 4
 
 var ui: GameUi = null
 var _hp: StatBar = StatBar.new(Color("e8574a"), Vector2(240, 24))
@@ -192,7 +193,12 @@ func refresh() -> void:
 
 func _refresh_tracker() -> void:
 	UiTheme.clear(_tracker)
-	for id: String in QuestLog.active(Game.hero).slice(0, 4):
+	# Finished quests first, then the newest, so an old one never hides what the hero just took on.
+	var ids: Array[String] = QuestLog.active(Game.hero)
+	ids.reverse()
+	var ready: Array = ids.filter(func(id: String) -> bool: return QuestLog.is_complete(Game.hero, id))
+	var shown: Array = ready + ids.filter(func(id: String) -> bool: return id not in ready)
+	for id: String in shown.slice(0, TRACKED):
 		var quest: Dictionary = DB.quests[id]
 		_tracker.add_child(_right(UiTheme.label(str(quest["name"]), 15, Color("ffe58a"), true)))
 		if QuestLog.is_complete(Game.hero, id):
@@ -204,6 +210,9 @@ func _refresh_tracker() -> void:
 			line.add_theme_color_override("font_outline_color", Color("3a2a22"))
 			line.add_theme_constant_override("outline_size", 6)
 			_tracker.add_child(_right(line))
+	if shown.size() > TRACKED:
+		var key: String = Settings.glyph("menu_quests")
+		_tracker.add_child(_right(UiTheme.label("and %d more%s" % [shown.size() - TRACKED, "" if key == "" else "  [%s]" % key], 14, UiTheme.CREAM, true)))
 
 
 static func _right(node: Label) -> Label:

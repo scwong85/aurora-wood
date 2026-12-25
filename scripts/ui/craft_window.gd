@@ -109,6 +109,7 @@ func _make() -> void:
 	if made.is_empty():
 		return
 	Sound.play("equip")
+	Game.record_quest("do", "craft")
 	Game.toast("Made " + ItemFactory.display_name(made), ItemFactory.rarity_color(str(made["id"])))
 	Events.inventory_changed.emit()
 	Game.save()
@@ -151,5 +152,6 @@ func _take_apart(index: int) -> void:
 		Game.toast("Your bag is full")
 		return
 	Sound.play("glass_burst")
+	Game.record_quest("do", "salvage")
 	Events.inventory_changed.emit()
 	Game.save()

@@ -4,6 +4,13 @@
 
 - **Chapter five: the Shore of Yesterdays**, for levels 98 to 100. A sea that keeps everything people forgot, with a harbor town, eight new maps,
   five new monsters, 11 quests and new music. The boat is in Firstlight Hollow
+- **Levels 1 to 30 go by much faster: 36 new quests** in Hearthwick and the Old Mine. There is always something to do, and level 30 takes about
+  40 minutes
+  - They show you around: stats and skills, scrolls, the trunk, crafting, the wagon, playing with friends
+  - Some pay with a weapon or hat made for your job. The first quests also give more EXP, and three ask for less
+  - Find out what ails Grandmother Oak, with help from Kestrel and Maren
+- Quest signs show on the minimap and the world map. Small jobs from long ago get a pale sign
+- The quest list on the screen shows finished quests first, then the newest. Offers name every reward
 - **Swimming:** under water you sink slowly, and every jump is a stroke. Hold jump to keep going up
 - **A seahorse to ride**, from the postmistress in Driftlight Harbor
 - **Two new bosses:** Madame Nacre, who keeps what she finds, and Lethea, the whale who forgot whom she was bringing home. Both ask something of

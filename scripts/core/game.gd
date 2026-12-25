@@ -157,6 +157,7 @@ func use_item(id: String) -> bool:
 		toast("You are already in town")
 		return false
 	hero.inventory.remove(id)
+	record_quest("use", id)
 	if hp_gain + mp_gain > 0 and player != null:
 		player.restore(hp_gain, mp_gain)
 	if use.has("cure") and player != null:

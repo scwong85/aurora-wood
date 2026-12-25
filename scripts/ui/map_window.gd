@@ -60,6 +60,23 @@ class MapBoard:
 				best = two
 		return best
 
+	## "?" where a finished quest is waited for, "!" where a new one waits. Villagers who stand in every town do not count.
+	func _quest_mark(map: Dictionary) -> String:
+		var best: String = ""
+		for npc: Dictionary in map["npcs"]:
+			if QuestLog.homes(str(npc["id"])) > 1 or not _knows(map):
+				continue
+			var mark: Dictionary = QuestLog.marker(Game.hero, str(npc["id"]))
+			if mark["text"] == "?":
+				return "?"
+			if mark["text"] == "!" and not mark["stale"]:
+				best = "!"
+		return best
+
+	## Only places the hero can have reached.
+	func _knows(map: Dictionary) -> bool:
+		return Game.hero.level >= World.level_for(str(map["id"]))
+
 	func _draw() -> void:
 		for map: Dictionary in MapWindow.places():
 			for portal: Dictionary in map["portals"]:
@@ -74,6 +91,10 @@ class MapBoard:
 			draw_circle(spot, 16.0 if here else 13.0, REGION_COLORS[map["region"]], true, -1.0, true)
 			if here:
 				draw_circle(spot, 7.0, Color("e2574c"), true, -1.0, true)
+			var quest: String = _quest_mark(map)
+			if quest != "":
+				draw_string_outline(font, spot + Vector2(-30, 2), quest, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.sized(24), 9, Color("3a2a22"))
+				draw_string(font, spot + Vector2(-30, 2), quest, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.sized(24), Npc.GOLD)
 			var lines: PackedStringArray = _lines(str(map["name"]).trim_prefix("The "))
 			for i: int in lines.size():
 				draw_string_outline(font, spot + Vector2(-MapWindow.cell().x * 0.5, (33 + i * 14) * grow), lines[i], HORIZONTAL_ALIGNMENT_CENTER, MapWindow.cell().x, letters, 8, Color("fbf0d0"))

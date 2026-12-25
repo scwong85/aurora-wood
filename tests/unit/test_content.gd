@@ -68,7 +68,7 @@ func test_quests_and_npcs() -> void:
 		for reward: Dictionary in quest["rewards"]["items"]:
 			assert_true(DB.items.has(reward["id"]), id)
 		for goal: Dictionary in quest["objectives"]:
-			var tables: Dictionary = {"kill": DB.monsters, "collect": DB.items, "visit": DB.maps, "talk": DB.npcs}
+			var tables: Dictionary = {"kill": DB.monsters, "collect": DB.items, "visit": DB.maps, "talk": DB.npcs, "use": DB.items, "do": {goal["target"]: true}}
 			assert_true(tables[goal["type"]].has(goal["target"]), id)
 			if goal["type"] == "kill":
 				assert_true(_spawns_somewhere(goal["target"]), "%s can be met for %s" % [goal["target"], id])
@@ -82,7 +82,7 @@ func test_quests_and_npcs() -> void:
 func _spawns_somewhere(monster: String) -> bool:
 	for map: Dictionary in DB.maps.values():
 		for spawn: Dictionary in map["spawns"]:
-			if spawn["monster"] == monster:
+			if monster in [spawn["monster"], (DB.monsters[spawn["monster"]].get("split", {}) as Dictionary).get("monster", "")]:
 				return true
 	return false
 

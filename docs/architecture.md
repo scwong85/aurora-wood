@@ -33,7 +33,10 @@ never reference the interface. An open window pauses the scene tree.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
   weapon. Later jobs open at the levels in `JobWindow.LEVELS`, after the quests in
   `JobWindow.TRIALS`.
-- **Quest**: add it to `quests.json` with its giver, objectives and rewards.
+- **Quest**: add it to `quests.json` with its giver, objectives and rewards. A goal is `kill`, `collect`, `visit`, `talk`, `use` (an item) or `do`:
+  something done in a window, which needs a `text` and calls `Game.record_quest("do", ...)`: `stat`, `skill`, `scroll`, `store`, `salvage`, `craft`
+  or `wagon`. `rewards.gear` names one item for each first job. `tests/unit/test_early_quests.gd` plays levels 1 to 30 on paper: it fails when
+  that gets slow, a goal is out of reach at its level, or a chain can get stuck.
 - **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on. `"water": true` makes it a map
   to swim in (`Player._swim`), with the seahorse instead of the strider. The Shifting Wood does the same for every area with the `deep` theme.
 

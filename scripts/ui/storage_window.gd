@@ -81,7 +81,7 @@ func _describe(item: Dictionary) -> void:
 
 func _store(index: int) -> void:
 	if not (Game.hero.inventory.slots(_tab)[index] as Dictionary).is_empty():
-		_finish(trunk.put(Game.hero, _tab, index))
+		_finish(trunk.put(Game.hero, _tab, index), true)
 
 
 func _take(index: int) -> void:
@@ -89,11 +89,13 @@ func _take(index: int) -> void:
 		_finish(trunk.take(Game.hero, index))
 
 
-func _finish(problem: String) -> void:
+func _finish(problem: String, stored: bool = false) -> void:
 	if problem != "":
 		Game.toast(problem, Color("ff9d8a"))
 	else:
 		Sound.play("equip")
+		if stored:
+			Game.record_quest("do", "store")
 	Events.inventory_changed.emit()
 
 
@@ -101,4 +103,6 @@ func _move_coins(amount: int, way: int) -> void:
 	var limit: int = Game.hero.coins if way > 0 else trunk.coins
 	if trunk.move_coins(Game.hero, way * (limit if amount < 0 else mini(amount, limit))) != 0:
 		Sound.play("coin")
+		if way > 0:
+			Game.record_quest("do", "store")
 		Events.inventory_changed.emit()
