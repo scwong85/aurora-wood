@@ -213,7 +213,6 @@
     "tier": 2,
     "level": 30,
     "from": "shade",
-    "sample": true,
     "main": "luk",
     "secondary": "dex",
     "base_hp": 200,
@@ -222,7 +221,7 @@
     "gain_mp": 17,
     "desc": "Dashes through the crowd for Wind, then sends it back as flying slashes.",
     "style": "wind", "blade": "vane",
-    "gauge": {"name": "Wind", "one": "Wind", "max": 5, "fade": 5, "icon": "feather", "c": "7fe0d0"},
+    "gauge": {"name": "Wind", "one": "Wind", "max": 5, "fade": 5, "icon": "feather", "c": "7fe0d0", "open": "ffd06a"},
     "starter": "fen_dagger"
   },
   "sword_saint": {
@@ -363,6 +362,22 @@
     "base_mp": 250,
     "gain_mp": 24,
     "desc": "Vanishes, strikes from behind, and ends the dance with one waltz.", "style": "ghost", "gauge": {"name": "Combo", "one": "combo point", "max": 5, "fade": 10, "icon": "cut", "c": "ff9fc0"},
+    "starter": "sunweave_dagger"
+  },
+  "galewing": {
+    "name": "Galewing",
+    "tier": 3,
+    "level": 60,
+    "from": "windhover",
+    "main": "luk",
+    "secondary": "dex",
+    "base_hp": 500,
+    "gain_hp": 35,
+    "base_mp": 250,
+    "gain_mp": 24,
+    "desc": "Every cut is followed by the wind, which cuts again.",
+    "style": "wind", "blade": "vane",
+    "gauge": {"name": "Wind", "one": "Wind", "max": 5, "fade": 6, "icon": "feather", "c": "7fe0d0", "open": "ffd06a"},
     "starter": "sunweave_dagger"
   },
   "blade_sovereign": {
@@ -521,6 +536,22 @@
     "desc": "Has already left. That is only the applause.",
     "style": "ghost",
     "gauge": {"name": "Combo", "one": "combo point", "max": 5, "fade": 10, "icon": "cut", "c": "ff9fc0"},
+    "starter": "dawnwood_dagger"
+  },
+  "skyreaver": {
+    "name": "Skyreaver",
+    "tier": 4,
+    "level": 90,
+    "from": "galewing",
+    "main": "luk",
+    "secondary": "dex",
+    "base_hp": 900,
+    "gain_hp": 43,
+    "base_mp": 450,
+    "gain_mp": 28,
+    "desc": "Asked the sky for a little more room. The sky moved over.",
+    "style": "wind", "blade": "vane",
+    "gauge": {"name": "Wind", "one": "Wind", "max": 5, "fade": 6, "icon": "feather", "c": "7fe0d0", "open": "ffd06a"},
     "starter": "dawnwood_dagger"
   }
 }

@@ -24,7 +24,8 @@ spellweaver cleric lightbringer dawnkeeper
 ranger hunter wildwarden wildheart
 ranger marksman hawkshot starpiercer
 shade nightblade moonshade nightweaver
-shade duelist phantom wraithdancer""".splitlines()]
+shade duelist phantom wraithdancer
+shade windhover galewing skyreaver""".splitlines()]
 # Level: monsters around, and a boss of about that level.
 PLACES = {
     10: ("capshroom", "old_tusker"), 20: ("coal_mite,clay_golem", "old_tusker"), 30: ("reed_wraith,bog_toad", "grandmother_oak"),

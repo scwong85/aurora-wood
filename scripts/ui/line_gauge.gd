@@ -52,7 +52,7 @@ func _draw() -> void:
 	var gauge: Gauge = Game.player.gauge
 	if gauge.most() > 0:
 		var full: bool = gauge.value == gauge.most()
-		var tone: Color = Color(str(gauge.rules().get("c", "ffc94a")))
+		var tone: Color = Game.player.style.tone()
 		for i: int in gauge.most():
 			var lit: bool = i < gauge.value
 			var color: Color = (tone.lightened(0.45) if full else tone) if lit else Color("6b5a4c")

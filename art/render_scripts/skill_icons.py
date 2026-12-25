@@ -35,6 +35,7 @@ JOBS = {  # frame, background light, background dark
     "moonshade": ("#d9c9ff", "#3a2f80", "#0c0a28"),
     "duelist": ("#ff8fb0", "#a84a70", "#401830"),
     "windhover": ("#7fe0d0", "#4a7f98", "#1c2f4c"),
+    "galewing": ("#c9f5e6", "#3a7a94", "#142846"),
     "phantom": ("#bfe9ff", "#5a7a9a", "#1c2838"),
     "blade_sovereign": ("#fff0b0", "#c04858", "#3c0c28"),
     "wyrmlord": ("#e0f4ff", "#2f8ab8", "#0c1c48"),
@@ -45,6 +46,7 @@ JOBS = {  # frame, background light, background dark
     "wildheart": ("#f0ffc0", "#3a9a4a", "#0c3a3c"),
     "starpiercer": ("#dff0ff", "#3a4ab0", "#0c1040"),
     "nightweaver": ("#f0e0ff", "#6a2f9a", "#160828"),
+    "skyreaver": ("#ffe6a8", "#4a78c0", "#141c50"),
     "wraithdancer": ("#ffd9f0", "#5a4aa0", "#201040"),
 }
 OUT = "#241a2c"

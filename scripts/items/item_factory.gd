@@ -21,7 +21,7 @@ const STAT_NAMES: Dictionary = {
 	"charge_speed": "% charging speed", "relight": "% chance that Detonate leaves the fire burning",
 	"refreeze": "Chill left after a shatter", "shield_size": "% size of the shield of Light", "pet_speed": "% pet attack speed",
 	"aim_speed": "% aiming and reloading speed", "moon_luck": "% chance of a second Moon from a caught star",
-	"ambush_kill": "seconds hidden after a kill from behind",
+	"ambush_kill": "seconds hidden after a kill from behind", "wind_luck": "% chance that a slash keeps its Wind",
 }
 
 

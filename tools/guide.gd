@@ -9,6 +9,7 @@ const SHOTS: Dictionary = {
 	"sunheart": ["burning_sky", 50], "stormcrown": ["worldstorm", 44], "dawnkeeper": ["sunspear", 24],
 	"wildheart": ["storm_of_feathers", 14], "starpiercer": ["falling_star", 44], "nightweaver": ["black_moon", 40],
 	"wraithdancer": ["danse_macabre", 22],
+	"skyreaver": ["open_sky", 60],
 }
 
 var _game: Node = null
@@ -52,7 +53,7 @@ func _write_skills() -> void:
 func _in_order(from: String) -> Array[String]:
 	var list: Array[String] = []
 	for id: String in _db.classes:
-		if str(_db.classes[id].get("from", "")) == from and not _db.classes[id].get("sample", false):
+		if str(_db.classes[id].get("from", "")) == from:
 			list.append(id)
 			list.append_array(_in_order(id))
 	return list

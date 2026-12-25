@@ -52,6 +52,8 @@ func _count_hits(id: String, apart: bool) -> void:
 	var numbers: int = 0
 	Game.hero.mp = 9999
 	Game.hero.stats["dex"] = 9999
+	if DB.skills[id]["type"] == "stance":
+		player.gauge.gain(99)  # the cut of a turn needs full Wind
 	assert_true(SkillCaster.cast(player, id, true), id)
 	for pet: Variant in player.pack.pets.values():
 		(pet as Pet)._wait = 99.0  # only the skill's own hits count

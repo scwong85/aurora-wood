@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.27.0
+
+- **The Windhover line is complete.** Every Shade can now choose it at level 30, next to Nightblade and Duelist
+  - **Galewing**, level 60: the wind comes after you, so every cut lands a second time. Updraft throws you into the air, Crosswind makes the skill
+    after a turn stronger, and Storm Front is a different finisher in each stance
+  - **Skyreaver**, level 90: a Windmate made of wind fights at your side, always in the other stance. The ultimate, Open Sky, gives you both
+    stances at once
+  - **Weathervane Set** at level 100, to craft or to find. Its fourth piece lets slashes keep their Wind now and then
+- **Stances are easy to tell apart:** teal wind streams around you in Stoop, golden wings open in Hover. The Wind gauge changes colour too, and a
+  turn shows the name of the new stance. Friends see your stance as well
+- **Fixed: falling through platforms.** Leaving a map while on a rope or ladder let you fall through every wooden platform until you climbed
+  again. In Driftlight Harbor, where there is nothing to climb, Lark could not be reached. All platforms of all maps were checked, and hold
+
 ## 0.26.0
 
 - **Windhover, a sample job for test heroes:** a third path for the Shade with two stances. Pick it in Test Tools

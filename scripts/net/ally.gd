@@ -5,7 +5,7 @@ extends Node2D
 const SMOOTH: float = 16.0
 const FAR: float = 220.0
 enum Part { X, Y, FACING, ANIM, SPEED, STRIDE, HEALTH, FLAGS, PETS }
-enum Flag { DEAD = 1, HIDDEN = 2, STILL = 4, MOUNTED = 8 }
+enum Flag { DEAD = 1, HIDDEN = 2, STILL = 4, MOUNTED = 8, HOVER = 16, BOTH = 32 }
 
 var id: int = 0
 var health: float = 1.0
@@ -17,6 +17,8 @@ var doll: PaperDoll = PaperDoll.new()
 var _goal: Vector2 = Vector2.INF
 var _hidden: bool = false
 var _acting: float = 0.0
+var _job: String = "novice"
+var _weapon: String = ""
 var _pets: Array[Sprite2D] = []
 var _strider: Sprite2D = null
 var _plate: Label = Label.new()
@@ -45,7 +47,9 @@ func dress(info: Dictionary) -> void:
 	level = int(info["level"])
 	_plate.text = hero_name + ("" if str(info["title"]) == "" else "\n" + Deeds.title_of(info["title"]))
 	doll.dress(info["look"], info["gear"], info["costume"])
-	doll.hold(WindStyle.blade_for(info["class"], DB.item(info["gear"].get("weapon", "")), false))
+	_job = info["class"]
+	_weapon = info["gear"].get("weapon", "")
+	_stand(0)
 
 
 func center() -> Vector2:
@@ -67,7 +71,7 @@ static func report(player: Player) -> PackedFloat32Array:
 	var doll_now: PaperDoll = player.doll
 	var parts: PackedFloat32Array = [player.global_position.x, player.global_position.y, player.facing, PaperDoll.ANIMS.keys().find(doll_now.anim), doll_now.speed,
 		doll_now.stride, Game.hero.hp / maxf(1.0, float(Game.stats()["max_hp"])),
-		Flag.DEAD * int(player.dead) + Flag.HIDDEN * int(player.unseen()) + Flag.STILL * int(not doll_now.playing) + Flag.MOUNTED * int(player.mounted)]
+		Flag.DEAD * int(player.dead) + Flag.HIDDEN * int(player.unseen()) + Flag.STILL * int(not doll_now.playing) + Flag.MOUNTED * int(player.mounted) + _stance(player.style)]
 	for key: String in player.pack.pets:
 		var pet: Pet = player.pack.pets[key]
 		if is_instance_valid(pet):
@@ -98,7 +102,18 @@ func hear_move(parts: PackedFloat32Array) -> void:
 	elif _acting <= 0.0:
 		doll.play(anim, false, clampf(parts[Part.SPEED], 0.0, 8.0))
 	_ride(flags & Flag.MOUNTED)
+	_stand(flags)
 	_show_pets(parts.slice(Part.PETS))
+
+
+static func _stance(style: Playstyle) -> int:
+	var wind: WindStyle = style as WindStyle
+	return 0 if wind == null else Flag.HOVER * int(wind.open) + Flag.BOTH * int(wind.both > 0.0)
+
+
+## The stance of a friend from the Windhover line.
+func _stand(flags: int) -> void:
+	WindStyle.show_stance(doll, _job, DB.item(_weapon), flags & Flag.HOVER, flags & Flag.BOTH)
 
 
 func swing(anim: String, duration: float) -> void:

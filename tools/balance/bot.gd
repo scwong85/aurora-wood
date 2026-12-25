@@ -300,7 +300,7 @@ func _reached(skill: Dictionary, way: int, list: Array) -> Array:
 		reach = WindStyle.REACH if not open else float(skill["slash"]["range"]) * (1.0 if player.gauge.value > 0 else 0.6)
 		most = most if not open or player.gauge.value > 0 else 2
 		kind = "projectile"
-	match "projectile" if kind == "gale" else kind:
+	match "projectile" if kind in ["gale", "storm"] else "aoe" if kind == "updraft" else kind:
 		"melee":
 			var rect: Rect2 = Rect2(player.global_position + Vector2(-10.0 if way > 0 else 10.0 - reach, -58), Vector2(reach, 64))
 			if skill.has("dash"):
@@ -313,7 +313,7 @@ func _reached(skill: Dictionary, way: int, list: Array) -> Array:
 			if skill["kind"] == "dive":
 				middle.y = GROUND - size.y * 0.5
 			var rect: Rect2 = Rect2(middle - size * 0.5, size)
-			if skill["kind"] == "aoe":
+			if kind == "aoe":
 				rect = player.style.reach(rect, {})
 			found = list.filter(func(m: Monster) -> bool: return rect.intersects(m.hurt_rect()))
 		"projectile":
@@ -385,11 +385,14 @@ func _worth(id: String, way: int, list: Array, hit: float) -> float:
 			power *= _value(id, "duration") / float(skill["every"]) * 0.7
 		"dance":
 			power *= 6.0 / reached.size()
+		"storm":
+			power *= 3.0
 		"gale":
 			power *= 3.0 if absf(_nearest(reached).center().x - player.center().x) < 90.0 else 1.5
 	power *= 1.0 + float(skill.get("returns", 0.0))
 	if skill.has("slash") and (player.style as WindStyle).open:
 		power *= float(skill["slash"]["percent"]) / 100.0 if player.gauge.value > 0 else 0.8
+	power *= 1.0 + float(skill.get("echo", 0.0)) / 100.0
 	var total: float = 0.0
 	for monster: Monster in reached:
 		var damage: float = hit * percent * power
@@ -506,6 +509,8 @@ func _prepare(list: Array) -> bool:
 				return true
 		"wind":
 			# Dash until the Wind is full, then turn and send it all back.
+			if _ready_to("windmate") and _go("windmate", way):
+				return true
 			var open: bool = (player.style as WindStyle).open
 			if (player.gauge.value == 0 if open else player.gauge.value == player.gauge.most()) and _ready_to("turn_the_wind") and _go("turn_the_wind", way):
 				return true

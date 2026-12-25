@@ -545,7 +545,8 @@ func _hear_art(from: int, m: Array) -> void:
 				world.fx(layers, m[4], _tint(m[1]), 1 if m[5] >= 0 else -1, friend if m[3] in ["cast", "strike", "charged"] and friend.position.distance_to(m[4]) < 90.0 else null)
 		"fly":
 			var recipe: Dictionary = _recipe(m[1], m[2])
-			var skill: Dictionary = DB.skills.get(m[1], {})
+			# "skycut:slash" is one of the looks of Skycut.
+			var skill: Dictionary = DB.skills.get(str(m[1]).get_slice(":", 0), {})
 			var art: String = str(skill.get("projectile", "")) if not skill.is_empty() else str(DB.weapon_types.get(str(m[1]).trim_prefix("weapon:"), {}).get("projectile", ""))
 			if recipe.has("shot") or art != "":
 				world.show_shot(recipe, art, _tint(m[1]), m[3], (m[4] as Vector2).normalized(), clampf(m[5], 40.0, 900.0), int(Scaling.value(skill.get("targets", 1), 10)))

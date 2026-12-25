@@ -127,6 +127,7 @@ Each second job has its own rhythm, shown by the gauge under your health. Third 
 | Ranger | Marksman, Hawkshot, Starpiercer | DEX | Crossbow | Stand still, aim, five bolts |
 | Shade | Nightblade, Moonshade, Nightweaver | LUK | Claw | Two of you throwing stars |
 | Shade | Duelist, Phantom, Wraithdancer | LUK | Dagger | Always behind them |
+| Shade | Windhover, Galewing, Skyreaver | LUK | Dagger | Dash through, turn, send slashes back |
 
 ### Blademaster, Sword Saint, Blade Sovereign
 
@@ -251,24 +252,25 @@ close and protects you.
 - **Level 60:** Vanish, Ghost Flurry, Last Waltz with a full combo
 - **Level 90:** Danse Macabre through the crowd, Last Waltz, Final Curtain, which fills the combo, and Last Waltz again
 
-### Windhover, a sample
+### Windhover, Galewing, Skyreaver
 
-![Crossing Gale](media/guide/windhover.jpg)
+![Open Sky](media/guide/skyreaver.jpg)
 
-A third path for the Shade, still being made. Only a **Test hero** can take it: Test Tools, Windhover, level 60 to have most skills. It has no
-third job yet. Main stat LUK, weapon dagger, which turns into the Vane in the Windhover's hands.
+**Gauge: Wind.** Two stances, and your main attack is another one in each. Your dagger turns into the Vane, which folds and opens with them.
 
-**Gauge: Wind.** Two stances with one main skill, Windcut:
-
-| | Stoop, blade folded | Hover, blade open |
+| | Stoop: teal wind, blade folded | Hover: golden wings, blade open |
 | --- | --- | --- |
-| Windcut | Dash through everyone ahead. One Wind for each enemy passed, three at most | Spends one Wind on a slash that flies through the whole line. Without Wind it is only a breeze |
+| Main attack | Dash through everyone ahead. One Wind for each enemy passed, three at most | Spends one Wind on a slash that flies through the whole line. Without Wind it is only a breeze |
 | Also | Walks faster. Hold the key to go back and forth through a crowd | Plain attacks fly too, and you fall slowly while cutting |
 
 - **Bread and butter:** Windcut until the Wind is full, Turn the Wind, three slashes, Turn the Wind
 - **Turn the Wind** with full Wind also cuts everything around you. That costs two Wind and leaves three for slashes
 - **One tough enemy:** Crossing Gale right in front of it with full Wind, so that all three slashes hit
 - **In trouble:** Slipstream. Every enemy a slash hits brings it back sooner
+- **Level 60:** every Galecut lands a second time a moment later. Turn first, then Storm Front: the turn makes it stronger. In Stoop it goes
+  through them three times and nobody can touch you, in Hover it is one slash as tall as a house. Updraft gives two Wind at once
+- **Level 90:** call the Windmate, which always fights in the other stance. Open Sky gives you both stances for a while: every Skycut dashes
+  and flies, and costs no Wind
 
 ## Equipment
 

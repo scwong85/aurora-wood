@@ -25,7 +25,7 @@ GDScript.
 
 ## What is in it
 
-- Levels 1 to 100: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, pick one of ten second
+- Levels 1 to 100: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, pick one of eleven second
   jobs at level 30, master it as a third job at level 60, and
   finish it as a fourth job at level 90.
 - 63 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky, a ruined
@@ -33,7 +33,7 @@ GDScript.
 - 66 monsters, including twelve bosses that fight in three or four phases with telegraphed attacks.
 - The Shifting Wood: random dungeons from level 30, with an endless one at level 100.
 - Co-op: up to four heroes share the whole world, over the internet or the same Wi-Fi. Trade, dance, and beat bosses that need all of you.
-- Crafting: gear, scrolls, potions and ten class sets.
+- Crafting: gear, scrolls, potions and eleven class sets.
 - 344 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 104 quests and random
   item stats.
 - A sand strider to ride on land, and a seahorse to ride under water, where jumping is swimming.
@@ -69,6 +69,7 @@ level 90, is behind the next one: the Hall of Tomorrows.
 | Ranger | Marksman | Hawkshot | Starpiercer |
 | Shade | Nightblade | Moonshade | Nightweaver |
 | Shade | Duelist | Phantom | Wraithdancer |
+| Shade | Windhover | Galewing | Skyreaver |
 
 Each third job adds six skills, one of them a signature skill. Each fourth job adds five: among them a passive skill that
 changes how the line plays, and an ultimate you can use once a minute. Every line has its own way of fighting, and its own gauge
@@ -93,6 +94,8 @@ under the health bar:
   that throws what you throw. Press it again to change places.
 - **Duelist, Phantom**: Slip Through puts you behind the enemy ahead. Hits from behind are stronger and give two combo
   points; finishers spend them. Vanish hides you until your next strike.
+- **Windhover, Galewing**: two stances. In Stoop, with teal wind around you, attacks dash through enemies and gather Wind. In
+  Hover, with golden wings, they spend it on slashes that fly through the whole line. Turn the Wind changes between them.
 
 ## Getting around
 
@@ -143,7 +146,6 @@ Turn on **Test hero** when you create a hero. Test Tools then opens by itself, a
 
 - Become any class at any level, with points spent and gear worn for you, or leave both to do yourself
 - Level up one or five at a time, or refund all points
-- Try jobs that are still being made. Now: [Windhover](docs/play-guide.md#windhover-a-sample), a Shade who changes stance
 - Heal, take coins and potions, or switch on **Never faint**
 - Go straight to any map, with its boss back
 

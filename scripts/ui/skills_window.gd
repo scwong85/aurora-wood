@@ -157,6 +157,7 @@ static func describe(skill: Dictionary, level: int) -> String:
 		"final_attack": "% chance of an extra hit", "coin_find": "% coins from monsters",
 		"edge_power": "%% damage for each %s" % _pip(skill), "pillar_power": "% shattered pillar damage",
 		"shatter_power": "% shatter damage", "far_power": "% damage to far enemies", "shadow_power": "% shadow strength", "back_power": "% backstab damage",
+		"turn_power": "% damage after a turn",
 		"parry_heal": "% HP on a parry", "pet_damage": "% pet damage", "gauge_bonus": "more %s at most" % _pip(skill),
 	}
 	for key: String in stats:
@@ -172,6 +173,12 @@ static func describe(skill: Dictionary, level: int) -> String:
 		parts.append("only with a " + " or ".join(kinds))
 	if skill.has("slash"):
 		parts.append("%d%% as a flying slash" % int(Scaling.value(skill["damagePercent"], level) * float(skill["slash"]["percent"]) / 100.0))
+	if skill.has("echo"):
+		parts.append("a second cut with %d%%" % int(skill["echo"]))
+	if skill.has("share"):
+		parts.append("%d%% of your damage" % int(Scaling.value(skill["share"], level)))
+	if skill.has("both"):
+		parts.append("both stances for %.1fs" % Scaling.value(skill["both"], level))
 	if skill.has("spends"):
 		parts.append("+%d%% for each %s spent" % [int(skill["spends"]["percent"]), _pip(skill)])
 	if skill.has("shield_pct"):

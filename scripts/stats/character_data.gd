@@ -10,6 +10,7 @@ const EQUIP_SLOTS: Array[String] = [
 ## Stats only class sets give. Each changes how one job line plays.
 const PERKS: Array[String] = [
 	"gauge_keep", "dive_power", "charge_speed", "relight", "refreeze", "shield_size", "pet_speed", "aim_speed", "moon_luck", "ambush_kill",
+	"wind_luck",
 ]
 const AP_PER_LEVEL: int = 5
 const SP_PER_LEVEL: int = 3
@@ -160,12 +161,6 @@ func _next_job_open(at_level: int) -> bool:
 	return false
 
 
-## The jobs this hero may choose next. Samples are unfinished lines, for test heroes only.
-func jobs_ahead() -> Array:
-	return DB.classes.keys().filter(func(id: String) -> bool:
-		return DB.classes[id]["from"] == class_id and (TestBench.active(self) or not DB.classes[id].get("sample", false)))
-
-
 func can_advance(target: String) -> bool:
 	var def: Dictionary = DB.classes.get(target, {})
 	return not def.is_empty() and def.get("from", "") == class_id \
@@ -307,7 +302,7 @@ func derived() -> Dictionary:
 		"pillar_power": 0.0, "shatter_power": 0.0, "far_power": 0.0, "shadow_power": 0.0, "back_power": 0.0,
 		"gauge_bonus": 0.0,
 		"gauge_keep": 0.0, "dive_power": 0.0, "charge_speed": 0.0, "relight": 0.0, "refreeze": 0.0, "shield_size": 0.0,
-		"pet_speed": 0.0, "aim_speed": 0.0, "moon_luck": 0.0, "ambush_kill": 0.0,
+		"pet_speed": 0.0, "aim_speed": 0.0, "moon_luck": 0.0, "ambush_kill": 0.0, "wind_luck": 0.0, "turn_power": 0.0,
 	}
 	for stat: String in STATS:
 		total[stat] = float(stats[stat])

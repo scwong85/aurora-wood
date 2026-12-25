@@ -1,5 +1,5 @@
 extends PlaystyleTest
-## Windhover, a sample job for test heroes: dash through enemies for Wind, change stance, and send slashes back.
+## The Windhover line: dash through enemies for Wind, change stance, and send slashes back.
 
 
 func _wind() -> WindStyle:
@@ -9,18 +9,6 @@ func _wind() -> WindStyle:
 func _open() -> void:
 	_cast("turn_the_wind")
 	player.attack_lock = 0.0
-
-
-func test_only_test_heroes_may_choose_it() -> void:
-	var hero: CharacterData = CharacterData.create("Testa", "relaxed")
-	TestBench.rebuild(hero, "shade", 30, false, false)
-	assert_eq(hero.jobs_ahead(), ["nightblade", "duelist"])
-	hero.flags[TestBench.FLAG] = true
-	assert_true("windhover" in hero.jobs_ahead())
-	TestBench.rebuild(hero, "windhover", 60, true, true)
-	assert_eq(hero.class_id, "windhover")
-	assert_eq(hero.jobs_ahead(), [])
-	assert_between(DB.skills_for("windhover").size(), 8, 12)
 
 
 func test_a_dash_goes_through_everybody_and_gives_wind_for_each() -> void:
@@ -68,7 +56,7 @@ func test_hover_sends_slashes_and_spends_wind() -> void:
 	await _hero("windhover")
 	_open()
 	assert_true(_wind().open)
-	assert_string_contains(_wind().note(), "Hover")
+	assert_string_contains(_wind().note(), "HOVER")
 	player.gauge.gain(1)
 	var near: Monster = _dummy(120.0)
 	var far: Monster = _dummy(320.0)
@@ -168,3 +156,193 @@ func test_hovering_falls_slowly_while_cutting() -> void:
 	_cast("windcut")
 	await wait_physics_frames(14)
 	assert_lt(player.velocity.y, 130.0)
+
+
+func _around() -> Array:
+	return player.doll._around.get_children().filter(func(layer: Fx) -> bool: return not layer.ending).map(func(layer: Fx) -> String: return str(layer.recipe["shape"]))
+
+
+func test_each_stance_has_its_own_aura_and_colour() -> void:
+	await _hero("windhover")
+	await wait_physics_frames(2)
+	assert_true("wind" in _around() and not "wings" in _around())
+	var folded: Color = player.style.tone()
+	_open()
+	await wait_physics_frames(2)
+	assert_true("wings" in _around() and not "wind" in _around())
+	assert_ne(player.style.tone(), folded)
+	TestBench.rebuild(Game.hero, "duelist", 60, true, true)
+	Events.stats_changed.emit()
+	await wait_physics_frames(3)
+	assert_eq(_around(), [], "other jobs have none")
+
+
+func test_friends_see_the_stance() -> void:
+	await _hero("skyreaver", 100)
+	_open()
+	var friend: Ally = Ally.new()
+	add_child_autofree(friend)
+	friend.dress({"name": "Fern", "level": 100, "title": "", "class": "skyreaver", "look": {}, "gear": {"weapon": "dawnwood_dagger"}, "costume": {}})
+	assert_string_ends_with(friend.doll._sprites["weapon"].texture.resource_path, "vane_1.png")
+	friend.hear_move(Ally.report(player))
+	assert_string_ends_with(friend.doll._sprites["weapon"].texture.resource_path, "vane_2.png")
+	assert_eq(friend.doll._stance, "stance:hover")
+
+
+# --- Galewing ---------------------------------------------------------------------------------
+
+func test_every_cut_of_a_galewing_lands_twice() -> void:
+	await _hero("galewing")
+	var monster: Monster = _dummy(60.0)
+	_cast("galecut")
+	await wait_physics_frames(24)
+	var first: int = _loss(monster)
+	assert_gt(first, 0)
+	assert_eq(player.gauge.value, 1)
+	await wait_physics_frames(26)
+	assert_gt(_loss(monster), first, "after a dash")
+	assert_eq(player.gauge.value, 1, "the echo gives no Wind")
+	monster.free()
+	_open()
+	player.gauge.gain(1)
+	var far: Monster = _dummy(200.0)
+	_cast("galecut")
+	var falls: Dictionary = {}
+	for i: int in 70:
+		await wait_physics_frames(1)
+		falls[_loss(far)] = true
+	assert_gt(falls.size(), 5, "four hits and the echo")
+
+
+func test_a_turn_strengthens_the_next_skill() -> void:
+	await _hero("galewing")
+	var power: float = 1.0 + float(Game.stats()["turn_power"]) / 100.0
+	assert_gt(power, 1.3)
+	_open()
+	var spec: Dictionary = SkillCaster.spec_for(DB.skills["crossing_gale"], 1)
+	var plain: float = float(spec["percent"])
+	player.style.prepare(spec)
+	assert_almost_eq(float(spec["percent"]), plain * power, 0.1)
+	spec = SkillCaster.spec_for(DB.skills["crossing_gale"], 1)
+	player.style.prepare(spec)
+	assert_almost_eq(float(spec["percent"]), plain, 0.1, "only one")
+
+
+func test_updraft_lifts_the_hero_and_gives_wind() -> void:
+	await _hero("galewing")
+	var monster: Monster = _dummy(50.0)
+	var ground: float = player.global_position.y
+	_cast("updraft")
+	var top: float = ground
+	for i: int in 45:
+		await wait_physics_frames(1)
+		top = minf(top, player.global_position.y)
+	assert_lt(top, ground - 70.0)
+	assert_gt(_loss(monster), 0)
+	assert_eq(player.gauge.value, 2)
+
+
+func test_storm_front_is_another_skill_in_each_stance() -> void:
+	await _hero("galewing")
+	var near: Monster = _dummy(60.0)
+	_cast("storm_front")
+	await wait_physics_frames(18)
+	assert_true(player.style.busy())
+	assert_false(player.hurt(near.def, 500.0, 0.0, false, near), "nobody can touch it")
+	var ways: Dictionary = {}
+	for i: int in 50:
+		await wait_physics_frames(1)
+		ways[player.facing] = true
+	assert_false(player.style.busy())
+	assert_eq(ways.size(), 2, "there and back")
+	var stoop: int = _loss(near)
+	assert_gt(stoop, 0)
+	near.free()
+	player.place(MapData.feet(20, 20))
+	await wait_physics_frames(5)
+	_open()
+	var far: Monster = _dummy(420.0)
+	var high: Monster = _dummy(200.0)
+	high.global_position.y -= 90.0
+	var x: float = player.global_position.x
+	_cast("storm_front")
+	await wait_physics_frames(110)
+	assert_almost_eq(player.global_position.x, x, 3.0)
+	assert_gt(_loss(high), 0, "as tall as a house")
+	assert_between(float(_loss(far)) / stoop, 0.5, 2.0, "both are worth the same")
+
+
+# --- Skyreaver --------------------------------------------------------------------------------
+
+func test_the_windmate_takes_the_other_stance() -> void:
+	await _hero("skyreaver", 100)
+	Game.hero.skills["windmate"] = 5
+	_cast("windmate")
+	assert_true(Game.hero.buffs.has("windmate"))
+	var behind: Monster = _dummy(-200.0)
+	var near: Monster = _dummy(50.0)
+	_cast("windcut")
+	await wait_physics_frames(50)
+	assert_gt(_loss(near), 0)
+	near.free()
+	behind.free()
+	player.place(MapData.feet(20, 20))
+	await wait_physics_frames(4)
+	_open()
+	player.gauge.spend()
+	var beside: Monster = _dummy(100.0)
+	var specs: int = player.gauge.value
+	_cast("windcut")
+	await wait_physics_frames(50)
+	assert_gt(_loss(beside), 0)
+	assert_eq(player.gauge.value, specs + 1, "its dive brings one Wind")
+
+
+func test_open_sky_holds_both_stances() -> void:
+	await _hero("skyreaver", 100)
+	Game.hero.skills["open_sky"] = 5
+	Events.stats_changed.emit()
+	_dummy(80.0)
+	_cast("open_sky")
+	await wait_physics_frames(100)
+	assert_gt(_wind().both, 4.0)
+	assert_eq(player.doll._stance, "stance:both")
+	assert_eq(player.gauge.value, player.gauge.most())
+	var far: Monster = _dummy(330.0)
+	var before: int = _loss(far)
+	var x: float = player.global_position.x
+	_cast("skycut")
+	await wait_physics_frames(50)
+	assert_gt(player.global_position.x, x + 60.0, "dashes")
+	assert_gt(_loss(far), before, "and flies")
+	assert_eq(player.gauge.value, player.gauge.most(), "for free")
+	_wind().both = 0.01
+	await wait_physics_frames(3)
+	assert_eq(player.doll._stance, "stance:stoop")
+
+
+func test_ever_aloft_gives_wind_back() -> void:
+	await _hero("skyreaver", 100)
+	Game.hero.skills["ever_aloft"] = 5
+	Events.stats_changed.emit()
+	assert_eq(player.gauge.most(), 7)
+	_dummy(60.0)
+	_dummy(-60.0)
+	player.gauge.gain(9)
+	_cast("turn_the_wind")
+	await wait_physics_frames(15)
+	assert_eq(player.gauge.value, 7)
+
+
+func test_the_weathervane_set_keeps_wind() -> void:
+	await _hero("skyreaver", 100)
+	TestBench.wear_class_set(Game.hero)
+	Game.mark_dirty()
+	assert_eq(int(Game.stats()["wind_luck"]), 40)
+	_open()
+	var kept: int = 0
+	for i: int in 200:
+		player.gauge.gain(9)
+		player.style.prepare(SkillCaster.spec_for(DB.skills["skycut"], 1))
+		kept += int(player.gauge.value == player.gauge.most())
+	assert_between(kept, 50, 110)

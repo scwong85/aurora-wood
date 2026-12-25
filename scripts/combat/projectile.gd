@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 		rotation += delta * 22.0
 	if _returning:
 		_fly_home()
-	var path: Rect2 = Rect2(from, Vector2.ZERO).expand(global_position).grow(7.0)
+	var path: Rect2 = Rect2(from, Vector2.ZERO).expand(global_position).grow(float(spec.get("girth", 7.0)))
 	_check_monsters(path)
 	if _returning:
 		if _travelled > reach * 3.0:

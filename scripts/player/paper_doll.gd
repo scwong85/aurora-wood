@@ -93,6 +93,8 @@ var _time: float = 0.0
 var _worn: String = ""
 var _weapon: Dictionary = {}
 var _held: String = ""
+var _stance: String = ""
+var _around: Node2D = Node2D.new()  # what a stance looks like, behind the hero
 var _steps: float = 0.0
 var _shimmers: bool = false
 var _shimmer: float = 0.0
@@ -104,6 +106,7 @@ var _marks: GestureMarks = GestureMarks.new()
 
 
 func _init() -> void:
+	add_child(_around)
 	add_child(_aura)
 	add_child(_rig)
 	for layer: String in LAYERS:
@@ -152,6 +155,21 @@ func hold(look: String) -> void:
 		_held = look
 		_arm()
 		_show_frame()
+
+
+## Keeps the looping `aura` of an entry in data/effects/ behind the hero, for as long as a stance lasts. "" shows none.
+func surround(look: String, size: float = 1.0) -> void:
+	if look == _stance:
+		return
+	_stance = look
+	for layer: Fx in _around.get_children():
+		layer.ending = true
+	for data: Dictionary in (DB.effects.get(look, {}) as Dictionary).get("aura", []):
+		var layer: Fx = Fx.new()
+		layer.setup(data.merged({"loop": true}), Color.WHITE)
+		layer.position = Vector2(float(data.get("x", 0)), float(data.get("y", 0)))
+		layer.scale = Vector2.ONE * size
+		_around.add_child(layer)
 
 
 func _arm() -> void:

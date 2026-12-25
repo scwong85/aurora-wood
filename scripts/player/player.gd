@@ -105,6 +105,8 @@ func place(point: Vector2) -> void:
 	global_position = point
 	velocity = Vector2.ZERO
 	_rope = {}
+	_drop = 0.0
+	fall_through(false)  # climbing and dropping switch platforms off
 	_safe_spot = point
 	camera.reset_smoothing()
 	reset_physics_interpolation()

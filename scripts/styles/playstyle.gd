@@ -45,6 +45,11 @@ func note() -> String:
 	return str(player.gauge.rules().get("name", ""))
 
 
+## Colour of the gauge.
+func tone() -> Color:
+	return Color(str(player.gauge.rules().get("c", "ffc94a")))
+
+
 ## True while the style itself moves or holds the hero, so no other action may start.
 func busy() -> bool:
 	return false

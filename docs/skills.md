@@ -466,3 +466,43 @@ From level 90. Follows Phantom.
 | <img src="../assets/ui/skills/danse_macabre.png" width="40"> | **Danse Macabre** | active | 10 | 76 | 7.0 s | Ask up to six enemies for a dance, one after the other, always from behind. |
 | <img src="../assets/ui/skills/final_curtain.png" width="40"> | **Final Curtain** | ultimate | 5 | 225 | 60.0 s | Ultimate. The lights go out, and when they come back it is over. Always strikes as if from hiding. Fills your combo. |
 | <img src="../assets/ui/skills/afterimage.png" width="40"> | **Afterimage** | passive | 5 |  |  | After stepping behind an enemy, your next strike is 10% stronger per level and earns one more combo point. |
+
+### Windhover
+
+From level 30. Follows Shade.
+
+| | Skill | Kind | Level | Mana | Wait | What it does |
+| --- | --- | --- | --- | --- | --- | --- |
+| <img src="../assets/ui/skills/windcut.png" width="40"> | **Windcut** | active | 20 | 22 |  | Stoop: dash through everyone ahead, and gain Wind for each enemy passed. Hover: spend one Wind on a slash that flies through the whole line. |
+| <img src="../assets/ui/skills/turn_the_wind.png" width="40"> | **Turn the Wind** | stance | 10 | 10 | 0.6 s | Change between Stoop, folded for speed, and Hover, open for slashes. With full Wind the change itself cuts everything around you, for two Wind. |
+| <img src="../assets/ui/skills/slipstream.png" width="40"> | **Slipstream** | movement | 10 | 8 | 3.0 s | Ride the wind through danger, untouchable for a moment, and gain one Wind. Every enemy a slash hits brings it back sooner. |
+| <img src="../assets/ui/skills/crossing_gale.png" width="40"> | **Crossing Gale** | active | 20 | 46 | 5.0 s | Three great slashes that spread as they fly. Close by, all three hit. Spends all your Wind. |
+| <img src="../assets/ui/skills/vane_mastery.png" width="40"> | **Vane Mastery** | passive | 15 |  |  | Steadier damage and better aim. In your hand a dagger becomes the Vane. |
+| <img src="../assets/ui/skills/tailwind.png" width="40"> | **Tailwind** | buff | 15 | 32 | 5.0 s | The wind is on your side: attack and critical rate rise. |
+| <img src="../assets/ui/skills/hollow_bones.png" width="40"> | **Hollow Bones** | passive | 10 |  |  | Light as a bird. Faster hands, and harder to hit. |
+| <img src="../assets/ui/skills/falcons_eye.png" width="40"> | **Falcon's Eye** | passive | 15 |  |  | Sees the gap from high above. Critical hits land harder. |
+
+### Galewing
+
+From level 60. Follows Windhover.
+
+| | Skill | Kind | Level | Mana | Wait | What it does |
+| --- | --- | --- | --- | --- | --- | --- |
+| <img src="../assets/ui/skills/galecut.png" width="40"> | **Galecut** | active | 20 | 38 |  | Windcut, but the wind comes after you: every cut lands a second time a moment later. Dashes in Stoop, flies in Hover. |
+| <img src="../assets/ui/skills/crosswind.png" width="40"> | **Crosswind** | passive | 20 |  |  | Turning throws them off. After Turn the Wind your next skill hits harder, and so does the cut of a turn with full Wind. |
+| <img src="../assets/ui/skills/plumage.png" width="40"> | **Storm Plumage** | passive | 20 |  |  | Feathers that rain, hail and swords run off. |
+| <img src="../assets/ui/skills/updraft.png" width="40"> | **Updraft** | active | 20 | 46 | 5.0 s | A pillar of wind strikes everyone close, may stun them, and throws you high into the air. Gives two Wind when it hits. |
+| <img src="../assets/ui/skills/second_wind.png" width="40"> | **Second Wind** | passive | 20 |  |  | Faster hands, longer life, deeper cuts. |
+| <img src="../assets/ui/skills/storm_front.png" width="40"> | **Storm Front** | active | 30 | 110 | 8.0 s | Signature finisher, one for each stance. Stoop: through them, back, and through again, where nobody can touch you. Hover: one slash as tall as a house. Spends all your Wind. |
+
+### Skyreaver
+
+From level 90. Follows Galewing.
+
+| | Skill | Kind | Level | Mana | Wait | What it does |
+| --- | --- | --- | --- | --- | --- | --- |
+| <img src="../assets/ui/skills/skycut.png" width="40"> | **Skycut** | active | 10 | 60 |  | Five cuts and their echo. The slash of Hover is so tall that nobody jumps over it. |
+| <img src="../assets/ui/skills/clear_skies.png" width="40"> | **Clear Skies** | passive | 10 |  |  | Nothing between you and them but air. |
+| <img src="../assets/ui/skills/windmate.png" width="40"> | **Windmate** | mate | 10 | 90 | 24.0 s | A kestrel made of wind fights at your side, always in the other stance: when you dash it throws a slash, and when you throw one it dives. |
+| <img src="../assets/ui/skills/open_sky.png" width="40"> | **Open Sky** | ultimate | 5 | 225 | 60.0 s | Ultimate. The sky comes apart, and for a while there is only one stance: both. Every cut dashes and flies, and costs no Wind. Fills your Wind. |
+| <img src="../assets/ui/skills/ever_aloft.png" width="40"> | **Ever Aloft** | passive | 5 |  |  | The cut of a turn with full Wind is 10% stronger per level, and gives a Wind back for each enemy it hits, two at most. |

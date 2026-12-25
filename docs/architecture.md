@@ -33,8 +33,7 @@ never reference the interface. An open window pauses the scene tree.
 - **Recipe**: add it to `recipes.json`: what it makes, what it `needs`, its price, and the page it is on.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
   weapon. Later jobs open at the levels in `JobWindow.LEVELS`, after the quests in
-  `JobWindow.TRIALS`. `"sample": true` marks a line that is not finished: only test heroes can choose it, and the tests for complete lines
-  and `docs/skills.md` leave it out. `"blade"` shows another weapon in the hero's hands (`WindStyle.blade_for`, `PaperDoll.hold`).
+  `JobWindow.TRIALS`. `"blade"` shows another weapon in the hero's hands (`WindStyle.blade_for`, `PaperDoll.hold`).
 - **Quest**: add it to `quests.json` with its giver, objectives and rewards. A goal is `kill`, `collect`, `visit`, `talk`, `use` (an item) or `do`:
   something done in a window, which needs a `text` and calls `Game.record_quest("do", ...)`: `stat`, `skill`, `scroll`, `store`, `salvage`, `craft`
   or `wagon`. `rewards.gear` names one item for each first job. `tests/unit/test_early_quests.gd` plays levels 1 to 30 on paper: it fails when
@@ -48,6 +47,7 @@ never reference the interface. An open window pauses the scene tree.
 To remove a skill, delete its data, look and icon, and add its id and tier to `CharacterData.RETIRED`, so saved heroes get
 their points back.
 
+`tests/integration/test_platforms.gd` puts the hero on both ends of every platform of every map.
 `tests/unit/test_content.gd` catches broken references, missing art, unreachable platforms or portals, and level ranges
 where fights would be too long or too deadly.
 
@@ -139,6 +139,8 @@ A job line gets its own way of playing from a few parts, all driven by data:
 - **Fourth jobs** keep the style of the third job. Their passive skills change its rules through stats the style asks for, such as
   `endless_sky` or `crossing_blades`, and `gauge_bonus` raises the gauge's limit. A skill with `builds` adds to the gauge once
   per cast, and one with `fills` fills it. `ultimate` skills send `Events.ultimate_cast`, which shows the `CutIn` banner.
+- **Stances** (`WindStyle`): the same skill does something else in each. A `slash` block says what it is as a flying slash, `echo` how strong its
+  second cut is, and `stance:...` in `data/effects/` is what circles the hero (`PaperDoll.surround`). Friends see it through `Ally.Flag`.
 - `mobile` in `classes.json` lets a job walk while it shoots.
 
 ## Combat

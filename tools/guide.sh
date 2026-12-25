@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 parts=("$@")
-[[ $# -gt 0 ]] || parts=(text windows blade_sovereign wyrmlord titan sunheart stormcrown dawnkeeper wildheart starpiercer nightweaver wraithdancer)
+[[ $# -gt 0 ]] || parts=(text windows blade_sovereign wyrmlord titan sunheart stormcrown dawnkeeper wildheart starpiercer nightweaver wraithdancer skyreaver)
 mkdir -p docs/media/guide
 part() {
 	xvfb-run -a -s "-screen 0 1280x720x24" "${GODOT:-godot}" --path . --resolution 1280x720 --rendering-driver opengl3 --audio-driver Dummy \

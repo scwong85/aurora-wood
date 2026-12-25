@@ -221,6 +221,17 @@
       "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
     }
   },
+  "weathervane": {
+    "name": "Weathervane Set",
+    "job": "windhover",
+    "pieces": ["weathervane_hat", "weathervane_top", "weathervane_trousers", "weathervane_boots", "weathervane_gloves"],
+    "bonus": {
+      "2": {"luk": 40, "dex": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"wind_luck": 40},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
   "homecoming": {
     "name": "Homecoming Set",
     "pieces": ["undertow_earring", "promise_ring", "homelight_pendant", "sailcloth_mantle"],

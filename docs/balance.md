@@ -84,6 +84,20 @@ The aim was about 15% around the average, not the same number for everyone. Stil
 one target at level 10, the Blademaster is slow in groups at level 30, and the Dragoon at level 60, before Heavenfall, is still 19% low.
 The Dragoon's thrust cannot simply grow: it would kill ordinary monsters in one blow.
 
+## The Windhover line
+
+It joined in 0.27.0, so it has no numbers from before. Two fights of 25 seconds each, 100% is the average of all eleven jobs of that level:
+
+| Job | Level | Group | Boss |
+| --- | --- | --- | --- |
+| Windhover | 45 | 98% | 106% |
+| Galewing | 60 | 84% | 124% |
+| Galewing | 75 | 101% | 104% |
+| Skyreaver | 100 | 99% | 123% |
+
+The Skyreaver is strong against one target, but still behind the Wraithdancer (135% in the same fights). The bot always turns at the right moment.
+A player who does not will be lower.
+
 ## The Lancer line
 
 The numbers were low, and the rhythm was easy to lose. With a pause of a moment before each action, a Dragoon kept only 60% of the damage.
