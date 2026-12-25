@@ -260,6 +260,27 @@ close and protects you.
 - The colour of the slot shows how rare an item is. The best pieces come from bosses.
 - Accessories (cape, earring, pendant, two rings) fit every class.
 
+### Costumes
+
+A costume covers your gear and only changes how you look. Stats, sets and upgrades still come from the gear underneath. Open **Costumes** in the
+Equipment window, or talk to Stylist Lark. Every hero can wear every costume, at any level.
+
+| Costume | What it is | How to get it |
+| --- | --- | --- |
+| Field Watcher | A scarecrow with a crow on the hat | Lark, 1,200 coins |
+| Honey Keeper | A beekeeper with a veil and a hive on the back | Lark, 6,000 coins |
+| Blossom Dance | A festival dress with a crown of flowers | Lark, 15,000 coins |
+| Opening Night | A tailcoat, ruffles and a tall hat | Lark, 40,000 coins |
+| First Snow | A quilted winter coat with a rucksack | Achievement: see 15 places |
+| Lantern Moth | A dusky gown with moth wings | Achievement: your first run of the Shifting Wood |
+| Deep Bell | An old diving suit with a copper helmet | Achievement: defeat 5 different bosses |
+
+- **Wear set** puts on all of it. The three small pictures are the hat, outfit and cape, so you can mix sets.
+- **Try on** shows a costume you do not have yet. Only Lark can sell it to you.
+- **Hide my hat** and **Hide my cape** show neither gear nor costume there.
+- A costume stays yours and takes no room in the bag. Weapons and shields always show as they are.
+- The glow around a full outfit of the best gear shows only while no costume or hidden hat covers it.
+
 ### Sets
 
 Wear several pieces of a set for more. The Equipment window shows what is on.

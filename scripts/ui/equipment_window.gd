@@ -1,6 +1,6 @@
 class_name EquipmentWindow
 extends GameWindow
-## Worn gear around a live paper-doll preview. Press a slot to take the item off.
+## Worn gear around a live paper-doll preview. Press a slot to take the item off. Costumes are put on over it.
 
 const LEFT: Array[String] = ["hat", "earring", "pendant", "top", "bottom", "shoes"]
 const RIGHT: Array[String] = ["weapon", "shield", "gloves", "cape", "ring1", "ring2"]
@@ -13,7 +13,12 @@ func _build() -> void:
 	set_title("Equipment")
 	body.add_child(_content)
 	body.add_child(_sets)
-	body.add_child(UiTheme.label("Press a slot to take that item off.", 14, UiTheme.INK_SOFT))
+	var line: HBoxContainer = UiTheme.row(12)
+	var hint: Label = UiTheme.label("Press a slot to take that item off.", 14, UiTheme.INK_SOFT)
+	hint.size_flags_horizontal = SIZE_EXPAND_FILL
+	line.add_child(hint)
+	line.add_child(UiTheme.button("Costumes", func() -> void: ui.open_wardrobe(), 140))
+	body.add_child(line)
 
 
 func refresh() -> void:

@@ -258,14 +258,14 @@ func _on_led_by(id: int) -> void:
 # --- Who is who -----------------------------------------------------------------------------------
 
 func _stranger() -> Dictionary:
-	return {"name": "Friend", "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "map": "", "ready": false, "running": false, "direct": false, "test": false}
+	return {"name": "Friend", "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "costume": {}, "map": "", "ready": false, "running": false, "direct": false, "test": false}
 
 
 func _myself() -> Dictionary:
 	var gear: Dictionary = {}
 	for slot: String in Game.hero.equipment:
 		gear[slot] = str(Game.hero.equipment[slot]["id"])
-	return {"name": Game.hero.name, "level": Game.hero.level, "class": Game.hero.class_id, "title": str(Game.hero.flags.get("title", "")), "look": Game.hero.look.duplicate(), "gear": gear,
+	return {"name": Game.hero.name, "level": Game.hero.level, "class": Game.hero.class_id, "title": str(Game.hero.flags.get("title", "")), "look": Game.hero.look.duplicate(), "gear": gear, "costume": Game.hero.costume.duplicate(),
 		"map": "wood" if Game.world != null and Game.world.run != null else str(Game.world.map.def["id"]) if Game.world != null and Game.world.map != null else Game.hero.map_id,
 		"ready": bool((members.get(me, {}) as Dictionary).get("ready", false)), "running": Game.world != null and Game.world.run != null,
 		"direct": wants_direct(), "test": TestBench.active(Game.hero)}
@@ -283,7 +283,7 @@ static func _is_on(value: Variant) -> bool:
 
 ## Takes only what fits from what a friend says about themselves.
 static func tidy(info: Dictionary) -> Dictionary:
-	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "map": "",
+	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "costume": Costumes.tidy(info.get("costume")), "map": "",
 		"ready": _is_on(info.get("ready")), "running": _is_on(info.get("running")), "direct": _is_on(info.get("direct")), "test": _is_on(info.get("test"))}
 	if clean["name"] == "":
 		clean["name"] = "Friend"

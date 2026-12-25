@@ -57,6 +57,9 @@ Paint gear with these colours only. The game swaps them per item:
 `gear_weapons.py` and `gear_wear.py` hold the designs. If a pose in `hero.py` changes, run `gear.py poses`, `views` and
 `masks` again, because they follow the same poses.
 
+Costumes are the exception: they keep the colours painted in `costumes.py`, and take none from an item. Each has a hat, a cape, a top with its
+gloves and a bottom with its shoes. Give every one a silhouette of its own.
+
 Hero layers share one camera and frame grid, so any clothes and weapon line up on every frame.
 
 The face is a layer too, but `hero.py OUT face` packs it into one small sheet: one block of cells per expression, plus

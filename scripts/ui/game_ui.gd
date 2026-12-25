@@ -268,6 +268,17 @@ func open_stylist() -> void:
 	_show("stylist", StylistWindow.new())
 
 
+func open_equipment() -> void:
+	_show("menu_equipment", EquipmentWindow.new())
+
+
+## Costumes can be put on anywhere, but only a stylist sells them.
+func open_wardrobe(at_stylist: bool = false) -> void:
+	var window: WardrobeWindow = WardrobeWindow.new()
+	window.at_stylist = at_stylist
+	_show("wardrobe", window)
+
+
 func open_job() -> void:
 	_show("job", JobWindow.new())
 

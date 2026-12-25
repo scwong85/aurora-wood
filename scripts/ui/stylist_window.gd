@@ -53,14 +53,17 @@ func _build() -> void:
 	side.add_child(_price)
 	_pay = UiTheme.button("Keep this look", _keep, 200)
 	side.add_child(_pay)
+	side.add_child(UiTheme.button("Costumes", func() -> void: ui.open_wardrobe(true), 200))
 
 
 func refresh() -> void:
 	var gear: Dictionary = {}
 	for slot: String in Game.hero.equipment:
-		if slot != "hat" or _hat:
-			gear[slot] = Game.hero.equipment[slot]["id"]
-	_doll.dress(_draft, gear)
+		gear[slot] = Game.hero.equipment[slot]["id"]
+	var costume: Dictionary = Game.hero.costume.duplicate()
+	if not _hat:
+		costume["hat"] = Costumes.HIDDEN
+	_doll.dress(_draft, gear, costume)
 	rebuild(_rows, _fill)
 	_price.text = "%d coins  ·  you have %d" % [cost(), Game.hero.coins]
 	_pay.disabled = _draft == Game.hero.look or Game.hero.coins < cost()

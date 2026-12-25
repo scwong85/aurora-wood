@@ -37,6 +37,9 @@ var mp: int = 20
 var coins: int = 0
 var inventory: Inventory = Inventory.new()
 var equipment: Dictionary = {}
+## Looks only, see Costumes: part -> what is worn over the gear, and the costumes bought.
+var costume: Dictionary = {}
+var wardrobe: Array = []
 var skills: Dictionary = {}
 var skill_keys: Array = []
 var item_keys: Array = []
@@ -436,7 +439,7 @@ func to_dict() -> Dictionary:
 		"name": name, "difficulty": difficulty, "permadeath": permadeath, "look": look.duplicate(),
 		"level": level, "exp": exp_points, "class": class_id, "stats": stats.duplicate(), "ap": ap,
 		"sp": sp.duplicate(), "hp": hp, "mp": mp, "coins": coins, "inventory": inventory.to_dict(),
-		"equipment": equipment.duplicate(true), "skills": skills.duplicate(),
+		"equipment": equipment.duplicate(true), "costume": costume.duplicate(), "wardrobe": wardrobe.duplicate(), "skills": skills.duplicate(),
 		"skill_keys": skill_keys.duplicate(), "item_keys": item_keys.duplicate(),
 		"quests": quests.duplicate(true), "flags": flags.duplicate(true), "map": town_id if DungeonMaps.is_dungeon(map_id) else map_id, "town": town_id,
 		"playtime": playtime, "born": born,
@@ -483,6 +486,7 @@ static func from_dict(data: Dictionary) -> CharacterData:
 		hero.item_keys[i] = saved_item_keys[i] if DB.items.has(saved_item_keys[i]) else ""
 	hero.quests = data.get("quests", {})
 	hero.flags = data.get("flags", {})
+	Costumes.restore(hero, data.get("costume"), data.get("wardrobe"))
 	var saved_map: String = str(data.get("map", ""))
 	hero.map_id = saved_map if DB.maps.has(saved_map) else "hearthwick"
 	var saved_town: String = str(data.get("town", ""))

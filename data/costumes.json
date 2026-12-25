@@ -1,0 +1,9 @@
+{
+  "field_watcher": {"name": "Field Watcher", "style": "Neutral", "desc": "Sackcloth, straw and a crow that was never scared of any of it.", "price": 1200, "hat": "hat_field", "top": "top_field", "bottom": "bottom_field", "cape": "cape_field"},
+  "honey_keeper": {"name": "Honey Keeper", "style": "Neutral", "desc": "A veil, long gloves and a hive on the back. The bees insisted on coming.", "price": 6000, "tucks": [2, 4], "hat": "hat_honey", "top": "top_honey", "bottom": "bottom_honey", "cape": "cape_honey"},
+  "blossom_dance": {"name": "Blossom Dance", "style": "Feminine", "desc": "Petal skirt, laced bodice and a crown picked this morning.", "price": 15000, "light_hat": true, "hat": "hat_blossom", "top": "top_blossom", "bottom": "bottom_blossom", "cape": "cape_blossom"},
+  "opening_night": {"name": "Opening Night", "style": "Masculine", "desc": "A plum tailcoat, fresh ruffles and a hat nobody can see past.", "price": 40000, "hat": "hat_opening", "top": "top_opening", "bottom": "bottom_opening", "cape": "cape_opening"},
+  "first_snow": {"name": "First Snow", "style": "Neutral", "desc": "Quilted coat, snowshoes and a rolled blanket, for roads without an inn.", "deed": "places_15", "hat": "hat_snow", "top": "top_snow", "bottom": "bottom_snow", "cape": "cape_snow"},
+  "lantern_moth": {"name": "Lantern Moth", "style": "Feminine", "desc": "A dusk-coloured gown, a soft collar and wings that find every light.", "deed": "wood_1", "light_hat": true, "hat": "hat_moth", "top": "top_moth", "bottom": "bottom_moth", "cape": "cape_moth"},
+  "deep_bell": {"name": "Deep Bell", "style": "Masculine", "desc": "A copper helmet, lead boots and a small bell for whoever waits above.", "deed": "bosses_5", "tucks": [1, 2, 3, 4, 5, 6, 7], "hat": "hat_diver", "top": "top_diver", "bottom": "bottom_diver", "cape": "cape_diver"}
+}

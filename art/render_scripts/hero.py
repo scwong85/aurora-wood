@@ -15,6 +15,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gear_wear  # noqa: E402
+import costumes  # noqa: E402,F401  adds its designs to gear_wear
 from hero_face import TURN, build_face, render_faces  # noqa: E402
 from toon import ball, cone, curve, empty, finish, pack, render, reset, save_blend, torus, tube  # noqa: E402
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.25.0
+
+- **Costumes:** wear what you like over your real gear. A costume only changes how you look. Your stats keep coming from the gear underneath, and it
+  shows again when you take the costume off
+  - Seven sets, each with a hat, an outfit and a cape: Field Watcher, Honey Keeper, Blossom Dance, Opening Night, First Snow, Lantern Moth and Deep Bell
+  - No class, level or gender limits. Put a whole set on at once, or mix the parts. You can also hide your hat or cape
+  - Stylist Lark sells four of them for coins. The other three come with achievements, also with those you already have
+  - Open **Costumes** from the Equipment window or at the stylist. Trying on is free
+  - Friends see your costume, and it shows on the title screen and wherever else your hero appears
+
 ## 0.24.1
 
 - **Web, choosing a save folder:** the browser asks a second question, if the site may edit files. The game now says so beforehand, and explains what

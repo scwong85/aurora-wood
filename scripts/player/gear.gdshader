@@ -5,6 +5,8 @@ shader_type canvas_item;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform vec4 trim : source_color = vec4(0.949, 0.757, 0.294, 1.0);
 uniform vec4 gem : source_color = vec4(0.37, 0.82, 1.0, 1.0);
+// Costumes keep the colours of their picture.
+uniform bool painted = false;
 uniform float shine = 0.0;
 uniform float glow = 0.0;
 uniform vec2 cells = vec2(1.0);
@@ -34,6 +36,9 @@ void fragment() {
 	vec3 color = mix(c * mix(vec3(1.0), tint.rgb, plain), min(high / 0.949, 1.05) * trim.rgb, gold);
 	if (jewel > 0.2) {
 		color = min(high * 1.05, 1.0) * mix(tint.rgb, gem.rgb * (1.0 + 0.35 * shine * pulse), jewel);
+	}
+	if (painted) {
+		color = c;
 	}
 	if (shine > 0.0) {
 		vec2 local = fract(UV * cells);

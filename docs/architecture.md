@@ -29,6 +29,7 @@ never reference the interface. An open window pauses the scene tree.
 - **Skill look**: add an entry with the skill's id in `data/effects/`. See "Skill looks" below.
 - **Gear set**: list its pieces and the bonus for each number of pieces in `sets.json`.
   A set with a `job` belongs to that job line, and its `perk` changes a number in the playstyle; see `CharacterData.PERKS`.
+- **Costume**: add it to `costumes.json` with a `price` or a `deed`, and draw it in `art/render_scripts/costumes.py`. See "Costumes" below.
 - **Recipe**: add it to `recipes.json`: what it makes, what it `needs`, its price, and the page it is on.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
   weapon. Later jobs open at the levels in `JobWindow.LEVELS`, after the quests in
@@ -189,6 +190,19 @@ These fields only change the picture, never the stats:
 bend, so each has only a few pictures and `poses.json` says where they go on every frame. This keeps a new weapon at about
 2 KB. `gear_mask.png` hides the parts that are behind an arm or the head. `GearSparks` draws the twinkles, and the aura for
 a hero whose hat, top, bottom, shoes, gloves and weapon are all tier 4 or better. All motion stops when "Full skill effects" is off.
+
+## Costumes
+
+`Costumes` (`scripts/items/costumes.gd`) holds the rules and never touches stats. `CharacterData.costume` says what is worn on each part (`hat`, `outfit`,
+`cape`, each a costume id or `hidden`) and `wardrobe` which ones were bought. A costume with a `deed` belongs to everybody who has reached that
+achievement, so nothing about it is saved. Test heroes own all of them.
+
+`Costumes.dressed()` merges gear and costume into one picture per layer, and `PaperDoll.dress()` draws that. An outfit also replaces the shoes
+and gloves. `painted` tells `gear.gdshader` to leave the colours alone. In `costumes.json`, `tucks` lists the hairstyles that go under a closed hat, and
+`light_hat` is for one that tall hair may stand up through.
+
+Saves and friends are not trusted: `Costumes.tidy()` drops unknown ids and parts, and `restore()` also drops what the hero does not own. The party
+sends `costume` with the look and gear; all its games have the same version, see `NetLink.version()`.
 
 ## Saves
 

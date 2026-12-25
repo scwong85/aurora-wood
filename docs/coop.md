@@ -36,6 +36,7 @@ From then on you see each other wherever you are on the same map.
   Hardcore heroes with permadeath cannot be helped.
 - **Help each other with skills.** See [Skills for the party](#skills-for-the-party).
 - **Titles.** The title you wear stands under your name for your friends. Titles come with achievements: Goals (G), **Achievements**.
+- **Costumes.** Your friends see the [costume](play-guide.md#costumes) you wear.
 - **Quests stay your own.** You talk to villagers and hand in quests yourself.
 - **Trials, Moonbell Crossing and the Wood of the Day** are for one hero each. The Wood of the Day is the same for all of you, so compare your times.
 - Windows pause the game only while no friend is on your map. The slower game speed setting waits as long.

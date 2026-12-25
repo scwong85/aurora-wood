@@ -113,32 +113,30 @@ func _init() -> void:
 	add_child(_marks)
 
 
-## look = {skin, hair, hair_color}; gear = {slot: item id}.
-func dress(look: Dictionary, gear: Dictionary) -> void:
+## look = {skin, hair, hair_color}; gear = {slot: item id}; costume = {part: costume id}, worn over the gear.
+func dress(look: Dictionary, gear: Dictionary, costume: Dictionary = {}) -> void:
 	# Picking up loot asks for this too, and loading the big sheets again would freeze the game for a moment.
-	var worn: String = JSON.stringify([look, gear])
+	var worn: String = JSON.stringify([look, gear, costume])
 	if worn == _worn:
 		return
 	_worn = worn
 	var old: Array = _sprites.values().map(func(sprite: GearSprite) -> Texture2D: return sprite.texture)
+	var shown: Dictionary = Costumes.dressed(gear, costume)
 	for layer: String in LAYERS:
 		_set_layer(layer, "", Color.WHITE)
 	_set_layer("body", "body", SKINS[clampi(int(look.get("skin", 0)), 0, SKINS.size() - 1)])
 	_set_layer("face", "face", Color.WHITE)
 	var hair_color: Color = HAIR_COLORS[clampi(int(look.get("hair_color", 0)), 0, HAIR_COLORS.size() - 1)]
 	var hair: int = clampi(int(look.get("hair", 0)), 0, HAIR_STYLES - 1)
-	var covered: bool = hair in TALL_HAIR and DB.item(str(gear.get("hat", ""))).has("look")
-	_set_layer("hair", "hair_%d%s" % [hair, "_hat" if covered else ""], hair_color)
+	_set_layer("hair", Costumes.hair_under(hair, shown, costume), hair_color)
 	_shimmers = hair_color == HAIR_COLORS[-1]
-	if not DB.item(str(gear.get("top", ""))).has("look"):
+	if not shown.has("top"):
 		_set_layer("top", "top_shirt", Color("cfc8ba"))
-	if not DB.item(str(gear.get("bottom", ""))).has("look"):
+	if not shown.has("bottom"):
 		_set_layer("bottom", "bottom", Color("8d8577"))
-	for slot: String in gear:
-		if slot in LAYERS:
-			var def: Dictionary = DB.item(str(gear[slot]))
-			if def.has("look"):
-				_sprites[slot].wear(def)
+	for layer: String in shown:
+		if layer in LAYERS:
+			_sprites[layer].wear(shown[layer])
 	var weapon: GearSprite = _sprites["weapon"]
 	_sparks.setup(weapon.gem, weapon.tier, weapon.reach)
 	_aura.setup(_sprites["top"].gem, GearSparks.OUTFIT.map(func(slot: String) -> int: return _sprites[slot].tier).min())
@@ -150,7 +148,7 @@ func dress_hero(hero: CharacterData) -> void:
 	var gear: Dictionary = {}
 	for slot: String in hero.equipment:
 		gear[slot] = hero.equipment[slot]["id"]
-	dress(hero.look, gear)
+	dress(hero.look, gear, hero.costume)
 
 
 func _set_layer(layer: String, look: String, tint: Color) -> void:
@@ -185,6 +183,11 @@ static func gestures() -> Array:
 
 func length(id: String) -> float:
 	return (ANIMS[id]["frames"] as Array).size() / float(ANIMS[id]["fps"])
+
+
+## True once an animation that plays only once has ended.
+func done() -> bool:
+	return _time >= length(anim)
 
 
 func set_flash(amount: float) -> void:

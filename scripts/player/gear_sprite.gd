@@ -117,6 +117,7 @@ func show_frame(index: int) -> void:
 static func paint(def: Dictionary) -> ShaderMaterial:
 	var made: ShaderMaterial = ShaderMaterial.new()
 	made.shader = SHADER
+	made.set_shader_parameter("painted", def.get("painted", false))
 	made.set_shader_parameter("tint", Color(str(def.get("tint", "ffffff"))))
 	made.set_shader_parameter("trim", Color(str(def.get("trim", "f2c14b"))))
 	made.set_shader_parameter("gem", Color(str(def.get("gem", "5fd0ff"))))

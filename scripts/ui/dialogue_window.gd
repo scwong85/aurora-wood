@@ -95,6 +95,7 @@ func _main_menu() -> void:
 			options.append(["Use the workbench", ui.open_crafting])
 		elif service == "style":
 			options.append(["A new look", ui.open_stylist])
+			options.append(["Costumes", ui.open_wardrobe.bind(true)])
 		elif service == "course":
 			options.append(["Best times", _tell_times])
 			options.append(["Back to the first step", _restart_course])

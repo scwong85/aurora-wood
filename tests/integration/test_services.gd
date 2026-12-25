@@ -144,6 +144,41 @@ func test_the_stylist_charges_only_for_a_kept_look() -> void:
 	assert_eq(Game.hero.coins, 5, "no coins, no haircut")
 
 
+func test_the_wardrobe_sells_and_dresses() -> void:
+	await _visit("hearthwick")
+	Game.hero.coins = 1200
+	ui._toggle("menu_equipment")
+	(ui._window as EquipmentWindow).ui.open_wardrobe()
+	await wait_process_frames(2)
+	var window: WardrobeWindow = ui._window
+	var focus: Control = get_viewport().gui_get_focus_owner()
+	assert_true(focus is BaseButton and window.is_ancestor_of(focus), "a button has the focus")
+	window._buy("field_watcher")
+	assert_eq(Game.hero.coins, 1200, "only a stylist sells")
+	window._try_set("deep_bell")
+	assert_string_ends_with(window._doll._sprites["hat"].texture.resource_path, "hat_diver.png")
+	assert_eq(Game.hero.costume, {}, "trying on changes nothing")
+	ui.open_wardrobe(true)
+	window = ui._window
+	var stats: Dictionary = Game.hero.derived()
+	window._buy("field_watcher")
+	assert_eq(Game.hero.coins, 0)
+	assert_eq(Game.hero.costume, {"hat": "field_watcher", "outfit": "field_watcher", "cape": "field_watcher"})
+	assert_string_ends_with(Game.player.doll._sprites["top"].texture.resource_path, "top_field.png", "the hero in the world changes too")
+	assert_eq(Game.hero.derived(), stats)
+	window._press_part("field_watcher", "hat")
+	assert_false(Game.hero.costume.has("hat"))
+	window._put_on("cape", Costumes.HIDDEN)
+	assert_eq(Game.hero.costume, {"outfit": "field_watcher", "cape": "hidden"})
+	window._buy("honey_keeper")
+	assert_false(Costumes.owns(Game.hero, "honey_keeper"), "no coins, no costume")
+	window._take_off()
+	assert_eq(Game.hero.costume, {})
+	assert_string_ends_with(Game.player.doll._sprites["top"].texture.resource_path, "top_shirt.png")
+	window._turn()
+	assert_eq(window._doll.anim, "walk")
+
+
 func test_aurora_hair_must_be_earned() -> void:
 	Game.hero = CharacterData.create("Plain", "relaxed")
 	var plain: int = StylistWindow.options("hair_color")

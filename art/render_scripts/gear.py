@@ -20,6 +20,7 @@ from PIL import Image, ImageChops, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gear_weapons as weapons  # noqa: E402
+import costumes  # noqa: E402
 import hero  # noqa: E402
 from toon import ball, box, empty, pack, render, reset  # noqa: E402
 
@@ -289,7 +290,7 @@ def icons(out, wanted):
     hero.build_hair = lambda *_: None  # not in the picture, and slow to build
     tables = (hero.gear_wear.CLOTHES, hero.gear_wear.HATS, hero.gear_wear.CAPES, hero.gear_wear.SHIELDS)
     # props.py draws gloves, shoes and trousers, and the oldest designs.
-    names = [n for table in tables for n in table if n[-1].isdigit() and n.split("_")[0] in ("hat", "top", "cape", "shield") and not skip(n)]
+    names = [n for table in tables for n in table if (n[-1].isdigit() or n in costumes.PIECES) and n.split("_")[0] in ("hat", "top", "cape", "shield") and not skip(n)]
     stance = {"top": dict(arm_r=10, arm_l=-6, out_r=38, out_l=38, elbow_r=10, elbow_l=10, yaw=-8), "cape": dict(turn=1, yaw=-30), "shield": dict(yaw=195, arm_l=0, elbow_l=0, out_l=0)}
     for name in names:
         reset((hero.FRAME, hero.FRAME), hero.ORTHO, CENTER_Z, samples=24, pitch=PITCH)

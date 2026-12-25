@@ -167,6 +167,8 @@ func _deed(id: String) -> PanelContainer:
 	var def: Dictionary = DB.deeds[id]
 	var have: int = Deeds.progress(hero, id)
 	var pays: String = Deeds.reward_text(def["reward"]) + ("" if not def.has("title") else "  ·  Title: %s" % def["title"])
+	if Costumes.of_deed(id) != "":
+		pays += "  ·  Costume: %s" % DB.costumes[Costumes.of_deed(id)]["name"]
 	var parts: Array = _line(str(def["name"]), str(def["desc"]), have if not Deeds.is_reached(hero, id) else int(def["need"]), int(def["need"]), pays)
 	if Deeds.is_paid(hero, id):
 		if def.has("title"):

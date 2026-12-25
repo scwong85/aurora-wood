@@ -53,6 +53,8 @@ static func progress(hero: CharacterData, id: String) -> int:
 
 ## Reached once is reached for good, even if a streak ends before the reward is taken.
 static func is_reached(hero: CharacterData, id: String) -> bool:
+	if not DB.deeds.has(id):
+		return false
 	return id in hero.flags.get("told", []) or progress(hero, id) >= int(DB.deeds[id]["need"])
 
 
@@ -69,6 +71,8 @@ static func check(hero: CharacterData, quietly: bool = false) -> void:
 			hero.flags["told"] = told
 			if not quietly:
 				Events.toast.emit("Achievement: " + str(DB.deeds[id]["name"]), Color("ffe07a"))
+				if Costumes.of_deed(id) != "":
+					Events.toast.emit("New costume: " + str(DB.costumes[Costumes.of_deed(id)]["name"]), Color("ffd1ec"))
 				Sound.play("quest")
 	Events.goals_changed.emit()
 
