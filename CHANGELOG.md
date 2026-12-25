@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.2
+
+- Room codes work without typing a server address, in every version including the web: the game now knows its relay
+
 ## 0.18.1
 
 - The web version can be **installed as an app** from Chrome and Edge, with the Install button on the title screen. It then starts without a connection too

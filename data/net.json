@@ -1,5 +1,5 @@
 {
-  "relay": "",
+  "relay": "https://aurora-wood-relay.onrender.com",
   "lan_port": 8910,
   "stun": ["stun:stun.cloudflare.com:3478"]
 }

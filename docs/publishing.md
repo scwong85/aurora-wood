@@ -6,7 +6,7 @@ Both hosts serve the contents of `build/web`: `index.html` and the files next to
 
 A published site is public. Anyone with the address can play, even if the repository is private.
 
-To let players of the web version join each other with a code, put the address of [your relay](coop.md#set-up-the-server) into `data/net.json` first.
+To let players of the web version join each other with a code, the build needs the address of a relay in `data/net.json`. It holds ours; for your own see [Set up the server](coop.md#set-up-the-server).
 
 | | Netlify | GitHub Pages |
 | --- | --- | --- |

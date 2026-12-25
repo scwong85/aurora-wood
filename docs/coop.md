@@ -71,6 +71,8 @@ It does not work when: the Wi-Fi keeps devices apart (many guest and hotel netwo
 
 ## Set up the server
 
+This repository's builds use `https://aurora-wood-relay.onrender.com`. You only need this chapter for a relay of your own.
+
 The relay only passes messages on. It stores nothing and knows nothing about heroes or saves.
 
 ### Free, on render.com
@@ -121,7 +123,7 @@ Put the address into `data/net.json` and build the game. Everybody with that bui
 
 ```json
 {
-  "relay": "https://aurora-wood-relay-xxxx.onrender.com",
+  "relay": "https://my-relay.onrender.com",
   "lan_port": 8910,
   "stun": ["stun:stun.cloudflare.com:3478"]
 }
