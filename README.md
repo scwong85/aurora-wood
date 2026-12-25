@@ -225,7 +225,7 @@ Then open http://localhost:8000. A ready-made web build, `aurora-wood-web`, and 
 ## Publish it
 
 See [Publishing](docs/publishing.md) for Netlify and GitHub Pages. The web build is single-threaded, so any static host
-works without special headers. Every push to `main` updates GitHub Pages once it is switched on.
+works without special headers. Chrome can install it as an app that stays in landscape. Every push to `main` updates GitHub Pages once it is switched on.
 
 ## Ready-made Windows game
 

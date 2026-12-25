@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.1
+
+- The web version can be **installed as an app** from Chrome and Edge, with the Install button on the title screen. It then starts without a connection too
+- On phones the installed game stays in **landscape**. In the browser, "Turn for me" goes to full screen and landscape
+- When there is a new version, the title screen of the web version offers it
+
 ## 0.18.0
 
 - **Direct lines between friends**, an option for parties over the internet. You still meet with the room code. If both of you turn it on, your

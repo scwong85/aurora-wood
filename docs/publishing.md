@@ -58,6 +58,18 @@ After about ten minutes the address is on the `pages` job. It looks like `https:
 
 Until step 2 is done, the `pages` job says so and publishes nothing. Later pushes to `main` update the site if all tests pass.
 
+## Install it as an app
+
+On a page with `https`, which both hosts give you, the web version can be installed. It then has its own icon and window, fills the screen, stays
+in landscape on phones, and starts without a connection from the second start on.
+
+- **Chrome and Edge:** the **Install** button on the title screen, or the install icon in the address bar. On Android also **Install app** in the menu.
+- **iPhone and iPad:** Share, then **Add to Home Screen**. These devices ignore the wish for landscape, so the game asks to turn the device.
+- In a phone's browser without installing, **Turn for me** goes to full screen and landscape.
+
+An installed game keeps its files. When there is a new version, the title screen shows **Get the new version**. Saves stay. The browser and the
+installed app of the same browser share them.
+
 ## Check it
 
 Open the address, click once so the browser allows sound, create a hero, then reload. The hero should still be there.
@@ -65,7 +77,8 @@ Open the address, click once so the browser allows sound, create a hero, then re
 | Problem | Fix |
 | --- | --- |
 | Page not found | `index.html` is inside a subfolder. Upload the folder that directly contains it |
-| Old version still shows | Reload with Ctrl+Shift+R (Cmd+Shift+R on a Mac) |
-| Tiny game on a phone | Hold it sideways. In the browser menu, "Add to Home screen" gives it more room |
+| Old version still shows | Choose **Get the new version** on the title screen, or close all tabs of the game and open it again |
+| No Install button | It is installed already, the browser is not Chrome or Edge, or the page is not `https` |
+| Tiny game on a phone | Hold it sideways, or [install it](#install-it-as-an-app) |
 | No sound | Click or press a key. Browsers block sound until then |
 | Heroes are missing | Saves belong to one browser and one address. Use Export and Import on the title screen to move them |
