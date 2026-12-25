@@ -14,7 +14,16 @@ static func exp_to_next(level: int, table: Dictionary) -> int:
 	var needed: float = base * pow(level, power)
 	if level > wall:
 		needed = base * pow(wall, power) * pow(float(table.get("soft_wall_mult", 1.15)), level - wall)
-	return maxi(1, roundi(needed))
+	return maxi(1, roundi(needed * _ease(level, table)))
+
+
+## The first levels keep their pace; from then on each needs less than the curve alone would ask.
+static func _ease(level: int, table: Dictionary) -> float:
+	var ease: Dictionary = table.get("ease", {})
+	if ease.is_empty():
+		return 1.0
+	var way: float = clampf(inverse_lerp(float(ease["from"]), float(ease["to"]), level), 0.0, 1.0)
+	return pow(float(ease["factor"]), way)
 
 
 ## Weapon damage range before skill percent. Returns Vector2(min, max).

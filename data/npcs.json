@@ -594,5 +594,49 @@
     "services": [
       "course"
     ]
+  },
+  "gatekeeper_somni": {
+    "name": "Somni",
+    "role": "Gatekeeper of the Shifting Wood",
+    "look": {
+      "skin": 0,
+      "hair": 4,
+      "hair_color": 4,
+      "top": "starforged_cloth_top",
+      "bottom": "starforged_trousers",
+      "shoes": "starforged_boots",
+      "weapon": "starforged_staff"
+    },
+    "lines": [
+      "The wood behind my gate has never been the same twice. I checked.",
+      "Bring back dust, thread and hearts. Brindle knows what to do with them.",
+      "The Near Wood opens at level 30. It opens for everyone eventually.",
+      "Past level 100 there is always one step deeper."
+    ],
+    "services": [
+      "dungeon"
+    ]
+  },
+  "tinker_brindle": {
+    "name": "Brindle",
+    "role": "Tinker",
+    "look": {
+      "skin": 3,
+      "hair": 1,
+      "hair_color": 2,
+      "top": "padded_coat",
+      "bottom": "miner_trousers",
+      "shoes": "quarry_boots",
+      "hat": "miner_helmet",
+      "weapon": "quarry_maul"
+    },
+    "lines": [
+      "Bring me what monsters leave behind. I can make something of it.",
+      "Old gear? Never sell it. Take it apart.",
+      "Every piece I make comes out a little different. Some come out a lot different."
+    ],
+    "services": [
+      "craft"
+    ]
   }
 }

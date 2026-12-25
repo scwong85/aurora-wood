@@ -7,6 +7,10 @@ const STATS: Array[String] = ["str", "dex", "int", "luk"]
 const EQUIP_SLOTS: Array[String] = [
 	"weapon", "shield", "hat", "top", "bottom", "shoes", "gloves", "cape", "earring", "ring1", "ring2", "pendant",
 ]
+## Stats only class sets give. Each changes how one job line plays.
+const PERKS: Array[String] = [
+	"gauge_keep", "dive_power", "charge_speed", "relight", "refreeze", "shield_size", "pet_speed", "aim_speed", "moon_luck", "ambush_kill",
+]
 const AP_PER_LEVEL: int = 5
 const SP_PER_LEVEL: int = 3
 const SKILL_SLOTS: int = 8
@@ -291,6 +295,8 @@ func derived() -> Dictionary:
 		"final_attack": 0.0, "coin_find": 0.0, "edge_power": 0.0, "parry_heal": 0.0, "pet_damage": 0.0,
 		"pillar_power": 0.0, "shatter_power": 0.0, "far_power": 0.0, "shadow_power": 0.0, "back_power": 0.0,
 		"gauge_bonus": 0.0,
+		"gauge_keep": 0.0, "dive_power": 0.0, "charge_speed": 0.0, "relight": 0.0, "refreeze": 0.0, "shield_size": 0.0,
+		"pet_speed": 0.0, "aim_speed": 0.0, "moon_luck": 0.0, "ambush_kill": 0.0,
 	}
 	for stat: String in STATS:
 		total[stat] = float(stats[stat])
@@ -339,6 +345,15 @@ func set_counts() -> Dictionary:
 		if id != "":
 			counts[id] = int(counts.get(id, 0)) + 1
 	return counts
+
+
+## The gear set made for this hero's job line, or "" before the second job.
+func class_set() -> String:
+	var chain: Array[String] = class_chain()
+	for id: String in DB.sets:
+		if str(DB.sets[id].get("job", "-")) in chain:
+			return id
+	return ""
 
 
 static func scaled_stats(skill: Dictionary, skill_lvl: int) -> Dictionary:
@@ -420,7 +435,7 @@ func to_dict() -> Dictionary:
 		"sp": sp.duplicate(), "hp": hp, "mp": mp, "coins": coins, "inventory": inventory.to_dict(),
 		"equipment": equipment.duplicate(true), "skills": skills.duplicate(),
 		"skill_keys": skill_keys.duplicate(), "item_keys": item_keys.duplicate(),
-		"quests": quests.duplicate(true), "flags": flags.duplicate(true), "map": map_id, "town": town_id,
+		"quests": quests.duplicate(true), "flags": flags.duplicate(true), "map": town_id if DungeonMaps.is_dungeon(map_id) else map_id, "town": town_id,
 		"playtime": playtime,
 	}
 

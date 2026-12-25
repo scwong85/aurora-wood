@@ -86,6 +86,10 @@ func _main_menu() -> void:
 			options.append(["Start over", _offer_respec])
 		elif service == "storage":
 			options.append(["Open the trunk", ui.open_storage])
+		elif service == "dungeon":
+			options.append(["Enter the Shifting Wood", ui.open_dungeon])
+		elif service == "craft":
+			options.append(["Use the workbench", ui.open_crafting])
 		elif service == "style":
 			options.append(["A new look", ui.open_stylist])
 		elif service == "course":

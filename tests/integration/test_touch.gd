@@ -156,7 +156,7 @@ func test_every_window_fits_at_every_text_size() -> void:
 	var screen: Rect2 = Rect2(Vector2.ZERO, Vector2(get_viewport().get_visible_rect().size))
 	for text: float in [1.0, 1.15, 1.45]:
 		Settings.set_value("text_scale", text)
-		var opened: Array[Callable] = [ui.open_job, ui.open_storage, ui.open_stylist, ui.open_test, ui.open_shop.bind("bram"), ui._open_pause,
+		var opened: Array[Callable] = [ui.open_job, ui.open_storage, ui.open_stylist, ui.open_test, ui.open_dungeon, ui.open_crafting, ui.open_shop.bind("bram"), ui._open_pause,
 			ui._open_dialogue.bind("mentor_isolde"), func() -> void: ui._show("settings", SettingsWindow.new())]
 		for action: String in GameUi.MENUS:
 			opened.append(ui._toggle.bind(action))

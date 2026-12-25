@@ -666,6 +666,7 @@
     ]
   },
   "stargazer": {
+    "class_set": 0.3,
     "coins": [220000, 300000],
     "coin_chance": 1,
     "items": [
@@ -695,6 +696,7 @@
     ]
   },
   "glow_fawn": {
+    "class_set": 0.0012,
     "coins": [1120, 1880],
     "coin_chance": 0.7,
     "items": [
@@ -710,6 +712,7 @@
     ]
   },
   "bramble_knight": {
+    "class_set": 0.0012,
     "coins": [1240, 2060],
     "coin_chance": 0.7,
     "items": [
@@ -727,6 +730,7 @@
     ]
   },
   "chimebloom": {
+    "class_set": 0.0014,
     "coins": [1350, 2250],
     "coin_chance": 0.7,
     "items": [
@@ -743,6 +747,7 @@
     ]
   },
   "owlbear": {
+    "class_set": 0.0016,
     "coins": [1500, 2480],
     "coin_chance": 0.7,
     "items": [
@@ -759,6 +764,7 @@
     ]
   },
   "prism_dragonfly": {
+    "class_set": 0.002,
     "coins": [1650, 2700],
     "coin_chance": 0.7,
     "items": [
@@ -795,6 +801,7 @@
     ]
   },
   "the_unchosen": {
+    "class_set": 0.3,
     "coins": [150000, 200000],
     "coin_chance": 1,
     "items": [
@@ -808,6 +815,7 @@
   },
   "waking_thorn": {"coins": [300, 500], "coin_chance": 0.4, "items": [{"id": "dewdrop_tonic", "chance": 0.1}]},
   "nidra": {
+    "class_set": 0.5,
     "coins": [420000, 560000],
     "coin_chance": 1,
     "items": [
@@ -838,6 +846,7 @@
     ]
   },
   "aurelion": {
+    "class_set": 0.8,
     "coins": [700000, 900000],
     "coin_chance": 1,
     "items": [

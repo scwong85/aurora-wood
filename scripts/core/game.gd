@@ -172,7 +172,13 @@ func use_item(id: String) -> bool:
 
 ## Called by the player when HP reaches zero.
 func handle_death() -> void:
-	var report: Dictionary = hero.apply_death(rules, rng)
+	var report: Dictionary = {"exp": 0, "item": "", "charm": false}
+	if world != null and world.run != null and not hero.permadeath:
+		hero.buffs.clear()  # the wood only takes a revive
+		mark_dirty()
+		Events.player_died.emit(0, "")
+		return
+	report = hero.apply_death(rules, rng)
 	if hero.permadeath:
 		SaveManager.delete(slot)
 		slot = -1

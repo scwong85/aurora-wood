@@ -8,6 +8,11 @@ const COLUMNS: int = 12
 const ROWS: int = 7
 
 
+## Dungeon areas are on no map.
+static func places() -> Array:
+	return DB.maps.values().filter(func(map: Dictionary) -> bool: return not DungeonMaps.is_dungeon(map["id"]))
+
+
 func _build() -> void:
 	set_title("World Map")
 	var board: MapBoard = MapBoard.new()
@@ -34,13 +39,13 @@ class MapBoard:
 		return (Vector2(float(map["world_pos"][0]), float(map["world_pos"][1]) - 1.0) + Vector2(0.5, 0.35)) * MapWindow.cell()
 
 	func _draw() -> void:
-		for map: Dictionary in DB.maps.values():
+		for map: Dictionary in MapWindow.places():
 			for portal: Dictionary in map["portals"]:
 				draw_line(_spot(map), _spot(DB.maps[portal["map"]]), UiTheme.INK_SOFT, 4.0, true)
 		var font: Font = get_theme_default_font()
 		var grow: float = UiTheme.wide(1.0)
 		var letters: int = UiTheme.sized(MapWindow.LETTERS)
-		for map: Dictionary in DB.maps.values():
+		for map: Dictionary in MapWindow.places():
 			var spot: Vector2 = _spot(map)
 			var here: bool = map["id"] == Game.hero.map_id
 			draw_circle(spot, 20.0 if here else 16.0, UiTheme.INK, true, -1.0, true)

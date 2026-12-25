@@ -35,16 +35,20 @@ func note() -> String:
 
 func tick(delta: float) -> void:
 	var still: bool = absf(player.velocity.x) < 12.0 and player.is_on_floor() and not player.is_staggered()
-	aim = clampf(aim + (delta / AIM_TIME if still else -delta * (2.2 - 0.3 * _unblinking())), 0.0, 1.0)
+	aim = clampf(aim + (delta * _quick() / AIM_TIME if still else -delta * (2.2 - 0.3 * _unblinking())), 0.0, 1.0)
 	_idle += delta
 	if reload > 0.0:
 		reload -= delta
 		if reload <= 0.0:
 			_load_up()
 	elif player.gauge.value == 0 or (_idle > 2.0 and player.gauge.value < player.gauge.most()):
-		reload = RELOAD
+		reload = RELOAD / _quick()
 		Sound.play("sheathe")
 	_show_sight()
+
+
+func _quick() -> float:
+	return 1.0 + float(Game.stats()["aim_speed"]) / 100.0
 
 
 func _load_up() -> void:

@@ -100,7 +100,7 @@ func _spec(extra: Dictionary = {}) -> Dictionary:
 
 
 func every() -> float:
-	return float(def["every"])
+	return float(def["every"]) / (1.0 + float(Game.stats()["pet_speed"]) / 100.0)
 
 
 func _prey() -> Monster:

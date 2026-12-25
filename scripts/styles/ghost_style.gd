@@ -123,6 +123,9 @@ func landed(monster: Monster, spec: Dictionary) -> void:
 	var back: bool = spec.get("ambush", false) or behind(monster)
 	if back:
 		Game.world.number(monster.center() - Vector2(0, monster.size().y * 0.5 + 24.0), "BACKSTAB", Color("ff9fc0"))
+	if back and not monster.is_hittable() and float(Game.stats()["ambush_kill"]) > 0.0:
+		_hidden = maxf(_hidden, float(Game.stats()["ambush_kill"]))
+		say("Hidden", "d9c9ff")
 	if not (spec["skill"] as Dictionary).has("spends"):
 		player.gauge.gain(2 if back else 1)
 

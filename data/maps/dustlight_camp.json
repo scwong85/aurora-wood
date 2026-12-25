@@ -17,6 +17,8 @@
   ],
   "spawns": [],
   "npcs": [
+    {"id": "gatekeeper_somni", "x": 18, "y": 18},
+    {"id": "tinker_brindle", "x": 22, "y": 18},
     {"id": "professor_quill", "x": 14, "y": 18},
     {"id": "dot", "x": 31, "y": 14},
     {"id": "sable", "x": 44, "y": 18},

@@ -234,6 +234,28 @@ func _thing(kind: String, point: Vector2, angle: float, size: float, alpha: floa
 				_circle(Vector2(-s * 0.42 * i, sin(_time * 30.0 + i) * s * 0.06 * i), s * 0.5 * u + 2.5, Color(edge, alpha * 0.55 * u))
 				_circle(Vector2(-s * 0.42 * i, sin(_time * 30.0 + i) * s * 0.06 * i), s * 0.5 * u, Color(tint, alpha * u))
 			_circle(Vector2(s * 0.05, 0), s * 0.3, Color(core, alpha))
+		"bubble":
+			_circle(Vector2.ZERO, s * 0.5 + 2.5, Color(edge, alpha))
+			_circle(Vector2.ZERO, s * 0.5, Color(tint, alpha))
+			_circle(Vector2.ZERO, s * 0.36, Color(tint.lightened(0.45), alpha))
+			_circle(Vector2(-s * 0.16, -s * 0.18), s * 0.1, Color(core, alpha))
+		"glob":
+			_solid([Vector2(s * 0.5, s * 0.05), Vector2(s * 0.3, -s * 0.34), Vector2(-s * 0.1, -s * 0.46), Vector2(-s * 0.46, -s * 0.16), Vector2(-s * 0.4, s * 0.28), Vector2(0, s * 0.44), Vector2(s * 0.36, s * 0.34)], tint, alpha)
+			_circle(Vector2(-s * 0.12, -s * 0.14), s * 0.12, Color(core, alpha * 0.8))
+		"flame":
+			_tongue(Vector2(0, s * 0.5), s * 0.72, s * 1.15, sin(_time * 11.0) * s * 0.18, alpha)
+		"note":
+			_box(Rect2(s * 0.08, -s * 0.62, s * 0.2, s * 0.86), Color(edge, alpha))
+			_solid([Vector2(s * 0.26, s * 0.22), Vector2(s * 0.02, s * 0.02), Vector2(-s * 0.3, s * 0.12), Vector2(-s * 0.34, s * 0.36), Vector2(-s * 0.04, s * 0.46)], tint, alpha)
+			_solid([Vector2(s * 0.14, -s * 0.62), Vector2(s * 0.5, -s * 0.4), Vector2(s * 0.46, -s * 0.16), Vector2(s * 0.14, -s * 0.36)], tint, alpha)
+		"page":
+			_solid([Vector2(s * 0.42, -s * 0.3), Vector2(-s * 0.3, -s * 0.48), Vector2(-s * 0.42, s * 0.3), Vector2(s * 0.3, s * 0.48)], tint, alpha)
+			for i: int in 3:
+				_line(Vector2(-s * 0.26, -s * 0.2 + i * s * 0.18), Vector2(s * 0.24, -s * 0.08 + i * s * 0.18), Color(edge, alpha * 0.8), 1.5)
+		"rune":
+			_solid([Vector2(s * 0.55, 0), Vector2(0, -s * 0.42), Vector2(-s * 0.55, 0), Vector2(0, s * 0.42)], tint, alpha)
+			_line(Vector2(-s * 0.22, 0), Vector2(s * 0.22, 0), Color(core, alpha), 2.0)
+			_line(Vector2(0, -s * 0.18), Vector2(0, s * 0.18), Color(core, alpha), 2.0)
 		"rock":
 			_solid([Vector2(s * 0.5, 0), Vector2(s * 0.2, -s * 0.42), Vector2(-s * 0.3, -s * 0.36), Vector2(-s * 0.5, s * 0.1), Vector2(-s * 0.1, s * 0.45), Vector2(s * 0.36, s * 0.3)], tint, alpha)
 			_fan([Vector2(s * 0.3, -s * 0.05), Vector2(s * 0.1, -s * 0.32), Vector2(-s * 0.25, -s * 0.26), Vector2(-s * 0.1, 0)], Color(core, alpha * 0.6))

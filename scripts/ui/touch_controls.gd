@@ -101,7 +101,7 @@ func _offer_talk() -> void:
 			pads.erase("talk")
 		return
 	pads["talk"] = {"at": Vector2(size.x * 0.5, size.y - 178.0), "r": 40.0, "action": "move_up",
-		"text": "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Enter"}
+		"text": "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Open" if near is DungeonChest else "Enter"}
 
 
 func _notification(what: int) -> void:

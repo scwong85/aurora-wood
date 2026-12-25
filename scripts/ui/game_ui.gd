@@ -200,6 +200,27 @@ func open_storage() -> void:
 		Game.toast("The trunk could not be read, so it stays shut to keep it safe", Color("ff9d8a"))
 
 
+func _fell_in_dungeon() -> void:
+	var left: int = world.run.revives
+	var leave: Array = ["Leave the wood", func() -> void:
+		close_all()
+		world.revive()]
+	if left <= 0:
+		_show("death", _panel("The wood sends you home", "No revives are left. You keep everything you picked up.", [leave]))
+		return
+	_show("death", _panel("You fell", "%d %s left on this run." % [left, "revive" if left == 1 else "revives"], [["Get up again", func() -> void:
+		close_all()
+		world.stand_up()], leave]))
+
+
+func open_dungeon() -> void:
+	_show("dungeon", DungeonWindow.new())
+
+
+func open_crafting() -> void:
+	_show("craft", CraftWindow.new())
+
+
 func open_stylist() -> void:
 	_show("stylist", StylistWindow.new())
 
@@ -264,6 +285,9 @@ func _on_died(lost_exp: int, lost_item: String) -> void:
 		text += "\nYou dropped your %s." % lost_item
 	await get_tree().create_timer(1.2).timeout
 	if not is_inside_tree():
+		return
+	if world.run != null and not Game.hero.permadeath:
+		_fell_in_dungeon()
 		return
 	if Game.hero.permadeath:
 		_show("death", _panel("Fallen", text, [["Return to title", func() -> void: quit_requested.emit()]]))

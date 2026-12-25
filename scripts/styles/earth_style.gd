@@ -60,7 +60,7 @@ func tick(delta: float) -> void:
 		_id = ""
 		player.gauge.value = 0
 		return
-	_time += delta * (1.0 + 0.08 * Game.hero.skill_level("mountain_king"))
+	_time += delta * (1.0 + 0.08 * Game.hero.skill_level("mountain_king") + float(Game.stats()["charge_speed"]) / 100.0)
 	player.attack_lock = maxf(player.attack_lock, 0.1)
 	if stage() > player.gauge.value:
 		player.gauge.value = stage()

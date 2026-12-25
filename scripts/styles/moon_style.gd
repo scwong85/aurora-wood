@@ -102,4 +102,4 @@ func striking(spec: Dictionary) -> void:
 ## A returning star has reached the hand.
 func caught(spec: Dictionary) -> void:
 	if not spec.get("copy", false):
-		player.gauge.gain(1)
+		player.gauge.gain(2 if Game.rng.randf() * 100.0 < float(Game.stats()["moon_luck"]) else 1)

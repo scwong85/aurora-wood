@@ -51,7 +51,7 @@
     {"id": "lantern_lily", "x": 36, "y": 22},
     {"id": "moss_stone", "x": 64, "y": 30},
     {"id": "moss_stone", "x": 16, "y": 28},
-    {"id": "crate", "x": 52, "y": 28},
+    {"id": "barrel", "x": 52, "y": 28},
     {"id": "barrel", "x": 57, "y": 30},
     {"id": "glowcap", "x": 42, "y": 28},
     {"id": "glowcap", "x": 12, "y": 30}

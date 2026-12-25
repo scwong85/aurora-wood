@@ -87,31 +87,6 @@ func _spawns_somewhere(monster: String) -> bool:
 	return false
 
 
-## Flood fill over standable cells using conservative jump limits.
-func _reachable(map: MapData, start: Vector2i) -> Dictionary:
-	var seen: Dictionary = {start: true}
-	var queue: Array[Vector2i] = [start]
-	while not queue.is_empty():
-		var cell: Vector2i = queue.pop_back()
-		var next: Array[Vector2i] = []
-		for dx: int in range(-3, 4):
-			for dy: int in range(-2, map.height):
-				var reach: int = [2, 3, 3][dy + 2] if dy <= 0 else 3
-				if absi(dx) <= reach:
-					next.append(cell + Vector2i(dx, dy))
-		for rope: Array in map.def["ropes"]:
-			var x: int = int(rope[0])
-			if absi(cell.x - x) <= 1 and cell.y >= int(rope[1]) and cell.y <= int(rope[2]) + 1:
-				for y: int in range(int(rope[1]), int(rope[2]) + 1):
-					for dx: int in range(-1, 2):
-						next.append(Vector2i(x + dx, y))
-		for target: Vector2i in next:
-			if not seen.has(target) and map.is_surface(target):
-				seen[target] = true
-				queue.append(target)
-	return seen
-
-
 func test_every_map_is_completable() -> void:
 	for id: String in DB.maps:
 		if DB.maps[id].has("course"):
@@ -119,7 +94,7 @@ func test_every_map_is_completable() -> void:
 		var map: MapData = MapData.new(DB.maps[id])
 		var start: Vector2i = Vector2i(int(map.def["start"][0]), int(map.def["start"][1]))
 		assert_true(map.is_surface(start), id + " start stands on ground")
-		var seen: Dictionary = _reachable(map, start)
+		var seen: Dictionary = Reach.from(map, start)
 		for kind: String in ["portals", "spawns", "npcs", "props"]:
 			for thing: Dictionary in map.def[kind]:
 				var cell: Vector2i = Vector2i(int(thing["x"]), int(thing["y"]))
@@ -186,7 +161,7 @@ func test_third_jobs() -> void:
 	assert_eq(seconds.size(), 10, "every second job leads somewhere")
 
 
-## Level 100 should take 20 to 40 hours of play. About two thirds of that is fighting, at some 25 kills a minute.
+## Level 100 should take some 10 to 15 hours of play, so gear hunting becomes the long game. Two thirds is fighting, at 25 kills a minute.
 func test_time_to_level_100() -> void:
 	var hero: CharacterData = CharacterData.create("Pace", "relaxed")
 	var hours: float = 0.0
@@ -207,8 +182,8 @@ func test_time_to_level_100() -> void:
 		if (level + 1) % 10 == 0:
 			gut.p("level %d after %.1f hours of fighting" % [level + 1, hours])
 	assert_lt(marks[30], 3.0, "the start stays quick")
-	assert_between(hours, 10.0, 26.0)
-	assert_lt(marks[60], hours * 0.5, "the climb gets longer towards the end")
+	assert_between(hours, 5.0, 10.0)
+	assert_lt(marks[60], hours * 0.55, "the climb gets longer towards the end")
 
 
 func test_fourth_job_balance_curve() -> void:

@@ -17,6 +17,8 @@
   ],
   "spawns": [],
   "npcs": [
+    {"id": "gatekeeper_somni", "x": 40, "y": 18},
+    {"id": "tinker_brindle", "x": 30, "y": 18},
     {"id": "innkeeper_hilde", "x": 44, "y": 18},
     {"id": "runa", "x": 27, "y": 14},
     {"id": "smith_torvald", "x": 15, "y": 18},

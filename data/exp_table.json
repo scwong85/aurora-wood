@@ -3,5 +3,6 @@
   "base": 15,
   "power": 2.2,
   "soft_wall_level": 70,
-  "soft_wall_mult": 1.15
+  "soft_wall_mult": 1.15,
+  "ease": {"from": 20, "to": 34, "factor": 0.64}
 }

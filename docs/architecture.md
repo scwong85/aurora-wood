@@ -20,11 +20,16 @@ never reference the interface. An open window pauses the scene tree.
 - **Item**: add an entry in `data/items/`. Its `look` picks the paper-doll layer and `icon` the inventory picture.
   See "Gear looks" below for the other art fields.
 - **Monster**: add it to `monsters.json` and `drops.json`, then to a map's `spawns`. `ai` selects the behaviour.
+- **Monster attack**: a `shot` block is what a ranged monster fires, a `move` block its special attack. `motion` picks how a shot flies:
+  straight, wave, homing, boomerang, lob, bounce, ground or drop (`scripts/combat/enemy_shot.gd`). `kind` picks the move: shoot, stomp,
+  erupt, cloud or swoop (`scripts/ai/monster_moves.gd`), and `pattern` how many shots it sends: one, fan, ring, pair, spray, volley.
 - **Skill**: add it to `data/skills/<class>.json`. Arrays such as `mpCost` hold one value per skill level. `kind: "field"`
   leaves a `SkillField` that strikes every `every` seconds.
   See "Playstyles" below for parries, gauges and pets.
 - **Skill look**: add an entry with the skill's id in `data/effects/`. See "Skill looks" below.
 - **Gear set**: list its pieces and the bonus for each number of pieces in `sets.json`.
+  A set with a `job` belongs to that job line, and its `perk` changes a number in the playstyle; see `CharacterData.PERKS`.
+- **Recipe**: add it to `recipes.json`: what it makes, what it `needs`, its price, and the page it is on.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
   weapon. Later jobs open at the levels in `JobWindow.LEVELS`, after the quests in
   `JobWindow.TRIALS`.
@@ -46,6 +51,14 @@ so change a course and run that test. Medal times are in the map file; the bot n
 
 The shared trunk (`scripts/items/storage.gd`) is one file per difficulty beside the saves. The side that receives an item is
 saved first, so a crash can never lose one.
+
+## Random dungeons
+
+`DungeonRun.create(step, level, depth, seed)` plans a whole run of the Shifting Wood from `data/dungeons.json`. The same seed always gives
+the same run. `DungeonMaps` builds the areas as ordinary map dictionaries and `run.open()` puts them in `DB.maps` as `deep:0`, `deep:1` and
+so on, so `World` loads them like any other map; they are removed when the hero leaves. `run.scaled(monster)` brings a monster to the
+level of the run by comparing it with a typical monster of its own level. `DungeonArea` counts monsters and opens the gate. A saved hero
+is always in town. `tests/unit/test_dungeon.gd` checks that 60 seeds can be crossed and cleared.
 
 ## Touch and accessibility
 

@@ -94,6 +94,32 @@ func _draw_rank() -> void:
 		_dots.draw_circle(at, 2.5, Color.WHITE, true, -1.0, true)
 
 
+## Passive skills sit in a round frame, so they are told apart from skills with a button by shape alone.
+func make_round() -> void:
+	var half: int = int(custom_minimum_size.x * 0.5)
+	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var ring: StyleBoxFlat = StyleBoxFlat.new()
+		ring.set_corner_radius_all(half)
+		ring.set_border_width_all(3 if state != "focus" else 4)
+		ring.bg_color = Color("efe0bd") if state != "focus" else Color.TRANSPARENT
+		ring.border_color = Color("7a5a3c") if state != "focus" else Color("ffcf6b")
+		add_theme_stylebox_override(state, ring)
+	if _icon == null:
+		return
+	var disc: Panel = Panel.new()
+	var shape: StyleBoxFlat = StyleBoxFlat.new()
+	shape.set_corner_radius_all(half)
+	shape.bg_color = Color("efe0bd")
+	disc.add_theme_stylebox_override("panel", shape)
+	disc.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	disc.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(disc)
+	move_child(disc, 0)
+	disc.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 4)
+	_icon.reparent(disc)
+	_icon.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, -2)
+
+
 func set_hint(text: String) -> void:
 	_hint.text = text
 

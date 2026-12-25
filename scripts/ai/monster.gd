@@ -26,6 +26,7 @@ var home: Vector2 = Vector2.ZERO
 var cooldown: float = 0.0
 var summon_timer: float = 6.0
 var minions: Array[Monster] = []
+var moves: MonsterMoves = null
 
 var _roam_timer: float = 0.0
 var _moving: bool = true
@@ -43,6 +44,8 @@ static func create(monster_id: String) -> Monster:
 	monster.id = monster_id
 	monster.def = DB.monsters[monster_id]
 	monster.hp = int(monster.def["hp"])
+	if monster.def.has("move"):
+		monster.moves = MonsterMoves.new(monster)
 	return monster
 
 
@@ -139,6 +142,8 @@ func _think(delta: float) -> void:
 			set_state(State.ROAM)
 		return
 	var hunting: bool = alive and aggro > 0.0
+	if moves != null and moves.tick(delta, player, hunting):
+		return
 	match str(def["behavior"]):
 		"hop", "patrol", "splitter":
 			_roam(delta)
@@ -206,7 +211,10 @@ func _charger(delta: float, player: Player, hunting: bool) -> void:
 		State.CHARGE:
 			var before: float = position.x
 			_shift(facing * float(def["charge_speed"]) * delta)
+			if def.has("bound"):  # leaps instead of running
+				position.y = home.y - absf(sin(state_time * TAU)) * float(def["bound"])
 			if state_time > 0.95 or is_equal_approx(before, position.x):
+				position.y = home.y
 				set_state(State.RECOVER)
 		State.RECOVER:
 			if state_time > 0.7:
@@ -240,8 +248,8 @@ func _ranged(delta: float, player: Player, hunting: bool) -> void:
 	if is_flying():
 		position.y = home.y - float(def["altitude"]) + sin(_clock * 2.0) * 6.0
 	if state == State.WINDUP:
-		if state_time > 0.55:
-			Game.world.shoot_from_monster(self, center().direction_to(player.center()), shot)
+		if state_time > float(shot.get("windup", 0.55)):
+			MonsterMoves.fire(self, player, shot)
 			cooldown = float(shot["cooldown"]) * Game.rng.randf_range(0.85, 1.2)
 			set_state(State.ROAM)
 		return

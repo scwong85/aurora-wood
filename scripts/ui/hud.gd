@@ -242,13 +242,19 @@ func _process(_delta: float) -> void:
 		_boss_name.text = "%s, %s" % [boss.def["name"], boss.def["title"]]
 		_boss_bar.set_value(boss.hp, float(boss.def["hp"]), "%d%%" % ceili(100.0 * boss.hp / float(boss.def["hp"])))
 	var course: Course = Game.world.course
-	_course.visible = course != null
+	var area: DungeonArea = Game.world.area
+	_course.visible = course != null or area != null
+	_course.offset_top = 14.0 if boss == null else 78.0
+	if area != null:
+		_course.text = "%s  ·  %s  ·  %d revives  ·  %s" % [Game.world.map.def["name"],
+			"Gate open" if area.open and not area.run.cleared else "Cleared" if area.run.cleared else "%d left" % area.left(), area.run.revives, area.run.clock()]
+		_course.add_theme_color_override("font_color", Color("ffe07a") if area.open else UiTheme.CREAM)
 	if course != null:
 		_course.text = course.status_text()
 		_course.add_theme_color_override("font_color", Color("ffe07a") if course.finished else UiTheme.CREAM)
 	var near: Node2D = Game.world.interactable_near(Game.player.global_position)
 	_prompt.text = "" if near == null or Settings.touch_active() or Game.world.input_locked() or Game.player.is_climbing() else "[%s] %s" % [
-		Settings.glyph("move_up"), "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Enter"]
+		Settings.glyph("move_up"), "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Open" if near is DungeonChest else "Enter"]
 
 
 func _update_status() -> void:

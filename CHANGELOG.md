@@ -1,7 +1,29 @@
 # Changelog
 
-## Unreleased
+## 0.13.0
 
+- **The Shifting Wood: random dungeons.** Talk to Somni in any town. The paths, monsters and boss are new every time
+  - Near Wood from level 30, Far Wood from 60, Deep Wood from 90, and the Endless Wood at 100, where every finished run opens one
+    depth more. Monsters and bosses from anywhere in the world are brought to your level
+  - Clear an area to open its gate. One area hides a champion or a vault. A boss and a chest wait at the end
+  - From depth 3 omens change the run: sturdier, faster, fiercer or more monsters, or a revive fewer. They also fill the chest
+  - Three revives per run. Falling costs nothing else, on every difficulty. Permadeath still counts
+- **Crafting.** Talk to Brindle in any town: gear from level 20 to 100, the class sets, scrolls, charms, food and potions, from what
+  monsters leave behind. You always get what the recipe says, and gear gets up to 20% more on each stat
+  - Take old gear apart for Dream Dust. Dream Thread and Dream Hearts come from the deeper woods
+- Test tools fit on the screen again
+
+## 0.12.0
+
+- **Enemies attack in their own ways.** 20 monsters have a special attack: stomps, eruptions, poison clouds, swoops, fans, rings and
+  volleys. Shots now curve, bounce, lob, home in or come back, look different for each monster, have a dark red rim, and draw
+  where they will land. Bosses have their own shots as well
+- **A set for every class.** Ten level 100 sets of five pieces. Four pieces change how the line plays: a Blademaster keeps some Edge
+  after spending it, a Dragoon dives harder, a Hunter's pets are faster. They drop from Aurelion, Nidra and the strongest monsters
+- **Levels come faster after level 20.** Level 100 takes about 7 hours of fighting, half of what it was. The first 20 levels are the same
+- **The skills window shows what is passive and what is active.** Passive skills are round, active ones are square and show their
+  button, and each skill says which it is
+- Test tools can put on the class set
 - Fixed: "Save and quit to title" could close the game instead. The hero was saved first, so no progress was lost
 - GitHub Actions also builds a test APK on every push
 - An Android preset, and [steps to build an APK](docs/building.md#android-apk). On a phone, Back closes a window or pauses instead

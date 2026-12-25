@@ -3,10 +3,11 @@ extends Node2D
 ## A telegraphed area attack: shows a warning, then strikes.
 
 const DIR: String = "res://assets/sprites/fx/"
-## Each art has one of three shapes: pillars rise, falls drop, waves roll along the floor.
+## Each art has one shape: pillars rise, falls drop, waves roll along the floor, clouds hang in the air.
 const SHAPES: Dictionary = {
 	"root": "pillar", "geyser": "pillar", "ice": "pillar", "spout": "pillar", "lightning": "pillar", "beam": "pillar",
 	"thorn": "pillar", "antler": "pillar", "seed": "fall", "lightdrop": "fall", "petals": "wave", "aurora": "wave",
+	"spores": "cloud", "dust": "cloud",
 	"acorn": "fall", "bubble": "fall", "icicle": "fall", "sunstone": "fall", "hail": "fall", "comet": "fall",
 	"wave": "wave", "tide": "wave", "frostwave": "wave", "dune": "wave", "gust": "wave", "eclipse": "wave",
 }
@@ -15,6 +16,8 @@ const SPLASH: Dictionary = {
 	"sunstone": Color("ffb45e"), "hail": Color("d6f0ff"), "comet": Color("ffe07a"),
 	"seed": Color("d9b8ff"), "lightdrop": Color("8fffe0"),
 }
+const CLOUDS: Dictionary = {"spores": Color("a6d65a"), "dust": Color("b79ae8")}
+const CLOUD_TIME: float = 2.4
 const SPINNING: Array[String] = ["acorn", "sunstone", "hail", "lightdrop"]
 
 var kind: String = "root"
@@ -33,7 +36,8 @@ var _x: float = 0.0
 
 func _ready() -> void:
 	shape = SHAPES[kind]
-	_sprite.texture = load(DIR + "hazard_%s.png" % kind)
+	if shape != "cloud":
+		_sprite.texture = load(DIR + "hazard_%s.png" % kind)
 	_sprite.visible = false
 	_sprite.flip_h = direction > 0
 	add_child(_sprite)
@@ -70,6 +74,9 @@ func _physics_process(delta: float) -> void:
 			if y >= area.end.y - 10.0:
 				Game.world.vfx("impact", Vector2(area.get_center().x, area.end.y - 12.0), SPLASH[kind], 1, 0.7)
 				_finish(true)
+		"cloud":
+			hit = area.grow_individual(-area.size.x * 0.12, -10, -area.size.x * 0.12, 0)
+			_finish(active > CLOUD_TIME)
 		"wave":
 			_x += direction * 260.0 * delta
 			_fit(area.size.y * 1.5)
@@ -94,6 +101,8 @@ func _finish(done: bool) -> void:
 
 func _draw() -> void:
 	if _time >= delay:
+		if shape == "cloud":
+			_puffs()
 		return
 	var pulse: float = 0.22 + (0.0 if Settings.get_value("fewer_flashes") else 0.16 * sin(_time * 14.0))
 	var safe: bool = Settings.get_value("safe_colors")
@@ -113,6 +122,17 @@ func _draw() -> void:
 	if safe:
 		_stripes(area)
 	draw_rect(Rect2(area.position.x, area.end.y - 5.0, area.size.x * fill, 5.0), Color(1.0, 0.55, 0.25, 0.9) if not safe else Color.WHITE)
+
+
+## Soft round puffs drifting about, with a rim that shows how far they reach.
+func _puffs() -> void:
+	var active: float = _time - delay
+	var alpha: float = clampf(active / 0.25, 0.0, 1.0) * clampf((CLOUD_TIME - active) / 0.5, 0.0, 1.0)
+	var tint: Color = CLOUDS[kind]
+	for i: int in 9:
+		var spot: Vector2 = Vector2(area.position.x + area.size.x * (0.1 + 0.1 * i), area.end.y - 14.0 - 40.0 * absf(sin(i * 2.4 + active * 0.7)))
+		draw_circle(spot, 21.0 + 3.0 * sin(active * 3.0 + i), Color(tint.darkened(0.55), 0.28 * alpha))
+		draw_circle(spot, 17.0 + 3.0 * sin(active * 3.0 + i), Color(tint, 0.4 * alpha))
 
 
 ## Slanted dark lines, so the danger area is a pattern and not only a colour.

@@ -1,0 +1,18 @@
+{
+  "steps": [
+    {"id": "near", "name": "Near Wood", "level": 30, "top": 59, "areas": 2, "crowd": 12, "revives": 3, "dust": [6, 10], "thread": [0, 1], "heart": 0},
+    {"id": "far", "name": "Far Wood", "level": 60, "top": 89, "areas": 3, "crowd": 14, "revives": 3, "dust": [10, 16], "thread": [1, 2], "heart": 0},
+    {"id": "deep", "name": "Deep Wood", "level": 90, "top": 100, "areas": 3, "crowd": 15, "revives": 3, "dust": [16, 24], "thread": [2, 4], "heart": 0.25},
+    {"id": "endless", "name": "Endless Wood", "level": 100, "top": 100, "areas": 3, "crowd": 16, "revives": 3, "dust": [22, 32], "thread": [3, 5], "heart": 0.5}
+  ],
+  "growth": {"hp": 1.13, "attack": 1.05, "loot": 0.08},
+  "bosses": {"old_tusker": 30, "grandmother_oak": 30, "echo_warden": 30, "tidemother": 30, "aurora_king": 60, "the_reflection": 60, "old_sunback": 60, "nimbus": 60, "stargazer": 90, "the_unchosen": 90, "nidra": 100, "aurelion": 100},
+  "omens": {
+    "thick": {"name": "Thick Bark", "desc": "Monsters have 35% more health", "hp": 1.35},
+    "fierce": {"name": "Sharp Thorns", "desc": "Monsters hit 15% harder", "attack": 1.15},
+    "swift": {"name": "Quick Roots", "desc": "Monsters move 25% faster", "speed": 1.25},
+    "restless": {"name": "Restless Night", "desc": "Monsters use their special attacks more often", "haste": 0.6},
+    "crowded": {"name": "Full Moon", "desc": "A third more monsters", "crowd": 1.34},
+    "brittle": {"name": "Cold Lamps", "desc": "One revive fewer", "revives": -1}
+  }
+}

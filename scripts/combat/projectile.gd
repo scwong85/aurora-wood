@@ -1,6 +1,6 @@
 class_name Projectile
 extends Sprite2D
-## Straight-flying shot from the player (hits monsters) or a monster (hits the player).
+## Straight-flying shot from the player. Monsters use EnemyShot.
 
 const DIR: String = "res://assets/sprites/fx/"
 const PLAYER_SPEED: float = 620.0
@@ -46,14 +46,7 @@ func _physics_process(delta: float) -> void:
 	if _returning:
 		_fly_home()
 	var path: Rect2 = Rect2(from, Vector2.ZERO).expand(global_position).grow(7.0)
-	if shooter != null:
-		_check_monsters(path)
-	elif Game.player != null and path.intersects(Game.player.hurt_rect()):
-		Game.player.hurt(source, attack, from.x - direction.x * 40.0, true, self)
-		queue_free()
-	elif not Game.world.pillars.is_empty() and Game.world.pillar_in(path) != null:
-		Game.world.vfx("hit", global_position, Color("d9a86a"), 1, 0.7)
-		queue_free()
+	_check_monsters(path)
 	if _returning:
 		if _travelled > reach * 3.0:
 			queue_free()

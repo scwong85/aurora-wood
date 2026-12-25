@@ -46,7 +46,8 @@
     "weak": ["fire"],
     "resist": ["poison"],
     "aggro": 150,
-    "inflict": {"id": "poison", "chance": 20, "duration": 4, "power": 6}
+    "inflict": {"id": "poison", "chance": 20, "duration": 4, "power": 6},
+    "move": {"kind": "cloud", "art": "spores", "range": 90, "cooldown": 5.5, "power": 0.6}
   },
   "honey_wasp": {
     "name": "Honey Wasp",
@@ -63,7 +64,8 @@
     "element": "neutral",
     "weak": ["ice"],
     "aggro": 190,
-    "altitude": 64
+    "altitude": 64,
+    "move": {"kind": "swoop", "range": 230, "cooldown": 4.5, "speed": 300, "height": 170}
   },
   "coal_mite": {
     "name": "Coal Mite",
@@ -118,7 +120,8 @@
     "weak": ["ice"],
     "resist": ["lightning", "poison"],
     "aggro": 170,
-    "inflict": {"id": "stun", "chance": 12, "duration": 0.8}
+    "inflict": {"id": "stun", "chance": 12, "duration": 0.8},
+    "move": {"kind": "stomp", "range": 190, "cooldown": 5.5, "windup": 0.75, "shot": {"range": 170, "cooldown": 1, "speed": 210, "tint": "c98a5f", "art": "rock", "size": 22, "motion": "ground", "spin": 400, "sound": "stone"}}
   },
   "lantern_wisp": {
     "name": "Lantern Wisp",
@@ -137,7 +140,7 @@
     "resist": ["fire", "poison"],
     "aggro": 300,
     "altitude": 40,
-    "shot": {"range": 290, "cooldown": 3.0, "speed": 170, "tint": "ff9a4d"}
+    "shot": {"range": 290, "cooldown": 3.0, "speed": 170, "tint": "ff9a4d", "art": "flame", "size": 20, "motion": "wave", "sway": 22}
   },
   "reed_wraith": {
     "name": "Reed Wraith",
@@ -156,7 +159,7 @@
     "resist": ["poison"],
     "aggro": 320,
     "altitude": 10,
-    "shot": {"range": 300, "cooldown": 2.6, "speed": 200, "tint": "9fe8b0"},
+    "shot": {"range": 300, "cooldown": 2.6, "speed": 200, "tint": "9fe8b0", "art": "moon", "size": 28, "motion": "boomerang", "spin": 620},
     "inflict": {"id": "darkness", "chance": 25, "duration": 5}
   },
   "old_tusker": {
@@ -244,7 +247,8 @@
     "weak": ["holy"],
     "aggro": 220,
     "sprite": "clay_golem",
-    "tint": "9fc0ff"
+    "tint": "9fc0ff",
+    "move": {"kind": "stomp", "range": 200, "cooldown": 5, "windup": 0.7, "shot": {"range": 190, "cooldown": 1, "speed": 230, "tint": "9fc0ff", "art": "rock", "size": 22, "motion": "ground", "spin": 400, "sound": "stone"}}
   },
   "echo_wraith": {
     "name": "Echo of the Reeds",
@@ -262,7 +266,7 @@
     "weak": ["holy"],
     "aggro": 320,
     "altitude": 10,
-    "shot": {"range": 300, "cooldown": 2.6, "speed": 210, "tint": "c9a6ff"},
+    "shot": {"range": 300, "cooldown": 2.6, "speed": 210, "tint": "c9a6ff", "art": "moon", "size": 28, "motion": "boomerang", "spin": 620, "pattern": "pair"},
     "sprite": "reed_wraith",
     "tint": "c9b0ff"
   },
@@ -324,7 +328,8 @@
     "element": "neutral",
     "weak": ["lightning"],
     "resist": ["poison"],
-    "inflict": {"id": "slow", "chance": 20, "duration": 3}
+    "inflict": {"id": "slow", "chance": 20, "duration": 3},
+    "move": {"kind": "shoot", "range": 260, "cooldown": 4.5, "nearest": 60, "height": 150, "shot": {"range": 260, "cooldown": 1, "speed": 240, "tint": "8fcf5a", "art": "glob", "size": 20, "motion": "lob", "sound": "drop"}}
   },
   "mire_snapper": {
     "name": "Mire Snapper",
@@ -361,7 +366,8 @@
     "resist": ["poison"],
     "aggro": 230,
     "altitude": 66,
-    "inflict": {"id": "darkness", "chance": 25, "duration": 5}
+    "inflict": {"id": "darkness", "chance": 25, "duration": 5},
+    "move": {"kind": "cloud", "art": "dust", "range": 80, "cooldown": 6, "power": 0.6, "height": 170, "width": 130}
   },
   "mire_shaman": {
     "name": "Mire Shaman",
@@ -379,7 +385,7 @@
     "weak": ["fire", "holy"],
     "resist": ["poison"],
     "aggro": 330,
-    "shot": {"range": 320, "cooldown": 2.4, "speed": 220, "tint": "c78bff"},
+    "shot": {"range": 320, "cooldown": 2.4, "speed": 165, "tint": "c78bff", "art": "orb", "size": 20, "motion": "homing"},
     "inflict": {"id": "seal", "chance": 25, "duration": 4}
   },
   "tidemother": {
@@ -406,7 +412,7 @@
       "fall": "bubble",
       "wave": "tide",
       "cries": ["The lullaby grows louder!", "The whole mire rises with her!"],
-      "shot": {"range": 420, "speed": 210, "tint": "8fe4f0"},
+      "shot": {"range": 420, "speed": 210, "tint": "8fe4f0", "art": "bubble", "size": 24, "motion": "wave", "sway": 14},
       "patterns": [
         ["pillars", "fan", "line"],
         ["fan", "rain", "pillars", "curtain"],
@@ -431,7 +437,8 @@
     "resist": ["ice"],
     "sprite": "bog_toad",
     "tint": "9fe0ff",
-    "summoned": true
+    "summoned": true,
+    "move": {"kind": "shoot", "range": 260, "cooldown": 5, "nearest": 60, "height": 150, "shot": {"range": 260, "cooldown": 1, "speed": 250, "tint": "7fdcf0", "art": "bubble", "size": 22, "motion": "lob", "pattern": "spray", "count": 2, "gap": 90, "sound": "drop"}}
   },
   "frost_hare": {
     "name": "Frost Hare",
@@ -450,7 +457,8 @@
     "resist": ["ice"],
     "charge_speed": 310,
     "aggro": 240,
-    "inflict": {"id": "slow", "chance": 25, "duration": 3}
+    "inflict": {"id": "slow", "chance": 25, "duration": 3},
+    "bound": 54
   },
   "glacier_owl": {
     "name": "Glacier Owl",
@@ -468,7 +476,8 @@
     "weak": ["fire", "lightning"],
     "resist": ["ice"],
     "aggro": 250,
-    "altitude": 70
+    "altitude": 70,
+    "move": {"kind": "shoot", "range": 170, "cooldown": 4.5, "height": 190, "shot": {"range": 260, "cooldown": 1, "speed": 260, "tint": "d6efff", "art": "feather", "size": 24, "pattern": "fan", "count": 3, "spread": 0.32, "sound": "shoot"}}
   },
   "drift_yeti": {
     "name": "Drift Yeti",
@@ -486,7 +495,8 @@
     "weak": ["fire"],
     "resist": ["ice"],
     "aggro": 230,
-    "inflict": {"id": "stun", "chance": 15, "duration": 0.9}
+    "inflict": {"id": "stun", "chance": 15, "duration": 0.9},
+    "move": {"kind": "shoot", "range": 300, "cooldown": 5, "nearest": 70, "height": 150, "power": 1, "windup": 0.75, "shot": {"range": 300, "cooldown": 1, "speed": 250, "tint": "f2f9ff", "art": "rock", "size": 32, "motion": "lob", "spin": 200, "splash": 52, "sound": "throw"}}
   },
   "rime_sentinel": {
     "name": "Rime Sentinel",
@@ -504,7 +514,8 @@
     "weak": ["fire", "holy"],
     "resist": ["ice", "lightning"],
     "charge_speed": 290,
-    "aggro": 280
+    "aggro": 280,
+    "move": {"kind": "erupt", "art": "ice", "range": 300, "cooldown": 6, "nearest": 90}
   },
   "aurora_king": {
     "name": "The Aurora King",
@@ -531,7 +542,7 @@
       "wave": "frostwave",
       "roams": true,
       "cries": ["\"You would wake the long night?\"", "The sky itself comes down!"],
-      "shot": {"range": 460, "speed": 240, "tint": "8ff5cf"},
+      "shot": {"range": 460, "speed": 240, "tint": "8ff5cf", "art": "shard", "size": 30},
       "patterns": [
         ["pillars", "wave", "fan"],
         ["blink", "fan", "rain", "line", "wave"],
@@ -575,7 +586,8 @@
     "weak": ["holy"],
     "aggro": 230,
     "sprite": "hollow_armor",
-    "tint": "c8f0ff"
+    "tint": "c8f0ff",
+    "move": {"kind": "shoot", "range": 230, "cooldown": 5, "nearest": 60, "shot": {"range": 230, "cooldown": 1, "speed": 260, "tint": "c8f0ff", "art": "moon", "size": 42, "sound": "swing"}}
   },
   "mirror_seer": {
     "name": "Mirrored Seer",
@@ -593,7 +605,7 @@
     "weak": ["holy"],
     "aggro": 330,
     "altitude": 12,
-    "shot": {"range": 320, "cooldown": 2.5, "speed": 230, "tint": "bfeaff"},
+    "shot": {"range": 320, "cooldown": 2.5, "speed": 230, "tint": "bfeaff", "art": "rune", "size": 22, "motion": "bounce", "bounces": 2},
     "sprite": "rune_tablet",
     "tint": "c8f0ff"
   },
@@ -623,7 +635,7 @@
       "wave": "eclipse",
       "roams": true,
       "cries": ["\"I know every step you take.\"", "\"Then show me one I do not know!\""],
-      "shot": {"range": 440, "speed": 240, "tint": "bfeaff"},
+      "shot": {"range": 440, "speed": 240, "tint": "bfeaff", "art": "rune", "size": 22, "motion": "bounce", "bounces": 1},
       "patterns": [["pillars", "wave", "blink"], ["blink", "fan", "line", "wave"], ["blink", "pincer", "fan", "rain"]]
     }
   },
@@ -644,7 +656,8 @@
     "resist": ["poison"],
     "charge_speed": 300,
     "aggro": 240,
-    "inflict": {"id": "poison", "chance": 25, "duration": 5, "power": 60}
+    "inflict": {"id": "poison", "chance": 25, "duration": 5, "power": 60},
+    "move": {"kind": "shoot", "range": 260, "cooldown": 5.5, "nearest": 110, "height": 150, "shot": {"range": 260, "cooldown": 1, "speed": 280, "tint": "d6e05a", "art": "glob", "size": 18, "motion": "lob", "pattern": "spray", "count": 3, "gap": 70, "sound": "drop"}}
   },
   "dust_djinn": {
     "name": "Dust Djinn",
@@ -663,7 +676,8 @@
     "resist": ["fire"],
     "aggro": 250,
     "altitude": 54,
-    "inflict": {"id": "darkness", "chance": 25, "duration": 5}
+    "inflict": {"id": "darkness", "chance": 25, "duration": 5},
+    "move": {"kind": "swoop", "range": 260, "cooldown": 4.2, "speed": 340, "height": 170}
   },
   "cinder_imp": {
     "name": "Cinder Imp",
@@ -681,7 +695,7 @@
     "weak": ["ice"],
     "resist": ["fire"],
     "aggro": 330,
-    "shot": {"range": 320, "cooldown": 2.3, "speed": 250, "tint": "ff8a4c"},
+    "shot": {"range": 320, "cooldown": 2.3, "speed": 250, "tint": "ff8a4c", "art": "flame", "size": 26, "motion": "lob", "splash": 44},
     "inflict": {"id": "burn", "chance": 30, "duration": 4, "power": 80}
   },
   "cloud_ram": {
@@ -701,7 +715,8 @@
     "resist": ["ice"],
     "charge_speed": 330,
     "aggro": 250,
-    "inflict": {"id": "stun", "chance": 15, "duration": 0.8}
+    "inflict": {"id": "stun", "chance": 15, "duration": 0.8},
+    "bound": 40
   },
   "kite_spirit": {
     "name": "Kite Spirit",
@@ -719,7 +734,8 @@
     "weak": ["fire"],
     "resist": ["lightning"],
     "aggro": 270,
-    "altitude": 66
+    "altitude": 66,
+    "move": {"kind": "shoot", "range": 200, "cooldown": 4.5, "height": 200, "shot": {"range": 280, "cooldown": 1, "speed": 240, "tint": "ffb0d6", "art": "moon", "size": 26, "motion": "boomerang", "spin": 700, "pattern": "pair", "sound": "throw"}}
   },
   "storm_cogling": {
     "name": "Storm Cogling",
@@ -737,7 +753,7 @@
     "weak": ["ice", "poison"],
     "resist": ["lightning"],
     "aggro": 340,
-    "shot": {"range": 340, "cooldown": 2.2, "speed": 270, "tint": "bff4ff"},
+    "shot": {"range": 340, "cooldown": 2.2, "speed": 760, "tint": "bff4ff", "art": "shard", "size": 30, "aim": 0.7, "windup": 0.25},
     "inflict": {"id": "slow", "chance": 30, "duration": 3}
   },
   "rune_tablet": {
@@ -757,7 +773,7 @@
     "resist": ["poison", "fire"],
     "aggro": 340,
     "altitude": 10,
-    "shot": {"range": 350, "cooldown": 2.2, "speed": 260, "tint": "8ff5e0"},
+    "shot": {"range": 350, "cooldown": 2.2, "speed": 260, "tint": "8ff5e0", "art": "rune", "size": 20, "pattern": "volley", "count": 3, "every": 0.24},
     "inflict": {"id": "seal", "chance": 25, "duration": 4}
   },
   "hollow_armor": {
@@ -776,7 +792,8 @@
     "weak": ["holy", "fire"],
     "resist": ["poison"],
     "aggro": 250,
-    "inflict": {"id": "weakness", "chance": 20, "duration": 5}
+    "inflict": {"id": "weakness", "chance": 20, "duration": 5},
+    "move": {"kind": "shoot", "range": 260, "cooldown": 4.6, "nearest": 60, "shot": {"range": 280, "cooldown": 1, "speed": 290, "tint": "b9a6ff", "art": "moon", "size": 48, "sound": "swing"}}
   },
   "star_gargoyle": {
     "name": "Star Gargoyle",
@@ -795,7 +812,8 @@
     "resist": ["lightning"],
     "aggro": 280,
     "altitude": 70,
-    "inflict": {"id": "darkness", "chance": 25, "duration": 5}
+    "inflict": {"id": "darkness", "chance": 25, "duration": 5},
+    "move": {"kind": "shoot", "range": 150, "cooldown": 4, "height": 210, "windup": 0.5, "shot": {"range": 200, "cooldown": 1, "speed": 200, "tint": "ffe07a", "art": "star", "size": 26, "motion": "drop", "spin": 420, "pattern": "fan", "count": 3, "spread": 0.9, "sound": "throw"}}
   },
   "old_sunback": {
     "sprite": "sunback",
@@ -823,7 +841,7 @@
       "wave": "dune",
       "roams": true,
       "cries": ["The little sun burns brighter!", "Old Sunback cannot hold it any longer!"],
-      "shot": {"range": 440, "speed": 230, "tint": "ffb03c"},
+      "shot": {"range": 440, "speed": 230, "tint": "ffb03c", "art": "flame", "size": 26},
       "patterns": [
         ["pillars", "wave", "rain"],
         ["pincer", "rain", "line", "fan"],
@@ -876,7 +894,7 @@
       "fall": "hail",
       "wave": "gust",
       "cries": ["The wind picks up!", "Nimbus sings the storm awake!"],
-      "shot": {"range": 480, "speed": 250, "tint": "9fe4ff"},
+      "shot": {"range": 480, "speed": 250, "tint": "9fe4ff", "art": "shard", "size": 30},
       "patterns": [
         ["pillars", "fan", "wave"],
         ["downpour", "line", "pincer", "fan"],
@@ -931,7 +949,7 @@
       "wave": "eclipse",
       "roams": true,
       "cries": ["\"One is missing. One is always missing.\"", "\"Then I will begin again, from the first!\""],
-      "shot": {"range": 500, "speed": 260, "tint": "ffe08a"},
+      "shot": {"range": 500, "speed": 260, "tint": "ffe08a", "art": "star", "size": 26, "spin": 420},
       "patterns": [
         ["pillars", "fan", "blink", "wave"],
         ["blink", "downpour", "pincer", "line", "fan"],
@@ -978,7 +996,8 @@
     "resist": ["holy"],
     "charge_speed": 380,
     "aggro": 270,
-    "inflict": {"id": "darkness", "chance": 15, "duration": 4}
+    "inflict": {"id": "darkness", "chance": 15, "duration": 4},
+    "bound": 62
   },
   "bramble_knight": {
     "name": "Bramble Knight",
@@ -996,7 +1015,8 @@
     "weak": ["fire"],
     "resist": ["lightning"],
     "aggro": 260,
-    "inflict": {"id": "poison", "chance": 25, "duration": 5, "power": 60}
+    "inflict": {"id": "poison", "chance": 25, "duration": 5, "power": 60},
+    "move": {"kind": "erupt", "art": "thorn", "range": 240, "cooldown": 5, "count": 4}
   },
   "chimebloom": {
     "name": "Chimebloom",
@@ -1014,7 +1034,7 @@
     "weak": ["fire", "ice"],
     "resist": ["holy"],
     "aggro": 350,
-    "shot": {"range": 370, "cooldown": 2.0, "speed": 280, "tint": "ffc4ec"},
+    "shot": {"range": 370, "cooldown": 2.8, "speed": 170, "tint": "ffc4ec", "art": "note", "size": 24, "pattern": "ring", "count": 8},
     "inflict": {"id": "seal", "chance": 25, "duration": 4}
   },
   "owlbear": {
@@ -1034,7 +1054,8 @@
     "resist": ["ice"],
     "charge_speed": 340,
     "aggro": 280,
-    "inflict": {"id": "stun", "chance": 20, "duration": 0.9}
+    "inflict": {"id": "stun", "chance": 20, "duration": 0.9},
+    "move": {"kind": "shoot", "range": 300, "cooldown": 5.5, "windup": 0.75, "nearest": 90, "height": 150, "power": 1, "shot": {"range": 300, "cooldown": 1, "speed": 260, "tint": "b9905f", "art": "rock", "size": 28, "motion": "lob", "spin": 300, "pattern": "spray", "count": 3, "gap": 105, "splash": 40, "sound": "stone"}}
   },
   "prism_dragonfly": {
     "name": "Prism Dragonfly",
@@ -1053,7 +1074,8 @@
     "resist": ["lightning"],
     "aggro": 300,
     "altitude": 66,
-    "inflict": {"id": "weakness", "chance": 20, "duration": 5}
+    "inflict": {"id": "weakness", "chance": 20, "duration": 5},
+    "move": {"kind": "shoot", "range": 330, "cooldown": 4.4, "height": 230, "windup": 0.3, "shot": {"range": 330, "cooldown": 1, "speed": 820, "tint": "ff9be8", "art": "dart", "size": 34, "aim": 0.7}}
   },
   "tomorrow_knight": {
     "name": "Oath Not Taken",
@@ -1071,7 +1093,8 @@
     "weak": ["holy"],
     "aggro": 240,
     "sprite": "hollow_armor",
-    "tint": "e6d2ff"
+    "tint": "e6d2ff",
+    "move": {"kind": "shoot", "range": 260, "cooldown": 4.6, "nearest": 60, "shot": {"range": 270, "cooldown": 1, "speed": 280, "tint": "e6d2ff", "art": "moon", "size": 46, "sound": "swing"}}
   },
   "tomorrow_page": {
     "name": "Book Not Opened",
@@ -1089,7 +1112,7 @@
     "weak": ["holy"],
     "aggro": 340,
     "altitude": 12,
-    "shot": {"range": 340, "cooldown": 2.3, "speed": 250, "tint": "e6d2ff"},
+    "shot": {"range": 340, "cooldown": 2.3, "speed": 250, "tint": "e6d2ff", "art": "page", "size": 24, "motion": "wave", "pattern": "pair", "sway": 34},
     "sprite": "rune_tablet",
     "tint": "e6d2ff"
   },
@@ -1116,7 +1139,7 @@
       "wave": "eclipse",
       "roams": true,
       "cries": ["\"You could have been so many people.\"", "\"Then why did you choose this one?\""],
-      "shot": {"range": 460, "speed": 250, "tint": "e6d2ff"},
+      "shot": {"range": 460, "speed": 250, "tint": "e6d2ff", "art": "page", "size": 24},
       "patterns": [
         ["pillars", "fan", "blink", "wave"],
         ["blink", "line", "cage", "pincer", "fan"],
@@ -1148,7 +1171,7 @@
       "fall": "seed",
       "wave": "petals",
       "cries": ["The roots turn over in their sleep.", "\"...who left the light on?\"", "Nidra opens one eye."],
-      "shot": {"range": 520, "speed": 230, "tint": "d9a6ff"},
+      "shot": {"range": 520, "speed": 230, "tint": "d9a6ff", "art": "feather", "size": 28},
       "patterns": [
         ["pillars", "spiral", "wave"],
         ["cage", "line", "downpour", "spiral"],
@@ -1205,7 +1228,7 @@
         "The whole wood holds its breath.",
         "\"Show me. Show me what a morning is for!\""
       ],
-      "shot": {"range": 540, "speed": 270, "tint": "8fffe0"},
+      "shot": {"range": 540, "speed": 270, "tint": "8fffe0", "art": "star", "size": 28, "spin": 300},
       "patterns": [
         ["pillars", "fan", "wave", "blink"],
         ["stampede", "cage", "blink", "spiral", "line"],

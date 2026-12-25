@@ -14,12 +14,38 @@ func _build() -> void:
 	_tab = Game.hero.class_id
 	_tabs.add_to_group(PadMenu.TABS)
 	body.add_child(_tabs)
+	body.add_child(_legend())
 	body.add_child(_tree)
 	_tree.picked.connect(_pick)
 	var frame: PanelContainer = UiTheme.card()
 	frame.custom_minimum_size = Vector2(560, 196)
 	frame.add_child(_detail)
 	body.add_child(frame)
+
+
+## Explains the two frames in the tree.
+func _legend() -> HBoxContainer:
+	var line: HBoxContainer = UiTheme.row(8)
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	for passive: bool in [false, true]:
+		var mark: Panel = Panel.new()
+		var frame: StyleBoxFlat = StyleBoxFlat.new()
+		frame.bg_color = Color("efe0bd")
+		frame.border_color = Color("7a5a3c")
+		frame.set_border_width_all(2)
+		frame.set_corner_radius_all(9 if passive else 3)
+		mark.add_theme_stylebox_override("panel", frame)
+		mark.custom_minimum_size = Vector2(18, 18)
+		mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(mark)
+		line.add_child(UiTheme.label("Passive: always on" if passive else "Active: you press a button", 14, UiTheme.INK_SOFT))
+		if not passive:
+			line.add_child(VSeparator.new())
+	return line
+
+
+static func kind_name(skill: Dictionary) -> String:
+	return "Passive" if skill["type"] == "passive" else "Active"
 
 
 func _pick(id: String) -> void:
@@ -58,7 +84,10 @@ func _fill_detail() -> void:
 		return
 	var skill: Dictionary = DB.skills[_picked]
 	var level: int = Game.hero.skill_level(_picked)
-	_detail.add_child(UiTheme.label("%s  %d/%d" % [skill["name"], level, int(skill["maxLevel"])], 19))
+	var heading: HBoxContainer = UiTheme.row(10)
+	heading.add_child(UiTheme.label("%s  %d/%d" % [skill["name"], level, int(skill["maxLevel"])], 19))
+	heading.add_child(UiTheme.label("Passive, always on once learned" if skill["type"] == "passive" else "Active, needs a button", 14, UiTheme.INK_SOFT))
+	_detail.add_child(heading)
 	_detail.add_child(UiTheme.wrapped(str(skill["desc"]), 520, 14))
 	if level > 0:
 		_detail.add_child(UiTheme.wrapped("Now: " + describe(skill, level), 520, 14))

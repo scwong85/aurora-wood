@@ -49,6 +49,8 @@ func chill(monster: Monster, amount: int) -> void:
 func _shatter(monster: Monster, spec: Dictionary) -> void:
 	monster.status.cure(["frozen", "stun"])
 	player.gauge.gain(1)
+	if int(Game.stats()["refreeze"]) > 0:
+		chill(monster, int(Game.stats()["refreeze"]))
 	# Splinters: every shatter carries further, and brings Skybreak closer.
 	var splinters: int = Game.hero.skill_level("splinters")
 	if player.cooldowns.has("skybreak"):

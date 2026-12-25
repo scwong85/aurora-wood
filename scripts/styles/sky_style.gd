@@ -88,7 +88,7 @@ func _land() -> void:
 	var look: Dictionary = spec["fx"]
 	var fallen: float = maxf(0.0, player.global_position.y - _top)
 	var steps: float = minf(fallen / PIP, float(player.gauge.most()))
-	spec["percent"] = float(spec["percent"]) * (1.0 + steps * PER_PIP)
+	spec["percent"] = float(spec["percent"]) * (1.0 + steps * PER_PIP * (1.0 + float(Game.stats()["dive_power"]) / 100.0))
 	player.velocity = Vector2.ZERO
 	Game.world.fx(look.get("land", []), player.global_position, Color(str(spec["tint"])), player.facing)
 	Game.world.shake(float(look.get("land_shake", 6.0)) * (0.7 + steps * 0.08))

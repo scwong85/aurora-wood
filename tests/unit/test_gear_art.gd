@@ -55,7 +55,7 @@ func test_better_gear_looks_better() -> void:
 func test_armour_families_differ_from_the_third_tier() -> void:
 	for id: String in DB.items:
 		var def: Dictionary = DB.items[id]
-		if int(def.get("art_tier", 0)) >= 3 and def["slot"] in ["hat", "top"]:
+		if int(def.get("art_tier", 0)) >= 3 and def["slot"] in ["hat", "top"] and not DB.sets.get(def.get("set", ""), {}).has("job"):
 			assert_string_contains(str(def["look"]), id.split("_")[1], id)
 
 

@@ -19,7 +19,7 @@ func clear() -> void:
 
 
 func most() -> float:
-	return float(Game.stats()["max_hp"]) * ((0.5 if rank() >= 3 else 0.3) + 0.06 * Game.hero.skill_level("unbreaking_light"))
+	return float(Game.stats()["max_hp"]) * ((0.5 if rank() >= 3 else 0.3) + 0.06 * Game.hero.skill_level("unbreaking_light")) * (1.0 + float(Game.stats()["shield_size"]) / 100.0)
 
 
 func overheal(amount: int) -> void:

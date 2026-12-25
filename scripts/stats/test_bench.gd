@@ -68,6 +68,14 @@ static func spend_skill_points(hero: CharacterData) -> void:
 				learned = hero.learn(str(skill["id"])) or learned
 
 
+## The set of the hero's job line, as far as the level allows it.
+static func wear_class_set(hero: CharacterData) -> void:
+	for id: String in DB.sets.get(hero.class_set(), {}).get("pieces", []):
+		if hero.equip_problem(id) == "":
+			hero.equipment[str(DB.item(id)["slot"])] = ItemFactory.create(id)
+	hero.full_heal()
+
+
 ## Puts on the best gear shops and common drops offer at this level. Boss gear is left to be earned.
 static func dress(hero: CharacterData) -> void:
 	hero.equipment.clear()

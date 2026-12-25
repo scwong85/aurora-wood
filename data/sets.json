@@ -110,5 +110,115 @@
       "2": {"str": 22, "dex": 22, "int": 22, "luk": 22, "crit_rate": 6},
       "3": {"wa": 36, "ma": 36, "crit_damage": 35, "final_attack": 12}
     }
+  },
+  "oathkeeper": {
+    "name": "Oathkeeper Set",
+    "job": "blademaster",
+    "pieces": ["oathkeeper_hat", "oathkeeper_top", "oathkeeper_trousers", "oathkeeper_boots", "oathkeeper_gloves"],
+    "bonus": {
+      "2": {"str": 40, "dex": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"gauge_keep": 2},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
+  "highwind": {
+    "name": "Highwind Set",
+    "job": "lancer",
+    "pieces": ["highwind_hat", "highwind_top", "highwind_trousers", "highwind_boots", "highwind_gloves"],
+    "bonus": {
+      "2": {"str": 40, "dex": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"dive_power": 45},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
+  "mountainheart": {
+    "name": "Mountainheart Set",
+    "job": "crusher",
+    "pieces": ["mountainheart_hat", "mountainheart_top", "mountainheart_trousers", "mountainheart_boots", "mountainheart_gloves"],
+    "bonus": {
+      "2": {"str": 40, "dex": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"charge_speed": 50},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
+  "whitefire": {
+    "name": "Whitefire Set",
+    "job": "pyromancer",
+    "pieces": ["whitefire_hat", "whitefire_top", "whitefire_trousers", "whitefire_boots", "whitefire_gloves"],
+    "bonus": {
+      "2": {"int": 40, "luk": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"relight": 60},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
+  "winterstorm": {
+    "name": "Winterstorm Set",
+    "job": "frostcaller",
+    "pieces": ["winterstorm_hat", "winterstorm_top", "winterstorm_trousers", "winterstorm_boots", "winterstorm_gloves"],
+    "bonus": {
+      "2": {"int": 40, "luk": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"refreeze": 3},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
+  "first_dawn": {
+    "name": "First Dawn Set",
+    "job": "cleric",
+    "pieces": ["first_dawn_hat", "first_dawn_top", "first_dawn_trousers", "first_dawn_boots", "first_dawn_gloves"],
+    "bonus": {
+      "2": {"int": 40, "luk": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"shield_size": 50},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
+  "packleader": {
+    "name": "Packleader Set",
+    "job": "hunter",
+    "pieces": ["packleader_hat", "packleader_top", "packleader_trousers", "packleader_boots", "packleader_gloves"],
+    "bonus": {
+      "2": {"dex": 40, "str": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"pet_speed": 40},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
+  "longwatch": {
+    "name": "Longwatch Set",
+    "job": "marksman",
+    "pieces": ["longwatch_hat", "longwatch_top", "longwatch_trousers", "longwatch_boots", "longwatch_gloves"],
+    "bonus": {
+      "2": {"dex": 40, "str": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"aim_speed": 60},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
+  "twin_moon": {
+    "name": "Twin Moon Set",
+    "job": "nightblade",
+    "pieces": ["twin_moon_hat", "twin_moon_top", "twin_moon_trousers", "twin_moon_boots", "twin_moon_gloves"],
+    "bonus": {
+      "2": {"luk": 40, "dex": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"moon_luck": 50},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
+  "masquerade": {
+    "name": "Masquerade Set",
+    "job": "duelist",
+    "pieces": ["masquerade_hat", "masquerade_top", "masquerade_trousers", "masquerade_boots", "masquerade_gloves"],
+    "bonus": {
+      "2": {"luk": 40, "dex": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"ambush_kill": 3},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
   }
 }

@@ -63,7 +63,9 @@ func press(_id: String, _action: String) -> bool:
 
 ## Takes what a `spends` skill uses up, and returns how much that was.
 func spend() -> int:
-	return player.gauge.spend()
+	var spent: int = player.gauge.spend()
+	player.gauge.value = mini(spent, int(Game.stats()["gauge_keep"]))
+	return spent
 
 
 ## What a skill with `fills` does: the gauge is full at once.

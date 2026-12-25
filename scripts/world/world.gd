@@ -16,6 +16,9 @@ var map: MapData = null
 var view: MapView = null
 ## The obstacle course on this map, if it is one.
 var course: Course = null
+## The random dungeon the hero is in, if any.
+var run: DungeonRun = null
+var area: DungeonArea = null
 var ui_open: bool = false
 var _actors: Node2D = Node2D.new()
 var _fx: Node2D = Node2D.new()
@@ -95,6 +98,13 @@ func _load(id: String, portal_id: String) -> void:
 		remove_child(course)
 		course.queue_free()
 		course = null
+	if area != null:
+		remove_child(area)
+		area.queue_free()
+		area = null
+	if not DungeonMaps.is_dungeon(id):
+		run = null
+		DungeonRun.close()
 	_monsters.clear()
 	_slots.clear()
 	map = MapData.new(DB.maps[id])
@@ -135,6 +145,11 @@ func _load(id: String, portal_id: String) -> void:
 		for i: int in int(entry.get("max", 1)):
 			_slots.append({"def": entry, "monster": null, "timer": 0.0})
 
+	if run != null:
+		run.number = int(id.trim_prefix(DungeonMaps.PREFIX))
+		area = DungeonArea.new()
+		area.run = run
+		add_child(area)
 	Game.hero.map_id = id
 	if is_town():
 		Game.hero.town_id = id
@@ -152,6 +167,8 @@ func _gather_art() -> void:
 		if file.ends_with(".png"):
 			paths[Projectile.DIR + file] = true
 	var kinds: Array = map.def["spawns"].map(func(entry: Dictionary) -> String: return str(entry["monster"]))
+	if run != null and run.number + 1 < run.areas.size():
+		kinds.append_array(run.areas[run.number + 1]["spawns"].map(func(entry: Dictionary) -> String: return str(entry["monster"])))
 	for kind: String in kinds:  # grows while it runs: helpers may call helpers of their own
 		var def: Dictionary = DB.monsters[kind]
 		paths[Monster.DIR + str(def.get("sprite", kind)) + ".png"] = true
@@ -179,6 +196,27 @@ func travel(map_id: String, portal_id: String) -> void:
 	Game.save()
 	_travelling = false
 	_fade_to(0.0)
+
+
+func enter_dungeon(new_run: DungeonRun) -> void:
+	if _travelling:
+		return
+	new_run.open()
+	run = new_run
+	for id: String in run.omens:
+		Game.toast("%s: %s" % [DB.dungeons["omens"][id]["name"], DB.dungeons["omens"][id]["desc"]], Color("ffb36b"))
+	travel(run.map_id(0), "")
+
+
+## Stands up again where the hero fell. Costs one of the run's revives.
+func stand_up() -> void:
+	run.revives -= 1
+	Game.hero.hp = maxi(1, floori(float(Game.stats()["max_hp"]) * 0.7))
+	Game.hero.mp = maxi(Game.hero.mp, floori(float(Game.stats()["max_mp"]) * 0.5))
+	Game.player.dead = false
+	Game.player.invulnerable = 3.0
+	Game.player.doll.play("idle", true)
+	Events.stats_changed.emit()
 
 
 func revive() -> void:
@@ -222,7 +260,7 @@ func boss() -> Monster:
 
 
 func _tick_spawns(delta: float) -> void:
-	for slot: Dictionary in _slots:
+	for slot: Dictionary in _slots.duplicate():
 		if slot["monster"] != null and is_instance_valid(slot["monster"]) and slot["monster"].is_hittable():
 			continue
 		slot["timer"] = float(slot["timer"]) - delta
@@ -230,6 +268,11 @@ func _tick_spawns(delta: float) -> void:
 			continue
 		var entry: Dictionary = slot["def"]
 		var id: String = str(entry["monster"])
+		if entry.get("once", false):
+			# Dungeon monsters come once, a few at a time.
+			_slots.erase(slot)
+			spawn_monster(id, MapData.feet(float(entry["x"]), float(entry["y"])), entry.get("champion", false))
+			return
 		if DB.monsters[id].has("boss") and _boss_wait(id, float(entry.get("respawn", 1200))) > 0.0:
 			slot["timer"] = 5.0
 			continue
@@ -243,8 +286,16 @@ func _boss_wait(id: String, respawn: float) -> float:
 	return 0.0 if not Game.hero.flags.has(key) else float(Game.hero.flags[key]) + respawn - Game.hero.playtime
 
 
-func spawn_monster(id: String, feet: Vector2) -> Monster:
+## Monsters still to be beaten on this map.
+func waiting() -> int:
+	return _slots.size() + _monsters.filter(func(m: Monster) -> bool: return m.is_hittable()).size()
+
+
+func spawn_monster(id: String, feet: Vector2, champion: bool = false) -> Monster:
 	var monster: Monster = Monster.create(id)
+	if run != null:
+		monster.def = run.scaled(id, champion)
+		monster.hp = int(monster.def["hp"])
 	monster.place(feet, map.surface_span(Vector2i(floori(feet.x / MapData.TILE), roundi(feet.y / MapData.TILE))))
 	monster.died.connect(_on_monster_died)
 	_monsters.append(monster)
@@ -258,24 +309,49 @@ func _on_monster_died(monster: Monster) -> void:
 	Game.record_quest("kill", monster.id)
 	Events.monster_killed.emit(monster.id)
 	if monster.def.has("boss"):
-		Game.hero.flags["boss_" + monster.id] = Game.hero.playtime
+		if run == null:
+			Game.hero.flags["boss_" + monster.id] = Game.hero.playtime
 		shake(14.0)
 		for minion: Monster in monster.minions:
 			if is_instance_valid(minion) and minion.is_hittable():
 				minion._die.call_deferred()
 		Game.toast(str(monster.def["name"]) + " has been defeated!", Color("ffe07a"))
+	if run != null:
+		spill(run.loot(monster, Game.rng, Game.hero), monster.center())
+		return
 	var loot: Dictionary = Loot.roll(DB.drops[monster.id], Game.rng, Game.rules.charm_drop_multiplier)
 	var items: Array = (loot["items"] as Array).duplicate()
 	if int(loot["coins"]) > 0:
 		var coins: float = float(loot["coins"]) * (1.0 + float(Game.stats()["coin_find"]) / 100.0)
 		items.push_front({"id": "", "qty": roundi(coins)})
+	var piece: String = _class_piece(monster.id)
+	if piece != "":
+		items.append({"id": piece, "qty": 1})
+	spill(items, monster.center())
+
+
+func add_actor(node: Node2D) -> void:
+	_actors.add_child.call_deferred(node)
+
+
+## Throws loot out from a point. An empty id means coins.
+func spill(items: Array, from: Vector2) -> void:
 	for i: int in items.size():
 		var drop: Drop = Drop.new()
 		drop.item_id = str(items[i]["id"])
 		drop.qty = int(items[i]["qty"])
-		var x: float = clampf(monster.center().x + (i - (items.size() - 1) * 0.5) * 26.0, 16.0, map.bounds().end.x - 16.0)
-		drop.launch(monster.center(), Vector2(x, map.floor_below(Vector2(x, monster.center().y))))
+		var x: float = clampf(from.x + (i - (items.size() - 1) * 0.5) * 26.0, 16.0, map.bounds().end.x - 16.0)
+		drop.launch(from, Vector2(x, map.floor_below(Vector2(x, from.y))))
 		_actors.add_child.call_deferred(drop)
+
+
+## The strongest monsters sometimes leave a piece of the hero's own class set.
+func _class_piece(id: String) -> String:
+	var gear: String = Game.hero.class_set()
+	if gear == "" or Game.rng.randf() >= float(DB.drops[id].get("class_set", 0.0)):
+		return ""
+	var pieces: Array = DB.sets[gear]["pieces"]
+	return str(pieces[Game.rng.randi_range(0, pieces.size() - 1)])
 
 
 # --- Interaction ------------------------------------------------------------------------------
@@ -297,7 +373,7 @@ func interactable_near(point: Vector2) -> Node2D:
 	var best: Node2D = null
 	var best_distance: float = INF
 	for node: Node in _actors.get_children():
-		if node is Portal or node is Npc:
+		if node is Portal or node is Npc or (node is DungeonChest and not (node as DungeonChest).opened):
 			var offset: Vector2 = (node as Node2D).global_position - point
 			var limit: float = PORTAL_RANGE if node is Portal else NPC_RANGE
 			if absf(offset.x) < limit and absf(offset.y) < 40.0 and absf(offset.x) < best_distance:
@@ -311,6 +387,9 @@ func interact(player: Player) -> bool:
 	if target is Npc:
 		Game.record_quest("talk", (target as Npc).id)
 		talk_requested.emit((target as Npc).id)
+		return true
+	if target is DungeonChest:
+		(target as DungeonChest).unlock()
 		return true
 	if target is Portal:
 		var portal: Dictionary = (target as Portal).def
@@ -396,18 +475,17 @@ func leave_field(player: Player, area: Rect2, spec: Dictionary) -> SkillField:
 	return field
 
 
-func shoot_from_monster(monster: Monster, direction: Vector2, shot_def: Dictionary) -> void:
-	var shot: Projectile = Projectile.new()
-	shot.direction = direction
-	shot.speed = float(shot_def["speed"])
-	shot.reach = float(shot_def["range"]) * 1.4
+## `spot` is where the shot starts (the monster by default) and `goal` where a lobbed one lands.
+func shoot_from_monster(monster: Monster, direction: Vector2, shot_def: Dictionary, spot: Vector2 = Vector2.INF,
+		goal: Vector2 = Vector2.INF, side: float = 1.0, power: float = 1.0) -> void:
+	var shot: EnemyShot = EnemyShot.new()
 	shot.source = monster.def
-	shot.attack = float(monster.def["attack"]) * monster.status.attack_mult()
-	shot.position = monster.center()
+	shot.attack = float(monster.def["attack"]) * monster.status.attack_mult() * power
+	shot.position = spot if spot != Vector2.INF else monster.center()
 	shot.z_index = 5
-	shot.setup("orb", Color(str(shot_def["tint"])))
+	shot.arm(shot_def, direction, goal, side)
 	_fx.add_child(shot)
-	Sound.play("cast")
+	Sound.play(str(shot_def.get("sound", "cast")))
 
 
 func add_hazard(kind: String, area: Rect2, delay: float, owner_monster: Monster, attack: float,

@@ -17,6 +17,11 @@ const STAT_NAMES: Dictionary = {
 	"avd": "Avoid", "speed": "Speed", "jump": "Jump", "hp": "Max HP", "mp": "Max MP",
 	"crit_rate": "Crit Rate", "crit_damage": "Crit Damage", "hp_pct": "Max HP %", "mp_pct": "Max MP %",
 	"def_pct": "Defense %", "attack_speed": "Attack Speed %", "final_attack": "Extra Hit %", "mastery": "Mastery %",
+	"gauge_keep": "Edge left after a finisher", "dive_power": "% dive damage for each step of height",
+	"charge_speed": "% charging speed", "relight": "% chance that Detonate leaves the fire burning",
+	"refreeze": "Chill left after a shatter", "shield_size": "% size of the shield of Light", "pet_speed": "% pet attack speed",
+	"aim_speed": "% aiming and reloading speed", "moon_luck": "% chance of a second Moon from a caught star",
+	"ambush_kill": "seconds hidden after a kill from behind",
 }
 
 
@@ -42,6 +47,8 @@ static func total_stats(item: Dictionary) -> Dictionary:
 static func display_name(item: Dictionary) -> String:
 	var text: String = DB.item_name(str(item["id"]))
 	var ups: int = int(item.get("ups", 0))
+	if item.has("roll"):
+		text = Crafting.quality(item) + " " + text
 	return text if ups == 0 else "%s (+%d)" % [text, ups]
 
 
@@ -77,6 +84,10 @@ static func describe_set(id: String) -> String:
 	for step: String in gear["bonus"]:
 		var parts: PackedStringArray = []
 		for key: String in gear["bonus"][step]:
-			parts.append("%s %+d" % [STAT_NAMES.get(key, key), int(gear["bonus"][step][key])])
+			var label: String = STAT_NAMES.get(key, key)
+			var amount: int = int(gear["bonus"][step][key])
+			# What only a class set gives reads as a sentence, "+50% charging speed".
+			var phrase: bool = key in CharacterData.PERKS
+			parts.append(("%+d%s%s" % [amount, "" if label.begins_with("%") else " ", label]) if phrase else "%s %+d" % [label, amount])
 		lines.append("  %s pieces%s: %s" % [step, " (on)" if worn >= int(step) else "", ", ".join(parts)])
 	return "\n".join(lines)

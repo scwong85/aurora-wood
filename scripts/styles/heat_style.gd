@@ -54,6 +54,8 @@ func _detonate(spec: Dictionary) -> void:
 		monster.status.cure(["burn"])
 		Game.world.fx(spec["fx"]["land"], spot, Color(str(spec["tint"])))
 		SkillCaster.hit_monster(player, monster, blast)
+		if monster.is_hittable() and Game.rng.randf() * 100.0 < float(Game.stats()["relight"]):
+			monster.inflict("burn", 4.0, power)
 		for near: Monster in others.duplicate():
 			if near.is_hittable() and near.center().distance_to(spot) < 150.0:
 				others.erase(near)

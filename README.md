@@ -28,7 +28,9 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
 - 55 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky, a ruined
   city and the Aurora Wood itself, with ropes, ladders, one-way platforms and portals.
 - 57 monsters, including ten bosses that fight in three or four phases with telegraphed attacks.
-- 290 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 57 quests and random
+- The Shifting Wood: random dungeons from level 30, with an endless one at level 100.
+- Crafting: gear, scrolls, potions and ten class sets.
+- 340 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 57 quests and random
   item stats.
 - A sand strider to ride.
 - A shared trunk in every town, stylists, and a timed jump quest.
@@ -97,6 +99,14 @@ under the health bar:
 
 Once you have visited a town, the wagoner there takes you
 back to it for a few coins.
+
+## The Shifting Wood and the workbench
+
+- Somni, in every town, opens the Shifting Wood. Its areas, monsters and boss are random. Clear an area to open the gate, beat the
+  boss, and open the chest. You have three revives per run; falling costs nothing else.
+- It opens at levels 30, 60 and 90. At level 100 the Endless Wood goes one depth further with every run you finish.
+- Brindle, in every town, makes gear, scrolls, potions and your class set from what monsters drop, and takes old gear apart.
+  Crafted gear gets up to 20% more on each stat.
 
 ## Storage, pockets and hair
 

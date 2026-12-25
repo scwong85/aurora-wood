@@ -8,6 +8,7 @@ var _class: String = ""
 var _level: int = 1
 var _spend: bool = true
 var _gear: bool = true
+var _class_gear: bool = false
 var _build_box: VBoxContainer = UiTheme.column(6)
 var _tools_box: VBoxContainer = UiTheme.column(6)
 
@@ -68,8 +69,11 @@ func _fill_build() -> void:
 					branch.add_child(_class_button(fourth))
 			group.add_child(branch)
 		_build_box.add_child(group)
-	_build_box.add_child(_check("Spend ability and skill points for me", _spend, func(on: bool) -> void: _spend = on))
-	_build_box.add_child(_check("Wear the best shop gear for the level", _gear, func(on: bool) -> void: _gear = on))
+	var choices: HBoxContainer = UiTheme.row(16)
+	_build_box.add_child(choices)
+	choices.add_child(_check("Spend ability and skill points", _spend, func(on: bool) -> void: _spend = on))
+	choices.add_child(_check("Wear shop gear for the level", _gear, func(on: bool) -> void: _gear = on))
+	choices.add_child(_check("Wear the class set (level 100)", _class_gear, func(on: bool) -> void: _class_gear = on))
 	_build_box.add_child(UiTheme.button("Become a level %d %s" % [_level, DB.classes[_class]["name"]], _apply))
 	_build_box.add_child(UiTheme.wrapped("Resets level, points, skills and, if chosen, what you wear.", 560, 14, UiTheme.INK_SOFT))
 
@@ -111,6 +115,8 @@ func _set_class(id: String) -> void:
 
 func _apply() -> void:
 	TestBench.rebuild(Game.hero, _class, _level, _spend, _gear)
+	if _class_gear:
+		TestBench.wear_class_set(Game.hero)
 	Sound.play("level_up")
 	_changed("You are now a level %d %s" % [Game.hero.level, Game.hero.class_def()["name"]])
 
@@ -165,7 +171,7 @@ static func _danger(id: String) -> int:
 
 
 static func _maps_by_level() -> Array:
-	var ids: Array = DB.maps.keys()
+	var ids: Array = MapWindow.places().map(func(map: Dictionary) -> String: return str(map["id"]))
 	ids.sort_custom(func(a: String, b: String) -> bool:
 		return [_danger(a), str(DB.maps[a]["name"])] < [_danger(b), str(DB.maps[b]["name"])])
 	return ids

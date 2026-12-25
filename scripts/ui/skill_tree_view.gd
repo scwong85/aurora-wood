@@ -59,8 +59,14 @@ func _add_skill(skill: Dictionary, cell: Vector2i, selected: String) -> void:
 	slot.size = Vector2(SIDE, SIDE)
 	slot.show_skill(skill, "%d/%d" % [level, int(skill["maxLevel"])],
 		Color("ffcf6b") if id == selected else Color.WHITE)
+	if skill["type"] == "passive":
+		slot.make_round()
+	else:
+		var key: int = Game.hero.skill_keys.find(id)
+		if key >= 0:
+			slot.set_hint(Settings.glyph("skill_%d" % (key + 1)))
 	slot.modulate = Color.WHITE if level > 0 or Game.hero.can_learn(id) else Color(0.72, 0.68, 0.64)
-	slot.tooltip_text = "%s\n%s" % [skill["name"], skill["desc"]]
+	slot.tooltip_text = "%s (%s)\n%s" % [skill["name"], SkillsWindow.kind_name(skill).to_lower(), skill["desc"]]
 	if level > 0 and skill["type"] != "passive":
 		slot.payload = {"kind": "skill", "id": id}
 	slot.pressed.connect(func() -> void: picked.emit(id))
