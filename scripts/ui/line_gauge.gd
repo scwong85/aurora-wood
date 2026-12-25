@@ -80,6 +80,7 @@ func _pip(icon: String, at: Vector2, grow: float, color: Color) -> void:
 		"bolt": shape = [Vector2(3, -11), Vector2(-7, 2), Vector2(-1, 2), Vector2(-3, 11), Vector2(7, -3), Vector2(1, -3)]
 		"bolt_ammo": shape = [Vector2(0, -11), Vector2(4, -4), Vector2(2, -4), Vector2(2, 5), Vector2(5, 10), Vector2(0, 7), Vector2(-5, 10), Vector2(-2, 5), Vector2(-2, -4), Vector2(-4, -4)]
 		"cut": shape = [Vector2(9, -9), Vector2(4, 2), Vector2(-9, 9), Vector2(-3, -2)]
+		"feather": shape = [Vector2(-9, 10), Vector2(-7, 1), Vector2(-2, -6), Vector2(9, -10), Vector2(7, 0), Vector2(1, 6), Vector2(-5, 7)]
 		"moon":
 			for i: int in 9:
 				shape.append(Vector2.from_angle(deg_to_rad(70.0 + i * 27.5)) * 9.0)

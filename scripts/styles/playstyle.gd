@@ -18,6 +18,7 @@ static func create(hero: Player) -> Playstyle:
 		"aim": made = AimStyle.new()
 		"moon": made = MoonStyle.new()
 		"ghost": made = GhostStyle.new()
+		"wind": made = WindStyle.new()
 		_: made = Playstyle.new()
 	made.player = hero
 	made.job = Game.hero.class_id
@@ -52,6 +53,11 @@ func busy() -> bool:
 ## How long before the end of an attack the next skill may already be pressed.
 func early() -> float:
 	return 0.0
+
+
+## Walking speed, as a share of the usual.
+func pace() -> float:
+	return 1.0
 
 
 # --- Casting ----------------------------------------------------------------------------------

@@ -33,7 +33,8 @@ never reference the interface. An open window pauses the scene tree.
 - **Recipe**: add it to `recipes.json`: what it makes, what it `needs`, its price, and the page it is on.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
   weapon. Later jobs open at the levels in `JobWindow.LEVELS`, after the quests in
-  `JobWindow.TRIALS`.
+  `JobWindow.TRIALS`. `"sample": true` marks a line that is not finished: only test heroes can choose it, and the tests for complete lines
+  and `docs/skills.md` leave it out. `"blade"` shows another weapon in the hero's hands (`WindStyle.blade_for`, `PaperDoll.hold`).
 - **Quest**: add it to `quests.json` with its giver, objectives and rewards. A goal is `kill`, `collect`, `visit`, `talk`, `use` (an item) or `do`:
   something done in a window, which needs a `text` and calls `Game.record_quest("do", ...)`: `stat`, `skill`, `scroll`, `store`, `salvage`, `craft`
   or `wagon`. `rewards.gear` names one item for each first job. `tests/unit/test_early_quests.gd` plays levels 1 to 30 on paper: it fails when

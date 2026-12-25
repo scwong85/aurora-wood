@@ -91,6 +91,8 @@ var stride: float = 0.0
 var face: HeroFace = HeroFace.new()
 var _time: float = 0.0
 var _worn: String = ""
+var _weapon: Dictionary = {}
+var _held: String = ""
 var _steps: float = 0.0
 var _shimmers: bool = false
 var _shimmer: float = 0.0
@@ -137,11 +139,28 @@ func dress(look: Dictionary, gear: Dictionary, costume: Dictionary = {}) -> void
 	for layer: String in shown:
 		if layer in LAYERS:
 			_sprites[layer].wear(shown[layer])
-	var weapon: GearSprite = _sprites["weapon"]
-	_sparks.setup(weapon.gem, weapon.tier, weapon.reach)
+	_weapon = shown.get("weapon", {})
+	_arm()
 	_aura.setup(_sprites["top"].gem, GearSparks.OUTFIT.map(func(slot: String) -> int: return _sprites[slot].tier).min())
 	old.clear()  # held until now so that sheets still in use stay in memory
 	_show_frame()
+
+
+## Draws the weapon as `look` instead, for a job whose weapon changes shape in its hands. "" shows the real one.
+func hold(look: String) -> void:
+	if look != _held:
+		_held = look
+		_arm()
+		_show_frame()
+
+
+func _arm() -> void:
+	var weapon: GearSprite = _sprites["weapon"]
+	if _weapon.is_empty():
+		weapon.show_sheet("", Color.WHITE)
+	else:
+		weapon.wear(_weapon if _held == "" else _weapon.merged({"look": _held, "painted": true}, true))
+	_sparks.setup(weapon.gem, weapon.tier, weapon.reach)
 
 
 func dress_hero(hero: CharacterData) -> void:

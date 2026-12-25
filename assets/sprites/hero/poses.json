@@ -103,6 +103,8 @@
     "sword_4": {"pivot":[49,42],"tip":1.25},
     "sword_5": {"pivot":[53,46],"tip":1.4},
     "sword_6": {"pivot":[53,52],"tip":1.4},
+    "vane_1": {"pivot":[42,20],"tip":1.17},
+    "vane_2": {"pivot":[42,37],"tip":1.15},
     "wand_1": {"pivot":[20,19],"tip":0.49},
     "wand_2": {"pivot":[20,24],"tip":0.58},
     "wand_3": {"pivot":[27,36],"tip":0.57},

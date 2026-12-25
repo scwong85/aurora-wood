@@ -269,7 +269,7 @@ def icons(out, wanted):
     for kind in weapons.WEAPONS:
         for tier in weapons.tiers(kind):
             name = "%s_%d" % (kind, tier)
-            if skip(name):
+            if skip(name) or kind == "vane":  # not an item
                 continue
             reset((400, 400), 400 / DETAIL, 0, samples=24, pitch=0)
             objects = weapons.build(kind, tier)

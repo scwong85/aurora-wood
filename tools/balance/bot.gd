@@ -283,7 +283,7 @@ func _best_distance() -> float:
 		var skill: Dictionary = DB.skills[id]
 		if skill["type"] == "active" and _value(id, "cooldown") <= 0.0:
 			reach = maxf(reach, float(skill["aoe"]["w"]) * 0.4 + float(skill["aoe"].get("ahead", 0)) if skill["kind"] == "aoe" else _value(id, "range"))
-	return 60.0 if _style() == "ghost" else minf(reach * 0.72, 300.0)
+	return 60.0 if _style() in ["ghost", "wind"] else minf(reach * 0.72, 300.0)
 
 
 ## Whom a skill would hit now.
@@ -293,7 +293,14 @@ func _reached(skill: Dictionary, way: int, list: Array) -> Array:
 	var reach: float = _value(id, "range")
 	var most: int = int(Scaling.value(skill.get("targets", 1), _level(id)))
 	var found: Array = []
-	match str(skill.get("kind", "")):
+	var kind: String = str(skill.get("kind", ""))
+	if skill.has("slash"):
+		# Windhover: a dash as far as it looks for enemies, or a slash that flies.
+		var open: bool = (player.style as WindStyle).open
+		reach = WindStyle.REACH if not open else float(skill["slash"]["range"]) * (1.0 if player.gauge.value > 0 else 0.6)
+		most = most if not open or player.gauge.value > 0 else 2
+		kind = "projectile"
+	match "projectile" if kind == "gale" else kind:
 		"melee":
 			var rect: Rect2 = Rect2(player.global_position + Vector2(-10.0 if way > 0 else 10.0 - reach, -58), Vector2(reach, 64))
 			if skill.has("dash"):
@@ -378,7 +385,11 @@ func _worth(id: String, way: int, list: Array, hit: float) -> float:
 			power *= _value(id, "duration") / float(skill["every"]) * 0.7
 		"dance":
 			power *= 6.0 / reached.size()
+		"gale":
+			power *= 3.0 if absf(_nearest(reached).center().x - player.center().x) < 90.0 else 1.5
 	power *= 1.0 + float(skill.get("returns", 0.0))
+	if skill.has("slash") and (player.style as WindStyle).open:
+		power *= float(skill["slash"]["percent"]) / 100.0 if player.gauge.value > 0 else 0.8
 	var total: float = 0.0
 	for monster: Monster in reached:
 		var damage: float = hit * percent * power
@@ -492,6 +503,11 @@ func _prepare(list: Array) -> bool:
 			if gap < 230.0 and gap > 10.0 and not ghost.behind(near) and _ready_to("slip_through") and _go("slip_through", way):
 				return true
 			if gap < 150.0 and not ghost.hidden() and player.gauge.value >= player.gauge.most() - 1 and _ready_to("vanish") and _go("vanish", way):
+				return true
+		"wind":
+			# Dash until the Wind is full, then turn and send it all back.
+			var open: bool = (player.style as WindStyle).open
+			if (player.gauge.value == 0 if open else player.gauge.value == player.gauge.most()) and _ready_to("turn_the_wind") and _go("turn_the_wind", way):
 				return true
 		"aim":
 			if player.gauge.value == 0 and _ready_to("recoil_roll") and _go("recoil_roll", way if gap > 200.0 else -way):

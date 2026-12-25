@@ -251,8 +251,9 @@ func test_gear_sets() -> void:
 				assert_true(ItemFactory.STAT_NAMES.has(stat), stat)
 
 
+## The finished lines. Samples stand alone, see test_windhover.gd.
 func _jobs(tier: int) -> Array:
-	return DB.classes.keys().filter(func(id: String) -> bool: return int(DB.classes[id]["tier"]) == tier)
+	return DB.classes.keys().filter(func(id: String) -> bool: return int(DB.classes[id]["tier"]) == tier and not DB.classes[id].get("sample", false))
 
 
 func _branches() -> Array:

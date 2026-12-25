@@ -34,6 +34,7 @@ JOBS = {  # frame, background light, background dark
     "nightblade": ("#8f6fe0", "#4a3a88", "#181034"),
     "moonshade": ("#d9c9ff", "#3a2f80", "#0c0a28"),
     "duelist": ("#ff8fb0", "#a84a70", "#401830"),
+    "windhover": ("#7fe0d0", "#4a7f98", "#1c2f4c"),
     "phantom": ("#bfe9ff", "#5a7a9a", "#1c2838"),
     "blade_sovereign": ("#fff0b0", "#c04858", "#3c0c28"),
     "wyrmlord": ("#e0f4ff", "#2f8ab8", "#0c1c48"),
@@ -510,7 +511,7 @@ def frame_path(kind, inset):
         return poly([(-k * .55, -k), (k * .55, -k), (k, -k * .45), (k, k * .45), (k * .55, k), (-k * .55, k), (-k, k * .45), (-k, -k * .45)])
     if kind == "guard":
         return poly([(-k * .8, -k), (k * .8, -k), (k, -k * .7), (k, k * .35), (0, k), (-k, k * .35), (-k, -k * .7)])
-    if kind in ("movement", "heal", "shadow", "vanish"):
+    if kind in ("movement", "heal", "shadow", "vanish", "stance"):
         return poly([(0, -k), (k * .85, -k * .72), (k, 0), (k * .85, k * .72), (0, k), (-k * .85, k * .72), (-k, 0), (-k * .85, -k * .72)])
     return skia.Path().addRoundRect(skia.Rect(-k, -k, k, k), 9, 9)
 

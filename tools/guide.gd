@@ -52,7 +52,7 @@ func _write_skills() -> void:
 func _in_order(from: String) -> Array[String]:
 	var list: Array[String] = []
 	for id: String in _db.classes:
-		if str(_db.classes[id].get("from", "")) == from:
+		if str(_db.classes[id].get("from", "")) == from and not _db.classes[id].get("sample", false):
 			list.append(id)
 			list.append_array(_in_order(id))
 	return list

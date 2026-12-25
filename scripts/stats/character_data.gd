@@ -160,6 +160,12 @@ func _next_job_open(at_level: int) -> bool:
 	return false
 
 
+## The jobs this hero may choose next. Samples are unfinished lines, for test heroes only.
+func jobs_ahead() -> Array:
+	return DB.classes.keys().filter(func(id: String) -> bool:
+		return DB.classes[id]["from"] == class_id and (TestBench.active(self) or not DB.classes[id].get("sample", false)))
+
+
 func can_advance(target: String) -> bool:
 	var def: Dictionary = DB.classes.get(target, {})
 	return not def.is_empty() and def.get("from", "") == class_id \

@@ -22,7 +22,7 @@ func test_every_line_has_one_set_only_it_can_wear() -> void:
 		assert_eq(perks.size(), 1)
 		assert_true(perks[0] in CharacterData.PERKS, id)
 	for job: String in DB.classes:
-		if int(DB.classes[job]["tier"]) == 2:
+		if int(DB.classes[job]["tier"]) == 2 and not DB.classes[job].get("sample", false):
 			assert_true(lines.has(job), job)
 		if int(DB.classes[job]["tier"]) != 4:
 			continue

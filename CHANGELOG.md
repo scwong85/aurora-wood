@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.0
+
+- **Windhover, a sample job for test heroes:** a third path for the Shade with two stances. Pick it in Test Tools
+  - **Stoop:** the blade is folded. Windcut dashes through everyone ahead and gives Wind for each enemy passed. Hold the key to go back and forth
+  - **Hover:** the blade is open. Windcut spends Wind on slashes that fly through the whole line
+  - **Turn the Wind** changes between them in a moment. With full Wind the change itself cuts everything around you
+  - Eight skills, among them Slipstream, a dash through danger, and Crossing Gale, three slashes that spread
+  - Normal heroes cannot choose it yet, because its third and fourth jobs are not made
+
 ## 0.25.1
 
 - **Two new costumes** at Stylist Lark. As always, for looks only, and for every class, level and gender

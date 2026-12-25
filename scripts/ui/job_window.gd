@@ -16,10 +16,10 @@ func _build() -> void:
 	body.add_child(UiTheme.wrapped("Your ability points will be refunded so you can spend them for your new class. This choice is permanent."
 		if locked_reason() == "" else "This opens once you are level %d and have passed the %s Trial." % [LEVELS[next], ORDINALS[next]], 700, 15, UiTheme.INK_SOFT))
 	var line: HBoxContainer = UiTheme.row(12)
-	for id: String in DB.classes:
-		var def: Dictionary = DB.classes[id]
-		if def["from"] == Game.hero.class_id:
-			line.add_child(_card(id, def))
+	for id: String in Game.hero.jobs_ahead():
+		line.add_child(_card(id, DB.classes[id]))
+	if line.get_child_count() == 0:
+		line.add_child(UiTheme.wrapped("%s is a sample. Its next job is not made yet." % Game.hero.class_def()["name"], 700, 16))
 	body.add_child(line)
 
 
@@ -48,7 +48,7 @@ func _card(id: String, def: Dictionary) -> PanelContainer:
 	holder.add_child(doll)
 	content.add_child(holder)
 	content.add_child(UiTheme.label(str(def["name"]), 20))
-	var text: Label = UiTheme.wrapped(str(def["desc"]), 190, 14)
+	var text: Label = UiTheme.wrapped(str(def["desc"]) + (" Sample, for test heroes." if def.get("sample", false) else ""), 190, 14)
 	text.custom_minimum_size.y = 62
 	content.add_child(text)
 	content.add_child(UiTheme.label("Main stat: " + str(def["main"]).to_upper(), 14, UiTheme.INK_SOFT))

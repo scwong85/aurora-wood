@@ -45,6 +45,7 @@ func dress(info: Dictionary) -> void:
 	level = int(info["level"])
 	_plate.text = hero_name + ("" if str(info["title"]) == "" else "\n" + Deeds.title_of(info["title"]))
 	doll.dress(info["look"], info["gear"], info["costume"])
+	doll.hold(WindStyle.blade_for(info["class"], DB.item(info["gear"].get("weapon", "")), false))
 
 
 func center() -> Vector2:

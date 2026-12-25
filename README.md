@@ -143,6 +143,7 @@ Turn on **Test hero** when you create a hero. Test Tools then opens by itself, a
 
 - Become any class at any level, with points spent and gear worn for you, or leave both to do yourself
 - Level up one or five at a time, or refund all points
+- Try jobs that are still being made. Now: [Windhover](docs/play-guide.md#windhover-a-sample), a Shade who changes stance
 - Heal, take coins and potions, or switch on **Never faint**
 - Go straight to any map, with its boss back
 

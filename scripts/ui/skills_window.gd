@@ -170,6 +170,8 @@ static func describe(skill: Dictionary, level: int) -> String:
 			if not (label in kinds):
 				kinds.append(label)
 		parts.append("only with a " + " or ".join(kinds))
+	if skill.has("slash"):
+		parts.append("%d%% as a flying slash" % int(Scaling.value(skill["damagePercent"], level) * float(skill["slash"]["percent"]) / 100.0))
 	if skill.has("spends"):
 		parts.append("+%d%% for each %s spent" % [int(skill["spends"]["percent"]), _pip(skill)])
 	if skill.has("shield_pct"):

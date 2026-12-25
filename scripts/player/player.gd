@@ -430,7 +430,7 @@ func _blow_bubbles() -> void:
 func _pace(total: Dictionary) -> float:
 	if swims():
 		return float(total["walk"]) * WATER_PACE
-	return float(total["walk"]) if Game.world.course == null else Game.world.course.walk
+	return float(total["walk"]) * style.pace() if Game.world.course == null else Game.world.course.walk
 
 
 ## Where the hero comes back after falling off the map.

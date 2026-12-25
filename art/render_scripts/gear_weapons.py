@@ -18,12 +18,14 @@ WOOD = "a8763f"
 GRIP = "5a4038"
 OL = 0.026
 OLT = 0.02
-WEAPONS = ["sword", "greatsword", "dagger", "axe", "mace", "spear", "wand", "staff", "bow", "crossbow", "claw"]
+WEAPONS = ["sword", "greatsword", "dagger", "axe", "mace", "spear", "wand", "staff", "bow", "crossbow", "claw", "vane"]
 FIRST = {"greatsword": 2, "mace": 2, "spear": 2, "crossbow": 2}  # no item below level 20 uses these, so tier 1 is skipped
 
 
 def tiers(kind):
     """Axes end at the fifth step: no late weapon is an axe."""
+    if kind == "vane":  # folded and open
+        return range(1, 3)
     return range(FIRST.get(kind, 1), 6 if kind == "axe" else 7)
 
 
@@ -510,6 +512,21 @@ def radiant(name):
     for z in (-1, 1):
         extra += antler((0.0, z * 0.14), z * 34, 0.46, z, thick=0.026)
     return extra
+
+
+def vane(t):
+    """The Windhover's blade, an old weathervane: 1 folded for speed, 2 with its feathers open. No item has this look: the
+    job shows it instead of a dagger, in the colours painted here (`PaperDoll.hold`)."""
+    slate, dark, russet, cream, steel, brass = "5f7898", "3d4d68", "b85f3a", "f3e6cb", "c4e4ec", "e8b85a"
+    out = [curve(dark, [(-0.22, 0, 0), (0.09, 0, 0)], 0.036, outline=0.018)]
+    out += [torus(cream, (x, 0, 0), 0.036, 0.011, (0, 72, 0), outline=0) for x in (-0.15, -0.08, -0.01)]
+    out += [bladed(color, [(0, 0.02), (0.08, 0.055), (0.17, 0.045), (0.23, 0)], (-0.20, 0), angle, y=y, ridge=0.4, outline=0.014) for color, angle, y in ((russet, 156, -0.01), (russet, 204, -0.01), (cream, 180, -0.03))]
+    out += [torus(brass, (0.13, 0, 0), 0.09, 0.026, (90, 0, 0), outline=0.012), ball("ffc24d", (0.13, 0, 0), 0.055, outline=0.01, flat=True)]
+    for i in range(4):  # steel flight feathers along the back
+        x, angle = 0.23 + 0.17 * i, 6 if t == 1 else 56 - 8 * i
+        out.append(bladed((steel, slate)[i % 2], [(0, 0.02), (0.13, 0.055), (0.28, 0.045), (0.40, 0)], (x, 0.025), angle, y=0.012 * i, ridge=0.4, outline=0.016))
+    out.append(bladed(steel, [(0.20, 0.048), (0.45, 0.062), (0.88, 0.056), (1.12, 0)], y=-0.04, ridge=0.5, outline=0.02))
+    return out + [curve(brass, [(0.22, -0.08, 0), (0.88, -0.08, 0)], 0.011, outline=0)]
 
 
 def build(name, tier):

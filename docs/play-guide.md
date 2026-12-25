@@ -251,6 +251,25 @@ close and protects you.
 - **Level 60:** Vanish, Ghost Flurry, Last Waltz with a full combo
 - **Level 90:** Danse Macabre through the crowd, Last Waltz, Final Curtain, which fills the combo, and Last Waltz again
 
+### Windhover, a sample
+
+![Crossing Gale](media/guide/windhover.jpg)
+
+A third path for the Shade, still being made. Only a **Test hero** can take it: Test Tools, Windhover, level 60 to have most skills. It has no
+third job yet. Main stat LUK, weapon dagger, which turns into the Vane in the Windhover's hands.
+
+**Gauge: Wind.** Two stances with one main skill, Windcut:
+
+| | Stoop, blade folded | Hover, blade open |
+| --- | --- | --- |
+| Windcut | Dash through everyone ahead. One Wind for each enemy passed, three at most | Spends one Wind on a slash that flies through the whole line. Without Wind it is only a breeze |
+| Also | Walks faster. Hold the key to go back and forth through a crowd | Plain attacks fly too, and you fall slowly while cutting |
+
+- **Bread and butter:** Windcut until the Wind is full, Turn the Wind, three slashes, Turn the Wind
+- **Turn the Wind** with full Wind also cuts everything around you. That costs two Wind and leaves three for slashes
+- **One tough enemy:** Crossing Gale right in front of it with full Wind, so that all three slashes hit
+- **In trouble:** Slipstream. Every enemy a slash hits brings it back sooner
+
 ## Equipment
 
 ![The equipment window](media/guide/equipment.jpg)
