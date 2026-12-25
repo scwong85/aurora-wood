@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.1
+
+- **Web, choosing a save folder:** the browser asks a second question, if the site may edit files. The game now says so beforehand, and explains what
+  to do if the answer was "Don't Allow". Before, it only showed the same page again
+- The page with your heroes says where they are saved
+- **Get the new version** is also on the page that asks for the folder
+
 ## 0.24.0
 
 - **The game saves by itself every 5 seconds**, in every version and in menus too, and again when you close or leave the window. A crash costs a few

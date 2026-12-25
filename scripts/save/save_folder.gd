@@ -12,7 +12,7 @@ const PAGE: String = """
 (() => {
 	if (window.auroraFolder) { return; }
 	const NAME = 'Aurora Wood', OURS = /^(slot_\\d+|storage_[a-z]+)\\.json$/;
-	let folder = null, state = 'waiting', files = null, waiting = new Map(), busy = false, again = 0, visits = 0, refused = false;
+	let folder = null, label = '', state = 'waiting', files = null, waiting = new Map(), busy = false, again = 0, visits = 0, problem = '';
 	const kept = (mode, run) => new Promise((done, fail) => {
 		const open = indexedDB.open('aurora_folder', 1);
 		open.onupgradeneeded = () => open.result.createObjectStore('kept');
@@ -62,7 +62,9 @@ const PAGE: String = """
 		},
 		start: async () => {
 			try {
-				folder = (await kept('readonly', (store) => store.get('folder'))) || null;
+				const had = await kept('readonly', (store) => store.get('folder'));
+				folder = had ? had.folder || had : null;  // 0.24.0 kept the folder alone
+				label = had ? had.label || had.name : '';
 				if (!folder) { state = 'off'; return; }
 				if (await folder.queryPermission({ mode: 'readwrite' }) !== 'granted') { state = 'ask'; return; }
 				await enter();
@@ -71,25 +73,35 @@ const PAGE: String = """
 		resume: async () => {
 			state = 'waiting';
 			try {
-				if (await folder.requestPermission({ mode: 'readwrite' }) !== 'granted') { state = 'ask'; return; }
+				problem = '';
+				if (await folder.requestPermission({ mode: 'readwrite' }) !== 'granted') { problem = 'closed'; state = 'ask'; return; }
 				await enter();
-			} catch (error) { console.warn('Save folder:', error); state = 'ask'; }
+			} catch (error) { console.warn('Save folder:', error); problem = error.name + ': ' + error.message; state = 'ask'; }
 		},
 		pick: async () => {
-			const before = state, last = folder;
+			const before = state, last = folder, lastLabel = label;
 			state = 'waiting';
-			refused = false;
+			problem = '';
 			try {
 				let chosen = await window.showDirectoryPicker({ id: 'aurora-wood', mode: 'readwrite', startIn: 'documents' });
 				let ours = chosen.name === NAME;
 				if (!ours) { for await (const name of chosen.keys()) { if (OURS.test(name)) { ours = true; break; } } }
-				if (!ours) { chosen = await chosen.getDirectoryHandle(NAME, { create: true }); }
+				label = chosen.name;
+				if (!ours) {
+					chosen = await chosen.getDirectoryHandle(NAME, { create: true });
+					label += ' / ' + NAME;
+				}
 				folder = chosen;
+				// Before anything else: a phone may drop the page while its folder window is open.
+				await kept('readwrite', (store) => store.put({ folder: folder, label: label }, 'folder')).catch((error) => console.warn('Save folder:', error));
 				await enter();
-				await kept('readwrite', (store) => store.put(folder, 'folder'));
 			} catch (error) {
-				if (error.name !== 'AbortError') { console.warn('Save folder:', error); refused = true; }
-				if (state === 'waiting') { state = before; folder = last; }
+				console.warn('Save folder:', error);
+				// Closing the window and pressing Don't Allow look the same from here.
+				problem = error.name === 'AbortError' ? 'closed' : error.name + ': ' + error.message;
+				state = before === 'waiting' ? 'off' : before;
+				folder = last;
+				label = lastLabel;
 			}
 		},
 		forget: () => {
@@ -100,8 +112,8 @@ const PAGE: String = """
 		remove: (name) => { if (folder && OURS.test(name)) { waiting.set(name, null); flush(); } },
 		state: () => state,
 		visits: () => visits,
-		refused: () => refused,
-		name: () => folder ? folder.name : '',
+		problem: () => problem,
+		name: () => folder ? label : '',
 		files: () => JSON.stringify(files || {}),
 		waiting: () => waiting.size,
 		protect: () => { if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(() => {}); } },
@@ -135,9 +147,9 @@ static func is_settled() -> bool:
 	return _page != null and _met > 0 and _met == int(_page.visits())
 
 
-## True when the browser did not let the game use the folder that was picked.
-static func was_refused() -> bool:
-	return _page != null and bool(_page.refused())
+## Why the last try did not work: "", "closed" if the player or the browser said no, or the words of the browser.
+static func problem() -> String:
+	return str(_page.problem()) if _page != null else ""
 
 
 static func folder_name() -> String:

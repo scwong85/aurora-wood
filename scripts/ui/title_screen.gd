@@ -19,6 +19,7 @@ var _install: Button = null  # these two only on the web
 var _update: Button = null
 var _look: float = 0.0
 var _opening: float = 0.0  # seconds left to wait for the save folder
+var _asking: bool = false  # one of the two pages about the save folder is open
 var _back: Callable = Callable()  # what Escape or the back button does on this page
 
 
@@ -67,10 +68,12 @@ func _process(delta: float) -> void:
 	_time += delta
 	_watch_folder(delta)
 	_look -= delta
-	if _look <= 0.0 and is_instance_valid(_install):
+	if _look <= 0.0:
 		_look = 1.0  # the browser decides when it offers these
-		_install.visible = WebApp.can_install()
-		_update.visible = WebApp.has_update()
+		if is_instance_valid(_install):
+			_install.visible = WebApp.can_install()
+		if is_instance_valid(_update):
+			_update.visible = WebApp.has_update()
 	for i: int in _clouds.size():
 		_clouds[i].position.x = -fmod(_time * (6.0 + i * 9.0), _clouds[i].texture.get_width())
 
@@ -93,6 +96,7 @@ func _notification(what: int) -> void:
 func _page() -> VBoxContainer:
 	UiTheme.clear(_center)
 	_back = _show_slots
+	_asking = false
 	var panel: PanelContainer = PanelContainer.new()
 	var column: VBoxContainer = UiTheme.column(10)
 	panel.add_child(FitScroll.new(column, Vector2(60, 180)))
@@ -125,6 +129,13 @@ func _show_slots() -> void:
 	for slot: int in range(_slot_page * PER_PAGE, mini((_slot_page + 1) * PER_PAGE, SaveManager.SLOTS)):
 		cards.add_child(_slot_card(slot))
 	page.add_child(cards)
+	if OS.has_feature("web"):
+		var place: Label = UiTheme.label("Saving in this browser only", 15, UiTheme.INK_SOFT)
+		if SaveFolder.is_settled():
+			var works: bool = SaveFolder.state() == SaveFolder.READY
+			place = UiTheme.label(("Saving in your folder:  %s" if works else "Your folder cannot be reached:  %s") % SaveFolder.folder_name().left(60), 15, UiTheme.good() if works else UiTheme.bad())
+		place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		page.add_child(place)
 	var tools: HBoxContainer = UiTheme.row()
 	tools.alignment = BoxContainer.ALIGNMENT_CENTER
 	tools.add_child(UiTheme.button("Settings", _open_settings, 130))
@@ -196,18 +207,30 @@ func _import(slot: int) -> void:
 # --- Where the web version saves --------------------------------------------------------------
 
 ## The browser looks for the folder of last time, or shows its own question, and answers when it is done.
-func _wait_for_folder(seconds: float = 6.0) -> void:
-	_opening = seconds
+func _wait_for_folder(picking: bool = false, again: bool = false) -> void:
+	_opening = 600.0 if picking else 6.0
 	var page: VBoxContainer = _page()
 	_back = Callable()
-	page.add_child(UiTheme.wrapped("Opening your save folder...", 420, 17))
+	_asking = true
+	if not picking:
+		page.add_child(UiTheme.wrapped("Opening your save folder...", 420, 17))
+		return
+	if again:
+		page.add_child(UiTheme.label("A question from your browser", 24))
+		page.add_child(UiTheme.wrapped("Press \"Allow on every visit\", and it will not ask again. If you only see \"Allow\", press that.", 520, 17))
+	else:
+		page.add_child(UiTheme.label("Two questions from your browser", 24))
+		page.add_child(UiTheme.wrapped("1.  Choose a folder.", 520, 17))
+		page.add_child(UiTheme.wrapped("2.  Press \"Allow\" when it asks if this site may edit files.", 520, 17))
+	page.add_child(UiTheme.wrapped("Your heroes appear here right after that.", 520, 15, UiTheme.INK_SOFT))
+	page.add_child(UiTheme.button("Nothing happens? Go back", _show_places, 300))
 
 
 func _watch_folder(delta: float) -> void:
-	if _opening <= 0.0:
+	var now: int = SaveFolder.state()
+	if _opening <= 0.0 and not (_asking and now == SaveFolder.READY and not SaveFolder.is_settled()):
 		return
 	_opening -= delta
-	var now: int = SaveFolder.state()
 	if now == SaveFolder.WAITING and _opening > 0.0:
 		return
 	_opening = 0.0
@@ -227,6 +250,8 @@ func _watch_folder(delta: float) -> void:
 func _show_places() -> void:
 	var now: int = SaveFolder.state()
 	var page: VBoxContainer = _page()
+	_opening = 0.0
+	_asking = true
 	if not SaveFolder.is_settled() and Settings.get_value("save_place") != "browser":
 		_back = Callable()
 	page.add_child(UiTheme.label("Where should your heroes be saved?", 24))
@@ -243,19 +268,26 @@ func _show_places() -> void:
 		page.add_child(UiTheme.wrapped("Your heroes are in the folder \"%s\". The browser wants to know if the game may still use it." % SaveFolder.folder_name(), 560, 16))
 		page.add_child(UiTheme.button("Continue with this folder", func() -> void:
 			SaveFolder.resume()
-			_wait_for_folder(600.0), 300))
+			_wait_for_folder(true, true), 300))
 	else:
 		page.add_child(UiTheme.wrapped("In a folder on this device they are safe when the browser is cleared. If you have played before, choose the same folder and your heroes come back.", 560, 16))
-	if SaveFolder.was_refused():
-		page.add_child(UiTheme.wrapped("The browser does not allow that folder. Please try another one, for example a new one inside your documents.", 560, 16, UiTheme.bad()))
-	page.add_child(UiTheme.button("Choose a folder" if now == SaveFolder.OFF else "Choose another folder", func() -> void:
+		page.add_child(UiTheme.wrapped("Choose the folder, then press \"Allow\" when the browser asks if this site may edit files.", 560, 16))
+	if SaveFolder.problem() == "closed":
+		page.add_child(UiTheme.wrapped("The folder is not connected. The browser asks if this site may edit files: press \"Allow\" there. Please try again.", 560, 16, UiTheme.bad()))
+	elif SaveFolder.problem() != "":
+		page.add_child(UiTheme.wrapped("The browser could not use that folder. Please try another one, for example a new one inside your documents. (%s)" % SaveFolder.problem().left(160), 560, 15, UiTheme.bad()))
+	page.add_child(UiTheme.button("Choose a folder" if now in [SaveFolder.OFF, SaveFolder.WAITING] else "Choose another folder", func() -> void:
 		SaveFolder.pick()
-		_wait_for_folder(600.0), 300))
+		_wait_for_folder(true), 300))
 	page.add_child(UiTheme.button("Only in this browser", _keep_in_browser, 300))
 	if _back.is_valid():
 		page.add_child(UiTheme.button("Back", _show_slots, 300))
 	page.add_child(UiTheme.wrapped("The game saves by itself every few seconds, wherever you choose.", 560, 14, UiTheme.INK_SOFT))
 	UiTheme.focus_first(page)
+	_update = UiTheme.button("Get the new version", func() -> void: WebApp.update(), 300)
+	_update.visible = false
+	page.add_child(_update)
+	_look = 0.0
 
 
 func _keep_in_browser() -> void:
@@ -295,6 +327,7 @@ func _show_credits() -> void:
 func _open_settings() -> void:
 	UiTheme.clear(_center)
 	_back = _show_slots
+	_asking = false
 	var window: SettingsWindow = SettingsWindow.new()
 	window.top_space = 124.0
 	window.closed.connect(_show_slots)

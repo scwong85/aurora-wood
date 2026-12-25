@@ -251,7 +251,7 @@ after a crash you stand in town with everything you had picked up.
 | --- | --- |
 | Windows | `%APPDATA%\Godot\app_userdata\Aurora Wood\saves` |
 | Linux | `~/.local/share/godot/app_userdata/Aurora Wood/saves` |
-| Web, Chrome and Edge | The browser, and the folder you choose at the start. Pick the same folder again after clearing the browser |
+| Web, Chrome and Edge | The browser, and the folder you choose at the start. Press **Allow** when it asks if the site may edit files, and **Allow on every visit** if it asks again next time. Pick the same folder again after clearing the browser |
 | Web, other browsers | The browser only. Clearing its site data deletes them, so use Export now and then |
 
 Export and Import on the title screen move a single hero anywhere.
