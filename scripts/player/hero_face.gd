@@ -20,6 +20,8 @@ static var _art: Dictionary = {}
 var mood: String = "calm"
 ## The picture shown right now.
 var shown: String = "calm"
+## Worn whatever the pose asks for, during a gesture.
+var worn: String = ""
 var _wishes: Dictionary = {}
 var _next_blink: float = 0.0
 var _blink: float = 0.0
@@ -63,6 +65,8 @@ func advance(delta: float) -> void:
 
 ## The strongest of the pose's own face, the reactions and the mood.
 func wanted(frame: int) -> String:
+	if worn != "":
+		return worn
 	var best: String = str(_art["poses"][frame])
 	for id: String in _wishes.keys() + [mood]:
 		if int(RANK[id]) > int(RANK[best]):

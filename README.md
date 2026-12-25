@@ -32,7 +32,7 @@ GDScript.
   city and the Aurora Wood itself, with ropes, ladders, one-way platforms and portals.
 - 57 monsters, including ten bosses that fight in three or four phases with telegraphed attacks.
 - The Shifting Wood: random dungeons from level 30, with an endless one at level 100.
-- Co-op: up to four heroes in the Shifting Wood, over the internet or the same Wi-Fi.
+- Co-op: up to four heroes share the whole world, over the internet or the same Wi-Fi. Trade, dance, and beat bosses that need all of you.
 - Crafting: gear, scrolls, potions and ten class sets.
 - 340 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 57 quests and random
   item stats.

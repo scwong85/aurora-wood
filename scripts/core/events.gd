@@ -20,4 +20,6 @@ signal hero_rose
 signal run_moves_on
 signal boss_started(monster: Node)
 signal boss_ended
+## What a boss asks of the whole party, shown large for a moment.
+signal task_given(text: String)
 signal input_device_changed(gamepad: bool)

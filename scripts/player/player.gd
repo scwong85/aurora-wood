@@ -36,6 +36,9 @@ var style: Playstyle = Playstyle.new()
 var _combo: int = 0
 var _combo_time: float = 0.0
 var mounted: bool = false
+## Roots that hold the hero until friends cut them. Nothing else can hurt the hero in there.
+var _held: Ward = null
+var _gesture: String = ""
 
 var _rope: Dictionary = {}
 var _rope_block: float = 0.0
@@ -102,8 +105,23 @@ func is_staggered() -> bool:
 	return dead or _hurt > 0.0
 
 
+func catch(roots: Ward) -> void:
+	if dead:
+		return
+	dismount()
+	_release_rope()
+	guard.drop()
+	style.clear()
+	_held = roots
+	place(roots.global_position)
+
+
+func is_held() -> bool:
+	return is_instance_valid(_held) and _held.is_hittable()
+
+
 func can_act() -> bool:
-	return not dead and not status.has("stun") and _hurt <= 0.0 and not Game.world.input_locked()
+	return not dead and not is_held() and not status.has("stun") and _hurt <= 0.0 and not Game.world.input_locked()
 
 
 func _physics_process(delta: float) -> void:
@@ -116,6 +134,9 @@ func _physics_process(delta: float) -> void:
 	var act: bool = can_act()
 	var direction: float = Input.get_axis("move_left", "move_right") if act else 0.0
 	var vertical: float = Input.get_axis("move_up", "move_down") if act else 0.0
+	if is_held():
+		guard.safe = 0.1
+		velocity.x = 0.0
 	if act:
 		_handle_actions(vertical)
 	if is_climbing():
@@ -389,7 +410,26 @@ func _update_mood(delta: float) -> void:
 		doll.face.express("happy", 1.8)
 
 
+## A pose for friends, held until the hero does something else.
+func gesture(id: String) -> void:
+	if can_act_soon() and is_on_floor() and attack_lock <= 0.0:
+		dismount()
+		_gesture = id
+		doll.play(id, true)
+
+
+func can_act_soon() -> bool:
+	return not dead and not is_held() and _hurt <= 0.0
+
+
 func _animate(direction: float, vertical: float) -> void:
+	if _gesture != "":
+		if direction == 0.0 and vertical == 0.0 and attack_lock <= 0.0 and _hurt <= 0.0 and is_on_floor() and not mounted and not is_held():
+			doll.scale.x = facing
+			doll.playing = true
+			doll.stride = 0.0
+			return
+		_gesture = ""
 	doll.scale.x = facing
 	doll.playing = true
 	doll.stride = absf(velocity.x) / 140.0 if attack_lock > 0.0 and is_on_floor() and direction != 0.0 and _shoots_on_the_move() else 0.0
@@ -399,7 +439,7 @@ func _animate(direction: float, vertical: float) -> void:
 	if is_climbing():
 		doll.play("climb")
 		doll.playing = vertical != 0.0
-	elif _hurt > 0.0 or status.has("stun"):
+	elif _hurt > 0.0 or status.has("stun") or is_held():
 		doll.play("hit")
 	elif attack_lock > 0.0:
 		pass

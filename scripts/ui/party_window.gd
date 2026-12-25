@@ -186,6 +186,8 @@ func _fill_party() -> void:
 			var speed: Label = UiTheme.label("", 14, UiTheme.INK_SOFT)
 			_speeds[id] = speed
 			line.add_child(speed)
+			var swap: Button = UiTheme.button("Trade!" if Party.invited.has(id) else "Trade", Party.ask_to_trade.bind(id), 80)
+			line.add_child(swap)
 			line.add_child(travel_button(ui, id))
 		_content.add_child(card)
 	var ready: bool = Party.members[Party.me]["ready"]

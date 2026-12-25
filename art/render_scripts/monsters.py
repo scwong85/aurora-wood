@@ -1632,11 +1632,60 @@ def aurelion(c):
     return dict(ortho=5.9, animate=animate, world=350, size=416, yaw=-32)
 
 
+def heart_ward(c):
+    """A lantern of heartwood that keeps a boss safe until it is broken."""
+    base = c.joint("base")
+    cone("6b4a3a", (0, 0, 0.14), 0.5, 0.42, 0.28, parent=base)
+    for a in range(0, 360, 60):
+        x, y = math.cos(math.radians(a)), math.sin(math.radians(a))
+        curve("7d563f", [(x * 0.52, y * 0.52, 0.02), (x * 0.4, y * 0.4, 0.3), (x * 0.44, y * 0.44, 0.8), (x * 0.2, y * 0.2, 1.3)], 0.055, parent=base)
+    ball("6b4a3a", (0, 0, 1.38), (0.26, 0.26, 0.12), parent=base)
+    for s in (-1, 1):
+        extrude("8ccf5a", [(0, 0), (0.12, 0.1), (0.3, 0.05), (0.14, -0.06)], 0.04, (0, s * 0.05, 1.46), (0, -14, 90 * s), parent=base, bevel=0.01)
+    heart = c.joint("heart", (0, 0, 0.72))
+    for s in (-1, 1):
+        ball("ff7f9a", (0.0, s * 0.12, 0.09), (0.16, 0.17, 0.17), (s * 24, 0, 0), parent=heart, outline=0.03)
+    cone("ff7f9a", (0, 0, -0.12), 0.24, 0.0, 0.34, (180, 0, 0), parent=heart, outline=0.03)
+    ball("fff0d8", (0.15, 0.08, 0.13), (0.03, 0.06, 0.07), parent=heart, outline=0, flat=True)
+
+    def animate(pose, f):
+        s, _ = cycle(f)
+        beat = 1 + 0.1 * s
+        if pose in ("idle", "move"): c.set("heart", dz=0.03 * s, sx=beat, sy=beat, sz=beat)
+        elif pose in ("windup", "attack"): c.set("heart", sx=1.3, sy=1.3, sz=1.3)
+        elif pose == "hit": c.set("base", ry=-9); c.set("heart", dx=-0.06, sx=0.85, sy=0.85, sz=0.85)
+        else: c.set("base", sz=0.35, sx=1.15, sy=1.15); c.set("heart", dz=-0.6, sx=0.3, sy=0.3, sz=0.3)
+    return dict(ortho=2.4, animate=animate, yaw=-30)
+
+
+def root_snare(c):
+    """Roots that hold a hero until friends cut them."""
+    body = c.joint("body")
+    for i, a in enumerate(range(10, 370, 45)):
+        x, y = math.cos(math.radians(a)), math.sin(math.radians(a))
+        turn = 0.5 if i % 2 else -0.5
+        bx, by = math.cos(math.radians(a) + turn), math.sin(math.radians(a) + turn)
+        top = 0.95 if i % 2 else 0.72
+        curve("6d4a35" if i % 2 else "835a41", [(x * 0.62, y * 0.62, 0), (x * 0.5, y * 0.5, 0.3), (bx * 0.42, by * 0.42, 0.62), (bx * 0.24, by * 0.24, top)], 0.075, parent=body)
+        cone("d9b56a", (x * 0.55, y * 0.55, 0.34), 0.05, 0.0, 0.16, (0, 70, a), parent=body, outline=0.015)
+    for a in (40, 160, 280):
+        x, y = math.cos(math.radians(a)) * 0.5, math.sin(math.radians(a)) * 0.5
+        extrude("8ccf5a", [(0, 0), (0.09, 0.07), (0.22, 0.03), (0.1, -0.05)], 0.03, (x, y, 0.5), (0, -20, a), parent=body, bevel=0.01, outline=0.015)
+
+    def animate(pose, f):
+        s, _ = cycle(f)
+        if pose in ("idle", "move"): c.set("body", sx=1 + 0.03 * s, sy=1 + 0.03 * s, sz=1 - 0.03 * s)
+        elif pose in ("windup", "attack"): c.set("body", sx=0.8, sy=0.8, sz=1.15)
+        elif pose == "hit": c.set("body", rz=10, sx=1.12, sy=1.12, sz=0.92)
+        else: c.set("body", sz=0.2, sx=1.35, sy=1.35)
+    return dict(ortho=2.2, animate=animate, yaw=-30)
+
+
 CREATURES = {f.__name__: f for f in (mossling, pip_boar, capshroom, honey_wasp, coal_mite, clay_golem, lantern_wisp, reed_wraith, old_tusker, grandmother_oak,
                                     bog_toad, mire_snapper, gloom_moth, mire_shaman, frost_hare, drift_yeti, glacier_owl, rime_sentinel, tidemother, aurora_king,
                                     dune_skitter, dust_djinn, cinder_imp, cloud_ram, kite_spirit, storm_cogling, rune_tablet, hollow_armor, star_gargoyle,
                                     sunback, nimbus, stargazer, sand_strider, grey_wolf,
-                                    glow_fawn, bramble_knight, chimebloom, owlbear, prism_dragonfly, the_unchosen, nidra, aurelion)}
+                                    glow_fawn, bramble_knight, chimebloom, owlbear, prism_dragonfly, the_unchosen, nidra, aurelion, heart_ward, root_snare)}
 
 
 def build(name, out):

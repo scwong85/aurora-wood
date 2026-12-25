@@ -163,11 +163,10 @@ func send(id: int, message: Array, lossy: bool) -> bool:
 		return false
 	var friend: Friend = _friends[id]
 	if lossy:
-		friend.fast.put_packet(var_to_bytes(message))
-		return true
+		return friend.fast.get_ready_state() == WebRTCDataChannel.STATE_OPEN and friend.fast.put_packet(var_to_bytes(message)) == OK
 	friend.sent += 1
 	friend.unread.append([friend.sent, message])
-	if friend.sure.put_packet(var_to_bytes([friend.sent, message])) != OK or friend.unread.size() > MAX_WAITING:
+	if friend.sure.get_ready_state() != WebRTCDataChannel.STATE_OPEN or friend.sure.put_packet(var_to_bytes([friend.sent, message])) != OK or friend.unread.size() > MAX_WAITING:
 		_drop(id)  # sends this one again as well
 	return true
 

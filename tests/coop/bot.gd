@@ -10,6 +10,7 @@ var heroes: int = 2
 var main: Main = null
 var failed: bool = false
 var step: String = "start"
+var _tasks: int = 0
 var _learned: int = 0  # what the hero knew before this area
 
 
@@ -211,6 +212,7 @@ func _travel_together() -> void:
 	await _until(_all_here)
 	_check(world.is_town(), "friends see each other in town")
 	await _until(_all_direct)
+	await _trade_in_town()
 	await _gather(1)
 	step = "travelling"
 	if role == "host":
@@ -236,6 +238,55 @@ func _travel_together() -> void:
 	_check(world.monsters().all(func(m: Monster) -> bool: return int(m.def["level"]) == Game.hero.level), "monsters are as strong as this hero")
 	_same_list(2)
 	await _gather(2)
+
+
+## The first two swap a ring and coins for potions, first with a change of mind.
+func _trade_in_town() -> void:
+	step = "trading"
+	Game.player.gesture("dance")
+	await _gather(20)
+	await _wait(0.8)
+	_check(Game.world.shared.ally(1 if Party.me != 1 else 2).doll.anim == "dance", "a gesture is seen by friends")
+	if Party.me > 2:
+		return
+	var bag: Inventory = Game.hero.inventory
+	Game.hero.coins = 5000
+	var ring: Dictionary = {}
+	for slots: Array in bag.tabs.values():
+		slots.fill({})
+	if Party.me == 1:
+		ring = ItemFactory.create("copper_ring" if DB.items.has("copper_ring") else str(DB.items.keys().filter(func(id: String) -> bool: return DB.item(id).get("tab", "") == "equip")[0]))
+		ring["bonus"] = {"str": 7}
+		bag.add(ring)
+	else:
+		bag.add_id("dream_dust", 50)
+	Party.ask_to_trade(3 - Party.me)
+	await _until(func() -> bool: return Party.trade != null)
+	await _wait(0.3)
+	_check(main._ui._kind == "trade", "the window opens for both")
+	var trade: Trade = Party.trade
+	if Party.me == 1:
+		trade.add("equip", 0, 1)
+		trade.set_coins(1200)
+	else:
+		trade.add("misc", bag.slots("misc").find_custom(func(slot: Dictionary) -> bool: return slot.get("id", "") == "dream_dust"), 10)
+	await _until(func() -> bool: return trade.their_items.size() == 1 and (Party.me == 1 or trade.their_coins == 1200))
+	trade.agree(true)
+	if Party.me == 2:
+		trade.add("misc", bag.slots("misc").find_custom(func(slot: Dictionary) -> bool: return slot.get("id", "") == "dream_dust"), 10)
+	else:
+		await _until(func() -> bool: return int(trade.their_items[0]["qty"]) == 20)
+	_check(not trade.done, "a new offer needs a new yes")
+	await _wait(0.4)
+	trade.agree(true)
+	await _until(func() -> bool: return trade.done)
+	await _wait(0.3)
+	_check(Party.trade == null and main._ui._window == null, "the window closes")
+	if Party.me == 1:
+		_check(bag.count("dream_dust") == 20 and Game.hero.coins == 3800 and bag.free_slots("equip") == Inventory.START_SLOTS, "the first has the dust")
+	else:
+		var got: Dictionary = bag.slots("equip")[0]
+		_check(bag.count("dream_dust") == 30 and Game.hero.coins == 6200 and got.get("bonus", {}).get("str", 0) == 7, "the second has the ring as it was: %s" % got)
 
 
 ## Writes down which monsters there are, and compares with what the others wrote.
@@ -399,7 +450,7 @@ func _look_around(world: World, shared: SharedRun) -> void:
 	var friend: Ally = shared.ally(shared.others[0])
 	_check(friend != null and friend.hero_name == Party.members[friend.id]["name"], "a friend is on the screen")
 	Game.player.place(Game.player.global_position + Vector2(90, 0))
-	await _wait(0.8)
+	await _wait(1.2)
 	_check(friend.position.distance_to(Game.player.global_position) < 60.0, "friends stand where they are: %s" % friend.position.distance_to(Game.player.global_position))
 	Game.player.swing("smash", 0.5)
 	await _wait(0.25)
@@ -419,6 +470,61 @@ func _look_around(world: World, shared: SharedRun) -> void:
 	await _wait(0.3)
 
 
+## Every task a boss can give a party, one after the other.
+func _boss_tasks(world: World) -> void:
+	step = "tasks of the boss"
+	await _until(func() -> bool: return world.party_boss() != null and _all_here())
+	var boss: Monster = world.party_boss()
+	boss.tasks._hold_back(999.0)
+	boss.tasks.wait = 999.0
+	await _wait(1.0)
+	for kind: String in ["share", "apart", "lantern", "snare"]:
+		step = "task " + kind
+		await _gather(30 + _tasks)
+		Game.player.invulnerable = 60.0
+		Game.player.place(MapData.feet(8 + Party.me * 6, world.map.def["start"][1]))
+		await _wait(0.6)
+		if Party.me == 1:
+			boss.tasks.give(kind)
+		match kind:
+			"share", "apart":
+				await _until(func() -> bool: return _marks(world).size() > 0)
+				_check(_marks(world)[0].kind == kind, "everybody sees the mark")
+				await _until(func() -> bool: return _marks(world).is_empty())
+			"lantern":
+				await _until(func() -> bool: return _wards(world).size() == heroes)
+				_check(boss.tasks.is_warded(), "lanterns keep the boss safe")
+				var before: int = boss.hp
+				boss.take_hit({"miss": false, "crit": false, "damage": 9999}, 1)
+				await _wait(0.4)
+				_check(boss.hp == before, "nothing gets through")
+				await _break_wards(world)
+			"snare":
+				await _until(func() -> bool: return _wards(world).size() == 1 and _wards(world)[0].holds != 0)
+				_check(Game.player.is_held() == (_wards(world)[0].holds == Party.me), "the roots hold one hero")
+				if not Game.player.is_held():
+					await _break_wards(world)
+				await _until(func() -> bool: return _wards(world).is_empty() and not Game.player.is_held())
+		_tasks += 1
+	await _gather(40)
+
+
+func _marks(world: World) -> Array:
+	return world._fx.get_children().filter(func(node: Node) -> bool: return node is HeroMark)
+
+
+func _wards(world: World) -> Array:
+	return world.monsters().filter(func(m: Monster) -> bool: return m is Ward and m.is_hittable())
+
+
+func _break_wards(world: World) -> void:
+	while not _wards(world).is_empty():
+		for ward: Ward in _wards(world):
+			if ward.is_hittable():
+				ward.take_hit({"miss": false, "crit": false, "damage": ceili(float(ward.def["hp"]) * 0.2)}, 1)
+		await _wait(0.2)
+
+
 func _knows() -> int:
 	return Game.hero.exp_points + Game.hero.level * 1000000
 
@@ -426,6 +532,8 @@ func _knows() -> int:
 func _fight(world: World, number: int) -> void:
 	step = "fighting in area %d" % number
 	var share: float = 0.22 if number < world.run.areas.size() - 1 else 0.06
+	if number == world.run.areas.size() - 1:
+		await _boss_tasks(world)
 	while not world.area.open:
 		Game.player.invulnerable = 2.0
 		for monster: Monster in world.monsters().duplicate():
@@ -436,6 +544,8 @@ func _fight(world: World, number: int) -> void:
 				if randf() < 0.3:
 					monster.inflict("burn", 2.0, 5.0)
 		await _wait(0.35)
+	if world.run.areas.size() - 1 == number:
+		_check(_tasks == 4 or Party.me != 1, "the boss gave all its tasks")
 	_check(_knows() > _learned or Game.hero.level >= 100, "everybody learns from the fight")
 
 

@@ -56,6 +56,9 @@
   "grey_wolf": {
     "world": 74
   },
+  "heart_ward": {
+    "world": 77
+  },
   "hollow_armor": {
     "world": 93
   },
@@ -100,6 +103,9 @@
   },
   "rime_sentinel": {
     "world": 93
+  },
+  "root_snare": {
+    "world": 70
   },
   "rune_tablet": {
     "world": 77

@@ -183,6 +183,8 @@ func richness() -> float:
 ## What a fallen monster leaves here, next to the materials it always carries.
 func loot(monster: Monster, rng: RandomNumberGenerator, hero: CharacterData) -> Array:
 	var items: Array = []
+	if monster is Ward:
+		return items
 	var base: Dictionary = DB.monsters[monster.id]
 	var ratio: float = curve("exp", level) / curve("exp", int(base["level"]))
 	var coins: Array = DB.drops[monster.id]["coins"]

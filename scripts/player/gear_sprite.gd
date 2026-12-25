@@ -23,6 +23,12 @@ var _joint: String = ""
 var _paint: ShaderMaterial = null
 var _lively: bool = false
 var _shown: int = -1
+## Put away for a moment, although it is worn.
+var stowed: bool = false:
+	set(on):
+		stowed = on
+		visible = _here and not on
+var _here: bool = false
 
 
 static func poses() -> Dictionary:
@@ -47,8 +53,9 @@ func show_sheet(look: String, color: Color) -> void:
 	offset = Vector2.ZERO
 	# Feet sit 26 px above the bottom edge of the 160 px frame, which leaves room for long weapons.
 	transform = Transform2D(0.0, Vector2.ONE * PaperDoll.SCALE, 0.0, Vector2(0, -54.0 * PaperDoll.SCALE))
-	visible = look != "" and ResourceLoader.exists(DIR + look + ".png")
-	if visible:
+	_here = look != "" and ResourceLoader.exists(DIR + look + ".png")
+	visible = _here and not stowed
+	if _here:
 		texture = load(DIR + look + ".png")
 		modulate = color
 
@@ -56,7 +63,7 @@ func show_sheet(look: String, color: Color) -> void:
 func wear(def: Dictionary) -> void:
 	var look: String = str(def["look"])
 	show_sheet(look, Color.WHITE)
-	if not visible:
+	if not _here:
 		return
 	tier = int(def.get("art_tier", 1))
 	_paint = paint(def)

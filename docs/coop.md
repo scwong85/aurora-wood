@@ -3,13 +3,19 @@
 Up to four heroes share the whole world: towns, fields, bosses and the Shifting Wood.
 
 - **On the same Wi-Fi** nothing needs to be set up. Works between the Windows, Linux, macOS and Android versions.
-- **Over the internet** you need a small relay server. It is in this repository, is free to run for a few friends, and takes about ten
-  minutes to set up once. This way also works in the browser.
+- **Over the internet** a six-digit code is enough, also in the browser. The game knows its relay server already. You can also
+  [run your own](#set-up-the-server).
 
 ## Play
 
-1. One of you opens the party: pause menu (Esc), **Play with friends**.
-2. The others open the same window and join with the six-digit code, or, on the same Wi-Fi, with the address the first one sees.
+**With a code, over the internet**
+
+1. Everybody loads a hero. All need the same version of the game.
+2. One of you opens the pause menu (Esc, Start, or the pause button on a touch screen), chooses **Play with friends** and presses **Open a party**.
+   A six-digit code appears. The first time of the day can take up to a minute, because the free server has to wake up.
+3. Send the code to your friends. They open the same window, type it in and press **Join with the code**.
+
+**On the same Wi-Fi**, see [below](#on-the-same-wi-fi).
 
 From then on you see each other wherever you are on the same map.
 
@@ -18,6 +24,8 @@ From then on you see each other wherever you are on the same map.
 - **Find each other.** The world map (M) shows where everybody is. **Go to** takes you to a friend, if your level opens the way there. Not from or
   to a trial, Moonbell Crossing or the Shifting Wood.
 - **Call out** with T, right stick click while holding LT, or the speech button on a touch screen. Eight lines, no typing.
+- **Gestures** are in the same window: wave, cheer, dance, bow, sit, nap, laugh, love. They also work when you play alone. Any key ends them.
+- **Trade** with a friend, wherever they are, see [Trading](#trading).
 - **You fight the same monsters.** Everybody on the map gets EXP, quest credit and their own loot when one falls, whoever hit it. Each friend there
   adds 10% EXP.
 - **Levels may differ.** While friends are on your map, monsters are at least as strong as you are. They never get weaker, so nobody can be carried
@@ -39,6 +47,28 @@ From then on you see each other wherever you are on the same map.
 - Everybody fights monsters of their own level and gets their own chest. Each friend adds 10% to EXP and to the chests. Monsters have more health.
 - The party shares its revives. Without any left, a fallen hero gets up when the others clear the area. The run ends when nobody stands.
 - When somebody uses an open gate, the party follows five seconds later, or at once when everybody has used it. Loot on the ground comes along.
+
+**The boss asks something of all of you.** With two to four heroes in the last area, every boss of the wood adds two to four of these to its own
+attacks. A line at the top of the screen says what to do.
+
+| You see | Do this |
+| --- | --- |
+| A green circle around one hero | Stand together in it. The blow is shared, and it is too much for one |
+| Orange circles around everybody | Stand apart. Whoever is too close to another hero is hit |
+| Pink lanterns, and a shield around the boss | Break them all. Nothing hurts the boss until then. After 14 seconds they heal it and burst |
+| Roots around a hero | Cut the roots. The hero cannot move or attack, and is squeezed after 9 seconds |
+
+If only one of you is still standing, the boss stops asking.
+
+### Trading
+
+1. In **Play with friends**, press **Trade** beside a friend. They see a message and press **Trade!** in the same window.
+2. Pick things in your bag to offer them, up to eight, and add coins. You see at once what the other one offers. Pick an offered thing to take it back.
+3. When both have pressed **I agree**, everything changes hands at once. Every change of an offer asks both of you again.
+
+- Gear keeps its upgrades and its roll. Quest items cannot be traded.
+- Both heroes need the same difficulty, and heroes with the test tools only trade with each other.
+- If the connection breaks in the very moment things change hands, nothing is lost.
 
 ### Good to know
 
@@ -161,6 +191,8 @@ To try a server without a new build, type its address into **Play with friends**
 - Every game decides for itself what hits its own hero, so a slow
   connection never feels unfair.
 - Damage travels as a share of a monster's health. That is what lets heroes of different levels fight the same monster.
+- For a trade both games number their offers. The hero with the lower number asks for the swap, and the other game only does it if both had agreed to
+  exactly these offers. `ItemFactory.tidy` lets nothing through that could not exist.
 - This is a game among friends. A changed game could cheat, and the relay does not try to prevent it.
 
 `tools/coop_test.sh` plays with several copies of the game at once, over both relays: whole runs, and a round out in the world in which the game that

@@ -184,13 +184,24 @@ func test_windows_fit_with_a_full_party() -> void:
 	var screen: Rect2 = Rect2(Vector2.ZERO, Vector2(get_viewport().get_visible_rect().size))
 	for text: float in [1.0, 1.45]:
 		Settings.set_value("text_scale", text)
-		for open: Callable in [ui.open_party, ui.open_calls, ui.open_dungeon, ui._toggle.bind("menu_map")]:
+		for open: Callable in [ui.open_party, ui.open_calls, ui.open_dungeon, ui._toggle.bind("menu_map"), _trade]:
 			open.call()
 			await wait_process_frames(4)
 			assert_true(screen.encloses(ui._window.get_global_rect()), "%s at %s: %s" % [ui._kind, text, ui._window.get_global_rect()])
 	Party.leave()
 	await wait_process_frames(2)
 	assert_false(touch.pads.has("calls"))
+
+
+func _trade() -> void:
+	Party._open_trade(1)
+	Party.trade._hear_offer([1, 999999999, [{"id": "red_potion", "qty": 20}, {"id": "dream_dust", "qty": 20}]])
+	Party.trade.they_agree = true
+	for i: int in 8:
+		Game.hero.inventory.add_id("dream_heart", 100)
+		Party.trade.add("misc", i, -1)
+	Party.trade.changed.emit()
+	assert_eq(ui._kind, "trade")
 
 
 func test_text_size_changes_at_once() -> void:

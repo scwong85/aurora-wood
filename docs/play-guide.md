@@ -32,7 +32,7 @@ Not sure what to become? Create a **Test hero**. It can be any class at any leve
 | Skills 1 to 8 | Q W E R A S D F | B, Y, RB, RT, and hold LT for the other four |
 | Potions 1 to 4 | 1 2 3 4 | LB, and hold LT for the other three |
 | Ride | V | Left stick click |
-| Call out to friends | T | Hold LT, right stick click |
+| Gestures, and calls to friends | T | Hold LT, right stick click |
 | Bag, equipment, stats, skills, quests, map | I U C K L M | Back, then LB and RB |
 
 Touch controls appear when you touch the screen. Everything can be changed in Settings.
@@ -358,7 +358,8 @@ a code, or with an address on the same Wi-Fi.
 ![Where a friend is, and the way there](media/guide/friends_map.jpg)
 
 - The world map shows your friends. **Go to** takes you to one, if your level opens the way.
-- Press T to call out: hello, follow me, help, and five more.
+- Press T to call out: hello, follow me, help, and five more. The same window has gestures: wave, dance, sit, nap and others.
+- Swap gear, potions, materials and coins: **Trade** beside a friend in the party window.
 - Everybody on a map gets EXP, quest credit and their own loot from every monster that falls. Friends add 10% EXP each.
 - Monsters are never weaker than you while a friend is near. A strong friend helps, but does not win your fights for you.
 - Stay beside a fallen friend and press Up. After two seconds they stand again and have lost nothing.
@@ -373,6 +374,11 @@ In the Shifting Wood:
 - Friends say that they are ready, and the hero who leads chooses the way.
 - The party shares its revives. Out of revives, you get up when the others clear the area.
 - Stay close to a Cleric. Their heals reach you.
+- The boss asks something of all of you. A line at the top says what:
+  - **Green circle:** stand together in it and share the blow.
+  - **Orange circles:** stand apart.
+  - **Pink lanterns:** break them all, or nothing hurts the boss.
+  - **Roots:** cut your friend free.
 - A monster that one of you freezes, stuns or slows is held for everybody.
 
 ![A party](media/guide/party.jpg)

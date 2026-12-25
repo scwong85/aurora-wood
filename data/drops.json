@@ -885,5 +885,7 @@
         "dawncrown_gloves"
       ]
     ]
-  }
+  },
+  "heart_ward": {"coins": [0, 0], "items": []},
+  "root_snare": {"coins": [0, 0], "items": []}
 }

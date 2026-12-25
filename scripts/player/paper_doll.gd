@@ -34,9 +34,26 @@ const ANIMS: Dictionary = {
 	"kneel": {"frames": [82, 83, 84, 85, 86], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
 	"cross": {"frames": [87, 88, 89, 90, 91], "fps": 9.0, "loop": false, "beats": [0.24, 0.4, 0.56, 0.8, 1.0]},
 	"back": {"frames": [92, 93, 94, 95], "fps": 9.0, "loop": false, "beats": [0.36, 0.5, 0.74, 1.0]},
+	# For friends: held until the hero does something else. `mark` floats above the head, `face` is worn.
+	"wave": {"frames": [24, 69, 24, 69], "fps": 4.0, "loop": true, "gesture": "Wave", "face": "happy"},
+	"cheer": {"frames": [8, 70, 70, 7], "fps": 5.0, "loop": true, "gesture": "Cheer", "face": "happy", "mark": "star"},
+	"dance": {"frames": [38, 37, 40, 39, 38, 67, 69, 67], "fps": 5.0, "loop": true, "gesture": "Dance", "face": "happy", "mark": "note"},
+	"bow": {"frames": [0, 85, 85, 85, 85, 0, 0, 0], "fps": 4.0, "loop": true, "gesture": "Bow", "face": "shut"},
+	"sit": {"frames": [8], "fps": 0.5, "loop": true, "gesture": "Sit", "face": "happy"},
+	"nap": {"frames": [31], "fps": 0.5, "loop": true, "gesture": "Nap", "face": "shut", "mark": "sleep"},
+	"laugh": {"frames": [18, 14], "fps": 6.0, "loop": true, "gesture": "Laugh", "face": "happy", "mark": "laugh"},
+	"love": {"frames": [67, 68, 68, 67], "fps": 3.0, "loop": true, "gesture": "Love", "face": "happy", "mark": "heart"},
 }
 ## Extra body motion on top of the frames: [share, x, y, degrees, width, height].
 const MOTION: Dictionary = {
+	"wave": [[0.0, 0, 0, -3, 1, 1], [0.5, 0, 0, 4, 1, 1], [1.0, 0, 0, -3, 1, 1]],
+	"cheer": [[0.0, 0, 2, 0, 1.06, 0.92], [0.3, 0, -16, 0, 0.95, 1.06], [0.7, 0, -14, 0, 0.97, 1.03], [1.0, 0, 2, 0, 1.06, 0.92]],
+	"dance": [[0.0, -8, 0, -6, 1, 1], [0.25, 0, -8, 0, 0.97, 1.04], [0.5, 8, 0, 6, 1.04, 0.96], [0.75, 0, -8, 0, 0.97, 1.04], [1.0, -8, 0, -6, 1, 1]],
+	"bow": [[0.0, 0, 0, 0, 1, 1], [0.2, 4, 2, 28, 1, 0.97], [0.55, 4, 2, 28, 1, 0.97], [0.75, 0, 0, 0, 1, 1], [1.0, 0, 0, 0, 1, 1]],
+	"sit": [[0.0, 0, 3, 0, 1.04, 0.94], [0.5, 0, 3, 0, 1.03, 0.96], [1.0, 0, 3, 0, 1.04, 0.94]],
+	"nap": [[0.0, 0, 0, 0, 1, 1], [0.5, 0, 0, 0, 1.01, 1.06], [1.0, 0, 0, 0, 1, 1]],
+	"laugh": [[0.0, 0, 0, -5, 1, 1], [0.5, 0, -3, -8, 0.98, 1.03], [1.0, 0, 0, -5, 1, 1]],
+	"love": [[0.0, 0, 0, -3, 1, 1], [0.5, 0, -3, 3, 0.99, 1.02], [1.0, 0, 0, -3, 1, 1]],
 	"swing": [[0.0, 0, 0, 0, 1, 1], [0.35, -3, 0, -6, 0.97, 1.03], [0.5, 5, 0, 7, 1.05, 0.96], [1.0, 0, 0, 0, 1, 1]],
 	"stab": [[0.0, 0, 0, 0, 1, 1], [0.35, -5, 0, -3, 0.96, 1.02], [0.5, 9, 0, 4, 1.08, 0.95], [1.0, 0, 0, 0, 1, 1]],
 	"back": [[0.0, 0, 0, 0, 1, 1], [0.35, -3, 1, 4, 0.98, 1.0], [0.5, 7, 0, -5, 1.05, 0.97], [1.0, 0, 0, 0, 1, 1]],
@@ -81,6 +98,7 @@ var _sprites: Dictionary = {}
 var _rig: Node2D = Node2D.new()
 var _aura: GearSparks = GearSparks.new()
 var _sparks: GearSparks = GearSparks.new()
+var _marks: GestureMarks = GestureMarks.new()
 
 
 func _init() -> void:
@@ -92,6 +110,7 @@ func _init() -> void:
 		_rig.add_child(sprite)
 		_sprites[layer] = sprite
 	_sprites["weapon"].add_child(_sparks)
+	add_child(_marks)
 
 
 ## look = {skin, hair, hair_color}; gear = {slot: item id}.
@@ -145,12 +164,23 @@ func play(id: String, restart: bool = false, rate: float = 1.0) -> void:
 	anim = id
 	_time = 0.0
 	var climbing: bool = id == "climb"
-	_sprites["weapon"].self_modulate.a = 0.0 if climbing else 1.0
-	_sprites["shield"].self_modulate.a = 0.0 if climbing else 1.0
+	var hands_free: bool = climbing or is_gesture(id)
+	_sprites["weapon"].stowed = hands_free
+	_sprites["shield"].stowed = hands_free
+	_marks.show_kind(str(ANIMS[id].get("mark", "")))
+	face.worn = str(ANIMS[id].get("face", ""))
 	_sprites["cape"].z_index = 1 if climbing else 0
 	for layer: String in ["hair", "hat"]:
 		_sprites[layer].z_index = 1 if climbing else 0
 	_show_frame()
+
+
+static func is_gesture(id: String) -> bool:
+	return ANIMS[id].has("gesture")
+
+
+static func gestures() -> Array:
+	return ANIMS.keys().filter(is_gesture)
 
 
 func length(id: String) -> float:
@@ -184,7 +214,7 @@ func _show_frame() -> void:
 			index += 1
 	index = index % frames.size() if def["loop"] else mini(index, frames.size() - 1)
 	var legs: int = 3 + floori(_steps * 8.0) % 4 if stride > 0.0 else int(frames[index])
-	_move_rig(share)
+	_move_rig(fmod(_time / length(anim), 1.0) if is_gesture(anim) else share)
 	for layer: String in _sprites:
 		if layer != "face":
 			_sprites[layer].show_frame(legs if layer in ["shoes", "bottom"] else int(frames[index]))

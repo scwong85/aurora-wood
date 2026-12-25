@@ -23,6 +23,17 @@ func test_a_friend_cannot_claim_nonsense() -> void:
 	assert_eq(Party.tidy({})["name"], "Friend")
 
 
+func test_only_real_items_are_traded() -> void:
+	var item: Dictionary = {"id": "dream_dust", "qty": 5, "bonus": {"str": 5}}
+	assert_eq(ItemFactory.tidy(item), {"id": "dream_dust", "qty": 5})
+	for bad: Variant in ["sword", {}, {"id": "nothing_like_it", "qty": 1}, {"id": "dream_dust", "qty": 0}, {"id": "dream_dust", "qty": 999999}, {"id": "dream_dust", "qty": NAN}]:
+		assert_eq(ItemFactory.tidy(bad), {}, str(bad))
+	var id: String = DB.items.keys().filter(func(one: String) -> bool: return int(DB.item(one).get("upgrade_slots", 0)) > 2)[0]
+	var gear: Dictionary = ItemFactory.tidy({"id": id, "qty": 1, "ups": 2, "slots": 99, "roll": 0.5, "bonus": {"str": 3.0, "cheat": 5, "dex": INF}})
+	assert_eq(gear["bonus"], {"str": 3})
+	assert_eq(int(gear["ups"]) + int(gear["slots"]), int(DB.item(id)["upgrade_slots"]))
+
+
 func test_addresses_as_people_type_them() -> void:
 	for pair: Array in [["my-relay.onrender.com", "wss://my-relay.onrender.com"], ["https://a.b/", "wss://a.b"], ["192.168.0.4:8910", "ws://192.168.0.4:8910"],
 			["localhost:8910", "ws://localhost:8910"], ["ws://x", "ws://x"], ["", ""]]:
@@ -194,3 +205,63 @@ func test_direct_lines_lose_nothing_when_they_come_and_go() -> void:
 	for complaint: Variant in get_errors():
 		complaint.handled = true  # the library says so when a line is cut
 	DB.net["stun"] = servers
+
+
+func test_a_trade_never_loses_anything() -> void:
+	var before: CharacterData = Game.hero
+	var root: String = SaveManager.root
+	SaveManager.root = "user://test_trade/"
+	Game.hero = CharacterData.new()
+	var bag: Inventory = Game.hero.inventory
+	bag.add_id("dream_dust", 30)
+	Game.hero.coins = 500
+	Party.me = 1
+	Party.members = {1: Party.tidy({"name": "Me"}), 2: Party.tidy({"name": "Pip"})}
+	var offer: Array = [1, 40, [{"id": "red_potion", "qty": 3}]]
+	for breaks: bool in [true, false]:
+		var trade: Trade = Trade.new(2)
+		Party.trade = trade
+		assert_eq(trade.problem(), "Nothing is on the table")
+		assert_eq(trade.add("misc", 0, 10), "")
+		trade.set_coins(100)
+		trade.hear("offer", offer)
+		trade.hear("agree", [1, 1, true])
+		assert_false(trade.they_agree, "that was an older offer")
+		trade.agree(true)
+		trade.hear("agree", [1, trade._mine, true])
+		assert_true(trade.sealing)
+		assert_false(trade.close(), "too late to walk away")
+		if breaks:
+			trade.lost()
+			assert_eq([bag.count("dream_dust"), bag.count("red_potion"), Game.hero.coins], [30, 3, 540])
+		else:
+			trade.hear("done", [])
+			assert_eq([bag.count("dream_dust"), bag.count("red_potion"), Game.hero.coins], [20, 6, 480])
+		assert_null(Party.trade)
+	var late: Trade = Trade.new(2)
+	Party.trade = late
+	late.set_coins(100)
+	late.hear("offer", offer)
+	late.agree(true)
+	late.hear("agree", [1, late._mine, true])
+	late.hear("offer", [2, 0, []])
+	assert_false(late.sealing or late.agreed, "a change of mind stops the swap")
+	Game.hero.coins = 50
+	assert_eq(late.problem(), "Something you offer is gone")
+	late.lost()
+	assert_eq(Game.hero.coins, 50)
+	Party.me = 0
+	Party.members = {}
+	Game.hero = before
+	SaveManager.root = root
+
+
+func test_every_boss_of_the_wood_has_tasks() -> void:
+	var together: Dictionary = DB.dungeons["together"]
+	for id: String in DB.monsters:
+		if DB.monsters[id].has("boss"):
+			assert_true(together.has(id), id)
+	for id: String in together:
+		assert_not_null(Monster.create(id).tasks if DB.monsters.has(id) else null, id)
+		for kind: String in together[id]:
+			assert_true(BossTasks.TEXT.has(kind), kind)

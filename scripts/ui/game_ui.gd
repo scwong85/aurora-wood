@@ -52,6 +52,11 @@ func _ready() -> void:
 			close_all())
 	Events.run_moves_on.connect(close_all)
 	Party.run_starting.connect(close_all)
+	Party.trade_began.connect(func() -> void:
+		if _kind == "death":
+			Party.trade.close()
+		else:
+			_show("trade", TradeWindow.new()))
 	Events.settings_changed.connect(_on_settings)
 	Events.input_device_changed.connect(func(_pad: bool) -> void: _on_settings())
 	for signal_ref: Signal in [Events.stats_changed, Events.inventory_changed, Events.skills_changed, Events.quests_changed, Events.hotkeys_changed]:
@@ -92,7 +97,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _window != null and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
 		get_viewport().set_input_as_handled()
 		close_all()
-	elif event.is_action_pressed("calls") and Party.together() and _kind in ["", "calls"]:
+	elif event.is_action_pressed("calls") and _kind in ["", "calls"]:
 		get_viewport().set_input_as_handled()
 		if _window == null:
 			open_calls()
@@ -155,6 +160,8 @@ func _show(kind: String, window: Control) -> void:
 
 
 func _drop_window() -> void:
+	if _kind == "trade" and Party.trade != null:
+		Party.trade.close()
 	if _window != null:
 		remove_child(_window)
 		_window.queue_free()
@@ -162,6 +169,8 @@ func _drop_window() -> void:
 
 
 func close_all() -> void:
+	if Party.trade != null and _kind == "trade" and not Party.trade.close():
+		return  # it is just changing hands
 	_drop_window()
 	_kind = ""
 	_menu_bar.visible = false

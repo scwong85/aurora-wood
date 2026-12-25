@@ -810,6 +810,36 @@ func add_hazard(kind: String, area: Rect2, delay: float, owner_monster: Monster,
 		shared.hazard(owner_monster, kind, area, delay, attack, hazard.direction)
 
 
+## The boss of a run with friends, while it stands.
+func party_boss() -> Monster:
+	for monster: Monster in _monsters:
+		if monster.tasks != null and monster.is_hittable():
+			return monster
+	return null
+
+
+## A boss gives the party a task. `monster` is the boss, or the roots that hold somebody.
+func mark_heroes(monster: Monster, kind: String, ids: Array, seconds: float) -> void:
+	if shared != null and shared.mine:
+		shared.task(monster, kind, PackedInt32Array(ids), seconds)
+	if BossTasks.TEXT.has(kind) and not ids.is_empty():
+		var text: String = BossTasks.TEXT[kind]
+		Events.task_given.emit(text % ("you" if ids[0] == Party.me else str(Party.members.get(ids[0], PartyWindow.info_of_nobody())["name"])) if "%s" in text else text)
+	if kind == "snare" and monster is Ward:
+		(monster as Ward).holds = ids[0]
+		if ids[0] == Party.me:
+			Game.player.catch(monster)
+	if kind in ["lantern", "snare"]:
+		return
+	var mark: HeroMark = HeroMark.new()
+	mark.kind = kind
+	mark.ids = PackedInt32Array(ids)
+	mark.seconds = seconds
+	mark.source = monster.def
+	mark.attack = float(monster.def["attack"])
+	_fx.add_child(mark)
+
+
 func vfx(id: String, point: Vector2, tint: Color, direction: int = 1, size: float = 1.0) -> void:
 	var effect: Vfx = Vfx.new()
 	effect.setup(id, tint, direction, size)

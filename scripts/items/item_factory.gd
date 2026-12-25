@@ -36,6 +36,32 @@ static func create(id: String, qty: int = 1) -> Dictionary:
 	return item
 
 
+## Takes only what fits from an item that a friend's game describes. {} if it is nothing that can be given away.
+static func tidy(raw: Variant) -> Dictionary:
+	if not raw is Dictionary or not raw.get("id") is String or not DB.items.has(raw["id"]) or not _is_number(raw.get("qty")):
+		return {}
+	var id: String = raw["id"]
+	if Inventory.tab_of(id) == "quest" or raw["qty"] < 1 or raw["qty"] > Inventory.stack_limit(id):
+		return {}
+	var item: Dictionary = create(id, int(raw["qty"]))
+	if not item.has("bonus"):
+		return item
+	var most: int = int(DB.item(id).get("upgrade_slots", 0))
+	item["ups"] = clampi(int(raw["ups"]), 0, most) if _is_number(raw.get("ups")) else 0
+	item["slots"] = clampi(int(raw["slots"]), 0, most - item["ups"]) if _is_number(raw.get("slots")) else 0
+	if _is_number(raw.get("roll")):
+		item["roll"] = clampf(raw["roll"], 0.0, 1.0)
+	if raw.get("bonus") is Dictionary:
+		for stat: Variant in raw["bonus"]:
+			if stat is String and STAT_NAMES.has(stat) and _is_number(raw["bonus"][stat]):
+				item["bonus"][stat] = clampi(int(raw["bonus"][stat]), -9999, 9999)
+	return item
+
+
+static func _is_number(value: Variant) -> bool:
+	return value is int or value is float and is_finite(value)
+
+
 static func total_stats(item: Dictionary) -> Dictionary:
 	var stats: Dictionary = (DB.item(str(item["id"])).get("stats", {}) as Dictionary).duplicate()
 	var bonus: Dictionary = item.get("bonus", {})

@@ -6,6 +6,8 @@ signal changed
 signal ended(why: String)
 ## Asks the interface to close whatever is open, because a run begins.
 signal run_starting
+## A friend and this hero both want to trade.
+signal trade_began
 
 enum State { ALONE, CONNECTING, TOGETHER }
 
@@ -23,11 +25,12 @@ const SHAPES: Dictionary = {
 	"daze": [TYPE_INT, TYPE_FLOAT, TYPE_INT],
 	"shot": [TYPE_INT, TYPE_INT, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_FLOAT, TYPE_FLOAT],
 	"hazard": [TYPE_INT, TYPE_STRING, TYPE_RECT2, TYPE_FLOAT, TYPE_FLOAT, TYPE_INT],
+	"task": [TYPE_INT, TYPE_STRING, TYPE_PACKED_INT32_ARRAY, TYPE_FLOAT],
 	"move": [TYPE_INT, TYPE_PACKED_FLOAT32_ARRAY], "swing": [TYPE_STRING, TYPE_FLOAT],
 	"look": [TYPE_STRING, TYPE_INT, TYPE_STRING, TYPE_VECTOR2, TYPE_INT], "fly": [TYPE_STRING, TYPE_INT, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_FLOAT],
 	"pillar": [TYPE_VECTOR2], "heal": [TYPE_FLOAT, TYPE_RECT2], "onward": [], "countdown": [TYPE_FLOAT], "area": [TYPE_INT],
 	"rise": [], "risen": [TYPE_INT, TYPE_INT], "over": [], "left": [],
-	"help": [], "call": [TYPE_INT], "ping": [TYPE_INT], "pong": [TYPE_INT],
+	"help": [], "call": [TYPE_INT], "trade": [TYPE_STRING, TYPE_ARRAY], "ping": [TYPE_INT], "pong": [TYPE_INT],
 	"rtc": [TYPE_INT, TYPE_STRING, TYPE_ARRAY], "late": [TYPE_INT, TYPE_INT, TYPE_ARRAY],
 }
 
@@ -45,6 +48,10 @@ var members: Dictionary = {}
 var places: Dictionary = {}
 ## Number -> milliseconds there and back, over whichever line is in use.
 var delays: Dictionary = {}
+## The trade that is going on, friends who asked for one, and the friend this hero asked.
+var trade: Trade = null
+var invited: Dictionary = {}
+var _wanted: int = 0
 var _direct: DirectLinks = null
 var _ping: float = 0.0
 var _link: NetLink = null
@@ -155,6 +162,10 @@ func leave() -> void:
 		_direct.queue_free()
 		_direct = null
 	delays.clear()
+	invited.clear()
+	_wanted = 0
+	if trade != null:
+		trade.lost()
 	if _link != null:
 		_link.hang_up()
 		_link.queue_free()
@@ -224,6 +235,9 @@ func _on_peer_left(id: int) -> void:
 	if not members.has(id) or id == me:
 		return
 	Game.toast(str(members[id]["name"]) + " has left the party", Color("ffd9a0"))
+	if trade != null and trade.friend == id:
+		trade.lost()
+	invited.erase(id)
 	members.erase(id)
 	places.erase(id)
 	delays.erase(id)
@@ -314,6 +328,8 @@ func set_ready(on: bool) -> void:
 
 ## Tells the others about new levels, clothes and so on, soon after they change.
 func _process(delta: float) -> void:
+	if trade != null:
+		trade.tick(delta)
 	_ping -= delta
 	if _ping <= 0.0 and together():
 		_ping = 4.0
@@ -393,11 +409,19 @@ func _on_received(from: int, message: Array) -> void:
 			delays[from] = clampi(Time.get_ticks_msec() - message[1], 0, 9999)
 		"call":
 			_hear_call(from, message[1])
+		"trade":
+			_hear_trade(from, message[1], message[2])
 		"start":
 			_begin(from, message[1], message[2], message[3], message[4])
 		_:
 			if _shared() != null:
 				_shared().hear(from, message)
+
+
+## The other games see a gesture by themselves, because they are told the hero's pose.
+func gesture(id: String) -> void:
+	if Game.player != null:
+		Game.player.gesture(id)
 
 
 ## Says one of the ready-made lines.
@@ -421,6 +445,61 @@ func _hear_call(from: int, which: int) -> void:
 
 func _shared() -> SharedMap:
 	return Game.world.shared if Game.world != null else null
+
+
+# --- Trading -----------------------------------------------------------------------------------------
+
+## Asks a friend, or says yes to one who asked.
+func ask_to_trade(id: int) -> void:
+	if trade != null or not id in friends():
+		return
+	if invited.has(id):
+		send("trade", ["open", []], id)
+		_open_trade(id)
+		return
+	_wanted = id
+	send("trade", ["ask", [Storage.group_for(Game.hero)]], id)
+	Game.toast("%s has been asked" % members[id]["name"], Color("c9f0a8"))
+
+
+func _open_trade(id: int) -> void:
+	invited.erase(id)
+	_wanted = 0
+	trade = Trade.new(id)
+	trade_began.emit()
+	changed.emit()
+
+
+func _hear_trade(from: int, what: String, parts: Array) -> void:
+	match what:
+		"ask":
+			if parts != [Storage.group_for(Game.hero)]:
+				send("trade", ["no", []], from)
+			elif _wanted == from and trade == null and me < from:
+				ask_back(from)
+			else:
+				invited[from] = true
+				Game.toast("%s wants to trade  ·  answer in %s" % [members[from]["name"], "Play with friends"], Color("ffe07a"))
+				Sound.play("quest")
+				changed.emit()
+		"no":
+			if _wanted == from:
+				_wanted = 0
+				Game.toast("Only heroes of the same difficulty can trade", Color("ff9d8a"))
+		"open":
+			if _wanted == from and trade == null:
+				_open_trade(from)
+			else:
+				send("trade", ["close", []], from)
+		_:
+			if trade != null and trade.friend == from:
+				trade.hear(what, parts)
+
+
+## Both asked at the same time.
+func ask_back(id: int) -> void:
+	send("trade", ["open", []], id)
+	_open_trade(id)
 
 
 # --- Going into the wood together --------------------------------------------------------------------

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.0
+
+- **Trade with friends:** gear, potions, materials and coins, wherever you both are. Things change hands when both of you agree
+- **Bosses of the Shifting Wood ask something of a party of two to four:** share a blow, stand apart, break lanterns that protect the boss, cut
+  a friend free from roots. Each of the twelve bosses has its own mix
+- **Eight gestures:** wave, cheer, dance, bow, sit, nap, laugh and love, with T, also when you play alone
+- What a weapon hand holds is put away on ropes and during gestures
+- [How to play with a code](docs/coop.md#play), step by step
+
 ## 0.18.2
 
 - Room codes work without typing a server address, in every version including the web: the game now knows its relay

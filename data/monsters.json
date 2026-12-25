@@ -1236,5 +1236,38 @@
         ["spiral", "blink", "curtain", "stampede", "cage", "downpour", "spiral", "pincer"]
       ]
     }
+  },
+  "heart_ward": {
+    "name": "Heart Lantern",
+    "level": 30,
+    "hp": 3200,
+    "exp": 1,
+    "attack": 1,
+    "defense": 30,
+    "avoid": 1,
+    "accuracy": 1,
+    "speed": 0,
+    "behavior": "patrol",
+    "size": [44, 58],
+    "element": "neutral",
+    "summoned": true,
+    "ward": "lantern"
+  },
+  "root_snare": {
+    "name": "Roots",
+    "level": 30,
+    "hp": 2400,
+    "exp": 1,
+    "attack": 1,
+    "defense": 30,
+    "avoid": 1,
+    "accuracy": 1,
+    "speed": 0,
+    "behavior": "patrol",
+    "size": [48, 44],
+    "element": "neutral",
+    "weak": ["fire"],
+    "summoned": true,
+    "ward": "snare"
   }
 }

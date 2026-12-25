@@ -7,6 +7,12 @@
   ],
   "growth": {"hp": 1.13, "attack": 1.05, "loot": 0.08},
   "bosses": {"old_tusker": 30, "grandmother_oak": 30, "echo_warden": 30, "tidemother": 30, "aurora_king": 60, "the_reflection": 60, "old_sunback": 60, "nimbus": 60, "stargazer": 90, "the_unchosen": 90, "nidra": 100, "aurelion": 100},
+  "together": {
+    "old_tusker": ["share", "lantern"], "grandmother_oak": ["snare", "lantern", "apart"], "echo_warden": ["apart", "share"],
+    "tidemother": ["apart", "snare", "lantern"], "aurora_king": ["share", "lantern", "apart"], "the_reflection": ["apart", "snare"],
+    "old_sunback": ["lantern", "share"], "nimbus": ["apart", "lantern", "share"], "stargazer": ["share", "apart", "lantern"],
+    "the_unchosen": ["snare", "share"], "nidra": ["snare", "lantern", "apart"], "aurelion": ["share", "snare", "lantern", "apart"]
+  },
   "omens": {
     "thick": {"name": "Thick Bark", "desc": "Monsters have 35% more health", "hp": 1.35},
     "fierce": {"name": "Sharp Thorns", "desc": "Monsters hit 15% harder", "attack": 1.15},
