@@ -454,6 +454,7 @@ func _look_around(world: World, shared: SharedRun) -> void:
 	_check(friend.position.distance_to(Game.player.global_position) < 60.0, "friends stand where they are: %s" % friend.position.distance_to(Game.player.global_position))
 	Game.player.swing("smash", 0.5)
 	await _wait(0.25)
+	Game.player.invulnerable = 9.0
 	Game.hero.hp = 1
 	if role == "host":
 		shared.heal(0.5, Rect2(Game.player.center(), Vector2.ZERO).grow(300))
@@ -462,7 +463,9 @@ func _look_around(world: World, shared: SharedRun) -> void:
 	Game.hero.hp = int(Game.stats()["max_hp"])
 	step = "sharing a buff"
 	if role == "host":
-		shared.boon("rally", 15, Rect2(Game.player.center(), Vector2.ZERO).grow(300))
+		for cast: int in 8:  # a slower game may still be on its way in
+			shared.boon("rally", 15, Rect2(Game.player.center(), Vector2.ZERO).grow(300))
+			await _wait(0.3)
 	else:
 		await _until(func() -> bool: return Game.hero.buffs.has("rally"))
 		_check(Game.hero.buffs["rally"]["stats"] == {"wa": 18.0, "ma": 18.0}, "half of a friend's Rally")

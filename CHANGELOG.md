@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.24.0
+
+- **The game saves by itself every 5 seconds**, in every version and in menus too, and again when you close or leave the window. A crash costs a few
+  seconds at most. The pause menu therefore only says **Exit to title**, which still saves
+- **Web: choose a folder for your heroes** before you start. Every save goes there as a file, so clearing the browser no longer loses them: choose
+  the same folder again and they are back. Works in Chrome and Edge. Other browsers keep saving in their own storage
+  - The newer copy of a hero always wins, and the older one stays beside it as a `.before.json` file
+  - **Save folder** on the title screen changes it later
+
 ## 0.23.2
 
 - **Test heroes can no longer enter the Shifting Wood**, neither alone nor with a party, nor the Wood of the Day. The party window marks them

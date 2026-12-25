@@ -244,7 +244,17 @@ show a SmartScreen box: choose **More info**, then **Run anyway**. On Linux, [bu
 The archive does not update by itself. `tools/package.sh` rebuilds it on Linux. Each rebuild adds about 60 MB to the
 repository's history, so save it for releases. GitHub Actions also attaches fresh builds for every system to each run.
 
-Saves live in the browser or in Godot's user folder. Use Export and Import on the title screen to move or back up a hero.
+The game saves by itself every 5 seconds, also in menus, and when you leave. **Exit to title** saves as well. A run of the Shifting Wood is not kept:
+after a crash you stand in town with everything you had picked up.
+
+| Version | Where the heroes are |
+| --- | --- |
+| Windows | `%APPDATA%\Godot\app_userdata\Aurora Wood\saves` |
+| Linux | `~/.local/share/godot/app_userdata/Aurora Wood/saves` |
+| Web, Chrome and Edge | The browser, and the folder you choose at the start. Pick the same folder again after clearing the browser |
+| Web, other browsers | The browser only. Clearing its site data deletes them, so use Export now and then |
+
+Export and Import on the title screen move a single hero anywhere.
 
 ## Read more
 

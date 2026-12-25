@@ -29,7 +29,7 @@ down to a sea that keeps everything people forgot.
 - Face Grandmother Oak, the Aurora King, the Weather Whale and nine more bosses in fights of three or four phases
 - Play Relaxed, Classic or Hardcore
 
-Works with keyboard, gamepad or touch, with text sizes, colour-blind friendly colours and a slower game speed in Settings. Your save stays in your browser, and you can export it as a file.
+Works with keyboard, gamepad or touch, with text sizes, colour-blind friendly colours and a slower game speed in Settings. The game saves by itself every few seconds in your browser, and you can export a hero as a file.
 
 **Tags:** 2D, action-rpg, cozy, godot, platformer, side-scroller, singleplayer, co-op
 

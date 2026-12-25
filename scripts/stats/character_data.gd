@@ -48,6 +48,8 @@ var playtime: float = 0.0
 
 ## Timed buffs: skill or item id -> {"time": float, "stats": Dictionary}. Not saved.
 var buffs: Dictionary = {}
+## Tells apart two heroes of the same name when saves from two places meet.
+var born: String = ""
 
 
 func _init() -> void:
@@ -437,7 +439,7 @@ func to_dict() -> Dictionary:
 		"equipment": equipment.duplicate(true), "skills": skills.duplicate(),
 		"skill_keys": skill_keys.duplicate(), "item_keys": item_keys.duplicate(),
 		"quests": quests.duplicate(true), "flags": flags.duplicate(true), "map": town_id if DungeonMaps.is_dungeon(map_id) else map_id, "town": town_id,
-		"playtime": playtime,
+		"playtime": playtime, "born": born,
 	}
 
 
@@ -486,6 +488,7 @@ static func from_dict(data: Dictionary) -> CharacterData:
 	var saved_town: String = str(data.get("town", ""))
 	hero.town_id = saved_town if DB.maps.has(saved_town) else "hearthwick"
 	hero.playtime = float(data.get("playtime", 0.0))
+	hero.born = str(data.get("born", ""))
 	hero.hp = int(data.get("hp", 1))
 	hero.mp = int(data.get("mp", 0))
 	hero.clamp_vitals()

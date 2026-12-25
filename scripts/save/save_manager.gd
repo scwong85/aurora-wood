@@ -14,7 +14,7 @@ static func slot_path(slot: int) -> String:
 
 
 static func encode(hero: CharacterData) -> String:
-	return JSON.stringify({"game": "aurora_wood", "version": VERSION, "character": hero.to_dict()}, "\t")
+	return JSON.stringify({"game": "aurora_wood", "version": VERSION, "saved": Time.get_unix_time_from_system(), "character": hero.to_dict()}, "\t")
 
 
 ## Returns the migrated save document, or {} when the text is not a valid save.
@@ -50,8 +50,8 @@ static func save(slot: int, hero: CharacterData) -> bool:
 	return write_safely(slot_path(slot), encode(hero))
 
 
-## Writes to a temp file first and keeps the previous file as a backup.
-static func write_safely(path: String, text: String) -> bool:
+## Writes to a temp file first and keeps the previous file as a backup. Saves also go to the folder of the web version.
+static func write_safely(path: String, text: String, share: bool = true) -> bool:
 	DirAccess.make_dir_recursive_absolute(root)
 	var file: FileAccess = FileAccess.open(path + ".tmp", FileAccess.WRITE)
 	if file == null:
@@ -60,7 +60,11 @@ static func write_safely(path: String, text: String) -> bool:
 	file.close()
 	if FileAccess.file_exists(path):
 		DirAccess.rename_absolute(path, path + ".bak")
-	return DirAccess.rename_absolute(path + ".tmp", path) == OK
+	if DirAccess.rename_absolute(path + ".tmp", path) != OK:
+		return false
+	if share and path.get_base_dir() == root:
+		SaveFolder.send(path.get_file(), text)
+	return true
 
 
 static func load_slot(slot: int) -> CharacterData:
@@ -80,6 +84,7 @@ static func delete(slot: int) -> void:
 	for suffix: String in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(slot_path(slot) + suffix):
 			DirAccess.remove_absolute(slot_path(slot) + suffix)
+	SaveFolder.remove(slot_path(slot).get_file())
 
 
 ## Slot of an existing Hardcore hero, or -1. Hardcore allows a single hero.

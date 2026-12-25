@@ -81,4 +81,5 @@ Open the address, click once so the browser allows sound, create a hero, then re
 | No Install button | It is installed already, the browser is not Chrome or Edge, or the page is not `https` |
 | Tiny game on a phone | Hold it sideways, or [install it](#install-it-as-an-app) |
 | No sound | Click or press a key. Browsers block sound until then |
-| Heroes are missing | Saves belong to one browser and one address. Use Export and Import on the title screen to move them |
+| Heroes are missing | Saves belong to one browser and one address. Press **Save folder** on the title screen and choose the folder of before, or use Export and Import |
+| No folder can be chosen | Only Chrome and Edge can, on `https` or `localhost`, and not while the game is embedded in another page, as on itch.io |

@@ -312,7 +312,7 @@ func _open_pause() -> void:
 	options.append_array([
 		["Play with friends", open_party],
 		["Settings", func() -> void: _show("settings", SettingsWindow.new())],
-		["Save and quit to title", func() -> void:
+		["Exit to title", func() -> void:
 			Game.save()
 			quit_requested.emit()],
 	])

@@ -196,6 +196,12 @@ a hero whose hat, top, bottom, shoes, gloves and weapon are all tier 4 or better
 a backup, and falls back to it if the main file is damaged. Old versions pass through migrations. In browsers `user://` is
 IndexedDB.
 
+`Game` saves every `AUTOSAVE_SECONDS` if the hero has changed, also while the game is paused, and when the window closes or loses the focus.
+
+`SaveFolder` copies every save of the web version to a folder the player picked, with the File System Access API. Its page script remembers the
+folder, writes one file after the other and tries again if that fails. `SaveFolder.meet` brings folder and browser together at the start: the newer
+`saved` time wins, `born` tells two heroes of one name apart, and nothing is overwritten without a `.before.json` copy.
+
 ## Tests
 
 `tools/test.sh` runs each test file in its own headless Godot process, in parallel and faster than real time.

@@ -63,7 +63,7 @@ static func _valid(doc: Dictionary) -> bool:
 
 func save() -> bool:
 	return SaveManager.write_safely(path_for(group), JSON.stringify(
-		{"game": "aurora_wood", "version": VERSION, "coins": coins, "slots": slots}, "\t"))
+		{"game": "aurora_wood", "version": VERSION, "saved": Time.get_unix_time_from_system(), "coins": coins, "slots": slots}, "\t"))
 
 
 func used() -> int:

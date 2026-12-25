@@ -1,7 +1,7 @@
 extends Node
 ## The running session: current hero, difficulty rules, save slot and shared actions.
 
-const AUTOSAVE_SECONDS: float = 60.0
+const AUTOSAVE_SECONDS: float = 5.0
 const RESPEC_COST_PER_LEVEL: int = 50
 const TRAVEL_COST_PER_LEVEL: int = 8
 
@@ -15,10 +15,13 @@ var player: Player = null
 var _derived: Dictionary = {}
 var _dirty: bool = true
 var _autosave: float = 0.0
+var _saved: int = 0  # what the hero looked like at the last save
+var _trouble: String = ""  # said once, not every few seconds
 var _fall: Dictionary = {}  # what the last fall cost, in case a friend helps
 
 
 func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS  # what happens in a menu is saved as well
 	rng.randomize()
 	Events.stats_changed.connect(mark_dirty)
 
@@ -28,6 +31,10 @@ func begin(new_hero: CharacterData, save_slot: int) -> void:
 	slot = save_slot
 	rules = DifficultyRules.load_mode(hero.difficulty)
 	_autosave = 0.0
+	_saved = 0
+	_trouble = ""
+	if hero.born == "":
+		hero.born = "%x%08x" % [int(Time.get_unix_time_from_system()), randi()]
 	mark_dirty()
 	Daily.state(hero)
 	Deeds.check(hero, true)
@@ -48,16 +55,53 @@ func stats() -> Dictionary:
 func _process(delta: float) -> void:
 	if hero == null or world == null:
 		return
-	hero.playtime += delta
+	if not get_tree().paused:
+		hero.playtime += delta
 	_autosave += delta
 	if _autosave >= AUTOSAVE_SECONDS:
+		_autosave = 0.0
+		if _likeness() != _saved:
+			save()
+		_watch_folder()
+
+
+## Closing the window or switching away may be the end, so the last seconds are kept too.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED] and hero != null and world != null:
 		save()
 
 
 func save() -> void:
 	_autosave = 0.0
-	if hero != null and slot >= 0 and not SaveManager.save(slot, hero):
-		Events.toast.emit("Could not save the game", Color("ff8a7a"))
+	if hero == null or slot < 0:
+		return
+	if SaveManager.save(slot, hero):
+		_saved = _likeness()
+		_say_trouble("")
+	else:
+		_say_trouble("Could not save the game. Is the disk full?")
+
+
+func _likeness() -> int:
+	var data: Dictionary = hero.to_dict()
+	data.erase("playtime")
+	return data.hash()
+
+
+func _watch_folder() -> void:
+	if SaveFolder.state() == SaveFolder.LOST:
+		_say_trouble("The save folder cannot be reached. This browser still keeps your hero.")
+	elif _trouble.begins_with("The save folder"):
+		_trouble = ""
+		toast("The save folder is back", Color("c9f0a8"))
+
+
+func _say_trouble(text: String) -> void:
+	if text == "" and _trouble.begins_with("The save folder"):
+		return
+	if text != "" and text != _trouble:
+		toast(text, Color("ff8a7a"))
+	_trouble = text
 
 
 func toast(text: String, color: Color = Color("fff3d6")) -> void:

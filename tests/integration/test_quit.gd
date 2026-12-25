@@ -60,14 +60,14 @@ func _play() -> void:
 
 func _quit_and_return() -> void:
 	main._ui._open_pause()
-	await _click(main._ui, "Save and quit")
+	await _click(main._ui, "Exit to title")
 	assert_null(main._world)
 	assert_false(get_tree().paused, "the title is not paused")
 	await _click(main._title, "Play")
 	assert_not_null(main._world, "the hero can be chosen again")
 	await wait_physics_frames(10)
 	main._ui._open_pause()
-	await _click(main._ui, "Save and quit")
+	await _click(main._ui, "Exit to title")
 	await _click(main._title, "New hero")
 	await _click(main._title, "Begin")
 	assert_not_null(main._world, "and a new one made")

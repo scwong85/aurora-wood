@@ -34,6 +34,7 @@ var values: Dictionary = {
 	"touch_controls": "auto", "touch_size": 1.0, "touch_opacity": 0.8, "touch_swap": false,
 	"relay": "",
 	"direct": false,
+	"save_place": "",  # web only: "folder" or "browser", once the player has chosen
 }
 var bindings: Dictionary = {}  # action -> {"keys": [names], "pad": [codes]}
 var using_gamepad: bool = false
