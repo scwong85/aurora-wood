@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.1
+
+- **Fixed:** after "Save and quit to title" while in a party, the title screen was frozen, so no hero could be chosen or made
+
 ## 0.23.0
 
 - **Buffs for the whole party:** friends near you get half of Blessing (attack and defense), Rally (attack, spells included) and Hyper Body

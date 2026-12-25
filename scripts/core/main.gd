@@ -17,13 +17,14 @@ func _ready() -> void:
 
 
 func show_title() -> void:
-	get_tree().paused = false
 	Party.leave()
 	# Out of the tree at once: a world that ran one more step without its hero crashed the release build.
 	for node: Node in [_ui, _world, _title]:
 		if node != null:
 			remove_child(node)
 			node.queue_free()
+	# Only now: leaving a party lets the old world pause again for its open menu, which froze the title.
+	get_tree().paused = false
 	_ui = null
 	_world = null
 	_title = TitleScreen.new()
