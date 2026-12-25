@@ -6,7 +6,7 @@ func test_only_well_formed_messages_pass() -> void:
 	assert_true(Party.fits(["hit", 3, 0.5, 1]))
 	assert_true(Party.fits(["left"]))
 	for bad: Array in [[], [3], ["nothing"], ["hit"], ["hit", 3, 0.5], ["hit", "3", 0.5, 1], ["hit", 3, NAN, 1], ["hit", 3, 0.5, 1, 2],
-			["pillar", Vector2(INF, 0)], ["heal", 0.5, Rect2(0, 0, INF, 3)]]:
+			["pillar", Vector2(INF, 0)], ["heal", 0.5, Rect2(0, 0, INF, 3)], ["boon", 7, 3, Rect2(0, 0, 3, 3)]]:
 		assert_false(Party.fits(bad), str(bad))
 
 

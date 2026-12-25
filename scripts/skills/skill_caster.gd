@@ -106,6 +106,7 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 			}
 			Sound.play(str(look.get("sound", "buff")))
 			Events.stats_changed.emit()
+			_bless(player, skill, level)
 			if not look.has("cast"):
 				Game.world.vfx(str(skill["vfx"]), player.center(), tint, 1, 1.1)
 		"heal":
@@ -118,6 +119,7 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 			if skill.has("shield_pct"):
 				player.style.overheal(int(Scaling.value(skill["shield_pct"], level) / 100.0 * float(Game.stats()["max_hp"])))
 				player.status.clear()
+			_bless(player, skill, level)
 			if not look.has("cast"):
 				Game.world.vfx(str(skill["vfx"]), player.center(), tint, 1, 1.0)
 		"movement":
@@ -137,6 +139,12 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 		player.dash(Scaling.value(skill["dash"], level), float(skill.get("iframes", 0.0)),
 			Scaling.value(skill.get("lift"), level))
 	return true
+
+
+## Friends near the hero get their part of a skill that says so.
+static func _bless(player: Player, skill: Dictionary, level: int) -> void:
+	if skill.has("party") and Game.world.shared != null:
+		Game.world.shared.boon(str(skill["id"]), level, Rect2(player.center(), Vector2.ZERO).grow(PARTY_REACH))
 
 
 ## Shows the same effect in the games of friends.

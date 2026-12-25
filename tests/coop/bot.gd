@@ -460,6 +460,12 @@ func _look_around(world: World, shared: SharedRun) -> void:
 	else:
 		await _until(func() -> bool: return Game.hero.hp > 1)
 	Game.hero.hp = int(Game.stats()["max_hp"])
+	step = "sharing a buff"
+	if role == "host":
+		shared.boon("rally", 15, Rect2(Game.player.center(), Vector2.ZERO).grow(300))
+	else:
+		await _until(func() -> bool: return Game.hero.buffs.has("rally"))
+		_check(Game.hero.buffs["rally"]["stats"] == {"wa": 18.0, "ma": 18.0}, "half of a friend's Rally")
 	step = "using every skill"
 	Game.player.invulnerable = 9.0
 	for id: String in Game.hero.skills:

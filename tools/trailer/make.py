@@ -82,7 +82,7 @@ def cut(rows, plan, out, target, quality):
     parts += [f"[{n}:a]aresample=48000,atrim=0:3.6,afade=t=in:d=0.3,afade=t=out:st=3.15:d=0.45,volume=0.75[m0]",
         f"[{n + 1}:a]aresample=48000,atrim={SONG_FROM}:{SONG_FROM + home - drop + 0.5},asetpts=PTS-STARTPTS,afade=t=out:st={home - drop}:d=0.5,volume=0.85,adelay={round(drop * 1000)}|{round(drop * 1000)}[m1]",
         f"[{n + 2}:a]aresample=48000,atrim=0:{plan['length'] - home},afade=t=in:d=0.4,afade=t=out:st={plan['length'] - home - 1.2}:d=1.2,volume=0.8,adelay={round(home * 1000)}|{round(home * 1000)}[m2]"]
-    mix = "".join(names) + "[m0][m1][m2]" + f"amix=inputs={len(names) + 3}:normalize=0,alimiter=limit=0.89,atrim=0:{plan['length']}[a]"
+    mix = "".join(names) + "[m0][m1][m2]" + f"amix=inputs={len(names) + 3}:normalize=0,alimiter=limit=0.89:level=0,atrim=0:{plan['length']}[a]"
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(parts + [mix]), "-map", "0:v", "-map", "[a]", "-vf",
         f"fade=t=in:d=0.5,fade=t=out:st={plan['length'] - 0.5}:d=0.5", "-c:v", "libx264", "-preset", "slow", "-crf", quality, "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", target])

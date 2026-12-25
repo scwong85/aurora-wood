@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.0
+
+- **Buffs for the whole party:** friends near you get half of Blessing (attack and defense), Rally (attack, spells included) and Hyper Body
+  (health and mana). The same buff never counts twice
+- **Aegis of Dawn** washes ailments off friends too, and gives them a shield for 12 seconds with half your shield's strength
+- A trailer, filmed inside the game. How it is made is in [docs/trailer.md](docs/trailer.md)
+
 ## 0.22.0
 
 - **Balance pass:** all jobs now deal within about 20% of the average, where the spread was more than 30%. The numbers and the method are in

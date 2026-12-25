@@ -37,7 +37,7 @@ From level 30. Follows Vanguard.
 | <img src="../assets/ui/skills/parry.png" width="40"> | **Parry** | guard | 15 | 11 | 1.2 s | Raise your sword just before a hit lands. The hit does nothing, you strike back at once, and you gain Edge. Charges, shots and boss strikes give two Edge, and shots fly back. |
 | <img src="../assets/ui/skills/rising_arc.png" width="40"> | **Rising Arc** | active | 20 | 22 |  | Two climbing cuts that catch everything in front of you. |
 | <img src="../assets/ui/skills/steel_mastery.png" width="40"> | **Steel Mastery** | passive | 15 |  |  | Steadier damage and better aim with swords and axes. |
-| <img src="../assets/ui/skills/rally.png" width="40"> | **Rally** | buff | 15 | 32 | 5.0 s | A battle cry that sharpens every blow. |
+| <img src="../assets/ui/skills/rally.png" width="40"> | **Rally** | buff | 15 | 32 | 5.0 s | A battle cry that sharpens every blow. Friends near you get half of it, spells included. |
 | <img src="../assets/ui/skills/edge_cut.png" width="40"> | **Edge Cut** | active | 10 | 18 | 2.0 s | One cut that spends all your Edge. The more Edge, the deeper it goes. |
 | <img src="../assets/ui/skills/sword_storm.png" width="40"> | **Sword Storm** | active | 20 | 44 | 4.0 s | Spin with your blade out and strike everyone around you three times. |
 | <img src="../assets/ui/skills/final_cut.png" width="40"> | **Final Cut** | passive | 15 |  |  | Your attacks sometimes land one more hit. |
@@ -80,7 +80,7 @@ From level 30. Follows Vanguard.
 | <img src="../assets/ui/skills/vault.png" width="40"> | **Vault** | movement | 10 | 10 | 1.5 s | Plant the spear and leap high over danger. A dive that connects makes it ready again. |
 | <img src="../assets/ui/skills/dragon_sweep.png" width="40"> | **Dragon Sweep** | active | 20 | 46 | 3.5 s | A roaring sweep to both sides that carries you up into the air. |
 | <img src="../assets/ui/skills/follow_through.png" width="40"> | **Follow Through** | passive | 15 |  |  | Your attacks sometimes land one more hit. |
-| <img src="../assets/ui/skills/hyper_body.png" width="40"> | **Hyper Body** | buff | 15 | 44 | 5.0 s | Swells with vigour: much higher maximum HP and MP. |
+| <img src="../assets/ui/skills/hyper_body.png" width="40"> | **Hyper Body** | buff | 15 | 44 | 5.0 s | Swells with vigour: much higher maximum HP and MP. Friends near you get half of it. |
 | <img src="../assets/ui/skills/piercing_dive.png" width="40"> | **Piercing Dive** | active | 20 | 30 | 1.2 s | Plunge to the ground. The further you fall, the harder it hits, and hitting an enemy throws you back up. |
 
 ### Dragoon
@@ -249,7 +249,7 @@ From level 30. Follows Spellweaver.
 | --- | --- | --- | --- | --- | --- | --- |
 | <img src="../assets/ui/skills/holy_ray.png" width="40"> | **Holy Ray** | active | 20 | 28 |  | A lance of light. Every hit heals you a little. The restless dead fear it most. |
 | <img src="../assets/ui/skills/mend.png" width="40"> | **Mend** | heal | 20 | 48 | 3.0 s | Closes wounds in a heartbeat. Healing beyond full health becomes a shield of Light. |
-| <img src="../assets/ui/skills/blessing.png" width="40"> | **Blessing** | buff | 15 | 38 | 5.0 s | A quiet prayer that lifts attack and defense alike. |
+| <img src="../assets/ui/skills/blessing.png" width="40"> | **Blessing** | buff | 15 | 38 | 5.0 s | A quiet prayer that lifts attack and defense alike. Friends near you get half of it. |
 | <img src="../assets/ui/skills/light_step.png" width="40"> | **Light Step** | movement | 10 | 14 | 1.0 s | Return to your holy ground from anywhere near, or step from one sunbeam to the next. |
 | <img src="../assets/ui/skills/sanctuary.png" width="40"> | **Sanctuary** | active | 20 | 60 | 9.0 s | Hallow the ground you stand on. It burns monsters, heals you, and strengthens your holy spells while you stay. |
 | <img src="../assets/ui/skills/devotion.png" width="40"> | **Devotion** | passive | 15 |  |  | Faith made steady: more Magic Attack, and every Light you hold strengthens you. |
@@ -277,7 +277,7 @@ From level 90. Follows Lightbringer.
 | --- | --- | --- | --- | --- | --- | --- |
 | <img src="../assets/ui/skills/sunspear.png" width="40"> | **Sunspear** | active | 10 | 86 |  | Spears of morning light come down on everything ahead. Every hit heals you. |
 | <img src="../assets/ui/skills/vow_of_light.png" width="40"> | **Vow of Light** | passive | 10 |  |  | Not on my watch. |
-| <img src="../assets/ui/skills/aegis_of_dawn.png" width="40"> | **Aegis of Dawn** | heal | 10 | 100 | 12.0 s | Heals you, washes off every ailment, and raises a shield of Light at once. |
+| <img src="../assets/ui/skills/aegis_of_dawn.png" width="40"> | **Aegis of Dawn** | heal | 10 | 100 | 12.0 s | Heals you, washes off every ailment, and raises a shield of Light at once. Friends near you get the same, with half the shield. |
 | <img src="../assets/ui/skills/first_morning.png" width="40"> | **First Morning** | ultimate | 5 | 225 | 60.0 s | Ultimate. The very first one, once more. Burns the dark away and leaves you whole, with a full shield. |
 | <img src="../assets/ui/skills/unbreaking_light.png" width="40"> | **Unbreaking Light** | passive | 5 |  |  | A larger shield. When it is broken through, it bursts, and nothing can touch you for a second. |
 

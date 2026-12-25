@@ -174,6 +174,8 @@ static func describe(skill: Dictionary, level: int) -> String:
 		parts.append("+%d%% for each %s spent" % [int(skill["spends"]["percent"]), _pip(skill)])
 	if skill.has("shield_pct"):
 		parts.append("shield of %d%% HP" % int(Scaling.value(skill["shield_pct"], level)))
+	if skill.has("party"):
+		parts.append("%d%% for friends nearby" % int(float(skill["party"]) * 100.0) if not skill.has("shield_pct") else "friends nearby: same healing, %d%% of the shield" % int(float(skill["party"]) * 100.0))
 	if skill.has("builds"):
 		parts.append("+%d %s on a hit" % [int(skill["builds"]), _pip(skill)])
 	if skill.has("fills"):

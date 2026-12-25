@@ -182,6 +182,9 @@ func hear(from: int, m: Array) -> void:
 		"heal":
 			if from in here and (m[2] as Rect2).intersects(Game.player.hurt_rect()) and not Game.player.dead and not world._travelling:
 				Game.player.restore(ceili(clampf(m[1], 0.0, 1.0) * float(Game.stats()["max_hp"])), 0)
+		"boon":
+			if from in here and (m[3] as Rect2).intersects(Game.player.hurt_rect()) and not Game.player.dead and not world._travelling:
+				Game.player.receive(m[1], m[2])
 		"help":
 			if ally(from) != null and Game.player.dead and ally(from).position.distance_to(Game.player.global_position) < 200.0:
 				world.helped_up(ally(from).hero_name)
@@ -520,6 +523,11 @@ func pillar(spot: Vector2) -> void:
 ## Healing reaches friends as the same share of their own health.
 func heal(share: float, area: Rect2) -> void:
 	_say("heal", [share, area])
+
+
+## A buff or shield that friends near the hero get a part of.
+func boon(id: String, level: int, area: Rect2) -> void:
+	_say("boon", [id, level, area])
 
 
 func _hear_art(from: int, m: Array) -> void:

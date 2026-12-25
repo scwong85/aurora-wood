@@ -11,6 +11,7 @@ const COYOTE_TIME: float = 0.08
 const JUMP_BUFFER: float = 0.1
 const DROP_TIME: float = 0.18
 const HURT_INVULNERABLE: float = 1.2
+const LENT_SHIELD_TIME: float = 12.0  # how long a shield from a friend holds
 const REGEN_INTERVAL: float = 4.0
 const LAYER_ONE_WAY: int = 2
 const HURT_FACE: float = 0.55
@@ -203,6 +204,58 @@ func _tick_timers(delta: float) -> void:
 		restore(int(total["hp_regen"]) + ceili(resting * 5.0 * float(total["max_hp"])),
 			int(total["mp_regen"]) + ceili((resting * 5.0 + 0.01) * float(total["max_mp"])), false)
 	_try_auto_potion()
+
+
+## A friend's buff or shield reaches this hero, at the share the skill names. The same buff never counts twice: the
+## hero's own stays, and of two friends' the better one.
+func receive(id: String, level: int) -> void:
+	var skill: Dictionary = DB.skills.get(id, {})
+	if dead or not skill.has("party"):
+		return
+	level = clampi(level, 1, int(skill["maxLevel"]))
+	var share: float = float(skill["party"])
+	var buffs: Dictionary = Game.hero.buffs
+	var next: Dictionary = {"time": 0.0, "stats": {}, "lent": level}
+	if skill.has("shield_pct"):
+		status.clear()
+		var guarded: int = int(Scaling.value(skill["shield_pct"], level) / 100.0 * share * float(Game.stats()["max_hp"]))
+		if style is LightStyle:
+			style.overheal(guarded)
+		else:
+			next["time"] = LENT_SHIELD_TIME
+			next["shield"] = guarded
+	else:
+		if buffs.has(id) and int(buffs[id].get("lent", 999)) > level:
+			return
+		next["time"] = Scaling.value(skill["duration"], level)
+		var stats: Dictionary = CharacterData.scaled_stats(skill, level)
+		for key: String in stats:
+			next["stats"][key] = ceilf(float(stats[key]) * share)
+		# A battle cry helps those who cast spells just as much.
+		if stats.has("wa") and not stats.has("ma"):
+			next["stats"]["ma"] = next["stats"]["wa"]
+	if float(next["time"]) > 0.0:
+		buffs[id] = next
+	Game.world.vfx(str(skill["vfx"]), center(), Color(str(skill["tint"])), 1, 1.0)
+	Game.world.number(center() - Vector2(0, 40), str(skill["name"]), Color(str(skill["tint"])))
+	Sound.play("buff")
+	Events.stats_changed.emit()
+
+
+## Shields from friends take the blow first.
+func _spend_lent_shield(damage: int) -> int:
+	for id: String in Game.hero.buffs.keys():
+		var left: int = int(Game.hero.buffs[id].get("shield", 0))
+		if left <= 0 or damage <= 0:
+			continue
+		var taken: int = mini(damage, left)
+		damage -= taken
+		Game.hero.buffs[id]["shield"] = left - taken
+		Sound.play("guard")
+		Game.world.fx(DB.effects["mend"]["shield"], center(), Color("fff0b8"))
+		if left <= taken:
+			Game.hero.buffs.erase(id)
+	return damage
 
 
 func _tick_buffs(delta: float) -> void:
@@ -657,7 +710,7 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 		Game.hero.mp -= absorbed
 		damage -= absorbed
 	damage = ceili(damage * (1.0 - clampf(pack.order_bonus(Pack.GUARD), 0.0, 60.0) / 100.0))
-	damage = style.soften(damage, attacker)
+	damage = style.soften(_spend_lent_shield(damage), attacker)
 	invulnerable = HURT_INVULNERABLE
 	if style.steady():
 		pass

@@ -34,6 +34,7 @@ From then on you see each other wherever you are on the same map.
   credit, but no treasure, and their own wait does not start again.
 - **Help a fallen friend.** Stand beside them, press Up and stay for two seconds without being hurt. They get up where they fell and lose nothing.
   Hardcore heroes with permadeath cannot be helped.
+- **Help each other with skills.** See [Skills for the party](#skills-for-the-party).
 - **Titles.** The title you wear stands under your name for your friends. Titles come with achievements: Goals (G), **Achievements**.
 - **Quests stay your own.** You talk to villagers and hand in quests yourself.
 - **Trials, Moonbell Crossing and the Wood of the Day** are for one hero each. The Wood of the Day is the same for all of you, so compare your times.
@@ -62,7 +63,27 @@ attacks. A line at the top of the screen says what to do.
 If only one of you is still standing, the boss stops asking. Bosses that are weaker than your heroes grow to your level and have more health.
 The best time of a party is kept apart from your times alone.
 
-### Trading
+### Skills for the party
+
+These reach every friend within about 13 tiles of you, or everybody who stands on the holy ground:
+
+| Skill | Who has it | What friends get |
+| --- | --- | --- |
+| Mend | Cleric | The same share of their health as you |
+| Sanctuary, Hallowed Ground | Cleric, Lightbringer | Healing while they stand on it |
+| Aegis of Dawn | Dawnkeeper | The same healing, no more ailments, and a shield for 12 seconds with half your shield's strength |
+| Blessing | Cleric | Half of the attack and defense |
+| Rally | Blademaster | Half of the attack. It helps spells as well |
+| Hyper Body | Lancer | Half of the extra health and mana |
+| Recover | Everybody | A little health |
+
+- The same buff never counts twice: your own stays, and of two friends' the better one. Different buffs add up.
+- Whoever joins or comes near later needs a new cast.
+- Healing does not raise a fallen friend. Stand beside them and press Up.
+- What slows, stuns, chills or weakens a monster, such as the Wildwarden's Howl, helps everybody who fights it.
+- All other buffs are for the hero who uses them.
+
+## Trading
 
 1. In **Play with friends**, press **Trade** beside a friend. They see a message and press **Trade!** in the same window.
 2. Pick things in your bag to offer them, up to eight, and add coins. You see at once what the other one offers. Pick an offered thing to take it back.
@@ -74,7 +95,7 @@ The best time of a party is kept apart from your times alone.
 
 ### Good to know
 
-- Healing skills and holy ground heal friends too.
+- Healing, holy ground and some buffs reach friends too, see [Skills for the party](#skills-for-the-party).
 - If somebody leaves, the others play on, in the wood as well. If the hero who leads leaves, the next one leads. Only on the same Wi-Fi does the
   party end with the hero who opened it, because everything runs through that game.
 - **Direct lines** are an option in the party window, see below.

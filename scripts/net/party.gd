@@ -28,7 +28,7 @@ const SHAPES: Dictionary = {
 	"task": [TYPE_INT, TYPE_STRING, TYPE_PACKED_INT32_ARRAY, TYPE_FLOAT],
 	"move": [TYPE_INT, TYPE_PACKED_FLOAT32_ARRAY], "swing": [TYPE_STRING, TYPE_FLOAT],
 	"look": [TYPE_STRING, TYPE_INT, TYPE_STRING, TYPE_VECTOR2, TYPE_INT], "fly": [TYPE_STRING, TYPE_INT, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_FLOAT],
-	"pillar": [TYPE_VECTOR2], "heal": [TYPE_FLOAT, TYPE_RECT2], "onward": [], "countdown": [TYPE_FLOAT], "area": [TYPE_INT],
+	"pillar": [TYPE_VECTOR2], "heal": [TYPE_FLOAT, TYPE_RECT2], "boon": [TYPE_STRING, TYPE_INT, TYPE_RECT2], "onward": [], "countdown": [TYPE_FLOAT], "area": [TYPE_INT],
 	"rise": [], "risen": [TYPE_INT, TYPE_INT], "over": [], "left": [],
 	"help": [], "call": [TYPE_INT], "trade": [TYPE_STRING, TYPE_ARRAY], "ping": [TYPE_INT], "pong": [TYPE_INT],
 	"rtc": [TYPE_INT, TYPE_STRING, TYPE_ARRAY], "late": [TYPE_INT, TYPE_INT, TYPE_ARRAY],
