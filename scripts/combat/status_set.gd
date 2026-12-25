@@ -36,7 +36,8 @@ func tick(delta: float) -> int:
 			state["tick"] = float(state["tick"]) - delta
 			if float(state["tick"]) <= 0.001:  # tolerate float drift so the last tick lands
 				state["tick"] = float(state["tick"]) + 1.0
-				damage += maxi(1, int(state["power"]))
+				# A friend's burn has no power here; their own game counts it.
+				damage += maxi(1, int(state["power"])) if float(state["power"]) > 0.0 else 0
 		if float(state["time"]) <= 0.0:
 			active.erase(id)
 	return damage

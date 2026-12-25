@@ -60,6 +60,25 @@ so on, so `World` loads them like any other map; they are removed when the hero 
 level of the run by comparing it with a typical monster of its own level. `DungeonArea` counts monsters and opens the gate. A saved hero
 is always in town. `tests/unit/test_dungeon.gd` checks that 60 seeds can be crossed and cleared.
 
+## Co-op
+
+[How it works](coop.md#how-it-works) for players and hosts. In the code:
+
+- `Party` (autoload) holds the members and passes messages on. `Party.SHAPES` lists every message and the types of its parts. Messages that only
+  the host may send are in `FROM_HOST`.
+- `NetLink` is a line to a relay: `server/relay/server.js` on the internet, or `LanRelay` inside the host's game. Both speak the same protocol.
+- `World.shared` is the `SharedRun`, or null when playing alone. Everything that differs in a shared run asks for it.
+- The host's monsters are real. In other games they are puppets (`Monster.puppet`) that follow the host. Friends are `Ally` nodes.
+- Looks travel as a skill and a part of it (`SharedRun.look`), so a new skill is seen by friends without extra work if it uses `SkillCaster`.
+- The tree never pauses in a shared run. `World.is_safe()` tells whether the hero can be hurt, `input_locked()` only whether keys count.
+
+`tools/coop_test.sh` starts several real copies of the game that play whole runs. CI runs it on every push.
+
+## Play guide
+
+`tools/guide.sh` makes `docs/skills.md` and the pictures of the guide again. Run it after changing skills or windows. `coop.jpg` and `party.jpg`
+are made by hand.
+
 ## Touch and accessibility
 
 `TouchControls` (`scripts/ui/touch_controls.gd`) reads fingers itself and presses the normal input actions, so gameplay code

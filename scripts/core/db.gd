@@ -19,6 +19,7 @@ var exp_table: Dictionary = {}
 var statuses: Dictionary = {}
 var recipes: Dictionary = {}
 var dungeons: Dictionary = {}
+var net: Dictionary = {}
 var input_defaults: Dictionary = {}
 
 
@@ -38,6 +39,7 @@ func reload() -> void:
 	exp_table = read_json("res://data/exp_table.json")
 	recipes = read_json("res://data/recipes.json")
 	dungeons = read_json("res://data/dungeons.json")
+	net = read_json("res://data/net.json")
 	statuses = read_json("res://data/statuses.json")
 	input_defaults = read_json("res://data/input_defaults.json")
 	skills = _read_dir("res://data/skills")

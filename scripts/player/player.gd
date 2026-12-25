@@ -75,6 +75,11 @@ func center() -> Vector2:
 	return global_position + Vector2(0, -BODY.y * 0.5)
 
 
+## Monsters cannot see the hero.
+func unseen() -> bool:
+	return style.hidden()
+
+
 func hurt_rect() -> Rect2:
 	var height: float = BODY.y * (0.6 if doll.anim == "crouch" else 1.0)
 	return Rect2(global_position + Vector2(-BODY.x * 0.5, -height), Vector2(BODY.x, height))
@@ -417,14 +422,7 @@ func toggle_mount() -> bool:
 	if is_climbing() or attack_lock > 0.0 or not can_act():
 		return false
 	if _strider == null:
-		_strider = Sprite2D.new()
-		_strider.texture = load(Monster.DIR + "sand_strider.png")
-		_strider.hframes = 6
-		_strider.vframes = 2
-		var frame: float = _strider.texture.get_width() / 6.0
-		var factor: float = float(DB.read_json(Monster.DIR + "manifest.json")["sand_strider"]["world"]) / frame
-		_strider.scale = Vector2(factor, factor)
-		_strider.position.y = -frame * factor * 0.422
+		_strider = make_strider()
 		add_child(_strider)  # after the doll, so the saddle covers the rider's legs
 	mounted = true
 	_strider.visible = true
@@ -432,6 +430,18 @@ func toggle_mount() -> bool:
 	Sound.play("buff")
 	Game.world.vfx("aura", center(), Color("ffe3a0"), 1, 0.9)
 	return true
+
+
+static func make_strider() -> Sprite2D:
+	var strider: Sprite2D = Sprite2D.new()
+	strider.texture = load(Monster.DIR + "sand_strider.png")
+	strider.hframes = 6
+	strider.vframes = 2
+	var frame: float = strider.texture.get_width() / 6.0
+	var factor: float = float(DB.read_json(Monster.DIR + "manifest.json")["sand_strider"]["world"]) / frame
+	strider.scale = Vector2(factor, factor)
+	strider.position.y = -frame * factor * 0.422
+	return strider
 
 
 func dismount() -> void:
@@ -467,6 +477,8 @@ func swing(anim: String, duration: float) -> void:
 	attack_lock = duration
 	doll.play(anim, true, doll.length(anim) / duration)
 	doll.face.express("fierce", duration + 0.3)
+	if Game.world.shared != null:
+		Game.world.shared.swing(anim, duration)
 
 
 # --- Health ---------------------------------------------------------------------------
@@ -495,7 +507,7 @@ func _check_contact() -> void:
 ## Resolves an incoming hit from a monster, projectile or hazard. Returns true if it connected.
 ## `attacker` is the monster or shot itself; hazards have none.
 func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = false, attacker: Node2D = null) -> bool:
-	if dead or guard.safe > 0.0 or style.hidden() or Game.world.input_locked():
+	if dead or guard.safe > 0.0 or style.hidden() or Game.world.is_safe():
 		return false
 	if guard.is_up():
 		guard.parry(from_x, attacker)

@@ -88,6 +88,7 @@ func _main_menu() -> void:
 			options.append(["Open the trunk", ui.open_storage])
 		elif service == "dungeon":
 			options.append(["Enter the Shifting Wood", ui.open_dungeon])
+			options.append(["Play with friends", ui.open_party])
 		elif service == "craft":
 			options.append(["Use the workbench", ui.open_crafting])
 		elif service == "style":

@@ -8,3 +8,4 @@ __pycache__/
 # The key for test APKs from GitHub Actions. Its password is public, so never sign a release with it.
 !.github/android/debug.keystore
 *.jks
+node_modules/

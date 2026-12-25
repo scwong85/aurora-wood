@@ -18,6 +18,7 @@ func _ready() -> void:
 
 func show_title() -> void:
 	get_tree().paused = false
+	Party.leave()
 	# Out of the tree at once: a world that ran one more step without its hero crashed the release build.
 	for node: Node in [_ui, _world, _title]:
 		if node != null:

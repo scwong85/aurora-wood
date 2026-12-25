@@ -89,7 +89,8 @@ func _check_monsters(path: Rect2) -> void:
 		_seen.append(monster)
 		if not (spec.get("fx", {}) as Dictionary).has("impact"):
 			Game.world.vfx(str(spec["vfx"]), monster.center(), modulate, 1 if direction.x > 0.0 else -1, 0.8)
-		SkillCaster.hit_monster(shooter, monster, spec)
+		if not spec.has("harmless"):
+			SkillCaster.hit_monster(shooter, monster, spec)
 		if _seen.size() >= int(spec["targets"]) and not _returning:
 			_done()
 			return

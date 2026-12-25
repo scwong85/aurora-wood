@@ -196,7 +196,7 @@ func test_every_button_of_every_window_can_be_reached() -> void:
 	Game.hero.inventory.add_id("red_potion", 5)
 	_press("btn:9", true)
 	_press("btn:9", false)
-	var opened: Array[Callable] = [ui.open_job, ui.open_storage, ui.open_stylist, ui.open_test, ui.open_dungeon, ui.open_crafting, ui.open_shop.bind("bram"), ui._open_pause,
+	var opened: Array[Callable] = [ui.open_job, ui.open_storage, ui.open_stylist, ui.open_test, ui.open_dungeon, ui.open_crafting, ui.open_party, ui.open_shop.bind("bram"), ui._open_pause,
 		ui._open_dialogue.bind("mentor_isolde"), func() -> void: ui._show("settings", SettingsWindow.new())]
 	for action: String in GameUi.MENUS:
 		opened.append(ui._toggle.bind(action))

@@ -15,7 +15,7 @@ var _engaged: bool = false
 
 
 func _think(delta: float) -> void:
-	var player: Player = Game.player
+	var player: Node2D = Game.world.prey(self)
 	if state == State.HIT:
 		set_state(State.ROAM)
 	_moving = false
@@ -43,7 +43,7 @@ func _think(delta: float) -> void:
 		_timer = [3.0, 2.6, 2.0, 1.75][phase - 1]
 
 
-func _glide(player: Player, delta: float) -> void:
+func _glide(player: Node2D, delta: float) -> void:
 	var gap: float = player.global_position.x - global_position.x
 	facing = 1 if gap > 0.0 else -1
 	_moving = absf(gap) > KEEP_AWAY
@@ -60,10 +60,25 @@ func _update_phase() -> void:
 		_timer = 2.0
 		Sound.play("roar")
 		Game.world.shake(10.0)
+		_cry()
+
+
+func _cry() -> void:
+	if phase >= 2 and phase - 2 < def["script"]["cries"].size():
 		Game.toast(str(def["script"]["cries"][phase - 2]), Color("ffb36b"))
 
 
-func _attack(player: Player) -> void:
+## A friend's game says how far the fight is.
+func follow(row: PackedFloat32Array) -> void:
+	super(row)
+	if int(row[6]) > phase:
+		phase = clampi(int(row[6]), 1, 4)
+		Sound.play("roar")
+		Game.world.shake(10.0)
+		_cry()
+
+
+func _attack(player: Node2D) -> void:
 	var patterns: Array = def["script"]["patterns"][phase - 1]
 	var pattern: String = str(patterns[_step % patterns.size()])
 	_step += 1
@@ -121,7 +136,7 @@ func _attack(player: Player) -> void:
 
 
 ## Two sheets of falling hazards, each with one dry spot a short walk from the hero.
-func _downpour(player: Player) -> void:
+func _downpour(player: Node2D) -> void:
 	var dry: float = player.global_position.x
 	for beat: int in 2:
 		dry += 110.0 * (1.0 if Game.rng.randf() < 0.5 else -1.0)
@@ -147,7 +162,7 @@ func _spiral() -> void:
 
 
 ## Fades out and reappears on the hero's other side. Harmless until fully visible again.
-func _blink(player: Player) -> void:
+func _blink(player: Node2D) -> void:
 	var side: float = 1.0 if player.global_position.x >= global_position.x else -1.0
 	var target: float = player.global_position.x + side * 260.0
 	var edge: float = size().x * 0.5

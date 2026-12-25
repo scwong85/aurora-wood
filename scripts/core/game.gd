@@ -64,6 +64,8 @@ func toast(text: String, color: Color = Color("fff3d6")) -> void:
 func give_exp(amount: int) -> void:
 	if amount <= 0 or hero.level >= DB.level_cap():
 		return
+	if world != null and world.shared != null:
+		amount = roundi(amount * (1.0 + 0.1 * world.shared.others.size()))
 	var gained: int = hero.gain_exp(amount)
 	Events.exp_gained.emit(amount)
 	if gained > 0:

@@ -1,0 +1,13 @@
+# Lets render.com run the relay for co-op. See docs/coop.md.
+services:
+  - type: web
+    name: aurora-wood-relay
+    runtime: node
+    plan: free
+    rootDir: server/relay
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"

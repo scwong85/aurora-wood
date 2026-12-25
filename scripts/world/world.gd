@@ -19,6 +19,8 @@ var course: Course = null
 ## The random dungeon the hero is in, if any.
 var run: DungeonRun = null
 var area: DungeonArea = null
+## Set while friends are in the same run.
+var shared: SharedRun = null
 var ui_open: bool = false
 var _actors: Node2D = Node2D.new()
 var _fx: Node2D = Node2D.new()
@@ -75,9 +77,14 @@ func _physics_process(delta: float) -> void:
 
 func _on_settings() -> void:
 	if _frozen <= 0:
-		Engine.time_scale = float(Settings.get_value("game_speed"))
+		Engine.time_scale = _pace()
 	if view != null:
 		view.modulate = scenery_tone()
+
+
+## Friends share one clock, so the slower game speed waits until the run is over.
+func _pace() -> float:
+	return float(Settings.get_value("game_speed")) if shared == null else 1.0
 
 
 ## Darker, flatter scenery makes heroes, monsters and warnings stand out.
@@ -103,6 +110,12 @@ func _load(id: String, portal_id: String) -> void:
 		area.queue_free()
 		area = null
 	if not DungeonMaps.is_dungeon(id):
+		if shared != null:
+			shared.leave()
+			shared.queue_free()
+			remove_child(shared)
+			shared = null
+			_on_settings()
 		run = null
 		DungeonRun.close()
 	_monsters.clear()
@@ -150,6 +163,8 @@ func _load(id: String, portal_id: String) -> void:
 		area = DungeonArea.new()
 		area.run = run
 		add_child(area)
+	if shared != null:
+		shared.arrived()
 	Game.hero.map_id = id
 	if is_town():
 		Game.hero.town_id = id
@@ -198,9 +213,47 @@ func travel(map_id: String, portal_id: String) -> void:
 	_fade_to(0.0)
 
 
-func enter_dungeon(new_run: DungeonRun) -> void:
+## True if a friend's game moves the monsters.
+func follows() -> bool:
+	return shared != null and not shared.host
+
+
+## The hero a monster goes after: the closest one it can see.
+func prey(monster: Monster) -> Node2D:
+	if shared == null:
+		return Game.player
+	var heroes: Array[Node2D] = shared.prey()
+	if not Game.player.dead and not Game.player.unseen():
+		heroes.append(Game.player)
+	var best: Node2D = Game.player
+	var closest: float = INF
+	for hero: Node2D in heroes:
+		var gap: float = hero.global_position.distance_squared_to(monster.global_position)
+		if gap < closest:
+			closest = gap
+			best = hero
+	return best
+
+
+## Everything on the ground goes into the bag before the party moves on.
+func keep_drops() -> void:
+	for drop: Drop in drops():
+		drop.collect()
+
+
+func enter_dungeon(new_run: DungeonRun, friends: Array = []) -> void:
 	if _travelling:
+		if new_run.shared:
+			Party.send("left")
 		return
+	if new_run.shared:
+		shared = SharedRun.new()
+		shared.world = self
+		shared.run = new_run
+		shared.host = Party.hosting()
+		shared.others = friends
+		add_child(shared)
+		_on_settings()
 	new_run.open()
 	run = new_run
 	for id: String in run.omens:
@@ -210,7 +263,8 @@ func enter_dungeon(new_run: DungeonRun) -> void:
 
 ## Stands up again where the hero fell. Costs one of the run's revives.
 func stand_up() -> void:
-	run.revives -= 1
+	if shared == null:
+		run.revives -= 1
 	Game.hero.hp = maxi(1, floori(float(Game.stats()["max_hp"]) * 0.7))
 	Game.hero.mp = maxi(Game.hero.mp, floori(float(Game.stats()["max_mp"]) * 0.5))
 	Game.player.dead = false
@@ -219,9 +273,10 @@ func stand_up() -> void:
 	Events.stats_changed.emit()
 
 
-func revive() -> void:
+func revive(hurt: bool = true) -> void:
 	Game.hero.map_id = Game.hero.town_id
-	Game.hero.hp = maxi(1, floori(float(Game.stats()["max_hp"]) * 0.5))
+	if hurt or Game.player.dead:
+		Game.hero.hp = maxi(1, floori(float(Game.stats()["max_hp"]) * 0.5))
 	Game.player.dead = false
 	Game.player.doll.play("idle", true)
 	travel(Game.hero.town_id, "")
@@ -239,6 +294,11 @@ func is_town() -> bool:
 
 func input_locked() -> bool:
 	return _travelling or ui_open or _input_block > 0.0
+
+
+## Nothing can hurt the hero now. With friends the fight goes on behind an open window.
+func is_safe() -> bool:
+	return _travelling or (ui_open or _input_block > 0.0) and shared == null
 
 
 ## Swallows input briefly after a window closes so the closing key is not also a jump or attack.
@@ -260,6 +320,8 @@ func boss() -> Monster:
 
 
 func _tick_spawns(delta: float) -> void:
+	if follows():
+		return
 	for slot: Dictionary in _slots.duplicate():
 		if slot["monster"] != null and is_instance_valid(slot["monster"]) and slot["monster"].is_hittable():
 			continue
@@ -300,10 +362,14 @@ func spawn_monster(id: String, feet: Vector2, champion: bool = false) -> Monster
 	monster.died.connect(_on_monster_died)
 	_monsters.append(monster)
 	_actors.add_child(monster)
+	if shared != null:
+		shared.spawned(monster)
 	return monster
 
 
 func _on_monster_died(monster: Monster) -> void:
+	if shared != null:
+		shared.died(monster)
 	var amount: int = maxi(1, roundi(float(monster.def["exp"]) * Formulas.level_exp_mult(Game.hero.level, int(monster.def["level"]))))
 	Game.give_exp(amount)
 	Game.record_quest("kill", monster.id)
@@ -393,6 +459,9 @@ func interact(player: Player) -> bool:
 		return true
 	if target is Portal:
 		var portal: Dictionary = (target as Portal).def
+		if shared != null and DungeonMaps.is_dungeon(str(portal["map"])):
+			shared.ask_onward(Party.me)
+			return true
 		var needed: int = int(portal.get("requires", {}).get("level", 0))
 		if Game.hero.level < needed:
 			Game.toast("The way is sealed until level %d" % needed)
@@ -428,6 +497,8 @@ func shoot_from_player(player: Player, spec: Dictionary) -> void:
 	shot.position = from
 	shot.setup(str(spec["projectile"]), Color(str(spec["tint"])))
 	_fx.add_child(shot)
+	if shared != null:
+		shared.fly(spec, from, shot.direction, shot.reach)
 
 
 ## Pets and shadows aim for themselves. Their shots carry the hero's own strength.
@@ -440,6 +511,28 @@ func shoot_from_companion(player: Player, from: Vector2, direction: Vector2, spe
 	shot.position = from
 	shot.setup(str(spec["projectile"]), Color(str(spec["tint"])))
 	_fx.add_child(shot)
+	if shared != null:
+		shared.fly(spec, from, direction, shot.reach)
+
+
+## A friend's shot: it looks the same, but only their own game counts its hits.
+func show_shot(recipe: Dictionary, art: String, tint: Color, from: Vector2, direction: Vector2, reach: float, targets: int) -> void:
+	var shot: Projectile = Projectile.new()
+	shot.direction = direction
+	shot.reach = reach
+	shot.spec = {"fx": recipe, "vfx": "hit", "targets": targets, "harmless": true}
+	shot.position = from
+	shot.setup(art, tint)
+	_fx.add_child(shot)
+
+
+## A friend's patch of holy ground, storm or stars.
+func show_field(layers: Array, spot: Vector2, tint: Color, life: float) -> void:
+	for data: Dictionary in layers:
+		var layer: Fx = Fx.new()
+		layer.setup(data.merged({"life": life}, true), tint)
+		layer.position = spot + Vector2(float(data.get("x", 0)), float(data.get("y", 0)))
+		_fx.add_child(layer)
 
 
 ## Sends a parried shot back the way it came.
@@ -472,6 +565,8 @@ func leave_field(player: Player, area: Rect2, spec: Dictionary) -> SkillField:
 	field.life = float(spec["life"])
 	field.every = float(spec["every"])
 	_fx.add_child(field)
+	if shared != null and spec.has("key"):
+		shared.look(spec["key"], 0, "field", Vector2(area.get_center().x, area.end.y - 4.0), player.facing)
 	return field
 
 
@@ -485,6 +580,8 @@ func shoot_from_monster(monster: Monster, direction: Vector2, shot_def: Dictiona
 	shot.z_index = 5
 	shot.arm(shot_def, direction, goal, side)
 	_fx.add_child(shot)
+	if shared != null:
+		shared.shot(monster, direction, shot_def, spot, goal, side, power)
 	Sound.play(str(shot_def.get("sound", "cast")))
 
 
@@ -500,6 +597,8 @@ func add_hazard(kind: String, area: Rect2, delay: float, owner_monster: Monster,
 	hazard.direction = owner_monster.facing if direction == 0 else direction
 	owner_monster.died.connect(hazard.queue_free.unbind(1))
 	_fx.add_child(hazard)
+	if shared != null:
+		shared.hazard(owner_monster, kind, area, delay, attack, hazard.direction)
 
 
 func vfx(id: String, point: Vector2, tint: Color, direction: int = 1, size: float = 1.0) -> void:
@@ -565,14 +664,14 @@ func darken(seconds: float, color: Color = Color(0.3, 0.28, 0.45)) -> void:
 
 ## Holds the whole scene for a blink, so a big hit lands with weight.
 func freeze(seconds: float) -> void:
-	if not Fx.full():
+	if not Fx.full() or shared != null:
 		return
 	_frozen += 1
 	Engine.time_scale = 0.05
 	await get_tree().create_timer(seconds, true, false, true).timeout
 	_frozen -= 1
 	if _frozen <= 0:
-		Engine.time_scale = float(Settings.get_value("game_speed"))
+		Engine.time_scale = _pace()
 
 
 ## A short jagged flash between two points, used by leaping lightning.

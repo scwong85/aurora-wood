@@ -45,6 +45,8 @@ func _physics_process(delta: float) -> void:
 			var gap: float = area.get_center().x - monster.global_position.x
 			if monster.is_hittable() and absf(gap) > 20.0 and area.grow(90.0).intersects(monster.hurt_rect()):
 				monster.shove(signf(gap) * minf(pull, absf(gap) * 5.0))
+	if float(spec.get("heal_pct", 0.0)) > 0.0 and Game.world.shared != null:
+		Game.world.shared.heal(float(spec["heal_pct"]) / 100.0, area)
 	if float(spec.get("heal_pct", 0.0)) > 0.0 and area.intersects(player.hurt_rect()):
 		player.restore(ceili(float(spec["heal_pct"]) / 100.0 * float(Game.stats()["max_hp"])), 0)
 

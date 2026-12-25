@@ -47,6 +47,11 @@ func _ready() -> void:
 	Input.joy_connection_changed.connect(_on_pad_connection)
 	world.talk_requested.connect(_open_dialogue)
 	Events.player_died.connect(_on_died)
+	Events.hero_rose.connect(func() -> void:
+		if _kind == "death":
+			close_all())
+	Events.run_moves_on.connect(close_all)
+	Party.run_starting.connect(close_all)
 	Events.settings_changed.connect(_on_settings)
 	Events.input_device_changed.connect(func(_pad: bool) -> void: _on_settings())
 	for signal_ref: Signal in [Events.stats_changed, Events.inventory_changed, Events.skills_changed, Events.quests_changed, Events.hotkeys_changed]:
@@ -140,7 +145,7 @@ func _show(kind: String, window: Control) -> void:
 		button.set_pressed_no_signal(button.get_meta("action") == kind)
 	_dimmer.visible = kind != "dialogue"
 	world.ui_open = true
-	get_tree().paused = true
+	get_tree().paused = world.shared == null  # friends play on
 
 
 func _drop_window() -> void:
@@ -205,12 +210,30 @@ func _fell_in_dungeon() -> void:
 	var leave: Array = ["Leave the wood", func() -> void:
 		close_all()
 		world.revive()]
+	if world.shared != null:
+		_fell_among_friends(left, leave)
+		return
 	if left <= 0:
 		_show("death", _panel("The wood sends you home", "No revives are left. You keep everything you picked up.", [leave]))
 		return
 	_show("death", _panel("You fell", "%d %s left on this run." % [left, "revive" if left == 1 else "revives"], [["Get up again", func() -> void:
 		close_all()
 		world.stand_up()], leave]))
+
+
+func _fell_among_friends(left: int, leave: Array) -> void:
+	if left <= 0:
+		_show("death", _panel("You fell", "No revives are left. You get up when your friends clear the area.", [leave]))
+		return
+	_show("death", _panel("You fell", "The party has %d %s left." % [left, "revive" if left == 1 else "revives"], [["Get up again", func() -> void:
+		if world.run.revives > 0:
+			world.shared.ask_rise()
+		else:
+			_fell_in_dungeon()], leave]))
+
+
+func open_party() -> void:
+	_show("party", PartyWindow.new())
 
 
 func open_dungeon() -> void:
@@ -267,6 +290,7 @@ func _open_pause() -> void:
 	if TestBench.active(Game.hero):
 		options.append(["Test tools", open_test])
 	options.append_array([
+		["Play with friends", open_party],
 		["Settings", func() -> void: _show("settings", SettingsWindow.new())],
 		["Save and quit to title", func() -> void:
 			Game.save()
@@ -284,7 +308,7 @@ func _on_died(lost_exp: int, lost_item: String) -> void:
 	if lost_item != "" and not Game.hero.permadeath:
 		text += "\nYou dropped your %s." % lost_item
 	await get_tree().create_timer(1.2).timeout
-	if not is_inside_tree():
+	if not is_inside_tree() or not Game.player.dead:
 		return
 	if world.run != null and not Game.hero.permadeath:
 		_fell_in_dungeon()

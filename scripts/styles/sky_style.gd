@@ -91,6 +91,8 @@ func _land() -> void:
 	spec["percent"] = float(spec["percent"]) * (1.0 + steps * PER_PIP * (1.0 + float(Game.stats()["dive_power"]) / 100.0))
 	player.velocity = Vector2.ZERO
 	Game.world.fx(look.get("land", []), player.global_position, Color(str(spec["tint"])), player.facing)
+	if Game.world.shared != null:
+		Game.world.shared.look(str(spec["key"]), 0, "land", player.global_position, player.facing)
 	Game.world.shake(float(look.get("land_shake", 6.0)) * (0.7 + steps * 0.08))
 	Sound.play(str(look.get("land_sound", "impact_heavy")))
 	Game.world.freeze(float(look.get("freeze", 0.0)))

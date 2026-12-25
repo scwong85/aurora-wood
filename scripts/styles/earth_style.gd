@@ -133,6 +133,8 @@ func raise_pillar(spot: Vector2) -> void:
 	pillar.position = Vector2(spot.x, ground)
 	pillars.append(pillar)
 	Game.world.add_child(pillar)
+	if Game.world.shared != null:
+		Game.world.shared.pillar(pillar.position)
 
 
 func struck(area: Rect2, spec: Dictionary) -> void:

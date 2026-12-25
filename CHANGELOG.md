@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.15.0
+
+- **Play with friends.** Up to four heroes go through the Shifting Wood together, from the pause menu or Somni
+  - Over the internet with a six-digit code, in the browser too, or on the same Wi-Fi without any server
+  - Levels may differ. Everybody fights monsters of their own level and finds their own loot, with 10% more EXP and fuller chests per friend
+  - Shared revives, healing that reaches friends, friends' health on the screen and their places on the minimap
+  - A small relay server is included and runs for free on Render, in Docker or with Node.js: [how to set it up](docs/coop.md)
+- The Android version asks for network access, which co-op needs
+
+## 0.14.0
+
+- **A [play guide](docs/play-guide.md)** with pictures: classes and their combos, equipment, scrolls, crafting, dungeons and the end game
+- [All 217 skills](docs/skills.md) with icon, mana and waiting time, made from the game's own data
+
 ## 0.13.0
 
 - **The Shifting Wood: random dungeons.** Talk to Somni in any town. The paths, monsters and boss are new every time

@@ -15,6 +15,9 @@ signal monster_killed(monster_id: String)
 signal map_changed(map_id: String)
 signal ultimate_cast(skill_id: String)
 signal player_died(lost_exp: int, lost_item: String)
+## Shared runs: a fallen hero is up again, and the party goes to the next area.
+signal hero_rose
+signal run_moves_on
 signal boss_started(monster: Node)
 signal boss_ended
 signal input_device_changed(gamepad: bool)

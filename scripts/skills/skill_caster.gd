@@ -4,6 +4,7 @@ extends RefCounted
 
 const FINAL_ATTACK_PERCENT: float = 120.0
 const CHAIN_LEAP: float = 190.0
+const PARTY_REACH: float = 420.0  # friends this close are healed too
 const HIT_POINT: float = 0.42  # fraction of the swing at which damage lands
 
 
@@ -22,6 +23,7 @@ static func basic_attack(player: Player) -> void:
 		"kind": weapon["kind"], "range": weapon["range"], "percent": 100.0, "hits": 1, "targets": 1,
 		"projectile": weapon.get("projectile", ""), "element": "neutral", "tint": "ffffff",
 		"vfx": "slash" if weapon["anim"] == "swing" else "hit", "fx": look, "aoe": {}, "skill": {}, "level": 1, "spent": 0,
+		"key": "weapon:" + str(weapon["id"]), "step": maxi(0, steps.find(look)),
 	}
 	player.style.prepare(spec)
 	_after(player, delay * HIT_POINT, func() -> void: _strike(player, spec))
@@ -62,9 +64,11 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 	var used: int = player.style.spend() if skill.has("spends") else 0
 	if used > 0 and used == full and look.has("charged"):
 		Game.world.fx(look["charged"], player.global_position, tint, player.facing, player)
+		_share(player, id, 0, "charged")
 	player.swing(str(look.get("gesture", skill["anim"])), delay if skill["type"] == "active" else Scaling.value(skill["window"], level) * 2.5 if skill["type"] == "guard" else (0.55 if look.has("gesture") else 0.35))
 	if look.has("cast"):
 		Game.world.fx(look["cast"], player.global_position, tint, player.facing, player)
+		_share(player, id, 0, "cast")
 	if look.has("ghosts"):
 		Game.world.ghosts(player, tint, int(look["ghosts"]))
 	if look.has("darken"):
@@ -107,7 +111,10 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 		"heal":
 			Sound.play(str(look.get("sound", "heal")))
 			var share: float = Scaling.value(skill.get("heal_pct"), level) / 100.0
-			player.restore(int(Scaling.value(skill.get("heal"), level) + share * float(Game.stats()["max_hp"])), 0)
+			var healing: int = int(Scaling.value(skill.get("heal"), level) + share * float(Game.stats()["max_hp"]))
+			player.restore(healing, 0)
+			if Game.world.shared != null:
+				Game.world.shared.heal(healing / float(Game.stats()["max_hp"]), Rect2(player.center(), Vector2.ZERO).grow(PARTY_REACH))
 			if skill.has("shield_pct"):
 				player.style.overheal(int(Scaling.value(skill["shield_pct"], level) / 100.0 * float(Game.stats()["max_hp"])))
 				player.status.clear()
@@ -132,6 +139,12 @@ static func cast(player: Player, id: String, fresh: bool = true) -> bool:
 	return true
 
 
+## Shows the same effect in the games of friends.
+static func _share(player: Player, key: String, step: int, part: String) -> void:
+	if Game.world.shared != null:
+		Game.world.shared.look(key, step, part, player.global_position, player.facing)
+
+
 static func spec_for(skill: Dictionary, level: int) -> Dictionary:
 	return {
 		"kind": skill.get("kind", "projectile"), "range": Scaling.value(skill.get("range"), level),
@@ -139,7 +152,7 @@ static func spec_for(skill: Dictionary, level: int) -> Dictionary:
 		"targets": int(Scaling.value(skill.get("targets", 1), level)), "projectile": skill.get("projectile", ""),
 		"element": skill.get("element", "neutral"), "tint": skill["tint"], "vfx": skill["vfx"],
 		"aoe": skill.get("aoe", {}), "status": skill.get("status", {}), "level": level, "mark": skill.get("mark", {}),
-		"fx": DB.effects.get(str(skill["id"]), {}), "skill": skill, "spent": 0,
+		"fx": DB.effects.get(str(skill["id"]), {}), "skill": skill, "spent": 0, "key": str(skill["id"]),
 	}
 
 
@@ -184,10 +197,12 @@ static func _strike(player: Player, spec: Dictionary) -> void:
 		player.style.fill()
 	if look.has("strike"):
 		Game.world.fx(look["strike"], player.global_position, tint, player.facing, player)
+		if spec.has("key"):
+			_share(player, spec["key"], int(spec.get("step", 0)), "strike")
 	if look.has("shake"):
 		Game.world.shake(float(look["shake"]))
 	if look.has("finish"):
-		_finish_later(player, look, tint)
+		_finish_later(player, look, tint, str(spec.get("key", "")))
 	match str(spec["kind"]):
 		"melee":
 			var reach: float = float(spec["range"])
@@ -224,13 +239,15 @@ static func _strike(player: Player, spec: Dictionary) -> void:
 
 
 ## The last beat of a showpiece, `finish_at` seconds after the strike.
-static func _finish_later(player: Player, look: Dictionary, tint: Color) -> void:
+static func _finish_later(player: Player, look: Dictionary, tint: Color, key: String = "") -> void:
 	var spot: Vector2 = Game.world.ground_below(player.global_position)
 	var facing: int = player.facing
 	var tween: Tween = player.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_interval(float(look["finish_at"]))
 	tween.tween_callback(func() -> void:
 		Game.world.fx(look["finish"], spot, tint, facing)
+		if Game.world.shared != null and key != "":
+			Game.world.shared.look(key, 0, "finish", spot, facing)
 		Sound.play(str(look.get("finish_sound", "burst")))
 		Game.world.shake(float(look.get("finish_shake", 0.0)))
 		Game.world.freeze(float(look.get("freeze", 0.0))))

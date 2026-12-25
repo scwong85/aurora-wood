@@ -151,6 +151,8 @@ func rank() -> int:
 func show_fx(id: String, part: String, spot: Vector2, facing: int = 1) -> void:
 	var layers: Array = (DB.effects.get(id, {}) as Dictionary).get(part, [])
 	Game.world.fx(layers, spot, Color(str(DB.skills[id]["tint"])), facing)
+	if Game.world.shared != null:
+		Game.world.shared.look(id, 0, part, spot, facing)
 
 
 func say(text: String, color: String, big: bool = false) -> void:

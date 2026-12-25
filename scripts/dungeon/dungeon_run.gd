@@ -14,6 +14,8 @@ var depth: int = 1
 var level: int = 30
 var seed_value: int = 0
 var party: int = 1
+## In a shared run every hero meets monsters of their own level.
+var shared: bool = false
 var omens: Array[String] = []
 var areas: Array[Dictionary] = []
 var kinds: Array[String] = []  # "hunt", "champion", "vault" or "boss" for each area
@@ -28,11 +30,12 @@ static func steps() -> Array:
 
 
 ## `at_depth` only matters in the Endless Wood. `heroes` makes monsters sturdier for a party.
-static func create(step_id: String, hero_level: int, at_depth: int, run_seed: int, heroes: int = 1) -> DungeonRun:
+static func create(step_id: String, hero_level: int, at_depth: int, run_seed: int, heroes: int = 1, together: bool = false) -> DungeonRun:
 	var run: DungeonRun = DungeonRun.new()
 	run.step = steps().filter(func(s: Dictionary) -> bool: return s["id"] == step_id)[0]
 	run.depth = maxi(1, at_depth) if run.endless() else 1
-	run.level = clampi(hero_level, int(run.step["level"]), int(run.step["top"]))
+	run.shared = together
+	run.level = clampi(hero_level, int(run.step["level"]), int(run.step["top"]) if not together else DB.level_cap())
 	run.seed_value = run_seed
 	run.party = heroes
 	run._plan()
@@ -163,9 +166,9 @@ static func curve(stat: String, at: int) -> float:
 
 # --- Rewards ------------------------------------------------------------------------------------
 
-## Deeper runs and omens fill the chest better.
+## Deeper runs, omens and friends fill the chest better.
 func richness() -> float:
-	return 1.0 + float(DB.dungeons["growth"]["loot"]) * (depth - 1) + 0.12 * omens.size()
+	return 1.0 + float(DB.dungeons["growth"]["loot"]) * (depth - 1) + 0.12 * omens.size() + 0.1 * (party - 1)
 
 
 ## What a fallen monster leaves here, next to the materials it always carries.

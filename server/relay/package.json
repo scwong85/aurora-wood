@@ -1,0 +1,14 @@
+{
+  "name": "aurora-wood-relay",
+  "version": "1.0.0",
+  "description": "Passes messages between friends who play Aurora Wood together. Knows nothing about the game.",
+  "private": true,
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}

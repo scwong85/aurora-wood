@@ -41,6 +41,10 @@ func _draw() -> void:
 	for monster: Monster in Game.world.monsters():
 		if monster.is_hittable():
 			_mark(origin + monster.center() / MapData.TILE * factor, 3, 6.0 if monster.def.has("boss") else 3.2, Color("d94f3f"))
+	if Game.world.shared != null:
+		for friend: Node2D in Game.world.shared.prey():
+			draw_circle(origin + friend.center() / MapData.TILE * factor, 3.0, Color("3a2a22"))
+			draw_circle(origin + friend.center() / MapData.TILE * factor, 2.2, Color("6fd0ff"))
 	draw_circle(origin + Game.player.center() / MapData.TILE * factor, 3.5, Color("fff3d6"))
 	draw_circle(origin + Game.player.center() / MapData.TILE * factor, 2.5, Color("f29a2e"))
 

@@ -17,7 +17,7 @@ func _init(owner: Monster) -> void:
 
 
 ## Returns true while the special attack is in charge of the monster.
-func tick(delta: float, player: Player, hunting: bool) -> bool:
+func tick(delta: float, player: Node2D, hunting: bool) -> bool:
 	var move: Dictionary = monster.def["move"]
 	if active and monster.state not in [Monster.State.WINDUP, Monster.State.CHARGE, Monster.State.RECOVER]:
 		stop()  # a hit broke it off
@@ -56,13 +56,13 @@ func stop() -> void:
 	_wait = float(monster.def["move"]["cooldown"]) * Game.rng.randf_range(0.85, FALLOFF)
 
 
-func _in_reach(player: Player, move: Dictionary) -> bool:
+func _in_reach(player: Node2D, move: Dictionary) -> bool:
 	var gap: Vector2 = player.global_position - monster.global_position
 	return absf(gap.x) < float(move["range"]) and absf(gap.x) > float(move.get("nearest", 0.0)) \
 		and absf(gap.y) < float(move.get("height", 100.0)) + absf(monster.position.y - monster.home.y)
 
 
-func _strike(player: Player, move: Dictionary) -> void:
+func _strike(player: Node2D, move: Dictionary) -> void:
 	var attack: float = float(monster.def["attack"]) * monster.status.attack_mult() * float(move.get("power", 0.9))
 	match str(move["kind"]):
 		"shoot":
@@ -98,7 +98,7 @@ func _swoop(delta: float, move: Dictionary) -> void:
 # --- Shots ------------------------------------------------------------------------------------
 
 ## Lets a shot go in its pattern: one, a fan, a ring with a gap, a volley, or a mirrored pair.
-static func fire(from: Monster, player: Player, shot: Dictionary, power: float = 1.0) -> void:
+static func fire(from: Monster, player: Node2D, shot: Dictionary, power: float = 1.0) -> void:
 	var aim: Vector2 = from.center().direction_to(player.center())
 	var goal: Vector2 = Vector2(player.global_position.x, Game.world.map.floor_below(player.global_position - Vector2(0, 8)))
 	var count: int = int(shot.get("count", 1))

@@ -20,7 +20,18 @@ func left() -> int:
 	return _left
 
 
+## A friend's game counts the monsters, this one only listens.
+func hear(amount: int, is_open: bool) -> void:
+	_left = amount
+	if is_open and not open:
+		_finish()
+
+
 func _physics_process(delta: float) -> void:
+	if Game.world.follows():
+		if not run.cleared:
+			run.time += delta
+		return
 	if not run.cleared:
 		run.time += delta
 	_check -= delta
@@ -38,6 +49,8 @@ func _finish() -> void:
 	var gate: Array = Game.world.map.def["gate"]
 	var spot: Vector2 = MapData.feet(float(gate[0]), float(gate[1]))
 	Sound.play("quest")
+	if Game.world.shared != null:
+		Game.world.shared.rise()
 	if kind == "boss":
 		run.finish(Game.hero)
 		spot = MapData.feet(float(gate[0]) + 7.0, float(gate[1]))

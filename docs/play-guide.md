@@ -1,0 +1,364 @@
+# Play guide
+
+From the first swing in Hearthwick to the bottom of the Endless Wood.
+
+- [The first ten levels](#the-first-ten-levels)
+- [Controls](#controls)
+- [The road to level 100](#the-road-to-level-100)
+- [Skills](#skills) and [classes](#classes), with combos
+- [Equipment](#equipment), [scrolls](#scrolls) and [crafting](#crafting)
+- [The Shifting Wood](#the-shifting-wood) and the rest of the [end game](#end-game)
+- [Playing with friends](#playing-with-friends)
+
+![Hearthwick, where everybody starts](media/guide/town.jpg)
+
+## The first ten levels
+
+1. Talk to everybody with a yellow **!** over their head. Quests pay far more EXP than fighting alone.
+2. Every level gives points for stats (Stats window, **C**) and skills (Skills window, **K**). The Stats window can spend them for you.
+3. Rest in a town: health and mana come back by themselves there.
+4. Keep potions on 1 to 4, and buy a Town Scroll to get out of trouble.
+5. At level 10 Mentor Isolde in Hearthwick makes you a Vanguard, Spellweaver, Ranger or Shade.
+
+Not sure what to become? Create a **Test hero**. It can be any class at any level, right away.
+
+## Controls
+
+| | Keyboard | Controller (Xbox names) |
+| --- | --- | --- |
+| Move, climb, enter doors, talk | Arrow keys | Left stick |
+| Jump, drop through a platform | Space, Down + Space | A, Down + A |
+| Attack, pick up | X, Z | X, right stick click |
+| Skills 1 to 8 | Q W E R A S D F | B, Y, RB, RT, and hold LT for the other four |
+| Potions 1 to 4 | 1 2 3 4 | LB, and hold LT for the other three |
+| Ride | V | Left stick click |
+| Bag, equipment, stats, skills, quests, map | I U C K L M | Back, then LB and RB |
+
+Touch controls appear when you touch the screen. Everything can be changed in Settings.
+
+## The road to level 100
+
+| Levels | Where | Boss |
+| --- | --- | --- |
+| 1 to 15 | Orchard Path, Windmill Hill, the Meadow | Old Tusker, 15 |
+| 15 to 30 | The Old Mine | Grandmother Oak, 28 |
+| 30 | Hall of Echoes: your second job | The Warden |
+| 30 to 45 | Mirefen, past the Wraith Tunnels | Tidemother, 45 |
+| 45 to 60 | Aurora Peaks | The Aurora King, 60 |
+| 60 | Mirror Halls: your third job | The Reflection |
+| 60 to 70 | The Sunscour desert, west of the Sentinel Stair | Old Sunback, 70 |
+| 70 to 80 | Cloudreach | Nimbus, 80 |
+| 80 to 90 | Starfall Ruins | The Stargazer, 90 |
+| 90 | Hall of Tomorrows: your fourth job | The Unchosen |
+| 90 to 100 | The Aurora Wood | Nidra, 97, and Aurelion, 100 |
+
+![The world map](media/guide/map.jpg)
+
+- Level 100 takes about seven hours of fighting, less with quests.
+- Pell the wagoner takes you to any town you have visited.
+- At level 60, Juni in Saltwell gives you a sand strider. It is 65% faster than walking.
+- Bosses come back 20 to 25 minutes after you beat them, counted while you play.
+- From level 30 the Shifting Wood is a good place to level, because its monsters always fit you.
+
+### Reading an attack
+
+- A **!** means a monster is about to strike. Jump or step away.
+- A shaded area on the ground is where something will land. Leave it before it fills.
+- Shots with a dark red rim are theirs. They can curve, bounce, home in or come back, so do not count on standing still.
+- Bosses change what they do when their health drops, and cry out when it happens.
+
+## Skills
+
+![The skills window](media/guide/skills.jpg)
+
+- **Square** icons are active: put them on a button. **Round** icons are passive: they always work.
+- Every job has its own points. Points of an earlier job stay for that job's skills, so nothing is lost by waiting.
+- An arrow means the skill above has to reach a level first.
+- Fourth jobs have an **ultimate** that can be used once a minute.
+- A mistake? Sister Wren takes points back: for coins on Relaxed, for a Mirror Tonic on Classic, and not at all on Hardcore.
+
+[All skills with their icons, mana and waiting times](skills.md) are on a page of their own.
+
+### Ailments
+
+| | Effect | |
+| --- | --- | --- |
+| Slow, Chill | Slower. Five layers of Chill freeze a monster | Frozen monsters shatter under lightning |
+| Poison, Burn | Loses health every second | Detonate blows up what burns |
+| Stun | Cannot act | |
+| Seal | Cannot use skills | |
+| Darkness | Half the accuracy | |
+| Weakness | 30% less damage | |
+
+An Antidote or Clear Tonic helps when it is you.
+
+## Classes
+
+Each second job has its own rhythm, shown by the gauge under your health. Third and fourth jobs add to it.
+
+| First job | Second, third and fourth job | Main stat | Weapon | Plays like |
+| --- | --- | --- | --- | --- |
+| Vanguard | Blademaster, Sword Saint, Blade Sovereign | STR | Sword, axe | Parry, then one deep cut |
+| Vanguard | Lancer, Dragoon, Wyrmlord | STR | Spear | Never touch the ground |
+| Vanguard | Crusher, Earthbreaker, Titan | STR | Mace | Hold, let go, break rocks |
+| Spellweaver | Pyromancer, Emberlord, Sunheart | INT | Wand, staff | Heat up, blow it all up |
+| Spellweaver | Frostcaller, Stormsage, Stormcrown | INT | Wand, staff | Freeze, then shatter |
+| Spellweaver | Cleric, Lightbringer, Dawnkeeper | INT | Wand, staff | Shields and holy ground |
+| Ranger | Hunter, Wildwarden, Wildheart | DEX | Bow | A pack that does as you say |
+| Ranger | Marksman, Hawkshot, Starpiercer | DEX | Crossbow | Stand still, aim, five bolts |
+| Shade | Nightblade, Moonshade, Nightweaver | LUK | Claw | Two of you throwing stars |
+| Shade | Duelist, Phantom, Wraithdancer | LUK | Dagger | Always behind them |
+
+### Blademaster, Sword Saint, Blade Sovereign
+
+![Thousand Swords](media/guide/blade_sovereign.jpg)
+
+**Gauge: Edge.** Press Parry just before a hit lands: no damage, you strike back, and gain Edge. Charges, shots and boss strikes give two,
+and shots fly back.
+
+- **Bread and butter:** Parry, Parry, Edge Cut
+- **Crowd:** Rising Arc into Sword Storm, then Crescent Wave at what is left
+- **Boss, level 60:** collect five Edge with Parry, then Perfect Draw. It is weak without Edge
+- **Level 90:** Heaven Cleave until full, spend it, then Thousand Swords, which fills your Edge, and spend it again
+- Too much at once? Steel Mirror parries from every side
+
+### Lancer, Dragoon, Wyrmlord
+
+![Wyrm Breath](media/guide/wyrmlord.jpg)
+
+**Gauge: Height.** The further you fall, the harder a dive hits. A dive that connects throws you back up and makes Vault ready.
+
+- **Bread and butter:** Vault, Skewer at the top, Piercing Dive, and again
+- **On the ground:** Dragon Sweep carries you up, then dive
+- **Boss, level 60:** Wyvern Lift, Wyrm Thrust on the way, Heavenfall from as high as you can
+- **Level 90:** Skyrend keeps you flying, Wyrm Breath holds you in the air, Dragonfall ends it
+- Dives that hit nothing leave you standing in the crowd. Aim first
+
+### Crusher, Earthbreaker, Titan
+
+![Avalanche](media/guide/titan.jpg)
+
+**Gauge: Force.** Hold a skill to charge it. You shrug off hits meanwhile. A full Ground Slam raises a rock pillar that stops monsters and
+shots.
+
+- **Bread and butter:** full Ground Slam, then a charged Flame Charge through the pillar
+- **Crowd:** put a pillar between you and them, then Bull Rush through it
+- **Level 60:** Stone Garden for three pillars, Fault Line to shatter all three, Worldsplitter for the signature
+- **Level 90:** Avalanche raises five in a row, World's End shatters every one
+
+### Pyromancer, Emberlord, Sunheart
+
+![Burning Sky](media/guide/sunheart.jpg)
+
+**Gauge: Heat.** Each fire spell adds Heat and makes you stronger. At full Heat, casting burns you.
+
+- **Bread and butter:** Fire Orb twice, Falling Star, Detonate, then Vent before it hurts
+- **Surrounded:** Flash Step throws you back and burns them, Detonate finishes
+- **Level 60:** Fire Lance through a line, Detonate, and Chain Fire lights the rest. Let the Heat out with Phoenix or Supernova
+- **Level 90:** Burning Sky, Detonate while it rains, Second Sun at full Heat
+
+### Frostcaller, Stormsage, Stormcrown
+
+![Worldstorm](media/guide/stormcrown.jpg)
+
+**Gauge: Storm.** Ice adds Chill and five layers freeze. Lightning shatters the frozen, hits everyone near and fills your Storm.
+
+- **Bread and butter:** Blizzard, Blizzard, Chain Lightning
+- **One tough enemy:** Deep Freeze, Chain Lightning
+- **Level 60:** Winter Breath twice, Thunder Web, and Skybreak with a full Storm
+- **Level 90:** Absolute Zero, Crown Lightning, and Worldstorm when there is still something standing
+- Bosses do not freeze, but turn brittle: keep them there
+
+### Cleric, Lightbringer, Dawnkeeper
+
+![Sunspear](media/guide/dawnkeeper.jpg)
+
+**Gauge: Light.** Healing beyond full health becomes a shield, and the shield makes you stronger.
+
+- **Bread and butter:** Sanctuary, fight on it, Mend at full health for a shield
+- **Got pushed off:** Light Step back to your holy ground
+- **Boss:** fill the shield, Judgement, fill it again
+- **Level 60:** Hallowed Ground, Choir of Dawn while you stand on it
+- **Level 90:** Sunspear heals with every hit, Aegis of Dawn before a big strike, First Morning when it goes wrong
+- The best friend to have: heals and holy ground work on the whole party
+
+### Hunter, Wildwarden, Wildheart
+
+![Storm of Feathers](media/guide/wildheart.jpg)
+
+**Gauge: Pack Order.** Your wolf, and later an owl and a white wolf, fight beside you. Hunt makes them attack everything. Guard keeps them
+close and protects you.
+
+- **Bread and butter:** Mark Prey, hold attack and walk backwards, Pounce when they come close
+- **Crowd:** Piercing Arrow when they stand in a line
+- **Level 60:** Howl to weaken them, Wild Hunt, then Arrow Tempest
+- **Level 90:** Heart of the Wood, then Stampede and Storm of Feathers while the pack is wild
+- Switch to Guard for a boss's hard phases
+
+### Marksman, Hawkshot, Starpiercer
+
+![Falling Star](media/guide/starpiercer.jpg)
+
+**Gauge: Bolts.** Stand still until it says Aimed. You have five bolts and the last one is heavy. Tumble reloads at once.
+
+- **Bread and butter:** aim, Steady Shot until the last bolt, Tumble
+- **In a hurry:** Bolt Volley with a full crossbow, Tumble, Bolt Volley
+- **Level 60:** Comet Bolt down a line. Skyfall Bolt loads the crossbow by itself, so use it when empty
+- **Level 90:** Falling Star needs no bolt: use it while you reload. One Shot is always aimed
+- Stay far away. Long Watch and Far Sight reward it
+
+### Nightblade, Moonshade, Nightweaver
+
+![Black Moon](media/guide/nightweaver.jpg)
+
+**Gauge: Moons.** Stars come back and cut again. Catch them to gather Moons. Shadow Twin leaves a shadow that throws what you throw.
+
+- **Bread and butter:** Shadow Twin, walk to the other side of the enemy, Star Fan
+- **In trouble:** Shadow Twin again changes places
+- **Level 60:** Moonlit Step leaves a shadow on its own. Moon Stars, catch, and Eclipse Storm with full Moons
+- **Level 90:** Black Moon pulls them together between you and your shadow. Change places, and Crossing Blades cuts them all
+
+### Duelist, Phantom, Wraithdancer
+
+![Danse Macabre](media/guide/wraithdancer.jpg)
+
+**Gauge: Combo.** Hits from behind are stronger and give two points. Finishers spend them.
+
+- **Bread and butter:** Slip Through, Flurry, Flurry, Thousand Cuts
+- **One tough enemy:** Slip Through, Ambush from behind
+- **Level 60:** Vanish, Ghost Flurry, Last Waltz with a full combo
+- **Level 90:** Danse Macabre through the crowd, Last Waltz, Final Curtain, which fills the combo, and Last Waltz again
+
+## Equipment
+
+![The equipment window](media/guide/equipment.jpg)
+
+- Wear what your job can use. Heavy gear is for Vanguards, cloth for Spellweavers, light for Rangers and Shades.
+- New gear about every ten to fifteen levels makes a bigger difference than scrolls on old gear.
+- The colour of the slot shows how rare an item is. The best pieces come from bosses.
+- Accessories (cape, earring, pendant, two rings) fit every class.
+
+### Sets
+
+Wear several pieces of a set for more. The Equipment window shows what is on.
+
+| Set | Level | Pieces | For |
+| --- | --- | --- | --- |
+| Sunweave, Stormglass, Starforged, Dawnwood | 60 to 90 | Hat, top, trousers, boots, gloves | Every class, up to 4 pieces |
+| Three Skies | 70 to 88 | Noon Ring, Whalesong Cape, Last Star Pendant | Everyone |
+| The Wood's Blessing | 97 to 100 | Dreamer's Ring, Aurora Mantle, Heart of Dawn | Everyone |
+| Dawncrown | 100 | Hat, top, trousers, boots, gloves, from Aurelion | Every class, 5 pieces |
+
+### Class sets
+
+Level 100, five pieces, for one job line only. Two pieces give stats, three give attack, four change how you play, and five add critical
+damage, attack speed and extra hits.
+
+| Set | Line | Four pieces |
+| --- | --- | --- |
+| Oathkeeper | Blademaster | A finisher leaves 2 Edge |
+| Highwind | Lancer | 45% more dive damage for each step of height |
+| Mountainheart | Crusher | Charge 50% faster |
+| Whitefire | Pyromancer | Detonate has a 60% chance to leave the fire burning |
+| Winterstorm | Frostcaller | A shatter leaves 3 layers of Chill |
+| First Dawn | Cleric | A 50% larger shield of Light |
+| Packleader | Hunter | Animals attack 40% faster |
+| Longwatch | Marksman | Aim and reload 60% faster |
+| Twin Moon | Nightblade | 50% chance of a second Moon from a caught star |
+| Masquerade | Duelist | A kill from behind hides you for 3 seconds |
+
+They drop from Aurelion (most often), Nidra and the Stargazer, rarely from the monsters of the Aurora Wood, and in the Endless Wood. Brindle can also make each piece.
+
+## Scrolls
+
+![Using a scroll](media/guide/scrolls.jpg)
+
+Gear has upgrade slots. Use a scroll from your bag, then choose the item. Each try uses a slot, whether it works or not.
+
+| Scroll | Weapon | Armor | When |
+| --- | --- | --- | --- |
+| 100% | +1 attack | +2 defense | Gear you will replace soon |
+| 60% | +2 attack | +4 defense, +10 HP | Best value. Shoes, gloves and accessories have their own |
+| 10% | +5 attack, +1 to all stats | +8 defense, +30 HP, +2 to all stats | Gear you keep, when you have many |
+
+- **Classic and Hardcore:** a failed 60% scroll destroys the item one time in four, a failed 10% scroll every second time. A **Protection
+  Charm** in your bag saves it once. On Relaxed, nothing is ever destroyed.
+- A **Clean Slate Scroll** has a 50% chance to bring back a slot that a failed scroll used.
+- Do not scroll everything at level 40. Save the rare ones for level 100 gear.
+
+## Crafting
+
+![The workbench](media/guide/crafting.jpg)
+
+Brindle stands in every town. You always get what the recipe says, and gear gets up to 20% more on each stat. The name tells how lucky you
+were: Crafted, Fine, Superb or Flawless.
+
+| You need | From |
+| --- | --- |
+| Monster parts | The monsters of the same region |
+| Dream Dust | **Take apart** gear you do not need, or the Shifting Wood |
+| Dream Thread | Chests of the Shifting Wood, and unique gear from level 60 taken apart |
+| Dream Heart | Chests of the Deep and Endless Wood |
+| Coins | Everything you do |
+
+- Take gear apart rather than sell it, once coins are no problem. Rarer and higher gear gives more.
+- One piece of a class set needs 50 Dust, 10 Thread, 2 Hearts, 12 monster parts and 250,000 coins.
+- Scrolls, charms, food and potions can be made as well.
+
+## The Shifting Wood
+
+![Choosing a way into the wood](media/guide/shifting_wood.jpg)
+
+Talk to **Somni** in any town. The paths, monsters and boss are different every time.
+
+| | Level | Areas | Finds |
+| --- | --- | --- | --- |
+| Near Wood | 30 | 2 and a boss | Dust, sometimes Thread |
+| Far Wood | 60 | 3 and a boss | More Dust, Thread |
+| Deep Wood | 90 | 3 and a boss | Thread, sometimes a Heart |
+| Endless Wood | 100 | 3 and a boss | The most of everything, and class sets |
+
+1. Beat the monsters of an area to open its gate.
+2. One area hides something extra: a champion, or a vault that opens when the area is clear.
+3. After the boss, open the chest. Then leave through the portal.
+
+You have three revives. Falling costs one and nothing else, on every difficulty. Only a hero with permadeath still risks everything.
+When none are left the wood sends you home, and you keep what you picked up.
+
+**Depth.** Every finished run of the Endless Wood opens one depth more. Each depth gives monsters 13% more health and 5% more attack, and
+fills the chest a little more.
+
+**Omens.** From depth 3 the wood adds a twist: sturdier, fiercer, faster, more restless or more monsters, or a revive fewer. Omens
+also fill the chest.
+
+## End game
+
+At level 100, a good evening looks like this:
+
+1. **Aurelion** on the Antler Crown and **Nidra** in the Dreaming Roots, whenever they are back. They drop the Dawncrown Set, class sets and
+   the Wood's Blessing.
+2. **The Endless Wood** in between, for Dust, Thread, Hearts and class sets.
+3. **Brindle** for the class set pieces that would not drop. Make a piece again for a better roll.
+4. **Scrolls** on the pieces you keep.
+5. One depth deeper.
+
+Two builds worth wearing: five pieces of your class set with the Wood's Blessing, or four pieces of the class set for its special effect and a
+strong single piece. Your trunk at Mabbit is shared, so one hero can collect for another.
+
+For a change: the jump quest across **Moonbell Crossing** from Stiltwater. Under a minute unlocks Aurora hair.
+
+## Playing with friends
+
+![Two heroes in the same wood](media/guide/coop.jpg)
+
+Up to four heroes can go through the Shifting Wood together. Open the pause menu and choose **Play with friends**. One opens a party, the
+others join with a code, or with an address on the same Wi-Fi.
+
+![A party that is ready](media/guide/party.jpg)
+
+- Everybody fights monsters of their own level and finds their own loot. Friends add 10% each to EXP and to the chests.
+- The party shares its revives. Out of revives, you get up when the others clear the area.
+- Stay close to a Cleric. Their heals reach you.
+- A monster that one of you freezes, stuns or slows is held for everybody.
+
+Setting up the code for playing over the internet takes ten minutes, once: see [Playing with friends](coop.md).

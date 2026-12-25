@@ -22,6 +22,7 @@ var _boss_name: Label = UiTheme.label("", 20, UiTheme.CREAM, true)
 var _boss_bar: StatBar = StatBar.new(Color("c0392b"), Vector2(560, 22))
 var _course: Label = UiTheme.label("", 24, UiTheme.CREAM, true)
 var _prompt: Label = UiTheme.label("", 16, UiTheme.CREAM, true)
+var _friends: VBoxContainer = UiTheme.column(3)
 var _alerts: VBoxContainer = UiTheme.column(4)
 var _fps: Label = UiTheme.label("", 14, UiTheme.CREAM, true)
 var _status_key: String = ""
@@ -56,7 +57,7 @@ func _build_vitals() -> void:
 	var column: VBoxContainer = UiTheme.column(4)
 	column.set_anchors_and_offsets_preset(PRESET_TOP_LEFT, PRESET_MODE_MINSIZE, 16)
 	column.mouse_filter = MOUSE_FILTER_IGNORE
-	for node: Control in [_name, _hp, _mp, LineGauge.new(), _status, _alerts, _fps]:
+	for node: Control in [_name, _hp, _mp, LineGauge.new(), _friends, _status, _alerts, _fps]:
 		column.add_child(node)
 	add_child(column)
 
@@ -241,13 +242,15 @@ func _process(_delta: float) -> void:
 	if boss != null:
 		_boss_name.text = "%s, %s" % [boss.def["name"], boss.def["title"]]
 		_boss_bar.set_value(boss.hp, float(boss.def["hp"]), "%d%%" % ceili(100.0 * boss.hp / float(boss.def["hp"])))
+	_show_friends()
 	var course: Course = Game.world.course
 	var area: DungeonArea = Game.world.area
 	_course.visible = course != null or area != null
 	_course.offset_top = 14.0 if boss == null else 78.0
 	if area != null:
-		_course.text = "%s  ·  %s  ·  %d revives  ·  %s" % [Game.world.map.def["name"],
-			"Gate open" if area.open and not area.run.cleared else "Cleared" if area.run.cleared else "%d left" % area.left(), area.run.revives, area.run.clock()]
+		_course.text = "%s  ·  %s  ·  %d revives  ·  %s%s" % [Game.world.map.def["name"],
+			"Gate open" if area.open and not area.run.cleared else "Cleared" if area.run.cleared else "%d left" % area.left(), area.run.revives, area.run.clock(),
+			"  ·  moving on in %d" % ceili(Game.world.shared.countdown) if Game.world.shared != null and Game.world.shared.countdown >= 0.0 else ""]
 		_course.add_theme_color_override("font_color", Color("ffe07a") if area.open else UiTheme.CREAM)
 	if course != null:
 		_course.text = course.status_text()
@@ -255,6 +258,22 @@ func _process(_delta: float) -> void:
 	var near: Node2D = Game.world.interactable_near(Game.player.global_position)
 	_prompt.text = "" if near == null or Settings.touch_active() or Game.world.input_locked() or Game.player.is_climbing() else "[%s] %s" % [
 		Settings.glyph("move_up"), "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Open" if near is DungeonChest else "Enter"]
+
+
+## Name and health of everybody else in a shared run.
+func _show_friends() -> void:
+	var shared: SharedRun = Game.world.shared
+	var ids: Array = shared.others if shared != null else []
+	while _friends.get_child_count() > ids.size():
+		_friends.remove_child(_friends.get_child(-1))
+	while _friends.get_child_count() < ids.size():
+		_friends.add_child(StatBar.new(Color("6fbf8a"), Vector2(190, 18)))
+	for i: int in ids.size():
+		var friend: Ally = shared.ally(ids[i])
+		var info: Dictionary = Party.members.get(ids[i], {})
+		var bar: StatBar = _friends.get_child(i)
+		bar.set_value(friend.health if friend != null else 0.0, 1.0, "%s  Lv %d%s" % [info.get("name", ""), int(info.get("level", 1)),
+			"  on the way" if friend == null else "  down" if friend.dead else ""])
 
 
 func _update_status() -> void:

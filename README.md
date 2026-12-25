@@ -1,6 +1,9 @@
 # Aurora Wood
 
-A cozy single-player side-scrolling action RPG for the browser and desktop, built with Godot 4.8 and typed GDScript.
+A cozy side-scrolling action RPG for the browser, desktop and Android, alone or with up to three friends. Built with Godot 4.8 and typed
+GDScript.
+
+**[Play guide](docs/play-guide.md)**: classes, combos, equipment, scrolls, crafting and the end game, with pictures.
 
 ![A ranger fighting Capshrooms in Mushroom Hollow](docs/media/meadow.gif)
 
@@ -29,6 +32,7 @@ A cozy single-player side-scrolling action RPG for the browser and desktop, buil
   city and the Aurora Wood itself, with ropes, ladders, one-way platforms and portals.
 - 57 monsters, including ten bosses that fight in three or four phases with telegraphed attacks.
 - The Shifting Wood: random dungeons from level 30, with an endless one at level 100.
+- Co-op: up to four heroes in the Shifting Wood, over the internet or the same Wi-Fi.
 - Crafting: gear, scrolls, potions and ten class sets.
 - 340 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 57 quests and random
   item stats.
@@ -107,6 +111,13 @@ back to it for a few coins.
 - It opens at levels 30, 60 and 90. At level 100 the Endless Wood goes one depth further with every run you finish.
 - Brindle, in every town, makes gear, scrolls, potions and your class set from what monsters drop, and takes old gear apart.
   Crafted gear gets up to 20% more on each stat.
+
+## Play with friends
+
+Pause menu, **Play with friends**. On the same Wi-Fi it works right away. Over the internet, friends join with a six-digit code, for which you
+set up a small free relay server once: [Playing with friends](docs/coop.md).
+
+![Two heroes in the same wood](docs/media/guide/coop.jpg)
 
 ## Storage, pockets and hair
 
@@ -228,6 +239,8 @@ Saves live in the browser or in Godot's user folder. Use Export and Import on th
 
 ## Read more
 
+- [Play guide](docs/play-guide.md) and [all skills](docs/skills.md)
+- [Playing with friends, and the relay server](docs/coop.md)
 - [Build and run locally](docs/building.md)
 - [Publishing to Netlify and GitHub Pages](docs/publishing.md)
 - [Architecture](docs/architecture.md)

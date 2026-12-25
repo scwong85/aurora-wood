@@ -25,6 +25,12 @@ jobs:
       - uses: ./.github/actions/godot
       - run: godot --headless --import
       - run: tools/test.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm test
+        working-directory: server/relay
+      - run: tools/coop_test.sh
 
   export:
     needs: test

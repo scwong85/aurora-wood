@@ -32,19 +32,39 @@ static func create(look: Dictionary) -> Pet:
 
 
 func _ready() -> void:
-	_sprite.texture = load(Monster.DIR + SHEETS[kind] + ".png")
-	_sprite.hframes = 6
-	_sprite.vframes = 2
-	_sprite.self_modulate = Color(str(def.get("tint", "ffffff"))) * float(def.get("bright", 1.0))
-	_sprite.self_modulate.a = 1.0
-	var frame: float = _sprite.texture.get_width() / 6.0
-	var factor: float = float(def["size"]) / frame
-	_sprite.scale = Vector2(factor, factor)
-	_sprite.position.y = -frame * factor * 0.422
+	_sprite.position.y = picture(_sprite, def)
 	add_child(_sprite)
 	z_index = 4
 	Events.map_changed.connect(_on_map_changed)
 	_come_home()
+
+
+## Puts the art of a pet on a sprite. Returns how far above its feet the sprite belongs.
+static func picture(sprite: Sprite2D, look: Dictionary) -> float:
+	sprite.texture = load(Monster.DIR + SHEETS[look["kind"]] + ".png")
+	sprite.hframes = 6
+	sprite.vframes = 2
+	sprite.self_modulate = Color(str(look.get("tint", "ffffff"))) * float(look.get("bright", 1.0))
+	sprite.self_modulate.a = 1.0
+	var frame: float = sprite.texture.get_width() / 6.0
+	var factor: float = float(look["size"]) / frame
+	sprite.scale = Vector2(factor, factor)
+	return -frame * factor * 0.422
+
+
+## Skills that bring a pet, in an order every game agrees on.
+static func kinds() -> Array[String]:
+	var found: Array[String] = []
+	for id: String in DB.skills:
+		if DB.skills[id].has("pet"):
+			found.append(id)
+	found.sort()
+	return found
+
+
+## What friends need to draw it: which pet, where, and its frame, negative when it looks left.
+func report() -> PackedFloat32Array:
+	return [kinds().find(id), position.x, _sprite.global_position.y, (_sprite.frame + 1) * facing]
 
 
 func _physics_process(delta: float) -> void:

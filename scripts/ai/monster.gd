@@ -27,6 +27,10 @@ var cooldown: float = 0.0
 var summon_timer: float = 6.0
 var minions: Array[Monster] = []
 var moves: MonsterMoves = null
+## In a shared run: its number for all games, and whether a friend's game moves it.
+var number: int = 0
+var puppet: bool = false
+var _goal: Vector2 = Vector2.INF
 
 var _roam_timer: float = 0.0
 var _moving: bool = true
@@ -124,7 +128,10 @@ func _physics_process(delta: float) -> void:
 	if _knock != 0.0:
 		_shift(_knock * delta)
 		_knock = move_toward(_knock, 0.0, 500.0 * delta)
-	if status.speed_mult() > 0.0:
+	if puppet:
+		if _goal != Vector2.INF:
+			position = position.lerp(_goal, 1.0 - exp(-14.0 * delta))
+	elif status.speed_mult() > 0.0:
 		_think(delta * status.speed_mult())
 	if _daze > 0.0 and state != State.CHARGE:
 		_daze -= delta
@@ -133,8 +140,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _think(delta: float) -> void:
-	var player: Player = Game.player
-	var alive: bool = player != null and not player.dead and not player.style.hidden()
+	var player: Node2D = Game.world.prey(self)
+	var alive: bool = player != null and not player.dead and not player.unseen()
 	if alive and def.has("aggro") and global_position.distance_to(player.global_position) < float(def["aggro"]):
 		aggro = maxf(aggro, 2.0)
 	if state == State.HIT:
@@ -163,7 +170,47 @@ func _think(delta: float) -> void:
 			_ranged(delta, player, hunting)
 
 
-func _same_level(player: Player) -> bool:
+## Takes over what the host's game says about this monster. See SharedRun for the numbers.
+func follow(row: PackedFloat32Array) -> void:
+	var spot: Vector2 = Vector2(row[1], row[2])
+	if _goal == Vector2.INF or position.distance_to(spot) > 160.0:
+		position = spot
+	_goal = spot
+	_moving = row[3] >= 10.0
+	var next: State = clampi(int(row[3]) % 10, 0, State.HIT) as State
+	if next != state:
+		set_state(next)
+		if next == State.WINDUP and not def.has("boss"):
+			Game.world.number(center() - Vector2(0, size().y * 0.5), "!", Color("ffd257"), true)
+	facing = 1 if row[4] > 0.0 else -1
+	var left: int = clampi(ceili(row[5] * float(def["hp"])), 1, int(def["hp"]))
+	if left != hp:
+		hp = left
+		aggro = 8.0
+		_bar_time = 4.0
+	if state_time > 0.4:
+		modulate.a = clampf(row[7], 0.0, 1.0)
+
+
+## A friend's hit, as a share of the health.
+func struck_from_afar(share: float, direction: int) -> void:
+	aggro = 8.0
+	_flash = 0.35 if Settings.get_value("fewer_flashes") else 1.0
+	_bar_time = 4.0
+	hp = maxi(0, hp - maxi(1, roundi(share * float(def["hp"]))))
+	if hp <= 0:
+		_die()
+	elif not def.has("boss"):
+		_stagger(direction)
+
+
+func _stagger(direction: int) -> void:
+	_knock = direction * 110.0
+	if state != State.CHARGE:
+		set_state(State.HIT)
+
+
+func _same_level(player: Node2D) -> bool:
 	return absf(player.global_position.y - global_position.y) < 90.0
 
 
@@ -202,7 +249,7 @@ func _walk_to(target_x: float, delta: float) -> void:
 		_shift(facing * float(def["speed"]) * 1.25 * delta)
 
 
-func _charger(delta: float, player: Player, hunting: bool) -> void:
+func _charger(delta: float, player: Node2D, hunting: bool) -> void:
 	match state:
 		State.WINDUP:
 			if state_time > 0.65:
@@ -231,7 +278,7 @@ func _charger(delta: float, player: Player, hunting: bool) -> void:
 				_roam(delta)
 
 
-func _fly(delta: float, player: Player, hunting: bool) -> void:
+func _fly(delta: float, player: Node2D, hunting: bool) -> void:
 	var bob: float = sin(_clock * 3.0) * 14.0
 	var target: Vector2 = home + Vector2(sin(_clock * 0.7) * 90.0, -float(def["altitude"]) + bob)
 	var pace: float = float(def["speed"])
@@ -243,7 +290,7 @@ func _fly(delta: float, player: Player, hunting: bool) -> void:
 	position += step.limit_length(pace * delta)
 
 
-func _ranged(delta: float, player: Player, hunting: bool) -> void:
+func _ranged(delta: float, player: Node2D, hunting: bool) -> void:
 	var shot: Dictionary = def["shot"]
 	if is_flying():
 		position.y = home.y - float(def["altitude"]) + sin(_clock * 2.0) * 6.0
@@ -290,16 +337,16 @@ func take_hit(result: Dictionary, direction: int, index: int = 0) -> void:
 		Game.world.vfx("hit", center(), Color("fff2c0"), direction, 0.6)
 	Sound.play("crit" if result["crit"] else str(result.get("sound", "hit")))
 	_damage(int(result["damage"]), Color("ffd84d") if result["crit"] else Color.WHITE, spot, result["crit"])
-	if state != State.DEAD and not def.has("boss"):
-		_knock = direction * 110.0
-		if state != State.CHARGE:
-			set_state(State.HIT)
+	if state != State.DEAD and not def.has("boss") and not puppet:
+		_stagger(direction)
 
 
 ## Loses sight of the hero, and looks the given way for a moment.
 func daze(seconds: float, way: int) -> void:
 	if state == State.DEAD:
 		return
+	if puppet:
+		Party.send("daze", [number, seconds, way], Party.HOST)
 	_daze = seconds
 	_daze_facing = way
 	facing = way
@@ -307,12 +354,19 @@ func daze(seconds: float, way: int) -> void:
 
 ## Pushes it away; it slides to a stop. Bosses stand firm.
 func shove(speed: float) -> void:
-	if state != State.DEAD and not def.has("boss"):
+	if state == State.DEAD or def.has("boss"):
+		return
+	if puppet:
+		Party.send("push", [number, speed], Party.HOST)
+	else:
 		_knock = speed
 
 
 func _damage(amount: int, color: Color, spot: Vector2 = Vector2.INF, big: bool = false) -> void:
-	hp = maxi(0, hp - amount)
+	if puppet:
+		Game.world.shared.hurt(self, amount, 1 if Game.player.global_position.x <= global_position.x else -1)
+	else:
+		hp = maxi(0, hp - amount)
 	_flash = 0.35 if Settings.get_value("fewer_flashes") else 1.0
 	_bar_time = 4.0
 	Game.world.number(spot if spot != Vector2.INF else center(), str(amount), color, big)
@@ -325,6 +379,8 @@ func inflict(effect: String, duration: float, power: float) -> void:
 	if def.has("boss") and effect == "stun":
 		return
 	status.apply(effect, duration * resisted, power)
+	if puppet:
+		Party.send("afflict", [number, effect, duration], Party.HOST)
 
 
 func _die() -> void:
@@ -332,7 +388,7 @@ func _die() -> void:
 	Sound.play("monster_die")
 	_show()
 	queue_redraw()
-	if def.has("split"):
+	if def.has("split") and not puppet:
 		for i: int in int(def["split"]["count"]):
 			var x: float = clampf(global_position.x + (i * 2 - 1) * 20.0, span.x + 12.0, span.y - 12.0)
 			Game.world.spawn_monster.call_deferred(str(def["split"]["monster"]), Vector2(x, home.y))
