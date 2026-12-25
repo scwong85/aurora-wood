@@ -1,0 +1,40 @@
+{
+	"bpm": 175,
+	"drop": 5.0,
+	"length": 30.0,
+	"captions": [
+		{"text": "Every morning comes from the wood.", "from": 0.5, "to": 2.9},
+		{"text": "This one didn't.", "from": 3.4, "to": 4.85},
+		{"text": "So somebody has to go and look.", "from": 5.2, "to": 7.6},
+		{"text": "Ten ways to fight.", "from": 7.95, "to": 10.6},
+		{"text": "63 places to get lost in.", "from": 14.85, "to": 17.2},
+		{"text": "Bosses that remember you.", "from": 17.6, "to": 19.3},
+		{"text": "Better with friends.", "from": 21.7, "to": 25.4}
+	],
+	"shots": [
+		{"id": "night", "beats": 0},
+		{"id": "run_meadow", "beats": 2, "kind": "run", "map": "sunpetal_meadow", "x": 27, "y": 22, "job": "novice", "level": 9},
+		{"id": "run_snow", "beats": 2, "kind": "run", "map": "powder_slopes", "x": 40, "y": 24, "job": "lancer", "level": 48},
+		{"id": "run_desert", "beats": 2, "kind": "run", "map": "shimmer_dunes", "x": 49, "y": 24, "job": "dragoon", "level": 72, "mount": true},
+		{"id": "run_sky", "beats": 2, "kind": "run", "map": "cloud_pasture", "x": 53, "y": 26, "job": "wyrmlord", "level": 100},
+		{"id": "blade", "beats": 2, "kind": "skill", "job": "blade_sovereign", "skill": "thousand_swords", "lead": 0.55, "map": "night_orchard", "x": 45, "y": 26, "foes": "bramble_knight"},
+		{"id": "titan", "beats": 2, "kind": "skill", "job": "titan", "skill": "avalanche", "lead": 0.25, "map": "shimmer_dunes", "x": 48, "y": 24, "foes": "cinder_imp"},
+		{"id": "sun", "beats": 2, "kind": "skill", "job": "sunheart", "skill": "supernova", "lead": 0.5, "map": "powder_slopes", "x": 40, "y": 24, "foes": "drift_yeti"},
+		{"id": "storm", "beats": 2, "kind": "skill", "job": "stormcrown", "skill": "worldstorm", "lead": 0.5, "map": "cloud_pasture", "x": 61, "y": 24, "foes": "cloud_ram"},
+		{"id": "dawn", "beats": 2, "kind": "skill", "job": "dawnkeeper", "skill": "sunspear", "lead": 0.2, "map": "antler_crown", "x": 28, "y": 20, "foes": "tomorrow_knight"},
+		{"id": "wild", "beats": 2, "kind": "skill", "job": "wildheart", "skill": "stampede", "lead": 0.2, "map": "sunpetal_meadow", "x": 52, "y": 22, "foes": "honey_wasp"},
+		{"id": "bolt", "beats": 2, "kind": "skill", "job": "starpiercer", "skill": "falling_star", "lead": 0.45, "map": "the_observatory", "x": 22, "y": 20, "foes": "hollow_armor"},
+		{"id": "moon", "beats": 2, "kind": "skill", "job": "nightweaver", "skill": "black_moon", "lead": 0.4, "map": "night_orchard", "x": 67, "y": 28, "foes": "chimebloom"},
+		{"id": "ghost", "beats": 2, "kind": "skill", "job": "wraithdancer", "skill": "danse_macabre", "lead": 0.12, "map": "driftlight", "x": 28, "y": 18, "foes": "hollow_diver"},
+		{"id": "dragon", "beats": 2, "kind": "skill", "job": "wyrmlord", "skill": "heavenfall", "lead": 0.75, "map": "low_tide_flats", "x": 42.5, "y": 24, "foes": "teapot_hermit"},
+		{"id": "swim", "beats": 3},
+		{"id": "lethea", "beats": 5},
+		{"id": "nimbus", "beats": 3},
+		{"id": "stargazer", "beats": 3},
+		{"id": "aurelion", "beats": 6},
+		{"id": "share", "beats": 4},
+		{"id": "lanterns", "beats": 4},
+		{"id": "party", "beats": 4},
+		{"id": "morning", "beats": 0}
+	]
+}
