@@ -63,6 +63,8 @@ func collect() -> void:
 		Game.world.number(position + Vector2(0, -24), "+%d coins" % qty, Color("ffd257"))
 		Sound.play("coin")
 	else:
+		if Party.trade != null and Party.trade.sealing:
+			return  # the bag must stay as it was agreed
 		if not Game.hero.inventory.add_id(item_id, qty):
 			if _warned <= 0.0:
 				_warned = 4.0

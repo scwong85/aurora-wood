@@ -69,7 +69,7 @@ static func area(number: int, theme: String, kinds: Array[String], crowd: int, r
 	for i: int in mini(crowd, places.size()):
 		spawns.append({"monster": kinds[i % kinds.size()], "x": places[i].x, "y": places[i].y, "max": 1, "once": true})
 	return {
-		"id": PREFIX + str(number), "theme": theme, "bgm": theme, "town": false, "region": "The Shifting Wood", "world_pos": [0, 0],
+		"id": PREFIX + str(number), "theme": theme, "bgm": theme, "town": false, "region": "The Shifting Wood", "world_pos": [0, 0], "water": theme == "deep",
 		"size": [width, height], "start": [3, ground[3]], "gate": [width - 4, ground[width - 4]], "solids": solids,
 		"platforms": platforms, "ropes": ropes, "portals": [], "npcs": [], "spawns": spawns, "props": _scenery(theme, ground, rng),
 	}

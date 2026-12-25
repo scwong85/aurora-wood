@@ -323,6 +323,7 @@ static func _land(player: Player, monster: Monster, spec: Dictionary, direction:
 		result["fx"] = look["impact"]
 		result["tint"] = spec["tint"]
 		result["sound"] = look.get("impact_sound", "hit")
+	result["damage"] = roundi(int(result["damage"]) * MonsterBook.damage_mult(Game.hero, monster.id))
 	monster.take_hit(result, direction, index)
 	if not result["miss"]:
 		player.style.landed(monster, spec)
@@ -338,6 +339,7 @@ static func _after_hits(player: Player, monster: Monster, spec: Dictionary, dire
 			"neutral", Game.rng)
 		result["fx"] = DB.effects["follow_up"]["impact"]
 		result["tint"] = "ff9a7a"
+		result["damage"] = roundi(int(result["damage"]) * MonsterBook.damage_mult(Game.hero, monster.id))
 		monster.take_hit(result, direction, int(spec["hits"]))
 	var mark: Dictionary = spec.get("mark", {})
 	if not mark.is_empty() and monster.is_hittable():

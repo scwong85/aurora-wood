@@ -220,5 +220,10 @@
       "4": {"ambush_kill": 3},
       "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
     }
+  },
+  "homecoming": {
+    "name": "Homecoming Set",
+    "pieces": ["undertow_earring", "promise_ring", "homelight_pendant", "sailcloth_mantle"],
+    "bonus": {"2": {"hp": 900, "mp": 500}, "3": {"str": 24, "dex": 24, "int": 24, "luk": 24}, "4": {"wa": 16, "ma": 16, "crit_damage": 8}}
   }
 }

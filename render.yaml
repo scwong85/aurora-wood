@@ -4,6 +4,8 @@ services:
     name: aurora-wood-relay
     runtime: node
     plan: free
+    # Cannot be changed later. Others: singapore, ohio, virginia, oregon.
+    region: frankfurt
     rootDir: server/relay
     buildCommand: npm ci --omit=dev
     startCommand: node server.js

@@ -58,7 +58,7 @@ func arrange() -> void:
 	for i: int in CharacterData.ITEM_SLOTS:
 		_pad("item_%d" % (i + 1), Vector2((from + to) * 0.5 + (i - 1.5) * step, size.y - 78.0), minf(36.0, step * 0.46))
 	var side: Vector2 = Vector2(home.x - 40.0, home.y - (STICK + 54.0) * big)
-	if not on_course and Game.hero.inventory.count(Player.MOUNT_ITEM) > 0:
+	if not on_course and Game.hero.inventory.count(Player.mount_item()) > 0:
 		_pad("mount", side, 34.0)
 		side.x += 82.0
 	if not Settings.get_value("auto_pickup"):

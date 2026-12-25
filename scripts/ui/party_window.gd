@@ -11,6 +11,7 @@ var _typing: String = "code"  # what the number keys fill in
 var _note: String = ""
 var _content: VBoxContainer = UiTheme.column(8)
 var _wait: Label = null
+var _speeds: Dictionary = {}  # friend -> Label
 
 
 func _build() -> void:
@@ -25,10 +26,13 @@ func _build() -> void:
 
 func refresh() -> void:
 	_wait = null
+	_speeds.clear()
 	rebuild(_content, _fill)
 
 
 func _process(_delta: float) -> void:
+	for id: int in _speeds:
+		_speeds[id].text = ("%d ms%s" % [Party.delays[id], ", direct" if Party.is_direct(id) else ""]) if Party.delays.has(id) else ""
 	if _wait != null:
 		var seconds: int = int(Party.waited())
 		_wait.text = "Connecting..." if seconds < 4 else "Still connecting, %d s. A server that sleeps can need a minute to wake up." % seconds
@@ -179,6 +183,11 @@ func _fill_party() -> void:
 		line.add_child(UiTheme.label("leads" if id == Party.leader else "ready" if info["ready"] else "", 15, UiTheme.good()))
 		if id != Party.me:
 			line.add_child(UiTheme.label(Party.where(id), 15, UiTheme.INK_SOFT))
+			var speed: Label = UiTheme.label("", 14, UiTheme.INK_SOFT)
+			_speeds[id] = speed
+			line.add_child(speed)
+			var swap: Button = UiTheme.button("Trade!" if Party.invited.has(id) else "Trade", Party.ask_to_trade.bind(id), 80)
+			line.add_child(swap)
 			line.add_child(travel_button(ui, id))
 		_content.add_child(card)
 	var ready: bool = Party.members[Party.me]["ready"]
@@ -191,6 +200,15 @@ func _fill_party() -> void:
 			buttons.add_child(UiTheme.button("Choose a way", ui.open_dungeon, 200))
 	elif ui.world.run == null:
 		buttons.add_child(UiTheme.button("Not ready yet" if ready else "I am ready", Party.set_ready.bind(not ready), 200))
+	if Party.room != "" and DirectLinks.possible():
+		var on: bool = Settings.get_value("direct")
+		var row: HBoxContainer = UiTheme.row(10)
+		row.add_child(UiTheme.button("Direct lines: %s" % ("on" if on else "off"), func() -> void:
+			Settings.set_value("direct", not on)
+			refresh(), 200))
+		var about: Label = UiTheme.wrapped("Faster, if both of you turn it on. You then see each other's internet address, so only use it with people you trust.", 430, 14, UiTheme.INK_SOFT)
+		row.add_child(about)
+		_content.add_child(row)
 	buttons.add_child(UiTheme.button("Call out", ui.open_calls, 130))
 	buttons.add_child(UiTheme.button("Leave the party", Party.leave, 200))
 

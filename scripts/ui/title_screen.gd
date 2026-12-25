@@ -15,6 +15,9 @@ var _slot_page: int = 0
 var _draft: Dictionary = {}
 var _time: float = 0.0
 var _clouds: Array[TextureRect] = []
+var _install: Button = null  # these two only on the web
+var _update: Button = null
+var _look: float = 0.0
 var _back: Callable = Callable()  # what Escape or the back button does on this page
 
 
@@ -57,6 +60,11 @@ func open_at(slot: int) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	_look -= delta
+	if _look <= 0.0 and is_instance_valid(_install):
+		_look = 1.0  # the browser decides when it offers these
+		_install.visible = WebApp.can_install()
+		_update.visible = WebApp.has_update()
 	for i: int in _clouds.size():
 		_clouds[i].position.x = -fmod(_time * (6.0 + i * 9.0), _clouds[i].texture.get_width())
 
@@ -115,6 +123,13 @@ func _show_slots() -> void:
 	tools.alignment = BoxContainer.ALIGNMENT_CENTER
 	tools.add_child(UiTheme.button("Settings", _open_settings, 130))
 	tools.add_child(UiTheme.button("Credits", _show_credits, 130))
+	if OS.has_feature("web"):
+		_install = UiTheme.button("Install", func() -> void: WebApp.install(), 130)
+		_update = UiTheme.button("Get the new version", func() -> void: WebApp.update(), 200)
+		_look = 0.0
+		for button: Button in [_install, _update]:
+			button.visible = false
+			tools.add_child(button)
 	if not OS.has_feature("web"):
 		tools.add_child(UiTheme.button("Quit", func() -> void: get_tree().quit(), 130))
 	page.add_child(tools)
@@ -150,6 +165,8 @@ func _slot_card(slot: int) -> PanelContainer:
 	holder.add_child(doll)
 	card.add_child(holder)
 	card.add_child(UiTheme.label(hero.name, 20))
+	if Deeds.title(hero) != "":
+		card.add_child(UiTheme.label(Deeds.title(hero), 14, UiTheme.INK_SOFT))
 	card.add_child(UiTheme.label("Level %d %s" % [hero.level, hero.class_def()["name"]], 15))
 	card.add_child(UiTheme.label(("Test hero  ·  " if TestBench.active(hero) else "") + "%s  ·  %s" % [DifficultyRules.load_mode(hero.difficulty).display_name, DB.maps[hero.map_id]["name"]], 13, UiTheme.INK_SOFT))
 	card.add_child(UiTheme.button("Play", func() -> void: start_requested.emit(hero, slot)))

@@ -1,5 +1,71 @@
 # Changelog
 
+## 0.22.0
+
+- **Balance pass:** all jobs now deal within about 20% of the average, where the spread was more than 30%. The numbers and the method are in
+  [docs/balance.md](docs/balance.md)
+  - Stronger: the Lancer, Crusher, Blademaster, Pyromancer and Frostcaller lines
+  - A little weaker: the Marksman and Duelist lines. Full Heat burns a Pyromancer less
+- **The Lancer line is easier to get into:** you float a moment after each attack in the air, a skill pressed a little early still counts, dives
+  bend towards the enemy and keep you safe on the way back up, and the gauge says "Dive!" when it is time
+- **Endless Wood:** each depth adds 10% health instead of 13%, and a tenth to the chest, so going deeper pays
+- Early bosses are a real fight when they grow to your level, in company or in the Shifting Wood
+
+## 0.21.0
+
+- **Goals**, a new page in the menu (G):
+  - 44 **achievements** with rewards, and titles that friends see under your name
+  - A **monster book** with 49 pages. Stars tell you where a monster is weak and what it carries, and give 2% more damage to it each
+  - **Three tasks a day**, a chest for all three, and a better one every seventh day in a row
+  - **Best times** in the Shifting Wood, alone and with friends, and a list of all heroes on this device
+- **Wood of the Day:** the same paths, monsters and boss for everybody until midnight, to compare times with friends
+
+## 0.20.0
+
+- **Chapter five: the Shore of Yesterdays**, for levels 98 to 100. A sea that keeps everything people forgot, with a harbor town, eight new maps,
+  five new monsters, 11 quests and new music. The boat is in Firstlight Hollow
+- **Levels 1 to 30 go by much faster: 36 new quests** in Hearthwick and the Old Mine. There is always something to do, and level 30 takes about
+  40 minutes
+  - They show you around: stats and skills, scrolls, the trunk, crafting, the wagon, playing with friends
+  - Some pay with a weapon or hat made for your job. The first quests also give more EXP, and three ask for less
+  - Find out what ails Grandmother Oak, with help from Kestrel and Maren
+- Quest signs show on the minimap and the world map. Small jobs from long ago get a pale sign
+- The quest list on the screen shows finished quests first, then the newest. Offers name every reward
+- **Swimming:** under water you sink slowly, and every jump is a stroke. Hold jump to keep going up
+- **A seahorse to ride**, from the postmistress in Driftlight Harbor
+- **Two new bosses:** Madame Nacre, who keeps what she finds, and Lethea, the whale who forgot whom she was bringing home. Both ask something of
+  a party
+- The Homecoming Set: an earring, ring, pendant and cape for every class
+- Some areas of the Shifting Wood are now under water
+- The world map shows the whole name of every place
+
+## 0.19.0
+
+- **Trade with friends:** gear, potions, materials and coins, wherever you both are. Things change hands when both of you agree
+- **Bosses of the Shifting Wood ask something of a party of two to four:** share a blow, stand apart, break lanterns that protect the boss, cut
+  a friend free from roots. Each of the twelve bosses has its own mix
+- **Eight gestures:** wave, cheer, dance, bow, sit, nap, laugh and love, with T, also when you play alone
+- What a weapon hand holds is put away on ropes and during gestures
+- [How to play with a code](docs/coop.md#play), step by step
+
+## 0.18.2
+
+- Room codes work without typing a server address, in every version including the web: the game now knows its relay
+
+## 0.18.1
+
+- The web version can be **installed as an app** from Chrome and Edge, with the Install button on the title screen. It then starts without a connection too
+- On phones the installed game stays in **landscape**. In the browser, "Turn for me" goes to full screen and landscape
+- When there is a new version, the title screen of the web version offers it
+
+## 0.18.0
+
+- **Direct lines between friends**, an option for parties over the internet. You still meet with the room code. If both of you turn it on, your
+  games talk to each other without the relay, and fall back to it when that does not work: [how it works](docs/coop.md#direct-lines)
+- The party window shows the delay to each friend
+- The web version publishes itself to GitHub Pages with every push to `main`, once Pages is on
+- The Windows game now comes with a DLL that has to stay beside it. Without it everything but direct lines works
+
 ## 0.17.0
 
 - **Fight together everywhere.** Friends on the same map fight the same monsters. Everybody gets EXP, quest credit and their own loot

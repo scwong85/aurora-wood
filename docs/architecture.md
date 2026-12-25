@@ -33,8 +33,15 @@ never reference the interface. An open window pauses the scene tree.
 - **Class**: add it to `classes.json` with `from` naming the job it branches from, and give it a skill file and a `starter`
   weapon. Later jobs open at the levels in `JobWindow.LEVELS`, after the quests in
   `JobWindow.TRIALS`.
-- **Quest**: add it to `quests.json` with its giver, objectives and rewards.
-- **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on.
+- **Quest**: add it to `quests.json` with its giver, objectives and rewards. A goal is `kill`, `collect`, `visit`, `talk`, `use` (an item) or `do`:
+  something done in a window, which needs a `text` and calls `Game.record_quest("do", ...)`: `stat`, `skill`, `scroll`, `store`, `salvage`, `craft`
+  or `wagon`. `rewards.gear` names one item for each first job. `tests/unit/test_early_quests.gd` plays levels 1 to 30 on paper: it fails when
+  that gets slow, a goal is out of reach at its level, or a chain can get stuck.
+- **Achievement**: add it to `deeds.json`. `measure` is something `Deeds.measure()` knows, or anything counted with
+  `Game.record_quest("do", ...)`. That call feeds quests, `Deeds`, `MonsterBook` and `Daily` alike. A new monster or boss needs higher totals in
+  `species_all`, `stars_all` and `bosses_all`; `tests/unit/test_goals.gd` says so.
+- **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on. `"water": true` makes it a map
+  to swim in (`Player._swim`), with the seahorse instead of the strider. The Shifting Wood does the same for every area with the `deep` theme.
 
 To remove a skill, delete its data, look and icon, and add its id and tier to `CharacterData.RETIRED`, so saved heroes get
 their points back.
@@ -67,6 +74,10 @@ is always in town. `tests/unit/test_dungeon.gd` checks that 60 seeds can be cros
 - `Party` (autoload) holds the members and passes messages on. `Party.SHAPES` lists every message and the types of its parts. `Party.leader` is the
   hero who may start a run.
 - `NetLink` is a line to a relay: `server/relay/server.js` on the internet, or `LanRelay` inside a game. Both speak the same protocol.
+- `Trade` is one swap between two heroes, owned by `Party.trade`; `TradeWindow` shows it.
+- `BossTasks` (every monster with `boss` has one) gives a party something to do in a run; `together` in `data/dungeons.json` lists what. `HeroMark` is
+  a circle around heroes, `Ward` a lantern or roots, which is a monster like any other for the network.
+- `DirectLinks` holds direct WebRTC lines beside the relay. `Party.send` picks the way for each friend; nothing else needs to know.
 - `World.shared` is a `SharedMap` while the hero is in a party, else null. In a run with friends it is a `SharedRun` (`World.shared_run()`).
   `World.in_company()` is true while friends are really there; everything that differs in company asks for that.
 - `SharedMap.mine` tells whether this game runs the map. Its monsters are real; in other games they are puppets (`Monster.puppet`) that follow, until

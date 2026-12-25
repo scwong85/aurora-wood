@@ -8,17 +8,32 @@ From the first swing in Hearthwick to the bottom of the Endless Wood.
 - [Skills](#skills) and [classes](#classes), with combos
 - [Equipment](#equipment), [scrolls](#scrolls) and [crafting](#crafting)
 - [The Shifting Wood](#the-shifting-wood) and the rest of the [end game](#end-game)
-- [Playing with friends](#playing-with-friends)
+- [The Shore of Yesterdays](#the-shore-of-yesterdays), where you swim
+- [Goals](#goals): achievements, the monster book, daily tasks and best times
+- [Playing with friends](#playing-with-friends): codes, trading, bosses for a party
 
 ![Hearthwick, where everybody starts](media/guide/town.jpg)
 
 ## The first ten levels
 
-1. Talk to everybody with a yellow **!** over their head. Quests pay far more EXP than fighting alone.
-2. Every level gives points for stats (Stats window, **C**) and skills (Skills window, **K**). The Stats window can spend them for you.
-3. Rest in a town: health and mana come back by themselves there.
-4. Keep potions on 1 to 4, and buy a Town Scroll to get out of trouble.
-5. At level 10 Mentor Isolde in Hearthwick makes you a Vanguard, Spellweaver, Ranger or Shade.
+1. Talk to everybody with a yellow **!** over their head, and take all they offer before you set out. Up to level 30 quests pay about three
+   quarters of your EXP, and several can be done on the same walk.
+2. Hand quests in where you see a yellow **?**. The minimap and the world map show both signs. A pale **!** is a small job from long ago.
+3. Every level gives points for stats (Stats window, **C**) and skills (Skills window, **K**). The Stats window can spend them for you.
+4. Rest in a town: health and mana come back by themselves there.
+5. Keep potions on 1 to 4. A Town Scroll brings you home at once, to hand in a full log or to get out of trouble.
+6. At level 10 Mentor Isolde in Hearthwick makes you a Vanguard, Spellweaver, Ranger or Shade.
+
+Who to look for on the way:
+
+| Level | Quests | They show you |
+| --- | --- | --- |
+| 1 to 4 | Maren, Bram and Odo in Hearthwick, Isolde on the ledge above | Fighting, points for stats and skills |
+| 4 to 6 | Bram, Tessa and Pim, then Mabbit | Boars on Windmill Hill, scrolls, the shared trunk |
+| 7 to 9 | Isolde and Kestrel, Sister Wren, Brindle | Skyreed Climb, Mushroom Hollow, taking gear apart |
+| 10 to 14 | Isolde, Odo, Bram, Brindle, Tessa | Your first job, Honeycomb Cliffs, crafting, Old Tusker, a weapon for your job |
+| 14 to 20 | Dorrit, Jory and Pell in Lanternrest | The Old Mine, the wagon, playing with friends |
+| 20 to 30 | Jory, Dorrit, Kestrel, Tessa, Wren | A hat and two weapons for your job, and what ails Grandmother Oak |
 
 Not sure what to become? Create a **Test hero**. It can be any class at any level, right away.
 
@@ -32,8 +47,8 @@ Not sure what to become? Create a **Test hero**. It can be any class at any leve
 | Skills 1 to 8 | Q W E R A S D F | B, Y, RB, RT, and hold LT for the other four |
 | Potions 1 to 4 | 1 2 3 4 | LB, and hold LT for the other three |
 | Ride | V | Left stick click |
-| Call out to friends | T | Hold LT, right stick click |
-| Bag, equipment, stats, skills, quests, map | I U C K L M | Back, then LB and RB |
+| Gestures, and calls to friends | T | Hold LT, right stick click |
+| Bag, equipment, stats, skills, quests, map, goals | I U C K L M G | Back, then LB and RB |
 
 Touch controls appear when you touch the screen. Everything can be changed in Settings.
 
@@ -52,12 +67,15 @@ Touch controls appear when you touch the screen. Everything can be changed in Se
 | 80 to 90 | Starfall Ruins | The Stargazer, 90 |
 | 90 | Hall of Tomorrows: your fourth job | The Unchosen |
 | 90 to 100 | The Aurora Wood | Nidra, 97, and Aurelion, 100 |
+| 98 to 100 | The Shore of Yesterdays | Madame Nacre, 101, and Lethea, 103 |
 
 ![The world map](media/guide/map.jpg)
 
-- Level 100 takes about seven hours of fighting, less with quests.
+- Level 30 takes about 40 minutes if you follow the quests. Level 100 takes seven to eight hours of fighting, less with quests.
+- Gear from quests marked for your trade fits your first job. Tessa and Jory have a weapon for you at levels 12, 20 and 24.
 - Pell the wagoner takes you to any town you have visited.
 - At level 60, Juni in Saltwell gives you a sand strider. It is 65% faster than walking.
+- At level 100, the letters of Quince in Driftlight Harbor bring you a seahorse. It is the same speed, for the maps under water.
 - Bosses come back 20 to 25 minutes after you beat them, counted while you play.
 - From level 30 the Shifting Wood is a good place to level, because its monsters always fit you.
 
@@ -251,6 +269,7 @@ Wear several pieces of a set for more. The Equipment window shows what is on.
 | Sunweave, Stormglass, Starforged, Dawnwood | 60 to 90 | Hat, top, trousers, boots, gloves | Every class, up to 4 pieces |
 | Three Skies | 70 to 88 | Noon Ring, Whalesong Cape, Last Star Pendant | Everyone |
 | The Wood's Blessing | 97 to 100 | Dreamer's Ring, Aurora Mantle, Heart of Dawn | Everyone |
+| Homecoming | 99 to 100 | Undertow Earring, Ring of a Kept Promise, Homelight Pendant, Sailcloth Mantle | Everyone |
 | Dawncrown | 100 | Hat, top, trousers, boots, gloves, from Aurelion | Every class, 5 pieces |
 
 ### Class sets
@@ -271,7 +290,7 @@ damage, attack speed and extra hits.
 | Twin Moon | Nightblade | 50% chance of a second Moon from a caught star |
 | Masquerade | Duelist | A kill from behind hides you for 3 seconds |
 
-They drop from Aurelion (most often), Nidra and the Stargazer, rarely from the monsters of the Aurora Wood, and in the Endless Wood. Brindle can also make each piece.
+They drop from Lethea and Aurelion (most often), Madame Nacre, Nidra and the Stargazer, rarely from the monsters of the Aurora Wood and the Shore, and in the Endless Wood. Brindle can also make each piece.
 
 ## Scrolls
 
@@ -335,12 +354,30 @@ fills the chest by another tenth.
 **Omens.** From depth 3 the wood adds a twist: sturdier, fiercer, faster, more restless or more monsters, or a revive fewer. Omens
 also fill the chest.
 
+### The Shore of Yesterdays
+
+![Driftlight Harbor](media/guide/harbor.jpg)
+
+From level 98 a boat lies at the brook in Firstlight Hollow. Talk to Ashlin there first. It takes you to Driftlight Harbor, where everything that
+people forget washes up.
+
+![Swimming in the Unsent Reef](media/guide/swimming.jpg)
+
+- **Under water you swim.** Press jump again and again to go up, or hold it. You sink slowly, so there is time to aim.
+- Tall maps have good hunting high up. A Lancer's dive starts from wherever you like.
+- **Madame Nacre** does not move, but fills the court with pearls. When the cage closes, look for the way out and walk.
+- **Lethea** swims through the whole room. Stand on a ledge when the tide comes, and save your potions for the last quarter.
+- The monsters hit harder than those of the Aurora Wood. Dawnwood gear is enough for the flats, a set helps from the Lamplit Drop on.
+- They also live in the Shifting Wood: some of its areas are now under water.
+
+![Lethea](media/guide/lethea.jpg)
+
 ## End game
 
 At level 100, a good evening looks like this:
 
 1. **Aurelion** on the Antler Crown and **Nidra** in the Dreaming Roots, whenever they are back. They drop the Dawncrown Set, class sets and
-   the Wood's Blessing.
+   the Wood's Blessing. **Lethea** and **Madame Nacre** have the Homecoming Set, and Lethea class sets too.
 2. **The Endless Wood** in between, for Dust, Thread, Hearts and class sets.
 3. **Brindle** for the class set pieces that would not drop. Make a piece again for a better roll.
 4. **Scrolls** on the pieces you keep.
@@ -351,17 +388,40 @@ strong single piece. Your trunk at Mabbit is shared, so one hero can collect for
 
 For a change: the jump quest across **Moonbell Crossing** from Stiltwater. Under a minute unlocks Aurora hair.
 
+## Goals
+
+![The monster book](media/guide/monster_book.jpg)
+
+Press G, or choose **Goals** in the menu bar. When rewards wait for you, a line under your health says so.
+
+- **Today:** three small tasks a day from level 10, for EXP, coins and Dream Dust. All three open a chest, and every seventh day in a row the chest
+  has a Protection Charm, or a Dream Heart from level 90. New tasks come at midnight. Take your rewards before that.
+- **Achievements:** 44 of them, with coins, Thread and Hearts. Many give a title, which friends see under your name.
+- **Monster book:** a page for each of 49 monsters. 10, 60 and 250 wins give a star each, bosses need 1, 5 and 15. The first star tells you where a
+  monster is weak, the second what it carries, and every star gives you 2% more damage to it.
+- **Best times:** your fastest visit to each part of the Shifting Wood, alone and with friends, and a list of all heroes on this device.
+- **Wood of the Day:** at Somni's gate. The paths, monsters and boss are the same for everybody who may enter the same part of the wood, until
+  midnight. Play it with a friend's time in mind. It is for one hero at a time and opens no new depth.
+
+What you did before 0.21.0 counts where the game remembers it: level, jobs, quests, bosses, runs and depth. Monsters and places count from now on.
+
 ## Playing with friends
 
 ![Two friends in Hearthwick](media/guide/together.jpg)
 
-Up to four heroes can play the whole game together. Open the pause menu and choose **Play with friends**. One opens a party, the others join with
-a code, or with an address on the same Wi-Fi.
+Up to four heroes can play the whole game together, over the internet or on the same Wi-Fi.
+
+1. Everybody loads a hero, in the same version of the game.
+2. One of you opens the pause menu, chooses **Play with friends** and presses **Open a party**. The first time of the day this can take a minute.
+3. Send the six-digit code to the others. They open the same window, type it in and press **Join with the code**.
+
+On the same Wi-Fi you can also use **Open a party here** and read out the address instead.
 
 ![Where a friend is, and the way there](media/guide/friends_map.jpg)
 
 - The world map shows your friends. **Go to** takes you to one, if your level opens the way.
-- Press T to call out: hello, follow me, help, and five more.
+- Press T to call out: hello, follow me, help, and five more. The same window has gestures: wave, dance, sit, nap and others.
+- Swap gear, potions, materials and coins: **Trade** beside a friend in the party window.
 - Everybody on a map gets EXP, quest credit and their own loot from every monster that falls. Friends add 10% EXP each.
 - Monsters are never weaker than you while a friend is near. A strong friend helps, but does not win your fights for you.
 - Stay beside a fallen friend and press Up. After two seconds they stand again and have lost nothing.
@@ -376,8 +436,15 @@ In the Shifting Wood:
 - Friends say that they are ready, and the hero who leads chooses the way.
 - The party shares its revives. Out of revives, you get up when the others clear the area.
 - Stay close to a Cleric. Their heals reach you.
+- The boss asks something of all of you. A line at the top says what:
+  - **Green circle:** stand together in it and share the blow.
+  - **Orange circles:** stand apart.
+  - **Pink lanterns:** break them all, or nothing hurts the boss.
+  - **Roots:** cut your friend free.
 - A monster that one of you freezes, stuns or slows is held for everybody.
 
 ![A party](media/guide/party.jpg)
 
-Setting up the code for playing over the internet takes ten minutes, once: see [Playing with friends](coop.md).
+The party window shows the delay to each friend. If it is high, both of you can try **Direct lines**.
+
+Codes work right away, there is nothing to set up. All details, and what to do when something does not work: [Playing with friends](coop.md).

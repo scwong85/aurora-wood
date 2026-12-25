@@ -1,0 +1,40 @@
+{
+  "id": "turning_tide",
+  "name": "Where the Tide Turns",
+  "region": "The Shore of Yesterdays",
+  "theme": "deep",
+  "bgm": "dreamer",
+  "town": false,
+  "water": true,
+  "size": [78, 32],
+  "world_pos": [5, 8],
+  "start": [74, 28],
+  "solids": [[0, 28, 78, 4]],
+  "platforms": [[12, 25, 6], [20, 22, 8], [34, 20, 10], [50, 22, 8], [60, 25, 6], [28, 14, 8], [42, 14, 8]],
+  "ropes": [],
+  "portals": [
+    {"id": "east", "x": 75, "y": 28, "map": "nacre_court", "portal": "west"}
+  ],
+  "spawns": [
+    {"monster": "lethea", "x": 30, "y": 28, "max": 1, "respawn": 1500}
+  ],
+  "npcs": [],
+  "props": [
+    {"id": "kelp", "x": 6, "y": 28, "scale": 1.3},
+    {"id": "kelp", "x": 16, "y": 28, "scale": 1.1},
+    {"id": "kelp", "x": 56, "y": 28, "scale": 1.1},
+    {"id": "kelp", "x": 70, "y": 28, "scale": 1.3},
+    {"id": "coral", "x": 12, "y": 28, "scale": 1.2},
+    {"id": "coral", "x": 24, "y": 28},
+    {"id": "coral", "x": 47, "y": 28},
+    {"id": "coral", "x": 64, "y": 28, "scale": 1.2},
+    {"id": "message_bottles", "x": 20, "y": 28},
+    {"id": "message_bottles", "x": 38, "y": 28},
+    {"id": "message_bottles", "x": 52, "y": 28},
+    {"id": "rowboat", "x": 9, "y": 28},
+    {"id": "house_blue", "x": 66, "y": 28, "scale": 0.9},
+    {"id": "lamp", "x": 4, "y": 28},
+    {"id": "lamp", "x": 61, "y": 28},
+    {"id": "sea_shells", "x": 34, "y": 28}
+  ]
+}

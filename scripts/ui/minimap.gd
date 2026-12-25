@@ -35,9 +35,13 @@ func _draw() -> void:
 			draw_line(origin + (raft.position / MapData.TILE - Vector2(1.5, 0)) * factor, origin + (raft.position / MapData.TILE + Vector2(1.5, 0)) * factor, Color("3a2a22"), 2.0)
 	for portal: Dictionary in map.def["portals"]:
 		_mark(origin + Vector2(float(portal["x"]) + 0.5, float(portal["y"]) - 0.6) * factor, 4, 4.0, Color("3fa7e0"))
-	for npc: Dictionary in map.def["npcs"]:
-		var at: Vector2 = origin + Vector2(float(npc["x"]) + 0.5, float(npc["y"]) - 0.6) * factor
+	for npc: Npc in get_tree().get_nodes_in_group("npcs"):
+		var at: Vector2 = origin + (npc.position / MapData.TILE - Vector2(0, 0.6)) * factor
 		draw_rect(Rect2(at - Vector2(2.5, 2.5), Vector2(5, 5)), Color("4f9e4a"))
+		if npc.mark != "":
+			var letter: Vector2 = at + Vector2(-4 if npc.mark == "?" else -2, -4)
+			draw_string_outline(get_theme_default_font(), letter, npc.mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 5, Color("3a2a22"))
+			draw_string(get_theme_default_font(), letter, npc.mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Npc.GOLD)
 	for monster: Monster in Game.world.monsters():
 		if monster.is_hittable():
 			_mark(origin + monster.center() / MapData.TILE * factor, 3, 6.0 if monster.def.has("boss") else 3.2, Color("d94f3f"))

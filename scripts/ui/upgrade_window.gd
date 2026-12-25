@@ -63,6 +63,7 @@ func _apply(item: Dictionary, slot: String, index: int) -> void:
 	if result == ScrollSystem.Result.INVALID:
 		return
 	hero.inventory.remove(scroll_id)
+	Game.record_quest("do", "scroll")
 	match result:
 		ScrollSystem.Result.SUCCESS:
 			Sound.play("upgrade")

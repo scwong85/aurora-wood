@@ -27,6 +27,7 @@ var cooldown: float = 0.0
 var summon_timer: float = 6.0
 var minions: Array[Monster] = []
 var moves: MonsterMoves = null
+var tasks: BossTasks = null  # bosses have something to do for a party
 ## With friends: its number for all games, and whether a friend's game moves it.
 var number: int = 0
 var puppet: bool = false
@@ -45,12 +46,14 @@ var sprite: Sprite2D = Sprite2D.new()
 
 
 static func create(monster_id: String) -> Monster:
-	var monster: Monster = Boss.new() if DB.monsters[monster_id]["behavior"] == "boss" else Monster.new()
+	var monster: Monster = Boss.new() if DB.monsters[monster_id]["behavior"] == "boss" else Ward.new() if DB.monsters[monster_id].has("ward") else Monster.new()
 	monster.id = monster_id
 	monster.def = DB.monsters[monster_id]
 	monster.hp = int(monster.def["hp"])
 	if monster.def.has("move"):
 		monster.moves = MonsterMoves.new(monster)
+	if monster.def.has("boss"):
+		monster.tasks = BossTasks.new(monster)
 	return monster
 
 
@@ -119,6 +122,8 @@ func _physics_process(delta: float) -> void:
 	if _bar_time > 0.0:
 		_bar_time -= delta
 		queue_redraw()
+	elif tasks != null and Game.world.run != null:
+		queue_redraw()
 	if state == State.DEAD:
 		return
 	var poison: int = status.tick(delta)
@@ -133,6 +138,8 @@ func _physics_process(delta: float) -> void:
 		if _goal != Vector2.INF:
 			position = position.lerp(_goal, 1.0 - exp(-14.0 * delta))
 	elif status.speed_mult() > 0.0:
+		if tasks != null:
+			tasks.tick(delta)
 		_think(delta * status.speed_mult())
 	if _daze > 0.0 and state != State.CHARGE:
 		_daze -= delta
@@ -196,6 +203,8 @@ func follow(row: PackedFloat32Array) -> void:
 ## This game moves it from now on, from where it stands.
 func come_alive() -> void:
 	puppet = false
+	if tasks != null:
+		tasks.wait = maxf(tasks.wait, 5.0)
 	_goal = Vector2.INF
 	cooldown = maxf(cooldown, 0.8)
 	if not is_flying():
@@ -218,6 +227,8 @@ func struck_from_afar(share: float, direction: int) -> void:
 	aggro = 8.0
 	_flash = 0.35 if Settings.get_value("fewer_flashes") else 1.0
 	_bar_time = 4.0
+	if tasks != null and tasks.is_warded():
+		return
 	hp = maxi(0, hp - maxi(1, roundi(share * float(def["hp"]))))
 	if hp <= 0:
 		_die()
@@ -384,6 +395,9 @@ func shove(speed: float) -> void:
 
 
 func _damage(amount: int, color: Color, spot: Vector2 = Vector2.INF, big: bool = false) -> void:
+	if tasks != null and tasks.is_warded():
+		Game.world.number(spot if spot != Vector2.INF else center(), "SAFE", Color("ff9fb4"))
+		return
 	if puppet:
 		Game.world.shared.hurt(self, amount, 1 if Game.player.global_position.x <= global_position.x else -1)
 	else:
@@ -442,6 +456,10 @@ func _show() -> void:
 
 
 func _draw() -> void:
+	if tasks != null and state != State.DEAD and tasks.is_warded():
+		var middle: Vector2 = Vector2(0, -size().y * 0.5)
+		draw_circle(middle, size().length() * 0.55, Color("ff9fb4", 0.13))
+		draw_arc(middle, size().length() * 0.55, 0.0, TAU, 48, Color("ff9fb4", 0.75), 4.0, true)
 	if _bar_time <= 0.0 or state == State.DEAD or def.has("boss"):
 		return
 	var width: float = maxf(36.0, size().x)

@@ -638,5 +638,36 @@
     "services": [
       "craft"
     ]
+  },
+  "keeper_marlo": {
+    "name": "Marlo",
+    "role": "Lighthouse Keeper",
+    "look": {"skin": 1, "hair": 4, "hair_color": 5, "top": "dawnwood_cloth_top", "bottom": "linen_trousers", "shoes": "plain_shoes", "cape": "meadow_cape"},
+    "lines": ["The lamp has not gone out in ninety years. The bulb, eleven times. The lamp, never.", "Whatever people forget washes up here. So mind where you sit, it may be somebody's birthday."]
+  },
+  "halla": {
+    "name": "Halla",
+    "role": "Lost Property",
+    "look": {"skin": 2, "hair": 2, "hair_color": 2, "top": "fen_light_top", "bottom": "fen_trousers", "shoes": "fen_boots"},
+    "lines": ["Umbrellas on the left, good intentions on the right.", "If it is yours, you can have it back. If it is not, that will be fourteen thousand coins."],
+    "shop": "driftlight_goods"
+  },
+  "old_finn": {
+    "name": "Finn",
+    "role": "Diver, Retired",
+    "look": {"skin": 3, "hair": 1, "hair_color": 5, "top": "fen_heavy_top", "bottom": "fen_trousers", "shoes": "fen_boots"},
+    "lines": ["Under water you can jump again and again. We call it swimming. Hold the jump key and you keep going up.", "You sink slower than you worry. Remember that."]
+  },
+  "postmistress_quince": {
+    "name": "Quince",
+    "role": "Postmistress",
+    "look": {"skin": 0, "hair": 3, "hair_color": 1, "top": "meadow_tunic", "bottom": "leather_trousers", "shoes": "plain_shoes", "cape": "meadow_cape"},
+    "lines": ["Late is not the same as never. That is written over the door.", "I read the addresses. I do not read the letters. I do sometimes hold one for a while."]
+  },
+  "sunny": {
+    "name": "Sunny",
+    "role": "Found on the Beach",
+    "look": {"skin": 1, "hair": 5, "hair_color": 3, "top": "meadow_tunic", "bottom": "linen_trousers", "shoes": "plain_shoes"},
+    "lines": ["It is not my real name. Marlo needed something to shout at supper.", "I remember a song and a red door. That is all of it, so far."]
   }
 }

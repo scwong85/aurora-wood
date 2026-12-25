@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Plays with several copies of the game at once: a dungeon with two heroes over the relay inside the game and with
 # three over server/relay, then three heroes out in the world, where one game hangs and is later killed.
-# Usage: tools/coop_test.sh [lan|relay|world]. Needs Node.js and `npm ci` in server/relay for the relay part.
+# Usage: tools/coop_test.sh [lan|relay|world]. RELAY=<address> tries a relay that is already running. Needs Node.js and `npm ci` in server/relay for the relay part.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 work="$(mktemp -d)"
@@ -24,12 +24,13 @@ play() {  # name of the round, address, heroes, what they do
 	return $bad
 }
 which="${1:-all}"
+relay="${RELAY:-ws://127.0.0.1:18910}"
 rounds=()
 if [[ $which == all || $which == lan ]]; then play lan "" 2 wood & rounds+=($!); fi
 if [[ $which != lan ]]; then
 	PORT=18910 node server/relay/server.js >"$work/relay.log" 2>&1 & pids+=($!)
-	if [[ $which != world ]]; then play relay ws://127.0.0.1:18910 3 wood & rounds+=($!); fi
-	if [[ $which != relay ]]; then play world ws://127.0.0.1:18910 3 world & rounds+=($!); fi
+	if [[ $which != world ]]; then play relay "$relay" 3 wood & rounds+=($!); fi
+	if [[ $which != relay ]]; then play world "$relay" 3 world & rounds+=($!); fi
 fi
 bad=0
 for pid in "${rounds[@]}"; do wait "$pid" || bad=1; done

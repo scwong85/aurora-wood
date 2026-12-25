@@ -1,0 +1,14 @@
+; From the official 1.2.2 release, https://github.com/godotengine/webrtc-native, cut down to the platforms this game is
+; built for. Debug builds use the release libraries too. See docs/building.md.
+[configuration]
+
+entry_symbol = "webrtc_extension_init"
+compatibility_minimum = 4.3
+exclude_tags = ["web", "no-webrtc"]
+
+[libraries]
+
+windows.x86_64 = "lib/libwebrtc_native.windows.template_release.x86_64.dll"
+linux.x86_64 = "lib/libwebrtc_native.linux.template_release.x86_64.so"
+macos = "lib/libwebrtc_native.macos.template_release.universal.framework"
+android.arm64 = "lib/libwebrtc_native.android.template_release.arm64.so"

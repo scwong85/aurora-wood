@@ -9,5 +9,6 @@ touch build/.gdignore downloads/.gdignore
 "$godot" --headless --import
 "$godot" --headless --export-release Windows build/windows/AuroraWood.exe
 rm -f downloads/AuroraWood-windows.zip
-(cd build/windows && zip -q9 ../../downloads/AuroraWood-windows.zip AuroraWood.exe)
+# The DLL is for direct lines between friends. It has to stay beside the game.
+(cd build/windows && zip -q9 ../../downloads/AuroraWood-windows.zip AuroraWood.exe libwebrtc_native.windows.template_release.x86_64.dll)
 ls -lh downloads

@@ -55,7 +55,7 @@ func _finish() -> void:
 		run.finish(Game.hero)
 		spot = MapData.feet(float(gate[0]) + 7.0, float(gate[1]))
 		_place_chest(spot, true)
-		Game.toast("%s cleared in %s!" % [run.title(), run.clock()], Color("ffe07a"))
+		Game.toast("%s cleared in %s!%s" % [run.title(), run.clock(), "  Your best time!" if run.record else ""], Color("ffe07a"))
 		_gate(MapData.feet(float(gate[0]) + 2.0, float(gate[1])), "Leave the wood", Game.hero.town_id)
 		Game.save()
 		return

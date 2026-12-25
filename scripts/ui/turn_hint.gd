@@ -21,6 +21,18 @@ func _ready() -> void:
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	text.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_cover.add_child(text)
+	if WebApp.can_turn():
+		var turn: Button = Button.new()
+		turn.text = "Turn for me"
+		turn.theme = UiTheme.shared()
+		turn.add_theme_font_size_override("font_size", 72)
+		turn.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		turn.offset_top = -420.0
+		turn.offset_bottom = -260.0
+		turn.offset_left = -300.0
+		turn.offset_right = 300.0
+		turn.pressed.connect(func() -> void: WebApp.turn())
+		_cover.add_child(turn)
 	add_child(_cover)
 	_cover.hide()
 	get_viewport().size_changed.connect(_check)

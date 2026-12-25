@@ -18,5 +18,7 @@ was read from each page on 2026-12-24. Credit is not required, but it is deserve
 | `sovereign.ogg` | Aurora Throne, Sunback's Hollow and the Observatory | Medieval: Battle | RandomMind | https://opengameart.org/content/medieval-battle |
 | `aurora.ogg` | Aurora Wood maps | Forest Whisper Theme | CleytonKauffman | https://opengameart.org/content/forest-whisper-theme |
 | `dreamer.ogg` | The Dreaming Roots and the Antler Crown | Epic Boss Battle | SubspaceAudio (Juhani Junkala) | https://opengameart.org/content/boss-battle-music |
+| `shore.ogg` | Driftlight Harbor and the Low Tide Flats | Underwater World | Snabisch | https://opengameart.org/content/underwater-world |
+| `deep.ogg` | The maps under water | Underwater Theme | CleytonKauffman | https://opengameart.org/content/underwater-theme |
 
 Changes: `boss.ogg` repeats its tune twice instead of five times, silence was trimmed from the ends of `sovereign.ogg` and the region tracks added after the first release, `swamp.ogg`, `snow.ogg`, `desert.ogg`, `sky.ogg` and `ruins.ogg` were cut to under two minutes, the village loop has a 4 ms fade at the seam, the volume was matched between tracks, and the files were converted to Ogg Vorbis.

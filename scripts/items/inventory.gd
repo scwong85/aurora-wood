@@ -37,6 +37,17 @@ func count(id: String) -> int:
 	return total
 
 
+## Room for all of these at once, as {id, qty}. Counts a slot for each, even if some would fit on a stack.
+func has_room(items: Array) -> bool:
+	var needed: Dictionary = {}
+	for one: Dictionary in items:
+		if not can_add(str(one["id"]), int(one.get("qty", 1))):
+			return false
+		var tab: String = tab_of(str(one["id"]))
+		needed[tab] = int(needed.get(tab, 0)) + 1
+	return needed.keys().all(func(tab: String) -> bool: return free_slots(tab) >= int(needed[tab]))
+
+
 func free_slots(tab: String) -> int:
 	return slots(tab).count({})
 

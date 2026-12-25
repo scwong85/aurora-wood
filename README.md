@@ -28,15 +28,16 @@ GDScript.
 - Levels 1 to 100: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, pick one of ten second
   jobs at level 30, master it as a third job at level 60, and
   finish it as a fourth job at level 90.
-- 55 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky, a ruined
-  city and the Aurora Wood itself, with ropes, ladders, one-way platforms and portals.
-- 57 monsters, including ten bosses that fight in three or four phases with telegraphed attacks.
+- 63 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky, a ruined
+  city, the Aurora Wood itself and the sea behind it, with ropes, ladders, one-way platforms and portals.
+- 66 monsters, including twelve bosses that fight in three or four phases with telegraphed attacks.
 - The Shifting Wood: random dungeons from level 30, with an endless one at level 100.
-- Co-op: up to four heroes in the Shifting Wood, over the internet or the same Wi-Fi.
+- Co-op: up to four heroes share the whole world, over the internet or the same Wi-Fi. Trade, dance, and beat bosses that need all of you.
 - Crafting: gear, scrolls, potions and ten class sets.
-- 340 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 57 quests and random
+- 344 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 104 quests and random
   item stats.
-- A sand strider to ride.
+- A sand strider to ride on land, and a seahorse to ride under water, where jumping is swimming.
+- Goals: 44 achievements with titles, a monster book, three tasks a day, best times and a Wood of the Day.
 - A shared trunk in every town, stylists, and a timed jump quest.
 - 12 save slots.
 - Keyboard, gamepad and touch controls, and accessibility settings.
@@ -77,7 +78,7 @@ under the health bar:
 - **Hunter, Wildwarden**: a wolf, and later an owl, fight at your side. Hold the attack key and walk back while you shoot.
   Pack Order switches the animals between hunting and guarding, and Mark Prey tells them whom to attack first.
 - **Lancer, Dragoon**: fight in the air. Leap with Vault, then use Piercing Dive: the further you fall, the harder it hits,
-  and hitting an enemy throws you back up with Vault ready again.
+  and hitting an enemy throws you back up with Vault ready again. The gauge says "Dive!" when it is time.
 - **Crusher, Earthbreaker**: hold a skill key to charge the blow while you shrug off hits. A full charge raises a pillar of
   rock that stops monsters and their shots. Fault Line and Bull Rush shatter pillars for more damage.
 - **Pyromancer, Emberlord**: every fire spell builds Heat and makes you stronger, but at full Heat casting burns you. Set
@@ -98,8 +99,10 @@ under the health bar:
 - The desert starts behind a gate at the west end of the Sentinel Stair, and opens at level 60. The sky and the ruins
   follow from there.
 - The Aurora Wood starts behind the Observatory, and opens at level 90.
+- The Shore of Yesterdays starts with a boat in Firstlight Hollow, and opens at level 98. Under water, jump again and again to swim, or hold jump.
 - Juni in Saltwell Oasis gives you a sand strider for a small favour. Press V, or put the Strider Whistle on your hotbar,
   to ride 65% faster. Attacking, climbing or getting hit makes you dismount.
+- Quince in Driftlight Harbor has a seahorse for you. It is as fast, and only comes under water. The same key calls it.
 
 Once you have visited a town, the wagoner there takes you
 back to it for a few coins.
@@ -114,8 +117,13 @@ back to it for a few coins.
 
 ## Play with friends
 
-The whole world can be shared by up to four heroes of any level. Pause menu, **Play with friends**. On the same Wi-Fi it works right away. Over the internet, friends join with a six-digit code, for which you
-set up a small free relay server once: [Playing with friends](docs/coop.md).
+The whole world can be shared by up to four heroes of any level, over the internet or on the same Wi-Fi. There is nothing to set up.
+
+1. Load a hero, open the pause menu and choose **Play with friends**, then **Open a party**.
+2. Send the six-digit code to your friends. They type it into the same window and press **Join with the code**.
+
+You see each other on the world map, trade, gesture and call out with T, and help each other up. In the Shifting Wood, bosses ask something of
+the whole party. The full guide, with help when something does not work: [Playing with friends](docs/coop.md).
 
 ![Two friends in Hearthwick](docs/media/guide/together.jpg)
 
@@ -156,7 +164,8 @@ Nintendo names if you have one of those.
 | Skills 1 to 4 | Q W E R | B, Y, RB, RT |
 | Skills 5 to 8 | A S D F | LT + X, LT + Y, LT + B, LT + A |
 | Potions 1 to 4 | 1 2 3 4 | LB, LT + LB, LT + RB, LT + RT |
-| Bag, Equipment, Stats, Skills, Quests, Map | I U C K L M | Back, then LB and RB to switch. LT + Back for the map |
+| Bag, Equipment, Stats, Skills, Quests, Map, Goals | I U C K L M G | Back, then LB and RB to switch. LT + Back for the map |
+| Gestures and calls to friends | T | LT + right stick click |
 | Pause | Esc | Start |
 | In windows | Mouse, or arrows, Enter and Esc | A selects, B closes, LT and RT turn pages, right stick scrolls |
 
@@ -225,11 +234,11 @@ Then open http://localhost:8000. A ready-made web build, `aurora-wood-web`, and 
 ## Publish it
 
 See [Publishing](docs/publishing.md) for Netlify and GitHub Pages. The web build is single-threaded, so any static host
-works without special headers.
+works without special headers. Chrome can install it as an app that stays in landscape. Every push to `main` updates GitHub Pages once it is switched on.
 
 ## Ready-made Windows game
 
-Unzip `downloads/AuroraWood-windows.zip` and double-click `AuroraWood.exe`. The game is not code-signed, so Windows may
+Unzip `downloads/AuroraWood-windows.zip` and double-click `AuroraWood.exe`. Keep the DLL beside it. The game is not code-signed, so Windows may
 show a SmartScreen box: choose **More info**, then **Run anyway**. On Linux, [build it locally](docs/building.md#linux).
 
 The archive does not update by itself. `tools/package.sh` rebuilds it on Linux. Each rebuild adds about 60 MB to the
@@ -250,4 +259,4 @@ Saves live in the browser or in Godot's user folder. Use Export and Import on th
 - [Music credits](assets/audio/music/CREDITS.md)
 
 All names, maps and art are original to this project. The font is Fredoka (SIL Open Font License 1.1) and the tests use
-GUT (MIT).
+GUT (MIT). Direct lines between friends use webrtc-native (MIT).

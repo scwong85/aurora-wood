@@ -43,7 +43,7 @@ func dress(info: Dictionary) -> void:
 		return
 	hero_name = str(info["name"])
 	level = int(info["level"])
-	_plate.text = hero_name
+	_plate.text = hero_name + ("" if str(info["title"]) == "" else "\n" + Deeds.title_of(info["title"]))
 	doll.dress(info["look"], info["gear"])
 
 
@@ -107,9 +107,8 @@ func swing(anim: String, duration: float) -> void:
 
 
 func _ride(on: bool) -> void:
-	if on and _strider == null:
-		_strider = Player.make_strider()
-		add_child(_strider)
+	if on:
+		_strider = Player.call_mount(self, _strider, Game.world.map.def.get("water", false))
 	if _strider != null:
 		_strider.visible = on
 		_strider.flip_h = facing < 0

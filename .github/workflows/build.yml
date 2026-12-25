@@ -4,11 +4,6 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-    inputs:
-      deploy_pages:
-        description: Publish the web build to GitHub Pages (needs Pages set to "GitHub Actions")
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -78,6 +73,14 @@ jobs:
           mkdir -p "build/${{ matrix.dir }}"
           godot --headless "--export-${{ matrix.mode || 'release' }}" "${{ matrix.preset }}" "build/${{ matrix.dir }}/${{ matrix.file }}"
           test -s "build/${{ matrix.dir }}/${{ matrix.file }}"
+      - name: Check the library for direct lines
+        if: matrix.preset != 'Web'
+        run: |
+          cd "build/${{ matrix.dir }}"
+          case "${{ matrix.preset }}" in
+            macOS | Android) unzip -l ${{ matrix.file }} | grep webrtc_native ;;
+            *) ls -l | grep webrtc_native ;;
+          esac
       - name: Check the APK
         if: matrix.preset == 'Android'
         run: |
@@ -99,23 +102,46 @@ jobs:
           path: build/${{ matrix.dir }}
           if-no-files-found: error
 
+  # Publishes every push to main. Does nothing until Settings > Pages is set to "GitHub Actions".
   pages:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: export
     runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
+    concurrency:
+      group: pages
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.again.outputs.page_url || steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v4
+      - id: ask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kind="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)"
+          if [ "$kind" = "workflow" ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not published. Set Settings > Pages > Source to GitHub Actions, then run this workflow again."
+          fi
+      - if: steps.ask.outputs.on == 'true'
+        uses: actions/download-artifact@v4
         with:
           name: aurora-wood-web
           path: web
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.ask.outputs.on == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: web
-      - id: deploy
+      - if: steps.ask.outputs.on == 'true'
+        id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # GitHub sometimes does not find the upload it got a few seconds ago.
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - if: steps.deploy.outcome == 'failure'
+        id: again
         uses: actions/deploy-pages@v4

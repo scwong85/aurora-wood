@@ -1,0 +1,41 @@
+{
+  "id": "nacre_court",
+  "name": "Nacre Court",
+  "region": "The Shore of Yesterdays",
+  "theme": "deep",
+  "bgm": "sovereign",
+  "town": false,
+  "water": true,
+  "size": [72, 28],
+  "world_pos": [6, 8],
+  "start": [68, 24],
+  "solids": [[0, 24, 72, 4]],
+  "platforms": [[14, 21, 6], [24, 18, 8], [38, 18, 8], [50, 21, 6], [30, 13, 10]],
+  "ropes": [],
+  "portals": [
+    {"id": "east", "x": 69, "y": 24, "map": "drowned_fair", "portal": "west"},
+    {"id": "west", "x": 2, "y": 24, "map": "turning_tide", "portal": "east"}
+  ],
+  "spawns": [
+    {"monster": "madame_nacre", "x": 34, "y": 24, "max": 1, "respawn": 1200}
+  ],
+  "npcs": [],
+  "props": [
+    {"id": "coral", "x": 10, "y": 24, "scale": 1.4},
+    {"id": "coral", "x": 20, "y": 24, "scale": 1.2},
+    {"id": "coral", "x": 48, "y": 24, "scale": 1.2},
+    {"id": "coral", "x": 60, "y": 24, "scale": 1.4},
+    {"id": "sea_shells", "x": 15, "y": 24},
+    {"id": "sea_shells", "x": 27, "y": 24},
+    {"id": "sea_shells", "x": 42, "y": 24},
+    {"id": "sea_shells", "x": 55, "y": 24},
+    {"id": "pillar", "x": 7, "y": 24},
+    {"id": "pillar", "x": 64, "y": 24},
+    {"id": "arch", "x": 24, "y": 24},
+    {"id": "arch", "x": 46, "y": 24},
+    {"id": "lost_luggage", "x": 18, "y": 24},
+    {"id": "lost_luggage", "x": 52, "y": 24},
+    {"id": "kelp", "x": 5, "y": 24},
+    {"id": "kelp", "x": 66, "y": 24}
+  ]
+}

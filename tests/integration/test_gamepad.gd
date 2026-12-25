@@ -204,6 +204,16 @@ func test_every_button_of_every_window_can_be_reached() -> void:
 		open.call()
 		await wait_process_frames(4)
 		_check_reach(ui._window, ui._kind)
+	Party.state = Party.State.TOGETHER
+	Party.me = 2
+	Party.members = {1: Party.tidy({"name": "Pip"}), 2: Party.tidy({"name": "Me"})}
+	Party._open_trade(1)
+	await wait_process_frames(4)
+	_check_reach(ui._window, ui._kind)
+	assert_eq(ui._kind, "trade")
+	ui.close_all()
+	assert_null(Party.trade)
+	Party.leave()
 	ui._show("settings", SettingsWindow.new())
 	for tab: String in ["Accessibility", "Touch", "Keyboard", "Gamepad"]:
 		(ui._window as SettingsWindow)._open_tab(tab)

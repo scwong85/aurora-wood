@@ -6,6 +6,8 @@ signal changed
 signal ended(why: String)
 ## Asks the interface to close whatever is open, because a run begins.
 signal run_starting
+## A friend and this hero both want to trade.
+signal trade_began
 
 enum State { ALONE, CONNECTING, TOGETHER }
 
@@ -23,11 +25,13 @@ const SHAPES: Dictionary = {
 	"daze": [TYPE_INT, TYPE_FLOAT, TYPE_INT],
 	"shot": [TYPE_INT, TYPE_INT, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_FLOAT, TYPE_FLOAT],
 	"hazard": [TYPE_INT, TYPE_STRING, TYPE_RECT2, TYPE_FLOAT, TYPE_FLOAT, TYPE_INT],
+	"task": [TYPE_INT, TYPE_STRING, TYPE_PACKED_INT32_ARRAY, TYPE_FLOAT],
 	"move": [TYPE_INT, TYPE_PACKED_FLOAT32_ARRAY], "swing": [TYPE_STRING, TYPE_FLOAT],
 	"look": [TYPE_STRING, TYPE_INT, TYPE_STRING, TYPE_VECTOR2, TYPE_INT], "fly": [TYPE_STRING, TYPE_INT, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_FLOAT],
 	"pillar": [TYPE_VECTOR2], "heal": [TYPE_FLOAT, TYPE_RECT2], "onward": [], "countdown": [TYPE_FLOAT], "area": [TYPE_INT],
 	"rise": [], "risen": [TYPE_INT, TYPE_INT], "over": [], "left": [],
-	"help": [], "call": [TYPE_INT],
+	"help": [], "call": [TYPE_INT], "trade": [TYPE_STRING, TYPE_ARRAY], "ping": [TYPE_INT], "pong": [TYPE_INT],
+	"rtc": [TYPE_INT, TYPE_STRING, TYPE_ARRAY], "late": [TYPE_INT, TYPE_INT, TYPE_ARRAY],
 }
 
 var state: State = State.ALONE
@@ -42,6 +46,14 @@ var addresses: Array[String] = []
 var members: Dictionary = {}
 ## Number -> which map a friend is on, as SharedMap.place.
 var places: Dictionary = {}
+## Number -> milliseconds there and back, over whichever line is in use.
+var delays: Dictionary = {}
+## The trade that is going on, friends who asked for one, and the friend this hero asked.
+var trade: Trade = null
+var invited: Dictionary = {}
+var _wanted: int = 0
+var _direct: DirectLinks = null
+var _ping: float = 0.0
 var _link: NetLink = null
 var _lan: LanRelay = null
 var _known: String = ""
@@ -145,6 +157,15 @@ func _call(url: String, code: String, patience: float, keep: bool = false) -> vo
 
 
 func leave() -> void:
+	if _direct != null:
+		remove_child(_direct)  # says goodbye
+		_direct.queue_free()
+		_direct = null
+	delays.clear()
+	invited.clear()
+	_wanted = 0
+	if trade != null:
+		trade.lost()
 	if _link != null:
 		_link.hang_up()
 		_link.queue_free()
@@ -184,6 +205,15 @@ func _on_joined(id: int, code: String, peers: Array, led: int) -> void:
 	for peer: Variant in peers:
 		if peer is float and int(peer) in range(1, HEROES + 1):
 			members[int(peer)] = _stranger()
+	if room != "" and DirectLinks.possible():
+		_direct = DirectLinks.new()
+		_direct.me = me
+		_direct.relay = func(kind: String, parts: Array, target: int) -> void:
+			if _link != null:
+				_link.send(target, [kind] + parts)
+		_direct.received.connect(_on_received)
+		_direct.changed.connect(changed.emit)
+		add_child(_direct)
 	_introduce(0)
 	if Game.world != null:
 		Game.world.party_begins()
@@ -205,8 +235,14 @@ func _on_peer_left(id: int) -> void:
 	if not members.has(id) or id == me:
 		return
 	Game.toast(str(members[id]["name"]) + " has left the party", Color("ffd9a0"))
+	if trade != null and trade.friend == id:
+		trade.lost()
+	invited.erase(id)
 	members.erase(id)
 	places.erase(id)
+	delays.erase(id)
+	if _direct != null:
+		_direct.forget(id)
 	if _shared() != null:
 		_shared().gone(id)
 	changed.emit()
@@ -222,16 +258,17 @@ func _on_led_by(id: int) -> void:
 # --- Who is who -----------------------------------------------------------------------------------
 
 func _stranger() -> Dictionary:
-	return {"name": "Friend", "level": 1, "class": "novice", "look": {}, "gear": {}, "map": "", "ready": false, "running": false}
+	return {"name": "Friend", "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "map": "", "ready": false, "running": false, "direct": false}
 
 
 func _myself() -> Dictionary:
 	var gear: Dictionary = {}
 	for slot: String in Game.hero.equipment:
 		gear[slot] = str(Game.hero.equipment[slot]["id"])
-	return {"name": Game.hero.name, "level": Game.hero.level, "class": Game.hero.class_id, "look": Game.hero.look.duplicate(), "gear": gear,
+	return {"name": Game.hero.name, "level": Game.hero.level, "class": Game.hero.class_id, "title": str(Game.hero.flags.get("title", "")), "look": Game.hero.look.duplicate(), "gear": gear,
 		"map": "wood" if Game.world != null and Game.world.run != null else str(Game.world.map.def["id"]) if Game.world != null and Game.world.map != null else Game.hero.map_id,
-		"ready": bool((members.get(me, {}) as Dictionary).get("ready", false)), "running": Game.world != null and Game.world.run != null}
+		"ready": bool((members.get(me, {}) as Dictionary).get("ready", false)), "running": Game.world != null and Game.world.run != null,
+		"direct": wants_direct()}
 
 
 func _introduce(target: int) -> void:
@@ -246,14 +283,16 @@ static func _is_on(value: Variant) -> bool:
 
 ## Takes only what fits from what a friend says about themselves.
 static func tidy(info: Dictionary) -> Dictionary:
-	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "look": {}, "gear": {}, "map": "",
-		"ready": _is_on(info.get("ready")), "running": _is_on(info.get("running"))}
+	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "map": "",
+		"ready": _is_on(info.get("ready")), "running": _is_on(info.get("running")), "direct": _is_on(info.get("direct"))}
 	if clean["name"] == "":
 		clean["name"] = "Friend"
 	if info.get("level") is int:
 		clean["level"] = clampi(info["level"], 1, DB.level_cap())
 	if info.get("class") is String and DB.classes.has(info["class"]):
 		clean["class"] = info["class"]
+	if Deeds.title_of(info.get("title")) != "":
+		clean["title"] = info["title"]
 	if info.get("map") is String and (info["map"] == "wood" or DB.maps.has(info["map"])):
 		clean["map"] = info["map"]
 	if info.get("look") is Dictionary:
@@ -268,6 +307,20 @@ static func tidy(info: Dictionary) -> Dictionary:
 	return clean
 
 
+## A direct line shows friends each other's internet address, so both have to want it.
+func wants_direct() -> bool:
+	return _direct != null and Settings.get_value("direct")
+
+
+func is_direct(id: int) -> bool:
+	return _direct != null and _direct.is_open(id)
+
+
+func _choose_lines() -> void:
+	if _direct != null:
+		_direct.want(friends().filter(func(id: int) -> bool: return wants_direct() and members[id]["direct"]))
+
+
 func set_ready(on: bool) -> void:
 	if together():
 		members[me]["ready"] = on
@@ -277,6 +330,13 @@ func set_ready(on: bool) -> void:
 
 ## Tells the others about new levels, clothes and so on, soon after they change.
 func _process(delta: float) -> void:
+	if trade != null:
+		trade.tick(delta)
+	_ping -= delta
+	if _ping <= 0.0 and together():
+		_ping = 4.0
+		_choose_lines()
+		send("ping", [Time.get_ticks_msec()])
 	_check -= delta
 	if _check > 0.0 or not together() or Game.hero == null:
 		return
@@ -290,7 +350,18 @@ func _process(delta: float) -> void:
 
 func send(kind: String, parts: Array = [], target: int = 0) -> void:
 	if _link != null and state == State.TOGETHER and members.size() > 1:
-		_link.send(target, [kind] + parts)
+		var message: Array = [kind] + parts
+		if _direct == null:
+			_link.send(target, message)
+			return
+		var lossy: bool = kind == "move" or kind == "snap" and not parts[2]
+		var ids: Array = friends() if target == 0 else [target]
+		var rest: Array = ids.filter(func(id: int) -> bool: return not _direct.send(id, message, lossy))
+		if target == 0 and rest.size() == ids.size():
+			_link.send(0, message)
+			return
+		for id: int in rest:
+			_link.send(id, message)
 
 
 static func fits(message: Array) -> bool:
@@ -320,6 +391,7 @@ func _on_received(from: int, message: Array) -> void:
 				Game.toast("%s is in the party" % members[from]["name"], Color("c9f0a8"))
 			elif members[from]["ready"] and not was_ready:
 				Game.toast("%s is ready" % members[from]["name"], Color("c9f0a8"))
+			_choose_lines()
 			if _shared() != null:
 				_shared().dress(from)
 			changed.emit()
@@ -327,13 +399,31 @@ func _on_received(from: int, message: Array) -> void:
 			places[from] = message[1]
 			if _shared() != null:
 				_shared().hear(from, message)
+		"rtc":
+			if _direct != null:
+				_direct.hear(from, message[1], message[2], message[3])
+		"late":
+			if _direct != null and fits(message[3]) and not message[3][0] in ["rtc", "late"]:
+				_direct.hear_late(from, message[1], message[2], message[3])
+		"ping":
+			send("pong", [message[1]], from)
+		"pong":
+			delays[from] = clampi(Time.get_ticks_msec() - message[1], 0, 9999)
 		"call":
 			_hear_call(from, message[1])
+		"trade":
+			_hear_trade(from, message[1], message[2])
 		"start":
 			_begin(from, message[1], message[2], message[3], message[4])
 		_:
 			if _shared() != null:
 				_shared().hear(from, message)
+
+
+## The other games see a gesture by themselves, because they are told the hero's pose.
+func gesture(id: String) -> void:
+	if Game.player != null:
+		Game.player.gesture(id)
 
 
 ## Says one of the ready-made lines.
@@ -357,6 +447,61 @@ func _hear_call(from: int, which: int) -> void:
 
 func _shared() -> SharedMap:
 	return Game.world.shared if Game.world != null else null
+
+
+# --- Trading -----------------------------------------------------------------------------------------
+
+## Asks a friend, or says yes to one who asked.
+func ask_to_trade(id: int) -> void:
+	if trade != null or not id in friends():
+		return
+	if invited.has(id):
+		send("trade", ["open", []], id)
+		_open_trade(id)
+		return
+	_wanted = id
+	send("trade", ["ask", [Storage.group_for(Game.hero)]], id)
+	Game.toast("%s has been asked" % members[id]["name"], Color("c9f0a8"))
+
+
+func _open_trade(id: int) -> void:
+	invited.erase(id)
+	_wanted = 0
+	trade = Trade.new(id)
+	trade_began.emit()
+	changed.emit()
+
+
+func _hear_trade(from: int, what: String, parts: Array) -> void:
+	match what:
+		"ask":
+			if parts != [Storage.group_for(Game.hero)]:
+				send("trade", ["no", []], from)
+			elif _wanted == from and trade == null and me < from:
+				ask_back(from)
+			else:
+				invited[from] = true
+				Game.toast("%s wants to trade  ·  answer in %s" % [members[from]["name"], "Play with friends"], Color("ffe07a"))
+				Sound.play("quest")
+				changed.emit()
+		"no":
+			if _wanted == from:
+				_wanted = 0
+				Game.toast("Only heroes of the same difficulty can trade", Color("ff9d8a"))
+		"open":
+			if _wanted == from and trade == null:
+				_open_trade(from)
+			else:
+				send("trade", ["close", []], from)
+		_:
+			if trade != null and trade.friend == from:
+				trade.hear(what, parts)
+
+
+## Both asked at the same time.
+func ask_back(id: int) -> void:
+	send("trade", ["open", []], id)
+	_open_trade(id)
 
 
 # --- Going into the wood together --------------------------------------------------------------------

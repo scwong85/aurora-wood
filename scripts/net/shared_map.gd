@@ -346,6 +346,12 @@ func hazard(monster: Monster, kind: String, area: Rect2, delay: float, attack: f
 		_say("hazard", [monster.number, kind, area, delay, attack / float(monster.def["attack"]), direction])
 
 
+## A task of a boss for the party.
+func task(monster: Monster, kind: String, ids: PackedInt32Array, seconds: float) -> void:
+	if mine:
+		_say("task", [monster.number, kind, ids, seconds])
+
+
 ## Number, place in quarter pixels, health, state with bits for moving and facing, boss phase and see-through.
 static func pack_row(monster: Monster) -> PackedByteArray:
 	var row: PackedByteArray = []
@@ -454,6 +460,9 @@ func _hear_as_guest(m: Array) -> void:
 			var shot_def: Dictionary = shot_of(monster, m[2])
 			if not shot_def.is_empty():
 				world.shoot_from_monster(monster, m[3], shot_def, m[4], m[5], m[6], clampf(m[7], 0.0, 4.0))
+		"task":
+			if m[2] in ["share", "apart", "burst", "lantern", "snare"] and not (m[3] as PackedInt32Array).is_empty():
+				world.mark_heroes(monster, m[2], Array(m[3]), clampf(m[4], 0.0, 10.0))
 		"hazard":
 			if Hazard.SHAPES.has(m[2]):
 				world.add_hazard(m[2], m[3], clampf(m[4], 0.0, 10.0), monster, float(monster.def["attack"]) * clampf(m[5], 0.0, 4.0), signi(m[6]))

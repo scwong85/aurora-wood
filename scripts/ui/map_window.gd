@@ -2,10 +2,10 @@ class_name MapWindow
 extends GameWindow
 ## World map drawn from each map's world_pos and portals.
 
-const CELL: Vector2 = Vector2(94, 73)
+const CELL: Vector2 = Vector2(94, 65)
 const LETTERS: int = 13
 const COLUMNS: int = 12
-const ROWS: int = 7
+const ROWS: int = 8
 
 var _friends: HBoxContainer = UiTheme.row(10)
 
@@ -18,7 +18,7 @@ static func places() -> Array:
 func _build() -> void:
 	set_title("World Map")
 	var board: MapBoard = MapBoard.new()
-	board.custom_minimum_size = Vector2(cell().x * COLUMNS, cell().y * ROWS + 10)
+	board.custom_minimum_size = Vector2(cell().x * COLUMNS, cell().y * ROWS + 14)
 	body.add_child(board)
 	Party.changed.connect(board.queue_redraw)
 	for id: int in Party.friends():
@@ -44,10 +44,38 @@ class MapBoard:
 		"Mirefen": Color("5fae94"), "Aurora Peaks": Color("bfe6ff"),
 		"Sunscour": Color("f2a85c"), "Cloudreach": Color("8fb8ff"), "Starfall Ruins": Color("b093e6"),
 		"The Aurora Wood": Color("5fe0c0"),
+		"The Shore of Yesterdays": Color("ffb79a"),
 	}
 
 	func _spot(map: Dictionary) -> Vector2:
 		return (Vector2(float(map["world_pos"][0]), float(map["world_pos"][1]) - 1.0) + Vector2(0.5, 0.35)) * MapWindow.cell()
+
+	## A name on at most two lines, as even as its words allow.
+	static func _lines(text: String) -> PackedStringArray:
+		var words: PackedStringArray = text.split(" ")
+		var best: PackedStringArray = [text]
+		for i: int in range(1, words.size()):
+			var two: PackedStringArray = [" ".join(words.slice(0, i)), " ".join(words.slice(i))]
+			if best.size() == 1 or maxi(two[0].length(), two[1].length()) < maxi(best[0].length(), best[1].length()):
+				best = two
+		return best
+
+	## "?" where a finished quest is waited for, "!" where a new one waits. Villagers who stand in every town do not count.
+	func _quest_mark(map: Dictionary) -> String:
+		var best: String = ""
+		for npc: Dictionary in map["npcs"]:
+			if QuestLog.homes(str(npc["id"])) > 1 or not _knows(map):
+				continue
+			var mark: Dictionary = QuestLog.marker(Game.hero, str(npc["id"]))
+			if mark["text"] == "?":
+				return "?"
+			if mark["text"] == "!" and not mark["stale"]:
+				best = "!"
+		return best
+
+	## Only places the hero can have reached.
+	func _knows(map: Dictionary) -> bool:
+		return Game.hero.level >= World.level_for(str(map["id"]))
 
 	func _draw() -> void:
 		for map: Dictionary in MapWindow.places():
@@ -63,7 +91,11 @@ class MapBoard:
 			draw_circle(spot, 16.0 if here else 13.0, REGION_COLORS[map["region"]], true, -1.0, true)
 			if here:
 				draw_circle(spot, 7.0, Color("e2574c"), true, -1.0, true)
-			var lines: PackedStringArray = str(map["name"]).trim_prefix("The ").replace(" of ", "\u00a0of ").split(" ")
+			var quest: String = _quest_mark(map)
+			if quest != "":
+				draw_string_outline(font, spot + Vector2(-30, 2), quest, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.sized(24), 9, Color("3a2a22"))
+				draw_string(font, spot + Vector2(-30, 2), quest, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.sized(24), Npc.GOLD)
+			var lines: PackedStringArray = _lines(str(map["name"]).trim_prefix("The "))
 			for i: int in lines.size():
 				draw_string_outline(font, spot + Vector2(-MapWindow.cell().x * 0.5, (33 + i * 14) * grow), lines[i], HORIZONTAL_ALIGNMENT_CENTER, MapWindow.cell().x, letters, 8, Color("fbf0d0"))
 				draw_string(font, spot + Vector2(-MapWindow.cell().x * 0.5, (33 + i * 14) * grow), lines[i], HORIZONTAL_ALIGNMENT_CENTER, MapWindow.cell().x, letters, UiTheme.INK)

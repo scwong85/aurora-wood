@@ -2,6 +2,8 @@ class_name QuestLog
 extends RefCounted
 ## Quest rules over CharacterData.quests. State shape: {id: {"state": "active"|"done", "progress": [int]}}.
 
+const STALE: int = 10  # quests this many levels below the hero no longer call out
+
 
 static func state(hero: CharacterData, id: String) -> String:
 	return str((hero.quests.get(id, {}) as Dictionary).get("state", "none"))
@@ -39,7 +41,33 @@ static func active(hero: CharacterData) -> Array[String]:
 	return list
 
 
-## Records a kill, visit or talk event. Returns true when any objective moved.
+## What a villager shows: "?" ready to hand in, "!" new, "." still at work on it, "" nothing. A pale "!" is `is_stale`.
+static func marker(hero: CharacterData, npc: String) -> Dictionary:
+	var mark: Dictionary = {"text": "", "stale": false}
+	for id: String in DB.quests:
+		var quest: Dictionary = DB.quests[id]
+		if quest["turn_in"] == npc and is_complete(hero, id):
+			return {"text": "?", "stale": false}
+		if quest["giver"] == npc and is_available(hero, id):
+			mark = {"text": "!", "stale": is_stale(hero, id) and (mark["text"] != "!" or mark["stale"])}
+		elif mark["text"] == "" and quest["turn_in"] == npc and state(hero, id) == "active":
+			mark["text"] = "."
+	return mark
+
+
+## On how many maps a villager stands.
+static func homes(npc: String) -> int:
+	var count: int = 0
+	for map: Dictionary in DB.maps.values():
+		count += int((map["npcs"] as Array).any(func(entry: Dictionary) -> bool: return entry["id"] == npc))
+	return count
+
+
+static func is_stale(hero: CharacterData, id: String) -> bool:
+	return hero.level >= int(DB.quests[id].get("level", 1)) + STALE
+
+
+## Records a kill, visit, talk, use or do event. Returns true when any objective moved.
 static func record(hero: CharacterData, type: String, target: String) -> bool:
 	var changed: bool = false
 	for id: String in active(hero):
@@ -79,7 +107,18 @@ static func objective_text(goal: Dictionary) -> String:
 		"collect": return "Collect " + DB.item_name(target)
 		"visit": return "Reach " + str(DB.maps[target]["name"])
 		"talk": return "Talk to " + str(DB.npcs[target]["name"])
+		"use": return "Use " + DB.item_name(target)
 	return target
+
+
+## The items a quest pays this hero: `items` for everybody, and one piece of `gear` picked by first job.
+static func reward_items(hero: CharacterData, id: String) -> Array:
+	var rewards: Dictionary = DB.quests[id].get("rewards", {})
+	var list: Array = (rewards.get("items", []) as Array).duplicate()
+	if rewards.has("gear") and hero.tier() > 0:
+		var chain: Array[String] = hero.class_chain()
+		list.append({"id": rewards["gear"][chain[chain.size() - 2]], "qty": 1})
+	return list
 
 
 ## Pays out and closes the quest. Returns "" or the reason it could not be handed in.
@@ -88,19 +127,15 @@ static func turn_in(hero: CharacterData, id: String) -> String:
 		return "Not finished yet"
 	var quest: Dictionary = DB.quests[id]
 	var rewards: Dictionary = quest.get("rewards", {})
-	var needed: Dictionary = {}
-	for reward: Dictionary in rewards.get("items", []):
-		if not hero.inventory.can_add(str(reward["id"]), int(reward.get("qty", 1))):
-			return "Make room in your bag first"
-		var tab: String = Inventory.tab_of(str(reward["id"]))
-		needed[tab] = int(needed.get(tab, 0)) + 1
-	for tab: String in needed:
-		if hero.inventory.free_slots(tab) < int(needed[tab]):
-			return "Make room in your bag first"
+	if rewards.has("gear") and hero.tier() == 0:
+		return "Choose a class first, then there is gear for you"
+	var items: Array = reward_items(hero, id)
+	if not hero.inventory.has_room(items):
+		return "Make room in your bag first"
 	for goal: Dictionary in quest["objectives"]:
 		if goal["type"] == "collect":
 			hero.inventory.remove(str(goal["target"]), int(goal["count"]))
-	for reward: Dictionary in rewards.get("items", []):
+	for reward: Dictionary in items:
 		hero.inventory.add_id(str(reward["id"]), int(reward.get("qty", 1)))
 	hero.coins += int(rewards.get("coins", 0))
 	var expand: Dictionary = rewards.get("expand", {})

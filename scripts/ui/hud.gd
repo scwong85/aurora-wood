@@ -3,6 +3,7 @@ extends Control
 ## Always-visible overlay: vitals, hotbar, minimap, quest tracker, boss bar and toasts.
 
 const TOAST_LIMIT: int = 6
+const TRACKED: int = 4
 
 var ui: GameUi = null
 var _hp: StatBar = StatBar.new(Color("e8574a"), Vector2(240, 24))
@@ -21,6 +22,8 @@ var _boss: VBoxContainer = UiTheme.column(2)
 var _boss_name: Label = UiTheme.label("", 20, UiTheme.CREAM, true)
 var _boss_bar: StatBar = StatBar.new(Color("c0392b"), Vector2(560, 22))
 var _course: Label = UiTheme.label("", 24, UiTheme.CREAM, true)
+var _task: Label = UiTheme.label("", 28, Color("ffc27a"), true)
+var _task_time: float = 0.0
 var _prompt: Label = UiTheme.label("", 16, UiTheme.CREAM, true)
 var _friends: VBoxContainer = UiTheme.column(3)
 var _alerts: VBoxContainer = UiTheme.column(4)
@@ -29,6 +32,7 @@ var _status_key: String = ""
 
 
 func _ready() -> void:
+	Events.goals_changed.connect(_refresh_alerts)
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	_build_vitals()
@@ -124,6 +128,15 @@ func _build_boss() -> void:
 	_course.set_anchors_and_offsets_preset(PRESET_CENTER_TOP, PRESET_MODE_MINSIZE, 14)
 	_course.grow_horizontal = GROW_DIRECTION_BOTH
 	add_child(_course)
+	_task.set_anchors_and_offsets_preset(PRESET_CENTER_TOP, PRESET_MODE_MINSIZE, 14)
+	_task.grow_horizontal = GROW_DIRECTION_BOTH
+	_task.offset_top = 126.0
+	_task.visible = false
+	add_child(_task)
+	Events.task_given.connect(func(text: String) -> void:
+		_task.text = text
+		_task_time = 3.6)
+	Events.map_changed.connect(func(_id: String) -> void: _task_time = 0.0)
 
 
 ## Touch buttons replace the hotbar and need the right side, so messages move to the left.
@@ -181,7 +194,12 @@ func refresh() -> void:
 
 func _refresh_tracker() -> void:
 	UiTheme.clear(_tracker)
-	for id: String in QuestLog.active(Game.hero).slice(0, 4):
+	# Finished quests first, then the newest, so an old one never hides what the hero just took on.
+	var ids: Array[String] = QuestLog.active(Game.hero)
+	ids.reverse()
+	var ready: Array = ids.filter(func(id: String) -> bool: return QuestLog.is_complete(Game.hero, id))
+	var shown: Array = ready + ids.filter(func(id: String) -> bool: return id not in ready)
+	for id: String in shown.slice(0, TRACKED):
 		var quest: Dictionary = DB.quests[id]
 		_tracker.add_child(_right(UiTheme.label(str(quest["name"]), 15, Color("ffe58a"), true)))
 		if QuestLog.is_complete(Game.hero, id):
@@ -193,6 +211,9 @@ func _refresh_tracker() -> void:
 			line.add_theme_color_override("font_outline_color", Color("3a2a22"))
 			line.add_theme_constant_override("outline_size", 6)
 			_tracker.add_child(_right(line))
+	if shown.size() > TRACKED:
+		var key: String = Settings.glyph("menu_quests")
+		_tracker.add_child(_right(UiTheme.label("and %d more%s" % [shown.size() - TRACKED, "" if key == "" else "  [%s]" % key], 14, UiTheme.CREAM, true)))
 
 
 static func _right(node: Label) -> Label:
@@ -214,11 +235,17 @@ func _refresh_alerts() -> void:
 				break
 	if points > 0:
 		lines.append("%d skill points  [%s]" % [points, Settings.glyph("menu_skills")] if Settings.glyph("menu_skills") != "" else "%d skill points" % points)
+	var rewards: int = Deeds.waiting(Game.hero)
+	if rewards > 0:
+		lines.append("%d %s  [%s]" % [rewards, "reward" if rewards == 1 else "rewards", Settings.glyph("menu_goals")] if Settings.glyph("menu_goals") != "" else "%d %s in Goals" % [rewards, "reward" if rewards == 1 else "rewards"])
 	for line: String in lines:
 		_alerts.add_child(UiTheme.label(line, 15, Color("c9f0a8"), true))
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_task_time -= delta
+	_task.visible = _task_time > 0.0
+	_task.modulate.a = clampf(_task_time * 2.0, 0.0, 1.0)
 	if Game.hero == null or Game.player == null or Game.world == null:
 		return
 	var hero: CharacterData = Game.hero

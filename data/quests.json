@@ -19,7 +19,7 @@
     "desc": "Mosslings are smothering the orchard path. They are sweet, but they do not listen. Could you clear eight of them?",
     "done_text": "The apples can breathe again. Take this hat, the sun is strong.",
     "objectives": [{"type": "kill", "target": "mossling", "count": 8}],
-    "rewards": {"exp": 45, "coins": 150, "items": [{"id": "straw_hat", "qty": 1}]}
+    "rewards": {"exp": 90, "coins": 150, "items": [{"id": "straw_hat", "qty": 1}]}
   },
   "runaway_boars": {
     "name": "Runaway Boars",
@@ -30,7 +30,7 @@
     "desc": "Pip Boars keep ramming my delivery cart. Ten fewer would let me sell in peace.",
     "done_text": "Quiet roads! These boots are yours.",
     "objectives": [{"type": "kill", "target": "pip_boar", "count": 10}],
-    "rewards": {"exp": 220, "coins": 400, "items": [{"id": "leather_boots", "qty": 1}]}
+    "rewards": {"exp": 400, "coins": 400, "items": [{"id": "leather_boots", "qty": 1}]}
   },
   "windmill_gear": {
     "name": "The Missing Gear",
@@ -41,7 +41,7 @@
     "desc": "The windmill stopped. I think the boars swallowed three of its gears. Bring them back, please.",
     "done_text": "Hear that? She is turning again.",
     "objectives": [{"type": "collect", "target": "windmill_gear", "count": 3}],
-    "rewards": {"exp": 320, "coins": 350, "items": [{"id": "orange_potion", "qty": 5}]}
+    "rewards": {"exp": 500, "coins": 350, "items": [{"id": "orange_potion", "qty": 5}]}
   },
   "skyreed_climb": {
     "name": "Above the Reeds",
@@ -52,7 +52,7 @@
     "desc": "My old friend Kestrel lives at the top of Skyreed Climb, reached from Windmill Hill. No fighting, just good footing. Say hello for me.",
     "done_text": "Isolde sent you? Then you will need bigger pockets.",
     "objectives": [{"type": "talk", "target": "kestrel"}],
-    "rewards": {"exp": 500, "coins": 500, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+    "rewards": {"exp": 800, "coins": 500, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
   },
   "first_trial": {
     "name": "The First Trial",
@@ -63,19 +63,19 @@
     "desc": "You are ready to choose a path. Prove it: defeat ten Capshrooms in Mushroom Hollow, then come back to me.",
     "done_text": "Well fought. Now choose who you want to become.",
     "objectives": [{"type": "kill", "target": "capshroom", "count": 10}],
-    "rewards": {"exp": 600, "coins": 800, "items": [{"id": "red_potion", "qty": 20}, {"id": "blue_potion", "qty": 20}]},
+    "rewards": {"exp": 2000, "coins": 800, "items": [{"id": "red_potion", "qty": 20}, {"id": "blue_potion", "qty": 20}]},
     "class_tier": 0
   },
   "sweet_business": {
     "name": "Sweet Business",
     "giver": "bram",
     "turn_in": "bram",
-    "level": 11,
+    "level": 10,
     "after": ["runaway_boars"],
-    "desc": "Honeycomb sells before I can put it on the shelf. Twelve pieces, and I will pay well.",
+    "desc": "Honeycomb sells before I can put it on the shelf. Ten pieces, and I will pay well.",
     "done_text": "Gold you can eat. Pleasure doing business.",
-    "objectives": [{"type": "collect", "target": "honeycomb", "count": 12}],
-    "rewards": {"exp": 1400, "coins": 1500, "items": [{"id": "honey_bun", "qty": 5}]}
+    "objectives": [{"type": "collect", "target": "honeycomb", "count": 10}],
+    "rewards": {"exp": 3000, "coins": 1500, "items": [{"id": "honey_bun", "qty": 5}]}
   },
   "terror_of_the_glade": {
     "name": "Terror of the Glade",
@@ -86,7 +86,7 @@
     "desc": "The boars run because something larger chases them. Old Tusker has claimed the glade past Honeycomb Cliffs.",
     "done_text": "The glade is quiet. You are no novice any more.",
     "objectives": [{"type": "kill", "target": "old_tusker", "count": 1}],
-    "rewards": {"exp": 2600, "coins": 2500, "items": [{"id": "weapon_scroll_60", "qty": 2}, {"id": "respawn_charm", "qty": 1}]}
+    "rewards": {"exp": 5500, "coins": 2500, "items": [{"id": "weapon_scroll_60", "qty": 2}, {"id": "respawn_charm", "qty": 1}]}
   },
   "into_the_mine": {
     "name": "Into the Old Mine",
@@ -97,7 +97,7 @@
     "desc": "The miners at Lanternrest stopped writing. Go through Mushroom Hollow and find Foreman Dorrit.",
     "done_text": "Maren sent help? Good. We are short on hands and shorter on light.",
     "objectives": [{"type": "talk", "target": "foreman_dorrit"}],
-    "rewards": {"exp": 1200, "coins": 1000, "items": [{"id": "orange_potion", "qty": 10}]}
+    "rewards": {"exp": 3000, "coins": 1000, "items": [{"id": "orange_potion", "qty": 10}]}
   },
   "coal_dust": {
     "name": "Coal Dust",
@@ -108,7 +108,7 @@
     "desc": "Coal Mites are chewing through the beams. Twenty of them, before the roof comes down.",
     "done_text": "Beams are holding. You have earned a helmet.",
     "objectives": [{"type": "kill", "target": "coal_mite", "count": 20}],
-    "rewards": {"exp": 3800, "coins": 3000, "items": [{"id": "miner_helmet", "qty": 1}]}
+    "rewards": {"exp": 6000, "coins": 3000, "items": [{"id": "miner_helmet", "qty": 1}]}
   },
   "hearts_of_clay": {
     "name": "Hearts of Clay",
@@ -116,10 +116,10 @@
     "turn_in": "jory",
     "level": 18,
     "after": ["coal_dust"],
-    "desc": "The golems used to carry our carts. Now they carry us out. Bring me fifteen of their cores and I can find out why.",
+    "desc": "The golems used to carry our carts. Now they carry us out. Bring me ten of their cores and I can find out why.",
     "done_text": "Look, roots! Something is growing inside them.",
-    "objectives": [{"type": "collect", "target": "clay_core", "count": 15}],
-    "rewards": {"exp": 6000, "coins": 5000, "items": [{"id": "accessory_scroll_60", "qty": 2}]}
+    "objectives": [{"type": "collect", "target": "clay_core", "count": 10}],
+    "rewards": {"exp": 8500, "coins": 5000, "items": [{"id": "accessory_scroll_60", "qty": 2}]}
   },
   "borrowed_light": {
     "name": "Borrowed Light",
@@ -127,10 +127,10 @@
     "turn_in": "foreman_dorrit",
     "level": 22,
     "after": ["coal_dust"],
-    "desc": "The wisps stole our lantern fire. Bring back fifteen embers.",
+    "desc": "The wisps stole our lantern fire. Bring back twelve embers.",
     "done_text": "Warm hands again. Thank you.",
-    "objectives": [{"type": "collect", "target": "wisp_ember", "count": 15}],
-    "rewards": {"exp": 9500, "coins": 8000, "items": [{"id": "clean_slate_scroll", "qty": 1}, {"id": "azure_potion", "qty": 10}]}
+    "objectives": [{"type": "collect", "target": "wisp_ember", "count": 12}],
+    "rewards": {"exp": 10500, "coins": 8000, "items": [{"id": "clean_slate_scroll", "qty": 1}, {"id": "azure_potion", "qty": 10}]}
   },
   "the_rootbound": {
     "name": "The Rootbound",
@@ -142,6 +142,470 @@
     "done_text": "The mountain is breathing easy. So can you.",
     "objectives": [{"type": "kill", "target": "grandmother_oak", "count": 1}],
     "rewards": {"exp": 18000, "coins": 15000, "items": [{"id": "weapon_scroll_10", "qty": 2}, {"id": "mirror_tonic", "qty": 1}]}
+  },
+  "hello_everyone": {
+    "name": "Hello, Everyone",
+    "giver": "elder_maren",
+    "turn_in": "elder_maren",
+    "level": 1,
+    "after": [],
+    "desc": "You will want friends here, and they are all within shouting distance. Say hello to Bram, Tessa and Odo. Bram talks the most. Let him.",
+    "done_text": "You remembered all three names? It took me a year, and I am related to one of them.",
+    "objectives": [
+      {"type": "talk", "target": "bram"},
+      {"type": "talk", "target": "tessa"},
+      {"type": "talk", "target": "odo"}
+    ],
+    "rewards": {"exp": 30, "coins": 80, "items": [{"id": "blue_potion", "qty": 5}]}
+  },
+  "moss_tea": {
+    "name": "Moss Tea",
+    "giver": "bram",
+    "turn_in": "bram",
+    "level": 1,
+    "after": [],
+    "desc": "Travellers pay good money for moss tea, as long as nobody tells them what is in it. Five clumps from the Mosslings, please. The greener, the better.",
+    "done_text": "Smell that? Nothing at all. That means it is fresh.",
+    "objectives": [{"type": "collect", "target": "moss_clump", "count": 5}],
+    "rewards": {"exp": 90, "coins": 120, "items": [{"id": "red_potion", "qty": 5}]}
+  },
+  "a_point_well_spent": {
+    "name": "A Point Well Spent",
+    "giver": "mentor_isolde",
+    "turn_in": "mentor_isolde",
+    "level": 2,
+    "after": [],
+    "desc": "Every level leaves you some points, and points in a pocket make nobody stronger. Spend a few in the Stats window, then learn something in the Skills window. If numbers give you a headache, press 'Spend for me'. I will not tell.",
+    "done_text": "There. You are standing differently already.",
+    "objectives": [
+      {"type": "do", "target": "stat", "text": "Spend points in the Stats window"},
+      {"type": "do", "target": "skill", "text": "Learn a skill"}
+    ],
+    "rewards": {"exp": 100, "coins": 100, "items": [{"id": "blue_potion", "qty": 5}]},
+    "class_tier": 0
+  },
+  "as_far_as_the_windmill": {
+    "name": "As Far as the Windmill",
+    "giver": "odo",
+    "turn_in": "odo",
+    "level": 2,
+    "after": ["first_steps"],
+    "desc": "I want to sew the view from Windmill Hill onto a cape, but I do not care for wind, hills, or leaving the house. Go and look for me. And shoo six Mosslings off the path while you are there.",
+    "done_text": "Big sky, small sheep, one windmill. I can work with that. Try this on, it was meant for a taller customer.",
+    "objectives": [
+      {"type": "visit", "target": "windmill_hill"},
+      {"type": "kill", "target": "mossling", "count": 6}
+    ],
+    "rewards": {"exp": 260, "coins": 200, "items": [{"id": "meadow_tunic", "qty": 1}]}
+  },
+  "tusk_for_tat": {
+    "name": "Tusk for Tat",
+    "giver": "tessa",
+    "turn_in": "tessa",
+    "level": 4,
+    "after": ["first_steps"],
+    "desc": "Boar tusk makes the best grip there is. It never slips, and it only smells when it rains. Bring me five and I will give you something to sharpen your day.",
+    "done_text": "Good ones. Here, a scroll for your weapon. Pim will explain it to you. At length.",
+    "objectives": [{"type": "collect", "target": "boar_tusk", "count": 5}],
+    "rewards": {"exp": 450, "coins": 300, "items": [{"id": "weapon_scroll_100", "qty": 1}]}
+  },
+  "read_before_use": {
+    "name": "Read Before Use",
+    "giver": "pim",
+    "turn_in": "pim",
+    "level": 4,
+    "after": ["tusk_for_tat"],
+    "desc": "You own a scroll and have not used it? That is like keeping soup in a drawer. Open your bag, pick the scroll, pick your gear, and hold your breath. A 100% scroll never fails, so you may breathe after all.",
+    "done_text": "Did it glow? They always glow. I still clap every time.",
+    "objectives": [{"type": "do", "target": "scroll", "text": "Use a scroll on your gear"}],
+    "rewards": {"exp": 400, "coins": 300, "items": [{"id": "armor_scroll_100", "qty": 2}]}
+  },
+  "cart_before_the_boars": {
+    "name": "The Cart Before the Boars",
+    "giver": "bram",
+    "turn_in": "bram",
+    "level": 5,
+    "after": ["moss_on_the_lane"],
+    "desc": "My cart has to cross Sunpetal Meadow by noon, and the boars there think it is one of them. Walk ahead, chase off eight, and mind the flowers. They were here first.",
+    "done_text": "It arrived with all four wheels! That has never happened. These scrolls bring you home in a blink.",
+    "objectives": [
+      {"type": "visit", "target": "sunpetal_meadow"},
+      {"type": "kill", "target": "pip_boar", "count": 8}
+    ],
+    "rewards": {"exp": 750, "coins": 500, "items": [{"id": "town_scroll", "qty": 3}, {"id": "orange_potion", "qty": 3}]}
+  },
+  "a_trunk_with_eight_lids": {
+    "name": "A Trunk with Eight Lids",
+    "giver": "porter_mabbit",
+    "turn_in": "porter_mabbit",
+    "level": 5,
+    "after": [],
+    "desc": "This trunk stands in eight towns at once. What one of your heroes puts in, another can take out. Go on, store something. Anything but a sandwich. We had a sandwich once.",
+    "done_text": "Safe and sound. It is still yours, so fetch it whenever you like.",
+    "objectives": [{"type": "do", "target": "store", "text": "Store something in the trunk"}],
+    "rewards": {"exp": 400, "coins": 300, "items": [{"id": "red_potion", "qty": 10}]}
+  },
+  "nine_years_of_hair": {
+    "name": "Nine Years of Hair",
+    "giver": "kestrel",
+    "turn_in": "stylist_lark",
+    "level": 7,
+    "after": ["skyreed_climb"],
+    "desc": "When did I last see a mirror? The year of the big pears. So, nine years. Take this lock of hair to Lark in Hearthwick and ask if there is still hope.",
+    "done_text": "This is hair? I took it for a nest. Tell Kestrel I am coming up, and I am bringing the big scissors.",
+    "objectives": [{"type": "talk", "target": "stylist_lark"}],
+    "rewards": {"exp": 900, "coins": 400, "items": [{"id": "hearty_stew", "qty": 2}]}
+  },
+  "soup_not_spores": {
+    "name": "Soup, Not Spores",
+    "giver": "sister_wren",
+    "turn_in": "sister_wren",
+    "level": 7,
+    "after": [],
+    "desc": "Half the village has a cough, and the cure is mushroom soup. The mushrooms disagree, and they have legs. You will find them in Mushroom Hollow, past the meadow. Six caps will fill the pot.",
+    "done_text": "Stir it to the left and never ask why. The whole street will sleep tonight. A cap for a cap, that is only fair.",
+    "objectives": [
+      {"type": "visit", "target": "mushroom_hollow"},
+      {"type": "collect", "target": "mushroom_cap", "count": 6}
+    ],
+    "rewards": {"exp": 1500, "coins": 700, "items": [{"id": "leather_cap", "qty": 1}, {"id": "antidote", "qty": 5}]}
+  },
+  "how_things_come_apart": {
+    "name": "How Things Come Apart",
+    "giver": "tinker_brindle",
+    "turn_in": "tinker_brindle",
+    "level": 8,
+    "after": [],
+    "desc": "That is not old gear in your bag. That is Dream Dust nobody has woken up yet. Open my workbench, go to 'Take apart', and choose a piece you will not miss. Odo sells hats, if you miss all of them.",
+    "done_text": "Hear that little sigh? That is a boot becoming useful.",
+    "objectives": [{"type": "do", "target": "salvage", "text": "Take a piece of gear apart"}],
+    "rewards": {"exp": 900, "coins": 500, "items": [{"id": "dream_dust", "qty": 8}]}
+  },
+  "three_new_tricks": {
+    "name": "Three New Tricks",
+    "giver": "mentor_isolde",
+    "turn_in": "mentor_isolde",
+    "level": 10,
+    "after": [],
+    "desc": "You have chosen your path, so walk a little way down it. Spend three points in the Skills window, and put your favourite on a button. An unused skill gets lonely.",
+    "done_text": "Better. You still stick your tongue out when you concentrate. So did I.",
+    "objectives": [{"type": "do", "target": "skill", "count": 3, "text": "Learn skill levels"}],
+    "rewards": {"exp": 2000, "coins": 800, "items": [{"id": "leather_vest", "qty": 1}, {"id": "blue_potion", "qty": 10}]},
+    "class_tier": 1
+  },
+  "stripes_are_in": {
+    "name": "Stripes Are In",
+    "giver": "odo",
+    "turn_in": "odo",
+    "level": 10,
+    "after": ["as_far_as_the_windmill"],
+    "desc": "Everybody wants yellow and black this season, and the only good examples keep trying to sting me. Go up to Honeycomb Cliffs from the meadow, and make ten wasps hold still while you study the pattern.",
+    "done_text": "Wide, narrow, wide. Of course! Here, take the last of the plain ones.",
+    "objectives": [
+      {"type": "visit", "target": "honeycomb_cliffs"},
+      {"type": "kill", "target": "honey_wasp", "count": 10}
+    ],
+    "rewards": {"exp": 3000, "coins": 1200, "items": [{"id": "meadow_cape", "qty": 1}]}
+  },
+  "taste_test": {
+    "name": "Taste Test",
+    "giver": "bram",
+    "turn_in": "bram",
+    "level": 10,
+    "after": ["moss_tea"],
+    "desc": "New recipe. I would try it myself, but I know what goes in. Eat a Hearty Stew, hit five wasps, and tell me if you hit harder. I sell the stew, if yours is gone. That part is not a test.",
+    "done_text": "Harder? By how much? 'A lot' is not a number, but I will put it on the sign.",
+    "objectives": [
+      {"type": "use", "target": "hearty_stew"},
+      {"type": "kill", "target": "honey_wasp", "count": 5}
+    ],
+    "rewards": {"exp": 2800, "coins": 1000, "items": [{"id": "honey_bun", "qty": 3}]}
+  },
+  "made_by_hand": {
+    "name": "Made by Hand",
+    "giver": "tinker_brindle",
+    "turn_in": "tinker_brindle",
+    "level": 11,
+    "after": ["how_things_come_apart"],
+    "desc": "Now the other way round. Choose a recipe, bring what it needs, and make something. A scroll takes a little dust and some coins. Honey buns take honey, and willpower on the way out.",
+    "done_text": "My first one exploded. Yours has all its corners. I am not jealous. I am taking notes.",
+    "objectives": [{"type": "do", "target": "craft", "text": "Make something at the workbench"}],
+    "rewards": {"exp": 2600, "coins": 800, "items": [{"id": "dream_dust", "qty": 10}]}
+  },
+  "something_sharper": {
+    "name": "Something Sharper",
+    "giver": "tessa",
+    "turn_in": "tessa",
+    "level": 12,
+    "after": ["tusk_for_tat"],
+    "desc": "You have outgrown that thing, and it knows it. There is a better one on my rack, made for your trade. It only wants a coat of wax, and wax comes from honeycomb. Eight pieces, and do not eat them on the way.",
+    "done_text": "Careful, this one is awake. Remember lesson one?",
+    "objectives": [{"type": "collect", "target": "honeycomb", "count": 8}],
+    "rewards": {
+      "exp": 4000,
+      "coins": 1500,
+      "items": [],
+      "gear": {"vanguard": "orchard_axe", "spellweaver": "reed_staff", "ranger": "reed_bow", "shade": "bronze_dagger"}
+    }
+  },
+  "first_day_underground": {
+    "name": "First Day Underground",
+    "giver": "jory",
+    "turn_in": "jory",
+    "level": 14,
+    "after": ["into_the_mine"],
+    "desc": "New here? Rule one: the floor is not always floor. Rule two: if it glows and crawls, hit it. Practise rule two on eight Coal Mites in the Upper Shafts.",
+    "done_text": "Eight! Most people come back after two, without their eyebrows.",
+    "objectives": [
+      {"type": "visit", "target": "upper_shafts"},
+      {"type": "kill", "target": "coal_mite", "count": 8}
+    ],
+    "rewards": {"exp": 4500, "coins": 1800, "items": [{"id": "azure_potion", "qty": 8}, {"id": "clear_tonic", "qty": 3}]}
+  },
+  "forty_letters": {
+    "name": "Forty Letters Home",
+    "giver": "foreman_dorrit",
+    "turn_in": "elder_maren",
+    "level": 14,
+    "after": ["into_the_mine"],
+    "desc": "The crew has been writing home for weeks, and nobody has had time to post it. Take the bag up to Maren. Pell's wagon goes to Hearthwick, if your feet have opinions.",
+    "done_text": "Forty letters! Everybody is well, everybody is dusty, and thirty-eight of them ask for socks.",
+    "objectives": [{"type": "talk", "target": "elder_maren"}],
+    "rewards": {"exp": 3800, "coins": 1500, "items": [{"id": "town_scroll", "qty": 3}]}
+  },
+  "the_easy_way": {
+    "name": "The Easy Way",
+    "giver": "wagoner_pell",
+    "turn_in": "wagoner_pell",
+    "level": 14,
+    "after": ["into_the_mine"],
+    "desc": "You walked here? Through the mushrooms? I drive to every town you have seen with your own eyes, and the mule hardly ever sings. Take one ride and tell me I am wrong.",
+    "done_text": "See? Nobody bit you. That is the whole promise, it is painted on the side.",
+    "objectives": [{"type": "do", "target": "wagon", "text": "Take a ride on the wagon"}],
+    "rewards": {"exp": 3400, "coins": 1800, "items": [{"id": "acorn_earring", "qty": 1}]}
+  },
+  "warm_stove": {
+    "name": "Somebody Feed the Stove",
+    "giver": "jory",
+    "turn_in": "jory",
+    "level": 14,
+    "after": ["into_the_mine"],
+    "desc": "The stove is called Bertha, and she is hungry. Eight lumps of coal will keep her friendly until the weekend. The mites carry the good stuff.",
+    "done_text": "Listen to her purr. Nobody touch the lid. Here, a coat, for when she goes out again.",
+    "objectives": [{"type": "collect", "target": "coal_lump", "count": 8}],
+    "rewards": {"exp": 4800, "coins": 2200, "items": [{"id": "padded_coat", "qty": 1}, {"id": "orange_potion", "qty": 10}]}
+  },
+  "thirty_eight_pairs": {
+    "name": "Thirty-Eight Pairs of Socks",
+    "giver": "elder_maren",
+    "turn_in": "foreman_dorrit",
+    "level": 15,
+    "after": ["forty_letters"],
+    "desc": "Odo has not slept, but the socks are done. Take them down to Dorrit before the miners start knitting. The other two letters were love letters, by the way. Say nothing.",
+    "done_text": "Socks! With little lanterns on! Look away, I have coal in my eye.",
+    "objectives": [{"type": "talk", "target": "foreman_dorrit"}],
+    "rewards": {"exp": 4300, "coins": 2000, "items": [{"id": "weapon_scroll_60", "qty": 1}, {"id": "honey_bun", "qty": 3}]}
+  },
+  "small_and_many": {
+    "name": "Small and Many",
+    "giver": "foreman_dorrit",
+    "turn_in": "foreman_dorrit",
+    "level": 16,
+    "after": ["first_day_underground"],
+    "desc": "Hit a mite and it falls into pebbles. Leave the pebbles and they grow up, and then we start all over. Clear ten mites and fifteen of their little ones.",
+    "done_text": "A quiet floor. I had forgotten that it could do that.",
+    "objectives": [
+      {"type": "kill", "target": "coal_mite", "count": 10},
+      {"type": "kill", "target": "coal_pebble", "count": 15}
+    ],
+    "rewards": {"exp": 6500, "coins": 3000, "items": [{"id": "weapon_scroll_60", "qty": 2}]}
+  },
+  "the_blue_ceiling": {
+    "name": "The Blue Ceiling",
+    "giver": "foreman_dorrit",
+    "turn_in": "foreman_dorrit",
+    "level": 16,
+    "after": ["first_day_underground"],
+    "desc": "Behind the shafts lies the Crystal Gallery. My grandmother found it. Now golems stand about in it like furniture that hates you. Move eight of them, and have a look at the ceiling for me.",
+    "done_text": "Still blue? Good. She always said it was where the sky keeps its spare parts.",
+    "objectives": [
+      {"type": "visit", "target": "crystal_gallery"},
+      {"type": "kill", "target": "clay_golem", "count": 8}
+    ],
+    "rewards": {"exp": 7500, "coins": 3600, "items": [{"id": "miner_trousers", "qty": 1}]}
+  },
+  "a_gate_to_nowhere": {
+    "name": "A Gate to Nowhere",
+    "giver": "jory",
+    "turn_in": "gatekeeper_somni",
+    "level": 17,
+    "after": ["first_day_underground"],
+    "desc": "Somni guards a gate that leads nowhere, here and in every other town, all at the same time. I am not asking how. But the crew swears that whole groups of friends turn up around there. Would you go and ask?",
+    "done_text": "My gate opens for you at level 30. Friends need not wait that long. Ask me to 'Play with friends', share the code, and up to four of you walk the same road. Nobody has to be brave alone.",
+    "objectives": [{"type": "talk", "target": "gatekeeper_somni"}],
+    "rewards": {"exp": 5000, "coins": 2500, "items": [{"id": "respawn_charm", "qty": 1}]}
+  },
+  "hats_for_hard_heads": {
+    "name": "Hats for Hard Heads",
+    "giver": "jory",
+    "turn_in": "jory",
+    "level": 18,
+    "after": ["warm_stove"],
+    "desc": "Things fall on heads down here. Rocks, mostly. Lately whole golems. Clear eight more of them out of the gallery, and I will find you a hat worth hitting.",
+    "done_text": "It fits! It suits you, too. The dent in the back is character.",
+    "objectives": [{"type": "kill", "target": "clay_golem", "count": 8}],
+    "rewards": {
+      "exp": 9000,
+      "coins": 4500,
+      "items": [],
+      "gear": {"vanguard": "steel_helm", "spellweaver": "star_hat", "ranger": "feather_cap", "shade": "feather_cap"}
+    }
+  },
+  "the_good_rack": {
+    "name": "The Good Rack",
+    "giver": "jory",
+    "turn_in": "jory",
+    "level": 20,
+    "after": ["warm_stove"],
+    "desc": "I keep the good weapons behind the stew, where nobody looks. One of them suits your trade. It needs five embers to wake it and five lumps of coal to keep it awake.",
+    "done_text": "Mind the edge. And the other edge. And the handle, now that I look at it.",
+    "objectives": [
+      {"type": "collect", "target": "wisp_ember", "count": 5},
+      {"type": "collect", "target": "coal_lump", "count": 5}
+    ],
+    "rewards": {
+      "exp": 9500,
+      "coins": 5000,
+      "items": [],
+      "gear": {"vanguard": "steel_greatsword", "spellweaver": "ember_staff", "ranger": "oak_crossbow", "shade": "dusk_claw"}
+    }
+  },
+  "follow_the_flicker": {
+    "name": "Follow the Flicker",
+    "giver": "foreman_dorrit",
+    "turn_in": "foreman_dorrit",
+    "level": 20,
+    "after": ["the_blue_ceiling"],
+    "desc": "Every night a wisp dances outside my tent, every night somebody follows it, and every morning I pull somebody out of a coal cart. Twelve fewer dancers, please.",
+    "done_text": "I slept like a stone. The good sort, that stays where you put it.",
+    "objectives": [{"type": "kill", "target": "lantern_wisp", "count": 12}],
+    "rewards": {"exp": 10500, "coins": 5500, "items": [{"id": "quarry_boots", "qty": 1}, {"id": "azure_potion", "qty": 10}]}
+  },
+  "a_leaf_in_the_dark": {
+    "name": "A Leaf in the Dark",
+    "giver": "jory",
+    "turn_in": "kestrel",
+    "level": 21,
+    "after": ["hearts_of_clay"],
+    "desc": "Look what I swept up: an oak leaf, brown, at the bottom of a mine. There must be something very old above us. Kestrel sees half the country from the top of Skyreed Climb. Would you show it around up there?",
+    "done_text": "This is from Grandmother Oak. Her crown is brown in the middle of summer, I can see it from my doorstep. Something is hurting her at the root.",
+    "objectives": [{"type": "talk", "target": "kestrel"}],
+    "rewards": {"exp": 10000, "coins": 6000, "items": [{"id": "shoe_scroll_60", "qty": 2}, {"id": "orange_potion", "qty": 10}]}
+  },
+  "she_was_an_acorn_once": {
+    "name": "She Was an Acorn Once",
+    "giver": "kestrel",
+    "turn_in": "elder_maren",
+    "level": 21,
+    "after": ["a_leaf_in_the_dark"],
+    "desc": "Maren knew that tree when it was shorter than a broom. Go down to Hearthwick and ask what helps an oak with a fever. I would come along, but my hair is not finished.",
+    "done_text": "I was six when I planted her, and I told her everything. If she has a fever, somebody must go down and break it. Wear this. She likes a bit of sparkle.",
+    "objectives": [{"type": "talk", "target": "elder_maren"}],
+    "rewards": {"exp": 7500, "coins": 5000, "items": [{"id": "crystal_ring", "qty": 1}]}
+  },
+  "only_reeds": {
+    "name": "Only Reeds",
+    "giver": "foreman_dorrit",
+    "turn_in": "foreman_dorrit",
+    "level": 24,
+    "after": ["the_blue_ceiling"],
+    "desc": "Past the gallery the tunnels whistle. 'Only reeds with a temper,' I tell the crew, and then I stay right here. Go into the Wraith Tunnels, send ten of them home, and tell me I was right.",
+    "done_text": "Only reeds. I knew it. Nobody needs to hear how long I held my breath.",
+    "objectives": [
+      {"type": "visit", "target": "wraith_tunnels"},
+      {"type": "kill", "target": "reed_wraith", "count": 10}
+    ],
+    "rewards": {"exp": 11500, "coins": 6500, "items": [{"id": "golden_potion", "qty": 5}, {"id": "azure_potion", "qty": 10}]}
+  },
+  "enough_rope": {
+    "name": "Enough Rope",
+    "giver": "jory",
+    "turn_in": "jory",
+    "level": 24,
+    "after": ["only_reeds"],
+    "desc": "Wraith reed makes a rope that never breaks and sometimes hums. Eight bundles, and I can let a lamp down to the very bottom. We have been guessing about the bottom for years.",
+    "done_text": "It reaches! And something down there breathes. I will give you this cape and stop looking down.",
+    "objectives": [{"type": "collect", "target": "reed_fiber", "count": 8}],
+    "rewards": {"exp": 11500, "coins": 7000, "items": [{"id": "dusk_cape", "qty": 1}]}
+  },
+  "crystal_clear": {
+    "name": "Crystal Clear",
+    "giver": "tessa",
+    "turn_in": "tessa",
+    "level": 24,
+    "after": ["something_sharper"],
+    "desc": "I have been saving one crystal from the gallery for somebody who would not drop it. That could be you. My forge has never been hot enough for it, so bring me eight wisp embers.",
+    "done_text": "You can see the window through it. Do not lick it. Everybody wants to lick it.",
+    "objectives": [{"type": "collect", "target": "wisp_ember", "count": 8}],
+    "rewards": {
+      "exp": 10500,
+      "coins": 7500,
+      "items": [],
+      "gear": {"vanguard": "crystal_blade", "spellweaver": "crystal_wand", "ranger": "crystal_bow", "shade": "crystal_dagger"}
+    }
+  },
+  "not_ghosts": {
+    "name": "Not Ghosts",
+    "giver": "sister_wren",
+    "turn_in": "sister_wren",
+    "level": 24,
+    "after": ["soup_not_spores"],
+    "desc": "People call the wraiths ghosts. They are the reeds of a river that dried up, and they are still looking for it. Show twelve of them the way out, as kindly as one can with a weapon.",
+    "done_text": "Thank you. I have put a bowl of water on the sill, for the ones who come asking.",
+    "objectives": [{"type": "kill", "target": "reed_wraith", "count": 12}],
+    "rewards": {"exp": 11000, "coins": 8000, "items": [{"id": "armor_scroll_60", "qty": 2}, {"id": "clear_tonic", "qty": 5}]}
+  },
+  "good_news_climbs": {
+    "name": "Good News Climbs",
+    "giver": "foreman_dorrit",
+    "turn_in": "elder_maren",
+    "level": 25,
+    "after": ["the_rootbound"],
+    "desc": "Grandmother Oak has put out a green leaf, and the two who worried most are not down here to see it. Tell Kestrel first, then Maren. In that order it is downhill all the way to the cake.",
+    "done_text": "Green! Then I will go and sit under her, and tell her everything since I was six. Have some cake. Have two.",
+    "objectives": [
+      {"type": "talk", "target": "kestrel"},
+      {"type": "talk", "target": "elder_maren"}
+    ],
+    "rewards": {"exp": 11500, "coins": 8500, "items": [{"id": "honey_bun", "qty": 5}, {"id": "weapon_scroll_60", "qty": 2}]}
+  },
+  "the_last_shift": {
+    "name": "The Last Shift",
+    "giver": "jory",
+    "turn_in": "jory",
+    "level": 25,
+    "after": ["only_reeds"],
+    "desc": "One clean walk from the camp to the last tunnel, and the night crew can go home for the first time since spring. Eight wisps and ten wraiths are in the way.",
+    "done_text": "Hear that? Forty people snoring in their own beds. You cannot hear it from here, but I can.",
+    "objectives": [
+      {"type": "kill", "target": "lantern_wisp", "count": 8},
+      {"type": "kill", "target": "reed_wraith", "count": 10}
+    ],
+    "rewards": {"exp": 12800, "coins": 9000, "items": [{"id": "golden_potion", "qty": 10}]}
+  },
+  "loose_ends": {
+    "name": "Loose Ends",
+    "giver": "mentor_isolde",
+    "turn_in": "mentor_isolde",
+    "level": 27,
+    "after": [],
+    "desc": "Soon the Hall of Echoes will ask who you have been, so tidy up first. Let Sister Wren tell you how to begin again, in case you ever want to, and use a scroll on something you mean to keep. I will put the kettle on.",
+    "done_text": "Nothing rattling? Nothing forgotten? Then drink your tea. It is the last quiet cup for a while.",
+    "objectives": [
+      {"type": "talk", "target": "sister_wren"},
+      {"type": "do", "target": "scroll", "text": "Use a scroll on your gear"}
+    ],
+    "rewards": {"exp": 9000, "coins": 9000, "items": [{"id": "golden_potion", "qty": 10}, {"id": "violet_potion", "qty": 10}]}
   },
   "second_trial": {
     "name": "The Second Trial",
@@ -662,7 +1126,7 @@
     "desc": "Your bag is a disgrace. I can sew more pockets into it, but I need wax for the thread and clay for the buttons.",
     "done_text": "There. Eight more pockets on every side. Try not to fill them with moss.",
     "objectives": [{"type": "collect", "target": "honeycomb", "count": 10}, {"type": "collect", "target": "clay_core", "count": 10}],
-    "rewards": {"exp": 4000, "coins": 3000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+    "rewards": {"exp": 7000, "coins": 3000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
   },
   "bell_across_the_mist": {
     "name": "The Bell Across the Mist",
@@ -696,5 +1160,126 @@
     "done_text": "Ninety-six pockets, if you count the ones behind the others. Nobody ever has.",
     "objectives": [{"type": "collect", "target": "spirit_ribbon", "count": 15}, {"type": "collect", "target": "hollow_plate", "count": 15}],
     "rewards": {"exp": 420000, "coins": 240000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+  },
+  "where_things_wash_up": {
+    "name": "Where Things Wash Up",
+    "giver": "keeper_ashlin",
+    "turn_in": "keeper_marlo",
+    "level": 98,
+    "after": [],
+    "desc": "The brook behind the big tree runs all the way to a sea. This morning a bottle came up it. Against the water, dear. There was a light in it, and it was not one of ours. Whoever sent it needs help. Take the boat.",
+    "done_text": "You found the bottle? Good. I sent forty. Come in, wipe your feet, and do not step on anybody's memories.",
+    "objectives": [{"type": "talk", "target": "keeper_marlo"}],
+    "rewards": {"exp": 3600000, "coins": 900000, "items": [{"id": "dawn_elixir", "qty": 5}]}
+  },
+  "tea_for_nobody": {
+    "name": "Tea for Nobody",
+    "giver": "keeper_marlo",
+    "turn_in": "keeper_marlo",
+    "level": 99,
+    "after": ["where_things_wash_up"],
+    "desc": "Everything that people forget drifts to this shore, and we give it back. That is the job. But the crabs have moved into the good teapots and now they throw tea. Bring me twenty-five cups, and we can at least offer our guests something.",
+    "done_text": "Chipped, all of them. Good. A cup without a chip has never been to a proper party.",
+    "objectives": [{"type": "collect", "target": "chipped_cup", "count": 25}],
+    "rewards": {"exp": 2800000, "coins": 820000, "items": [{"id": "lighthouse_cocoa", "qty": 5}]}
+  },
+  "how_to_sink": {
+    "name": "How to Sink",
+    "giver": "old_finn",
+    "turn_in": "old_finn",
+    "level": 99,
+    "after": ["where_things_wash_up"],
+    "desc": "Going down is easy, everybody can do that. The trick is up. Jump, and then jump again, there is always more water to push against. Go to the Sunken Lane, and see off twenty of those socks while you practise.",
+    "done_text": "Not bad. You only looked frightened the first six times. Here, for the evenings.",
+    "objectives": [{"type": "visit", "target": "sunken_lane"}, {"type": "kill", "target": "sock_eel", "count": 20}],
+    "rewards": {"exp": 2800000, "coins": 800000, "items": [{"id": "fish_pie", "qty": 5}]}
+  },
+  "the_other_one": {
+    "name": "The Other One",
+    "giver": "halla",
+    "turn_in": "halla",
+    "level": 100,
+    "after": ["how_to_sink"],
+    "desc": "I have nine hundred and twelve socks in this hut, and every single one is a left. The rights have gone feral out in the lane. Twenty-five of them, please. I have a very long evening planned.",
+    "done_text": "A pair! Do you know how long it has been since I saw a pair? Do not look at me, I have sand in my eye.",
+    "objectives": [{"type": "collect", "target": "odd_sock", "count": 25}],
+    "rewards": {"exp": 3000000, "coins": 860000, "items": [{"id": "undertow_earring", "qty": 1}]}
+  },
+  "late_is_not_never": {
+    "name": "Late Is Not Never",
+    "giver": "postmistress_quince",
+    "turn_in": "postmistress_quince",
+    "level": 100,
+    "after": ["how_to_sink"],
+    "desc": "People write a letter, and then they lose their nerve. The letters come here. They have grown fins, which is against every regulation. Catch twenty-five of them and I will sort them.",
+    "done_text": "Hm. Yes. Three of these are for people you know, I think. Sit down a moment.",
+    "objectives": [{"type": "collect", "target": "unsent_letter", "count": 25}],
+    "rewards": {"exp": 3200000, "coins": 900000, "items": [{"id": "mirror_tonic", "qty": 2}]}
+  },
+  "three_letters": {
+    "name": "Three Letters",
+    "giver": "postmistress_quince",
+    "turn_in": "postmistress_quince",
+    "level": 100,
+    "after": ["late_is_not_never"],
+    "desc": "One for a bellkeeper across the mist. One for a gentleman who lives with the wind. One for your own Mentor, and that one is very old. They should have been sent years ago. You have legs. Would you?",
+    "done_text": "All three? What did she say, your Mentor? Nothing? For how long? Ah. Then it was the right letter. Take this, the mail seahorse is getting fat.",
+    "objectives": [{"type": "talk", "target": "bellkeeper_oriel"}, {"type": "talk", "target": "old_gale"}, {"type": "talk", "target": "mentor_isolde"}],
+    "rewards": {"exp": 3400000, "coins": 950000, "items": [{"id": "pearl_bridle", "qty": 1}]}
+  },
+  "somebody_left_it_on": {
+    "name": "Somebody Left It On",
+    "giver": "sunny",
+    "turn_in": "sunny",
+    "level": 100,
+    "after": ["the_other_one"],
+    "desc": "The lamps in the Drop were left on for people who were coming home late. Then nobody came, and they got cross. Can you bring me twenty-five fringes? Marlo says I may sit up with them until they feel better.",
+    "done_text": "They like it when I sing. I only know the one song. Do you think somebody is sitting up for me?",
+    "objectives": [{"type": "collect", "target": "lamp_fringe", "count": 25}],
+    "rewards": {"exp": 3600000, "coins": 980000, "items": [{"id": "dream_thread", "qty": 6}]}
+  },
+  "nobody_home": {
+    "name": "Nobody Home",
+    "giver": "old_finn",
+    "turn_in": "old_finn",
+    "level": 100,
+    "after": ["somebody_left_it_on"],
+    "desc": "I had a crew once. We dived for the old fair, and one evening we left the suits down there and went home and got old. The suits never noticed. They are still at work. Tell thirty of them the shift is over.",
+    "done_text": "I should have gone down and told them myself. Thank you. Number four was mine. Did he look well?",
+    "objectives": [{"type": "kill", "target": "hollow_diver", "count": 30}],
+    "rewards": {"exp": 4200000, "coins": 1050000, "items": [{"id": "weapon_scroll_10", "qty": 6}]}
+  },
+  "finders_keepers": {
+    "name": "Finders, Keepers",
+    "giver": "keeper_marlo",
+    "turn_in": "keeper_marlo",
+    "level": 100,
+    "after": ["somebody_left_it_on"],
+    "desc": "Madame Nacre has a rule: what lies on the floor is hers. Pearls, watches, a brass band. And names. Sunny's name lay on the floor for one minute, and she closed on it. She holds court behind the old fair. Ask nicely. Then ask the other way.",
+    "done_text": "She had already swapped it? For what? To whom? Oh. Oh no. Then it went out with the tide, and there is only one place the tide takes things.",
+    "objectives": [{"type": "kill", "target": "madame_nacre", "count": 1}],
+    "rewards": {"exp": 5200000, "coins": 1300000, "items": [{"id": "weapon_scroll_10", "qty": 6}, {"id": "dawn_elixir", "qty": 10}]}
+  },
+  "what_the_tide_forgot": {
+    "name": "What the Tide Forgot",
+    "giver": "keeper_marlo",
+    "turn_in": "keeper_marlo",
+    "level": 100,
+    "after": ["finders_keepers"],
+    "desc": "She is called Lethea. She is the oldest whale there is, and she used to carry the light herself, on her back, to bring the lost ones home. Then she forgot who they were, and now she swallows names to find out which one it was. You cannot win against a tide. But you can stand in it until it turns. Bring friends.",
+    "done_text": "She remembered? Do you hear that? No, listen. That is her, out past the reef. She is calling them all, one after the other. She has not missed one yet.",
+    "objectives": [{"type": "kill", "target": "lethea", "count": 1}],
+    "rewards": {"exp": 9000000, "coins": 2200000, "items": [{"id": "weapon_scroll_10", "qty": 10}, {"id": "dream_heart", "qty": 2}, {"id": "mirror_tonic", "qty": 3}]}
+  },
+  "a_red_door": {
+    "name": "A Red Door",
+    "giver": "sunny",
+    "turn_in": "sunny",
+    "level": 100,
+    "after": ["what_the_tide_forgot"],
+    "desc": "I heard it! She said it twice. My name is Wilhelmina, that is terrible, please go on saying Sunny. And the red door is in Hearthwick! Elder Maren lost a granddaughter in a fog, a long time ago. Time is strange out here. Would you go and ask if there is still supper?",
+    "done_text": "She said what? \"It is getting cold\"? That is what she always says. That is exactly what she always says. Will you walk with me? Not yet. In a minute. I want to look at the lamp once more.",
+    "objectives": [{"type": "talk", "target": "elder_maren"}],
+    "rewards": {"exp": 4000000, "coins": 1500000, "items": [{"id": "homelight_pendant", "qty": 1}]}
   }
 }

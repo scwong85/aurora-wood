@@ -66,12 +66,14 @@ func _main_menu() -> void:
 	var npc: Dictionary = DB.npcs[npc_id]
 	var hero: CharacterData = Game.hero
 	var options: Array = []
+	var offers: Array = []
 	for id: String in DB.quests:
 		var quest: Dictionary = DB.quests[id]
 		if quest["turn_in"] == npc_id and QuestLog.is_complete(hero, id):
 			options.append(["? " + str(quest["name"]), _finish_quest.bind(id)])
 		elif quest["giver"] == npc_id and QuestLog.is_available(hero, id):
-			options.append(["! " + str(quest["name"]), _offer_quest.bind(id)])
+			offers.append(["! " + str(quest["name"]), _offer_quest.bind(id)])
+	options.append_array(offers)
 	if npc.has("shop"):
 		options.append(["Shop", func() -> void: ui.open_shop(npc_id)])
 	for service: String in npc.get("services", []):
@@ -119,12 +121,18 @@ func _restart_course() -> void:
 func _offer_quest(id: String) -> void:
 	var quest: Dictionary = DB.quests[id]
 	var rewards: Dictionary = quest["rewards"]
-	_say("%s\n(%d EXP, %d coins)" % [quest["desc"], int(rewards["exp"]), int(rewards["coins"])], [
+	var gifts: PackedStringArray = ["%d EXP" % int(rewards["exp"]), "%d coins" % int(rewards["coins"])]
+	for reward: Dictionary in QuestLog.reward_items(Game.hero, id):
+		var qty: int = int(reward.get("qty", 1))
+		gifts.append(DB.item_name(str(reward["id"])) + ("" if qty == 1 else " x%d" % qty))
+	if rewards.has("expand"):
+		gifts.append("a bigger bag")
+	_say("%s\n(%s)" % [quest["desc"], ", ".join(gifts)], [
 		["Accept", func() -> void:
 			QuestLog.accept(Game.hero, id)
 			Sound.play("quest")
 			Game.toast("New quest: " + str(quest["name"]), Color("ffe07a"))
-			if quest["objectives"][0]["type"] == "visit" and quest["objectives"][0]["target"] == Game.hero.map_id:
+			if (quest["objectives"] as Array).any(func(goal: Dictionary) -> bool: return goal["type"] == "visit" and goal["target"] == Game.hero.map_id):
 				QuestLog.record(Game.hero, "visit", Game.hero.map_id)
 			Events.quests_changed.emit()
 			_main_menu()],
@@ -157,6 +165,7 @@ func _ride(town: String) -> void:
 	Game.hero.coins -= Game.travel_cost()
 	Events.inventory_changed.emit()
 	closed.emit()
+	Game.record_quest("do", "wagon")
 	Game.world.travel(town, "")
 
 

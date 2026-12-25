@@ -297,5 +297,6 @@
     "dawnwood_trousers",
     "dawnwood_boots",
     "dawnwood_gloves"
-  ]
+  ],
+  "driftlight_goods": ["dewdrop_tonic", "starflower_tea", "dawn_elixir", "clear_tonic", "town_scroll", "respawn_charm", "lighthouse_cocoa", "fish_pie", "undertow_earring", "weapon_scroll_60", "armor_scroll_60", "accessory_scroll_60"]
 }

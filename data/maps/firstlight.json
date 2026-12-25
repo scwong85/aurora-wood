@@ -13,7 +13,8 @@
   "ropes": [],
   "portals": [
     {"id": "north", "x": 62, "y": 20, "map": "the_observatory", "portal": "dawn"},
-    {"id": "west", "x": 3, "y": 20, "map": "lantern_thicket", "portal": "east"}
+    {"id": "west", "x": 3, "y": 20, "map": "lantern_thicket", "portal": "east"},
+    {"id": "brook", "x": 33, "y": 20, "map": "driftlight", "portal": "west", "requires": {"level": 98}}
   ],
   "spawns": [],
   "npcs": [
@@ -40,6 +41,8 @@
     {"id": "lantern_lily", "x": 52, "y": 20},
     {"id": "moss_stone", "x": 22, "y": 20},
     {"id": "campfire", "x": 36, "y": 20},
+    {"id": "rowboat", "x": 34, "y": 20, "scale": 0.8},
+    {"id": "message_bottles", "x": 28, "y": 20},
     {"id": "cart", "x": 57, "y": 20},
     {"id": "lantern_lily", "x": 28, "y": 16},
     {"id": "barrel", "x": 20, "y": 20},

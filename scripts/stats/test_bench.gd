@@ -42,6 +42,8 @@ static func rebuild(hero: CharacterData, class_id: String, level: int, spend: bo
 		_drop_unusable(hero)
 	if hero.level >= 60 and hero.inventory.count(Player.MOUNT_ITEM) == 0:
 		hero.inventory.add_id(Player.MOUNT_ITEM)
+	if hero.level >= 98 and hero.inventory.count(Player.SEA_MOUNT_ITEM) == 0:
+		hero.inventory.add_id(Player.SEA_MOUNT_ITEM)
 	hero.full_heal()
 
 
