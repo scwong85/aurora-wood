@@ -47,6 +47,7 @@ From then on you see each other wherever you are on the same map.
    the level for it goes in.
 
 - Everybody fights monsters of their own level and gets their own chest. Each friend adds 10% to EXP and to the chests. Monsters have more health.
+- **Test heroes** cannot come along. They can play with you everywhere else. If a test hero leads, nobody can go, so let another hero open the party.
 - The party shares its revives. Without any left, a fallen hero gets up when the others clear the area. The run ends when nobody stands.
 - When somebody uses an open gate, the party follows five seconds later, or at once when everybody has used it. Loot on the ground comes along.
 

@@ -21,6 +21,8 @@ func test_a_friend_cannot_claim_nonsense() -> void:
 	assert_eq(clean["gear"], {"top": "linen_shirt"})
 	assert_false(clean["ready"])
 	assert_eq(Party.tidy({})["name"], "Friend")
+	assert_false(Party.tidy({"test": "yes"})["test"])
+	assert_true(Party.tidy({"test": true})["test"])
 
 
 func test_only_real_items_are_traded() -> void:

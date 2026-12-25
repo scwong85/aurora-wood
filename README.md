@@ -145,7 +145,7 @@ Turn on **Test hero** when you create a hero. Test Tools then opens by itself, a
 - Heal, take coins and potions, or switch on **Never faint**
 - Go straight to any map, with its boss back
 
-Test heroes are marked on the title screen. Your other heroes never get these tools.
+Test heroes are marked on the title screen. They cannot enter the Shifting Wood, alone or with friends, nor the Wood of the Day. Your other heroes never get these tools.
 
 ## Controls
 

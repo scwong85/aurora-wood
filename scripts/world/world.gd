@@ -362,7 +362,10 @@ func keep_drops() -> void:
 
 
 func enter_dungeon(new_run: DungeonRun, friends: Array = [], starter: int = 0) -> void:
-	if _travelling:
+	var barred: bool = TestBench.active(Game.hero)
+	if barred:
+		Game.toast(TestBench.NO_WOOD, Color("ffd9a0"))
+	if _travelling or barred:
 		if new_run.shared:
 			Party.send("left")
 		return

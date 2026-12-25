@@ -258,7 +258,7 @@ func _on_led_by(id: int) -> void:
 # --- Who is who -----------------------------------------------------------------------------------
 
 func _stranger() -> Dictionary:
-	return {"name": "Friend", "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "map": "", "ready": false, "running": false, "direct": false}
+	return {"name": "Friend", "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "map": "", "ready": false, "running": false, "direct": false, "test": false}
 
 
 func _myself() -> Dictionary:
@@ -268,7 +268,7 @@ func _myself() -> Dictionary:
 	return {"name": Game.hero.name, "level": Game.hero.level, "class": Game.hero.class_id, "title": str(Game.hero.flags.get("title", "")), "look": Game.hero.look.duplicate(), "gear": gear,
 		"map": "wood" if Game.world != null and Game.world.run != null else str(Game.world.map.def["id"]) if Game.world != null and Game.world.map != null else Game.hero.map_id,
 		"ready": bool((members.get(me, {}) as Dictionary).get("ready", false)), "running": Game.world != null and Game.world.run != null,
-		"direct": wants_direct()}
+		"direct": wants_direct(), "test": TestBench.active(Game.hero)}
 
 
 func _introduce(target: int) -> void:
@@ -284,7 +284,7 @@ static func _is_on(value: Variant) -> bool:
 ## Takes only what fits from what a friend says about themselves.
 static func tidy(info: Dictionary) -> Dictionary:
 	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "map": "",
-		"ready": _is_on(info.get("ready")), "running": _is_on(info.get("running")), "direct": _is_on(info.get("direct"))}
+		"ready": _is_on(info.get("ready")), "running": _is_on(info.get("running")), "direct": _is_on(info.get("direct")), "test": _is_on(info.get("test"))}
 	if clean["name"] == "":
 		clean["name"] = "Friend"
 	if info.get("level") is int:
@@ -323,7 +323,7 @@ func _choose_lines() -> void:
 
 func set_ready(on: bool) -> void:
 	if together():
-		members[me]["ready"] = on
+		members[me]["ready"] = on and not TestBench.active(Game.hero)
 		_introduce(0)
 		changed.emit()
 
@@ -506,13 +506,16 @@ func ask_back(id: int) -> void:
 
 # --- Going into the wood together --------------------------------------------------------------------
 
-## Friends who are ready and strong enough for a part of the wood.
+## Friends who are ready and strong enough for a part of the wood. Test heroes stay outside.
 func coming(step: Dictionary) -> Array:
 	return friends().filter(func(id: int) -> bool:
-		return members[id]["ready"] and not members[id]["running"] and int(members[id]["level"]) >= int(step["level"]))
+		return members[id]["ready"] and not members[id]["test"] and not members[id]["running"] and int(members[id]["level"]) >= int(step["level"]))
 
 
 func start(step_id: String, depth: int) -> void:
+	if TestBench.active(Game.hero):
+		Game.toast(TestBench.NO_WOOD, Color("ffd9a0"))
+		return
 	var step: Dictionary = DungeonRun.steps().filter(func(s: Dictionary) -> bool: return s["id"] == step_id)[0]
 	var ids: Array = [me] + coming(step)
 	var run_seed: int = randi()
@@ -524,7 +527,7 @@ func _begin(starter: int, step_id: String, depth: int, run_seed: int, ids: Array
 	if not me in ids or Game.world == null or not DungeonRun.steps().any(func(s: Dictionary) -> bool: return s["id"] == step_id):
 		return
 	members[me]["ready"] = false
-	if Game.player.dead or Game.world.run != null:
+	if Game.player.dead or Game.world.run != null or TestBench.active(Game.hero):
 		send("left")
 		return
 	var run: DungeonRun = DungeonRun.create(step_id, Game.hero.level, clampi(depth, 1, 9999), run_seed, clampi(ids.size(), 1, HEROES), true)

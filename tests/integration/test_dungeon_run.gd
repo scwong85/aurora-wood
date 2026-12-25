@@ -115,3 +115,43 @@ func test_windows_open_and_make_things() -> void:
 	window._take_apart(index)
 	assert_eq(Game.hero.inventory.count("crystal_mail"), 0)
 	ui.close_all()
+
+
+func test_test_heroes_stay_outside() -> void:
+	await start("hearthwick", "vanguard", 40)
+	ui = GameUi.new()
+	ui.world = world
+	add_child(ui)
+	Game.hero.flags[TestBench.FLAG] = true
+	ui.open_dungeon()
+	await wait_process_frames(2)
+	assert_true(ui._window.find_children("*", "Button", true, false).all(func(button: Button) -> bool: return button.text != "Enter"))
+	ui.close_all()
+	world.enter_dungeon(DungeonRun.create("near", 40, 1, 3))
+	world.enter_dungeon(Records.daily_run(Game.hero))
+	await wait_physics_frames(60)
+	assert_null(world.run)
+	assert_eq(Game.hero.map_id, "hearthwick")
+
+
+func test_a_party_leaves_test_heroes_behind() -> void:
+	await start("hearthwick", "vanguard", 40)
+	ui = GameUi.new()
+	ui.world = world
+	add_child(ui)
+	Party._on_joined(1, "", [2.0, 3.0], 1)
+	for id: int in [2, 3]:
+		Party.members[id] = Party.tidy({"name": "Pip", "level": 50, "ready": true, "test": id == 3})
+	assert_eq(Party.coming(DungeonRun.steps()[0]), [2], "only the real hero")
+	Game.hero.flags[TestBench.FLAG] = true
+	Party.set_ready(true)
+	assert_false(Party.members[1]["ready"])
+	assert_true(Party.members[1]["test"], "friends are told")
+	ui.open_party()
+	await wait_process_frames(2)
+	assert_true(ui._window.find_children("*", "Button", true, false).all(func(button: Button) -> bool: return button.text != "Choose a way"))
+	Party.start("near", 1)
+	Party._begin(2, "near", 1, 7, [2, 1])
+	await wait_physics_frames(60)
+	assert_null(world.run, "neither as the one who leads nor when a friend calls")
+	Party.leave()

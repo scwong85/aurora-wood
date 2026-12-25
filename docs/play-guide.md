@@ -35,7 +35,7 @@ Who to look for on the way:
 | 14 to 20 | Dorrit, Jory and Pell in Lanternrest | The Old Mine, the wagon, playing with friends |
 | 20 to 30 | Jory, Dorrit, Kestrel, Tessa, Wren | A hat and two weapons for your job, and what ails Grandmother Oak |
 
-Not sure what to become? Create a **Test hero**. It can be any class at any level, right away.
+Not sure what to become? Create a **Test hero**. It can be any class at any level, right away. The Shifting Wood stays closed to test heroes.
 
 ## Controls
 

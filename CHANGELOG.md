@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.2
+
+- **Test heroes can no longer enter the Shifting Wood**, neither alone nor with a party, nor the Wood of the Day. The party window marks them
+
 ## 0.23.1
 
 - **Fixed:** after "Save and quit to title" while in a party, the title screen was frozen, so no hero could be chosen or made

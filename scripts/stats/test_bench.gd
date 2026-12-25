@@ -5,6 +5,7 @@ extends RefCounted
 const FLAG: String = "test_hero"
 const NO_FAINT: String = "no_faint"
 const BOTTLES: int = 50
+const NO_WOOD: String = "Test heroes cannot enter the Shifting Wood"
 
 
 static func active(hero: CharacterData) -> bool:
