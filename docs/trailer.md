@@ -19,6 +19,7 @@ It needs Linux with ffmpeg, `xvfb-run` and Godot 4.8 (`GODOT=/path/to/godot` if 
 - `tools/trailer/director.gd`: what happens in each shot.
 - `tools/trailer/make.py`: films the shots, then adds music and sound.
 
-A size taller than wide (`1080x1920`) makes a vertical film. Its shots still use the wide framing and need their own.
+A size taller than wide (`--size 1080x1920`) makes the vertical film for phones. It has its own camera positions (`TALL` in `director.gd`), a lower
+horizon, deeper ground for the captions, and monsters that stand closer together. Try changes at `540x960` first; full size films slowly.
 
 The music is the game's own, so everything in the trailer is free to publish; see `assets/audio/music/CREDITS.md`.

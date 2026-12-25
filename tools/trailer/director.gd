@@ -5,6 +5,14 @@ extends Node
 
 const TILE: float = 32.0
 const FPS: float = 60.0
+## A film that is taller than wide has its own framing: camera steps sideways and up in tiles, and zoom, from start to end of the shot.
+const TALL: Dictionary = {
+	"night": [0.0, 0.0, -1.7, 1.85, 2.5], "run": [-0.6, -0.6, -1.6, 2.0, 2.0], "skill": [-0.5, -0.5, -1.4, 1.9, 2.05],
+	"swim": [-0.8, -0.8, 0.0, 2.0, 1.85], "lethea": [-1.8, 4.6, -1.0, 1.8, 1.7], "nimbus": [-0.9, 0.0, -0.9, 1.7, 1.8],
+	"stargazer": [-0.5, -0.4, -0.9, 1.75, 1.9], "aurelion": [-0.2, -0.4, -0.6, 1.75, 2.0], "share": [-0.5, -0.7, -0.8, 1.75, 1.95],
+	"lanterns": [-6.4, 6.6, -0.7, 1.75, 1.75], "party": [0.0, -0.9, -0.9, 1.75, 2.1], "morning": [0.0, -0.6, -1.4, 2.0, 1.55],
+}
+const HORIZON: float = 120.0  # how much lower the hills stand in a tall film
 const NIGHT: Color = Color(0.3, 0.34, 0.6)
 const FRIENDS: Array = [["Tessa", "dawnkeeper", 4, 3], ["Bram", "titan", 2, 6], ["Pim", "starpiercer", 5, 9]]
 
@@ -38,7 +46,7 @@ func _ready() -> void:
 	for key: String in ["auto_hp", "auto_mp"]:
 		Settings.values[key] = 0.0
 	Events.settings_changed.emit()
-	Events.ultimate_cast.connect(func(id: String) -> void: if id == "dragonfall": _lines.add_child(CutIn.create(DB.skills[id])))
+	Events.ultimate_cast.connect(func(id: String) -> void: if id == "dragonfall": _announce(id))
 	process_priority = 100
 	var order: Dictionary = JSON.parse_string(OS.get_cmdline_user_args()[0])
 	shot = order["shot"]
@@ -67,7 +75,12 @@ func _process(_delta: float) -> void:
 		if _aim.is_valid():
 			_camera.global_position = (_aim.call() as Vector2).round()
 			_camera.offset = player.camera.offset * 0.7
-			var zoom: float = lerpf(_zoom.x, _zoom.y, clampf(_now() / length, 0.0, 1.0)) * (1.0 if wide else 1.25)
+			var share: float = clampf(_now() / length, 0.0, 1.0)
+			var zoom: float = lerpf(_zoom.x, _zoom.y, share)
+			if not wide:
+				var tall: Array = TALL[str(shot.get("kind", shot["id"]))]
+				_camera.global_position += Vector2(lerpf(tall[0], tall[1], share), tall[2]) * TILE
+				zoom = lerpf(tall[3], tall[4], share)
 			_camera.zoom = Vector2(zoom, zoom)
 	for id: int in _friends:
 		_tell(id)
@@ -76,6 +89,17 @@ func _process(_delta: float) -> void:
 		for drop: Drop in world.drops():
 			drop.visible = false
 	_show_captions(start + _now())
+
+
+## The band with the hero's face and the name of the skill, as in the game; smaller where the film is narrow.
+func _announce(skill: String) -> void:
+	var band: CutIn = CutIn.create(DB.skills[skill])
+	_lines.add_child(band)
+	if not wide:
+		band.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		band.scale = Vector2(0.72, 0.72)
+		band.position = Vector2(0, 190)
+		band.size = Vector2(1000, CutIn.TALL)
 
 
 ## Seconds since the shot began; negative before it.
@@ -98,17 +122,28 @@ func _roll(seconds: float) -> void:
 
 func _write_captions() -> void:
 	for line: Dictionary in captions:
-		var label: Label = UiTheme.label(line["text"], 46 if wide else 44, Color("fff6dc"), true)
+		var label: Label = UiTheme.label(line["text"] if wide else _in_two(line["text"]), 46 if wide else 44, Color("fff6dc"), true)
 		label.add_theme_constant_override("outline_size", 14)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		label.anchor_top = 0.8 if wide else 0.7
+		label.anchor_top = 0.8 if wide else 0.765
 		label.offset_top = 0
 		label.offset_left = 40
 		label.offset_right = -40
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_lines.add_child(label)
 		_words.append(label)
+
+
+## Breaks a longer line in the middle, so that no word stands alone.
+func _in_two(text: String) -> String:
+	if text.length() < 24:
+		return text
+	var best: int = -1
+	for i: int in text.length():
+		if text[i] == " " and (best < 0 or absi(i * 2 - text.length()) < absi(best * 2 - text.length())):
+			best = i
+	return text.left(best) + "\n" + text.substr(best + 1)
 
 
 func _show_captions(time: float) -> void:
@@ -130,10 +165,20 @@ func _cast_hero(job: String, level: int, look: Dictionary = {"skin": 0, "hair": 
 
 func _open(map: String, spot: Vector2, facing: int = 1) -> void:
 	hero.map_id = map
+	if not wide:
+		_dig(DB.maps[map])
 	Game.begin(hero, -1)
 	world = World.new()
 	add_child(world)
 	player = Game.player
+	if not wide:
+		for layer: Node in world.view.get_children():
+			if layer is Parallax2D:
+				for part: Node in layer.get_children():
+					if (layer as Parallax2D).scroll_scale == Vector2.ZERO:  # the sky reaches down to them
+						(part as Sprite2D).scale.y *= 1.5
+						continue
+					part.set("position", part.get("position") + Vector2(0, HORIZON))
 	_clear()
 	player.place(spot * TILE)
 	player.facing = facing
@@ -145,6 +190,14 @@ func _open(map: String, spot: Vector2, facing: int = 1) -> void:
 	_camera.make_current()
 	_aim = _follow.bind(Vector2(0, -56))
 	_hush_names()
+
+
+## More ground below the map, where a tall film has its words.
+func _dig(map: Dictionary) -> void:
+	for ground: Array in map["solids"]:
+		if ground[1] + ground[3] >= map["size"][1]:
+			ground[3] += 10
+	map["size"][1] += 10
 
 
 func _clear() -> void:
@@ -330,7 +383,7 @@ func _film_skill() -> void:
 		spot = Vector2(begin[0], begin[1]) + Vector2(4, 0)
 	_open(shot["map"], spot)
 	for i: int in 5:
-		var foe: Monster = _foe(shot["foes"], spot + Vector2(3.2 + i * 1.7, 0))
+		var foe: Monster = _foe(shot["foes"], spot + Vector2(3.2 + i * 1.7, 0) if wide else spot + Vector2(2.6 + i * 1.2, 0))
 		foe.span = Vector2(foe.position.x - 6.0, foe.position.x + 6.0)
 	_zoom = Vector2(1.95, 2.1)
 	_aim = _hold.bind(spot + Vector2(3.6, -2.4))
