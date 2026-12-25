@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Films and cuts the trailer: tools/trailer/make.py OUT_DIR [--size 960x540] [--jobs 3] [shot ...]
+"""Films and cuts the trailer: tools/trailer/make.py OUT_DIR [--size 1280x720] [--jobs 3] [shot ...]
 
 Every shot is filmed by its own run of the game (director.gd) and kept in OUT_DIR, so one shot can be filmed again without
 the others. The cut follows the beat of the music; shots.json says how many beats each shot lasts.
@@ -30,14 +30,28 @@ def run(command, **more):
         sys.exit(f"{command[0]} failed:\n{done.stderr[-3000:]}")
     return done
 
-def film(row, plan, out, size, quality):
+def stage(out, size):
+    """The movie writer films in the window size of the project, so the game runs from a folder of links with another project file."""
+    place = out / f"stage_{size}"
+    shutil.rmtree(place, ignore_errors=True)
+    place.mkdir(parents=True)
+    for item in ROOT.iterdir():
+        if item.name not in ("project.godot", ".git"):
+            (place / item.name).symlink_to(item)
+    text = (ROOT / "project.godot").read_text()
+    for name, value in zip(("width", "height"), size.split("x")):
+        text, times = re.subn(rf"(window/size/viewport_{name}=)\d+", rf"\g<1>{value}", text)
+        assert times == 1
+    (place / "project.godot").write_text(text)
+    return place
+
+def film(row, plan, out, place, size, quality):
     name = row["shot"]["id"]
     raw = out / f"raw_{name}"
     shutil.rmtree(raw, ignore_errors=True)
     raw.mkdir(parents=True)
-    wide = int(size.split("x")[0]) > int(size.split("x")[1])
-    order = json.dumps({**row, "captions": plan["captions"], "wide": wide})
-    done = subprocess.run(["xvfb-run", "-a", "-s", f"-screen 0 {size}x24", os.environ.get("GODOT", "godot"), "--path", str(ROOT), "--rendering-driver", "opengl3",
+    order = json.dumps({**row, "captions": plan["captions"], "size": size.split("x")})
+    done = subprocess.run(["xvfb-run", "-a", "-s", f"-screen 0 {size}x24", os.environ.get("GODOT", "godot"), "--path", str(place), "--rendering-driver", "opengl3",
         "--resolution", size, "--fixed-fps", "60", "--write-movie", str(raw / "f.png"), "res://tools/trailer/director.tscn", "--", order],
         capture_output=True, text=True, timeout=1500)
     text = done.stdout + done.stderr
@@ -76,7 +90,7 @@ def cut(rows, plan, out, target, quality):
 def main():
     options = argparse.ArgumentParser()
     options.add_argument("out", type=Path)
-    options.add_argument("--size", default="960x540")
+    options.add_argument("--size", default="1280x720")
     options.add_argument("--jobs", type=int, default=3)
     options.add_argument("--quality", type=int, default=20)
     options.add_argument("shots", nargs="*")
@@ -85,8 +99,10 @@ def main():
     rows = timeline(plan)
     args.out.mkdir(parents=True, exist_ok=True)
     wanted = [row for row in rows if (row["shot"]["id"] in args.shots if args.shots else True)]
+    place = stage(args.out.resolve(), args.size)
     with ThreadPoolExecutor(args.jobs) as pool:
-        list(pool.map(lambda row: film(row, plan, args.out, args.size, 12), wanted))
+        list(pool.map(lambda row: film(row, plan, args.out.resolve(), place, args.size, 12), wanted))
+    shutil.rmtree(place)
     if all((args.out / f"{row['shot']['id']}.mp4").exists() for row in rows):
         cut(rows, plan, args.out, args.out / f"AuroraWood-trailer-{args.size}.mp4", args.quality)
         print("cut", args.out / f"AuroraWood-trailer-{args.size}.mp4")

@@ -38,16 +38,16 @@ func _ready() -> void:
 	for key: String in ["auto_hp", "auto_mp"]:
 		Settings.values[key] = 0.0
 	Events.settings_changed.emit()
-	Events.ultimate_cast.connect(func(id: String) -> void: _lines.add_child(CutIn.create(DB.skills[id])))
+	Events.ultimate_cast.connect(func(id: String) -> void: if id == "dragonfall": _lines.add_child(CutIn.create(DB.skills[id])))
 	process_priority = 100
 	var order: Dictionary = JSON.parse_string(OS.get_cmdline_user_args()[0])
 	shot = order["shot"]
 	start = order["start"]
 	length = order["length"]
 	captions = order["captions"]
-	wide = order["wide"]
-	if not wide:
-		get_tree().root.content_scale_size = Vector2i(720, 1280)
+	var size: Vector2i = Vector2i(int(order["size"][0]), int(order["size"][1]))
+	wide = size.x > size.y
+	get_tree().root.content_scale_size = Vector2i(1280, 720) if wide else Vector2i(720, 1280)
 	_lines.layer = 50
 	add_child(_lines)
 	_write_captions()
@@ -154,7 +154,7 @@ func _clear() -> void:
 
 
 func _follow(offset: Vector2) -> Vector2:
-	return player.get_global_transform_interpolated().origin + offset
+	return player.global_position + offset
 
 
 func _hold(tiles: Vector2) -> Vector2:
@@ -165,6 +165,12 @@ func _foe(id: String, tiles: Vector2, facing: int = -1) -> Monster:
 	var monster: Monster = world.spawn_monster(id, tiles * TILE)
 	monster.facing = facing
 	return monster
+
+
+## Lives here, and has nothing against the hero.
+func _calm(monster: Monster) -> void:
+	monster.def = monster.def.duplicate()
+	monster.def["aggro"] = 0
 
 
 func _use(skill: String) -> void:
@@ -296,23 +302,28 @@ func _go_dark(index: int, moment: float) -> void:
 ## One of four strides on the way, better dressed each time.
 func _film_run() -> void:
 	_cast_hero(shot["job"], int(shot["level"]))
-	_open(shot["map"], Vector2(shot["x"], shot["y"]) - Vector2(5, 0))
+	_open(shot["map"], Vector2(shot["x"], shot["y"]) - Vector2(8.4 if shot.get("mount", false) else 5.4, 0))
 	_zoom = Vector2(2.0, 2.0)
-	_aim = _follow.bind(Vector2(60, -62))
-	_roll(0.9)
+	var level: float = (float(shot["y"]) - 1.7) * TILE
+	_aim = func() -> Vector2: return Vector2(player.global_position.x + 50.0, level)
+	_roll(1.1)
 	if shot.get("mount", false):
 		player.toggle_mount()
-	await _at(-0.6)
+	Engine.time_scale = 1.7  # a trailer has no time to walk
+	await _at(-0.5)
 	Input.action_press("move_right")
-	await _at(0.2)
+	# Off the ledge, wherever the hero is by then.
+	while player.global_position.x < (float(shot["x"]) - 0.6) * TILE and _now() < length:
+		await get_tree().process_frame
 	Input.action_press("jump")
-	await _at(0.5)
-	Input.action_release("jump")
 
 
 ## One job, one skill, right on the beat.
 func _film_skill() -> void:
-	_cast_hero(shot["job"], 100, {"skin": hash(shot["id"]) % 4, "hair": hash(shot["id"]) % 6, "hair_color": hash(shot["id"]) % 11})
+	if shot["job"] == "wyrmlord":
+		_cast_hero("wyrmlord", 100)  # the hero of the whole trailer
+	else:
+		_cast_hero(shot["job"], 100, {"skin": hash(shot["id"]) % 4, "hair": hash(shot["id"]) % 6, "hair_color": hash(shot["id"]) % 11})
 	var spot: Vector2 = Vector2(shot["x"], shot["y"])
 	if spot == Vector2.ZERO:
 		var begin: Array = DB.maps[shot["map"]]["start"]
@@ -334,13 +345,14 @@ func _film_skill() -> void:
 func _film_swim() -> void:
 	_cast_hero("wyrmlord", 100)
 	_open("unsent_reef", Vector2(43, 36))
-	for at: Vector2 in [Vector2(56, 34), Vector2(60, 38), Vector2(53, 39)]:
-		_foe("letter_ray", at)
-	_foe("lampshade_jelly", Vector2(58, 32))
-	_zoom = Vector2(1.6, 1.5)
+	for at: Vector2 in [Vector2(53, 33), Vector2(58, 32.5), Vector2(51, 40.5), Vector2(56, 40.5)]:
+		_calm(_foe("letter_ray", at))
+	_calm(_foe("lampshade_jelly", Vector2(55, 38.5)))
+	_zoom = Vector2(1.9, 1.75)
 	_aim = _follow.bind(Vector2(80, -30))
 	_roll(1.1)
 	player.toggle_mount()
+	Engine.time_scale = 1.35
 	await _at(-0.8)
 	Input.action_press("move_right")
 	for i: int in 8:
@@ -360,17 +372,29 @@ func _film_lethea() -> void:
 	whale.texture = load(Monster.DIR + "lethea.png")
 	whale.hframes = 6
 	whale.vframes = 2
-	whale.scale = Vector2.ONE * 660.0 / (whale.texture.get_width() / 6.0)
-	whale.position = Vector2(42.0, 12.6) * TILE
+	whale.scale = Vector2.ONE * 600.0 / (whale.texture.get_width() / 6.0)
 	whale.flip_h = true
-	whale.z_index = -10
 	whale.modulate = Color(0.12, 0.15, 0.3, 0.55)
-	world.add_child(whale)
+	# Only what is above the water shows.
+	var sea: Control = Control.new()
+	sea.clip_contents = true
+	sea.size = Vector2(1000, 900)
+	sea.position = Vector2(36.4 * TILE, 15.7 * TILE - 900.0)
+	sea.z_index = -10
+	sea.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sea.add_child(whale)
+	world.add_child(sea)
+	var foam: Line2D = Line2D.new()
+	foam.width = 5.0
+	foam.default_color = Color(1.6, 1.8, 1.5, 0.6)
+	foam.z_index = -9
+	world.add_child(foam)
 	var top: Vector2 = Vector2(35.0, 11.2) * TILE
 	var lamp: PointLight2D = _light(top / TILE, Color("ffe2a0"), 1.6, 0.9)
+	_light(Vector2(29.5, 16.8), Color("ffd9a0"), 1.2, 0.5)
 	lamp.position = top
 	var beam: Polygon2D = Polygon2D.new()
-	beam.polygon = PackedVector2Array([Vector2(0, -5), Vector2(620, -120), Vector2(620, 120), Vector2(0, 5)])
+	beam.polygon = PackedVector2Array([Vector2(0, -5), Vector2(680, -190), Vector2(680, 190), Vector2(0, 5)])
 	beam.vertex_colors = PackedColorArray([Color(1, 0.93, 0.7, 0.75), Color(1, 0.93, 0.7, 0.0), Color(1, 0.93, 0.7, 0.0), Color(1, 0.93, 0.7, 0.75)])
 	beam.position = top
 	beam.z_index = -8
@@ -385,9 +409,12 @@ func _film_lethea() -> void:
 		var turn: float = clampf(_now() / 0.95, 0.0, 1.0)
 		beam.rotation = lerpf(-PI * 0.95, 0.12, ease(turn, -1.8))
 		whale.frame = floori(maxf(0.0, _now() + 1.0) * 5.0) % 4
-		whale.position.y = 12.6 * TILE + sin(_now() * 1.6) * 5.0
+		whale.position = Vector2(43.6 * TILE, 11.7 * TILE + lerpf(60.0, 0.0, turn) + sin(_now() * 1.6) * 5.0) - sea.position
+		foam.clear_points()
+		for i: int in 40:
+			foam.add_point(Vector2(37.4 * TILE + i * 11.0, 15.7 * TILE + sin(i * 0.9 + _now() * 5.0) * 2.5))
 		var seen: float = smoothstep(0.75, 1.0, turn)
-		whale.modulate = Color(0.12, 0.15, 0.3, 0.55).lerp(Color(2.6, 2.5, 2.4, 1.0), seen)
+		whale.modulate = Color(0.12, 0.15, 0.3, 0.55).lerp(Color(3.2, 2.9, 1.8, 1.0), seen)
 		if turn >= 1.0 and not beam.has_meta("cry"):
 			beam.set_meta("cry", true)
 			_deep_cry()
@@ -409,8 +436,8 @@ func _film_nimbus() -> void:
 	_cast_hero("wyrmlord", 100)
 	_open("eye_of_the_storm", Vector2(32, 20))
 	var boss: Monster = _foe("nimbus", Vector2(40, 20))
-	_zoom = Vector2(1.5, 1.62)
-	_aim = _hold.bind(Vector2(36.5, 16.4))
+	_zoom = Vector2(1.75, 1.9)
+	_aim = _hold.bind(Vector2(36.8, 17.0))
 	_roll(1.3)
 	await _at(-0.62)
 	_boss_does(boss, "line")
@@ -425,8 +452,8 @@ func _film_stargazer() -> void:
 	_cast_hero("wyrmlord", 100)
 	_open("the_observatory", Vector2(24, 20))
 	var boss: Monster = _foe("stargazer", Vector2(32, 20))
-	_zoom = Vector2(1.5, 1.6)
-	_aim = _hold.bind(Vector2(28.5, 16.4))
+	_zoom = Vector2(1.75, 1.9)
+	_aim = _hold.bind(Vector2(28.4, 17.0))
 	_roll(1.4)
 	await _at(-0.8)
 	_boss_does(boss, "curtain")
@@ -443,7 +470,7 @@ func _film_aurelion() -> void:
 	_cast_hero("wyrmlord", 100)
 	_open("antler_crown", Vector2(28, 20))
 	var boss: Monster = _foe("aurelion", Vector2(34, 20))
-	_zoom = Vector2(1.5, 1.75)
+	_zoom = Vector2(1.65, 1.95)
 	_aim = _hold.bind(Vector2(32, 16.4))
 	_roll(1.4)
 	await _at(-0.5)
@@ -494,15 +521,15 @@ func _walk_friend(id: int, to: float, from: float, until: float) -> void:
 
 ## Heart lanterns keep the boss safe until all of them are broken.
 func _film_lanterns() -> void:
-	_party_scene("dreaming_roots", Vector2(23.5, 20), [[37.6, 20.0, -1, "idle"], [27.2, 20.0, 1, "idle"], [34.6, 20.0, 1, "idle"]])
+	_party_scene("dreaming_roots", Vector2(21.0, 20), [[41.4, 20.0, -1, "idle"], [27.0, 20.0, -1, "idle"], [35.6, 20.0, 1, "idle"]])
 	var boss: Monster = _foe("nidra", Vector2(31, 20))
 	var wards: Array[Monster] = []
-	for x: float in [25.2, 28.8, 35.0, 36.8]:
+	for x: float in [23.0, 25.0, 37.6, 39.4]:
 		var ward: Monster = _foe("heart_ward", Vector2(x, 20))
 		ward.hp = 1
 		wards.append(ward)
-	_zoom = Vector2(1.5, 1.6)
-	_aim = _hold.bind(Vector2(30.8, 16.4))
+	_zoom = Vector2(1.6, 1.75)
+	_aim = _hold.bind(Vector2(31.2, 16.8))
 	_roll(1.4)
 	_break(wards[0], 1, "skewer", 0.12)
 	_break(wards[1], 3, "titans_blow", 0.4)
@@ -516,7 +543,8 @@ func _film_lanterns() -> void:
 func _break(ward: Monster, by: int, skill: String, moment: float) -> void:
 	await _at(moment - 0.2)
 	if by == 1:
-		_use(skill)
+		player.swing("stab", 0.4)
+		Sound.play("blade_thrust")
 	else:
 		_friend_casts(by, skill)
 	await _at(moment)
@@ -553,22 +581,24 @@ func _film_party() -> void:
 		_friends[id][3] = "dance"
 
 
-## The morning comes back, and everybody is asleep for it.
+## The morning comes back to the place where the trailer began, and everybody is asleep for it.
 func _film_morning() -> void:
-	_party_scene("firstlight", Vector2(34.4, 20), [[32.6, 20.0, 1, "nap"], [38.2, 20.0, -1, "sit"], [40.2, 20.0, -1, "nap"]])
+	DB.maps["hearthwick"]["props"].append({"id": "campfire", "x": 27.5, "y": 20})
+	_party_scene("hearthwick", Vector2(25.6, 20), [[23.8, 20.0, 1, "nap"], [29.6, 20.0, -1, "sit"], [31.6, 20.0, -1, "nap"]])
 	get_tree().call_group("npcs", "hide")
-	_dusk(Color(0.36, 0.38, 0.62))
-	_light(Vector2(36, 19.3), Color("ff9a4a"), 1.8, 0.8)
-	var sun: PointLight2D = _light(Vector2(36, 15.5), Color("ffd9a0"), 7.0, 0.0)
-	_zoom = Vector2(1.95, 1.5)
-	_aim = func() -> Vector2: return _hold(Vector2(36.4, 17.4)).lerp(_hold(Vector2(35.6, 14.6)), smoothstep(0.0, 1.0, _now() / (length * 0.75)))
+	_dusk(NIGHT)
+	var fire: PointLight2D = _light(Vector2(27.5, 19.3), Color("ff9a4a"), 1.7, 0.7)
+	var sun: PointLight2D = _light(Vector2(36, 12), Color("ffd08a"), 9.0, 0.0)
+	_zoom = Vector2(2.4, 1.6)
+	_aim = func() -> Vector2: return _hold(Vector2(27.6, 17.7)).lerp(_hold(Vector2(28.4, 15.2)), smoothstep(0.0, 1.0, _now() / (length * 0.7)))
 	_make_logo()
 	_roll(1.0)
 	player.gesture("nap")
 	await _at(-0.3)
 	var dawn: Tween = create_tween().set_parallel()
-	dawn.tween_property(shade, "color", Color(1.0, 0.93, 0.84), 2.0).set_trans(Tween.TRANS_SINE)
-	dawn.tween_property(sun, "energy", 0.3, 2.2)
+	dawn.tween_property(shade, "color", Color(1.0, 0.92, 0.82), 1.9).set_trans(Tween.TRANS_SINE)
+	dawn.tween_property(fire, "energy", 0.0, 1.5)
+	dawn.tween_property(sun, "energy", 0.35, 2.2)
 	await _at(1.75)
 	var rise: Tween = create_tween().set_parallel()
 	rise.tween_property(_logo, "modulate:a", 1.0, 0.45)
