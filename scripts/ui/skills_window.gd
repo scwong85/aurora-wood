@@ -118,6 +118,7 @@ func _learn(times: int = 1) -> void:
 	var learned: int = 0
 	while learned < times and Game.hero.learn(_picked):
 		learned += 1
+		Game.record_quest("do", "skill")
 	if learned > 0:
 		Sound.play("buff")
 		Events.stats_changed.emit()

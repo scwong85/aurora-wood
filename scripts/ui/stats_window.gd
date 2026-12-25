@@ -59,9 +59,11 @@ func _fill() -> void:
 
 func _spend(stat: String, amount: int) -> void:
 	if Game.hero.allocate(stat, amount):
+		Game.record_quest("do", "stat")
 		Events.stats_changed.emit()
 
 
 func _auto() -> void:
 	Game.hero.auto_assign()
+	Game.record_quest("do", "stat")
 	Events.stats_changed.emit()
