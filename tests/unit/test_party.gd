@@ -124,3 +124,73 @@ func test_a_fall_can_be_undone() -> void:
 	Game.undo_death("hearthwick")
 	assert_eq(Game.hero.exp_points, 50, "only once")
 	Game.hero = before
+
+
+## Two friends on one computer. The relay between them is slow, as real ones are.
+func _pair() -> Dictionary:
+	var world: Dictionary = {"mail": [], "heard": {1: [], 2: []}, "links": {}}
+	for id: int in [1, 2]:
+		var links: DirectLinks = DirectLinks.new()
+		links.me = id
+		links.relay = func(kind: String, parts: Array, target: int) -> void: world["mail"].append([Time.get_ticks_msec() + 30, id, target, kind, parts])
+		links.received.connect(func(_from: int, message: Array) -> void: world["heard"][id].append(message[0]))
+		add_child_autofree(links)
+		world["links"][id] = links
+	for id: int in [1, 2]:
+		world["links"][id].want([3 - id])
+	return world
+
+
+func _deliver(world: Dictionary) -> void:
+	while not world["mail"].is_empty() and world["mail"][0][0] <= Time.get_ticks_msec():
+		var letter: Array = world["mail"].pop_front()
+		var links: DirectLinks = world["links"][letter[2]]
+		var parts: Array = letter[4]
+		match letter[3]:
+			"rtc": links.hear(letter[1], parts[0], parts[1], parts[2])
+			"late": links.hear_late(letter[1], parts[0], parts[1], parts[2])
+			_: world["heard"][letter[2]].append(parts[0])
+
+
+func test_direct_lines_lose_nothing_when_they_come_and_go() -> void:
+	assert_true(DirectLinks.possible(), "the library is there")
+	var servers: Array = DB.net["stun"]
+	DB.net["stun"] = []
+	var world: Dictionary = _pair()
+	var links: Dictionary = world["links"]
+	var count: Array = [0]
+	var talk: Callable = func() -> void:
+		count[0] += 1
+		for id: int in [1, 2]:
+			if not links[id].send(3 - id, [count[0]], false):
+				links[id].relay.call("plain", [count[0]], 3 - id)
+	for round_number: int in 2:
+		await _real_time(func() -> bool:
+			_deliver(world)
+			talk.call()
+			return links[1].is_open(2) and links[2].is_open(1))
+		assert_true(links[1].is_open(2), "direct, time %d" % round_number)
+		for i: int in 60:
+			_deliver(world)
+			talk.call()
+			OS.delay_msec(2)
+			await get_tree().process_frame
+		# The line dies without a word: one side only notices that it has become quiet.
+		links[1]._friends[2].line.close()
+		for i: int in 5:
+			talk.call()
+		await _real_time(func() -> bool:
+			_deliver(world)
+			talk.call()
+			return not links[1].is_open(2) and not links[2].is_open(1))
+		assert_false(links[1].is_open(2))
+		links[1]._friends[2].pause = 0.0
+	await _real_time(func() -> bool:
+		_deliver(world)
+		return world["heard"][1].size() >= count[0] and world["heard"][2].size() >= count[0])
+	for id: int in [1, 2]:
+		assert_eq(world["heard"][id], range(1, count[0] + 1), "every message once and in order")
+	await wait_process_frames(2)
+	for complaint: Variant in get_errors():
+		complaint.handled = true  # the library says so when a line is cut
+	DB.net["stun"] = servers

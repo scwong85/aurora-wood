@@ -45,8 +45,22 @@ From then on you see each other wherever you are on the same map.
 - Healing skills and holy ground heal friends too.
 - If somebody leaves, the others play on, in the wood as well. If the hero who leads leaves, the next one leads. Only on the same Wi-Fi does the
   party end with the hero who opened it, because everything runs through that game.
+- **Direct lines** are an option in the party window, see below.
 - After a lost connection the window still has the code. Join again with it while somebody is in the party.
 - Everybody needs the same version of the game.
+
+### Direct lines
+
+Over the internet, everything normally goes through the relay. With **Direct lines: on** in the party window, two games talk to each other without the
+detour (WebRTC). That can be faster, and it saves the traffic of the relay.
+
+- You still meet with the same six-digit code. The relay introduces the games to each other.
+- It is off at first, and both friends have to turn it on. You then see each other's internet address, so use it with people you trust.
+- The party window shows the delay to each friend, and "direct" when the line is direct.
+- It does not work in every network. Then those two stay on the relay, without any loss, and the game tries again a few times. Each pair is on its own:
+  two of you can be direct while the third is not.
+- It works in browsers, on Windows, Linux, macOS and Android, and between them.
+- To find its own address, a game asks the public server in `data/net.json` (`stun`), run by Cloudflare. Nothing about you or your hero is sent there.
 
 ### On the same Wi-Fi
 
@@ -65,6 +79,7 @@ Render reads `render.yaml` from this repository.
 
 1. Create an account at [render.com](https://render.com) and connect it to GitHub.
 2. **New**, **Blueprint**, and choose this repository. Confirm the service `aurora-wood-relay`.
+   The server stands in Frankfurt. For another region, change `region` in `render.yaml` first; it cannot be changed later.
 3. When it is live, copy its address, for example `https://aurora-wood-relay-xxxx.onrender.com`. Opening it in a browser shows "Aurora Wood relay".
 
 A free server [falls asleep after 15 minutes without players](https://render.com/docs/your-first-deploy) and needs about a minute to wake up. The
@@ -107,7 +122,8 @@ Put the address into `data/net.json` and build the game. Everybody with that bui
 ```json
 {
   "relay": "https://aurora-wood-relay-xxxx.onrender.com",
-  "lan_port": 8910
+  "lan_port": 8910,
+  "stun": ["stun:stun.cloudflare.com:3478"]
 }
 ```
 
@@ -132,6 +148,9 @@ To try a server without a new build, type its address into **Play with friends**
 
 - The relay understands four JSON messages (`create`, `join`, `ping` and its answers) and passes binary frames on. Byte 0 is the receiver, and becomes
   the sender. The rest is a Godot array without objects. `Party.SHAPES` lists every message; anything that does not fit is dropped.
+- `DirectLinks` keeps the WebRTC lines. Reliable messages are numbered and confirmed. When a line breaks or is silent for 1.5 seconds, what was not
+  confirmed goes out again over the relay, and doubles are dropped. Only the places of heroes and monsters may get lost, because the next message
+  replaces them.
 - The relay names the hero who leads, and the next one when they leave. A party on the internet lasts until it is empty.
 - **One game runs each map:** the one that was there first. It moves the monsters and sends what has changed up to 12 times a second, 10 bytes for
   a monster. When it leaves, or is silent for 2.5 seconds, the next hero on the map takes over with the same monsters where they are. Every change

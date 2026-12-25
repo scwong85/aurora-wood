@@ -115,7 +115,8 @@ Play:
 .\build\windows\AuroraWood.exe
 ```
 
-The game is a single file that you can copy anywhere. It is not code-signed, so on another computer Windows may show a
+To copy the game, take `AuroraWood.exe` and the `libwebrtc_native` DLL beside it. The DLL is for direct lines between
+friends; without it the rest of the game works. The game is not code-signed, so on another computer Windows may show a
 SmartScreen box: choose **More info**, then **Run anyway**.
 
 ## Web
@@ -352,3 +353,10 @@ Turn on **Settings > Frame rate** in the game. It should match your screen, usua
 | `App not installed` on the phone | An older copy with another key is installed, or the version code is lower. Export your heroes, then uninstall it |
 | Blank page or an error about a file in the browser | Start the local server, and open the `http://` address instead of the file |
 | `godot: command not found` | Add Godot's folder to `PATH`, or on Windows set `$godot` again |
+
+## The WebRTC library
+
+`addons/webrtc_native` lets friends connect [directly](coop.md#direct-lines). It comes from the official
+[webrtc-native 1.2.2](https://github.com/godotengine/webrtc-native/releases/tag/1.2.2-stable) release (MIT; the other licences are in the folder), with only the
+files for Windows, Linux, macOS and Android. To update it, copy the same four libraries from a newer release and keep our `webrtc_native.gdextension`.
+Browsers have WebRTC built in, so the web version does not include it.

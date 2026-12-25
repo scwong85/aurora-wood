@@ -27,7 +27,8 @@ const SHAPES: Dictionary = {
 	"look": [TYPE_STRING, TYPE_INT, TYPE_STRING, TYPE_VECTOR2, TYPE_INT], "fly": [TYPE_STRING, TYPE_INT, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_FLOAT],
 	"pillar": [TYPE_VECTOR2], "heal": [TYPE_FLOAT, TYPE_RECT2], "onward": [], "countdown": [TYPE_FLOAT], "area": [TYPE_INT],
 	"rise": [], "risen": [TYPE_INT, TYPE_INT], "over": [], "left": [],
-	"help": [], "call": [TYPE_INT],
+	"help": [], "call": [TYPE_INT], "ping": [TYPE_INT], "pong": [TYPE_INT],
+	"rtc": [TYPE_INT, TYPE_STRING, TYPE_ARRAY], "late": [TYPE_INT, TYPE_INT, TYPE_ARRAY],
 }
 
 var state: State = State.ALONE
@@ -42,6 +43,10 @@ var addresses: Array[String] = []
 var members: Dictionary = {}
 ## Number -> which map a friend is on, as SharedMap.place.
 var places: Dictionary = {}
+## Number -> milliseconds there and back, over whichever line is in use.
+var delays: Dictionary = {}
+var _direct: DirectLinks = null
+var _ping: float = 0.0
 var _link: NetLink = null
 var _lan: LanRelay = null
 var _known: String = ""
@@ -145,6 +150,11 @@ func _call(url: String, code: String, patience: float, keep: bool = false) -> vo
 
 
 func leave() -> void:
+	if _direct != null:
+		remove_child(_direct)  # says goodbye
+		_direct.queue_free()
+		_direct = null
+	delays.clear()
 	if _link != null:
 		_link.hang_up()
 		_link.queue_free()
@@ -184,6 +194,15 @@ func _on_joined(id: int, code: String, peers: Array, led: int) -> void:
 	for peer: Variant in peers:
 		if peer is float and int(peer) in range(1, HEROES + 1):
 			members[int(peer)] = _stranger()
+	if room != "" and DirectLinks.possible():
+		_direct = DirectLinks.new()
+		_direct.me = me
+		_direct.relay = func(kind: String, parts: Array, target: int) -> void:
+			if _link != null:
+				_link.send(target, [kind] + parts)
+		_direct.received.connect(_on_received)
+		_direct.changed.connect(changed.emit)
+		add_child(_direct)
 	_introduce(0)
 	if Game.world != null:
 		Game.world.party_begins()
@@ -207,6 +226,9 @@ func _on_peer_left(id: int) -> void:
 	Game.toast(str(members[id]["name"]) + " has left the party", Color("ffd9a0"))
 	members.erase(id)
 	places.erase(id)
+	delays.erase(id)
+	if _direct != null:
+		_direct.forget(id)
 	if _shared() != null:
 		_shared().gone(id)
 	changed.emit()
@@ -222,7 +244,7 @@ func _on_led_by(id: int) -> void:
 # --- Who is who -----------------------------------------------------------------------------------
 
 func _stranger() -> Dictionary:
-	return {"name": "Friend", "level": 1, "class": "novice", "look": {}, "gear": {}, "map": "", "ready": false, "running": false}
+	return {"name": "Friend", "level": 1, "class": "novice", "look": {}, "gear": {}, "map": "", "ready": false, "running": false, "direct": false}
 
 
 func _myself() -> Dictionary:
@@ -231,7 +253,8 @@ func _myself() -> Dictionary:
 		gear[slot] = str(Game.hero.equipment[slot]["id"])
 	return {"name": Game.hero.name, "level": Game.hero.level, "class": Game.hero.class_id, "look": Game.hero.look.duplicate(), "gear": gear,
 		"map": "wood" if Game.world != null and Game.world.run != null else str(Game.world.map.def["id"]) if Game.world != null and Game.world.map != null else Game.hero.map_id,
-		"ready": bool((members.get(me, {}) as Dictionary).get("ready", false)), "running": Game.world != null and Game.world.run != null}
+		"ready": bool((members.get(me, {}) as Dictionary).get("ready", false)), "running": Game.world != null and Game.world.run != null,
+		"direct": wants_direct()}
 
 
 func _introduce(target: int) -> void:
@@ -247,7 +270,7 @@ static func _is_on(value: Variant) -> bool:
 ## Takes only what fits from what a friend says about themselves.
 static func tidy(info: Dictionary) -> Dictionary:
 	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "look": {}, "gear": {}, "map": "",
-		"ready": _is_on(info.get("ready")), "running": _is_on(info.get("running"))}
+		"ready": _is_on(info.get("ready")), "running": _is_on(info.get("running")), "direct": _is_on(info.get("direct"))}
 	if clean["name"] == "":
 		clean["name"] = "Friend"
 	if info.get("level") is int:
@@ -268,6 +291,20 @@ static func tidy(info: Dictionary) -> Dictionary:
 	return clean
 
 
+## A direct line shows friends each other's internet address, so both have to want it.
+func wants_direct() -> bool:
+	return _direct != null and Settings.get_value("direct")
+
+
+func is_direct(id: int) -> bool:
+	return _direct != null and _direct.is_open(id)
+
+
+func _choose_lines() -> void:
+	if _direct != null:
+		_direct.want(friends().filter(func(id: int) -> bool: return wants_direct() and members[id]["direct"]))
+
+
 func set_ready(on: bool) -> void:
 	if together():
 		members[me]["ready"] = on
@@ -277,6 +314,11 @@ func set_ready(on: bool) -> void:
 
 ## Tells the others about new levels, clothes and so on, soon after they change.
 func _process(delta: float) -> void:
+	_ping -= delta
+	if _ping <= 0.0 and together():
+		_ping = 4.0
+		_choose_lines()
+		send("ping", [Time.get_ticks_msec()])
 	_check -= delta
 	if _check > 0.0 or not together() or Game.hero == null:
 		return
@@ -290,7 +332,18 @@ func _process(delta: float) -> void:
 
 func send(kind: String, parts: Array = [], target: int = 0) -> void:
 	if _link != null and state == State.TOGETHER and members.size() > 1:
-		_link.send(target, [kind] + parts)
+		var message: Array = [kind] + parts
+		if _direct == null:
+			_link.send(target, message)
+			return
+		var lossy: bool = kind == "move" or kind == "snap" and not parts[2]
+		var ids: Array = friends() if target == 0 else [target]
+		var rest: Array = ids.filter(func(id: int) -> bool: return not _direct.send(id, message, lossy))
+		if target == 0 and rest.size() == ids.size():
+			_link.send(0, message)
+			return
+		for id: int in rest:
+			_link.send(id, message)
 
 
 static func fits(message: Array) -> bool:
@@ -320,6 +373,7 @@ func _on_received(from: int, message: Array) -> void:
 				Game.toast("%s is in the party" % members[from]["name"], Color("c9f0a8"))
 			elif members[from]["ready"] and not was_ready:
 				Game.toast("%s is ready" % members[from]["name"], Color("c9f0a8"))
+			_choose_lines()
 			if _shared() != null:
 				_shared().dress(from)
 			changed.emit()
@@ -327,6 +381,16 @@ func _on_received(from: int, message: Array) -> void:
 			places[from] = message[1]
 			if _shared() != null:
 				_shared().hear(from, message)
+		"rtc":
+			if _direct != null:
+				_direct.hear(from, message[1], message[2], message[3])
+		"late":
+			if _direct != null and fits(message[3]) and not message[3][0] in ["rtc", "late"]:
+				_direct.hear_late(from, message[1], message[2], message[3])
+		"ping":
+			send("pong", [message[1]], from)
+		"pong":
+			delays[from] = clampi(Time.get_ticks_msec() - message[1], 0, 9999)
 		"call":
 			_hear_call(from, message[1])
 		"start":

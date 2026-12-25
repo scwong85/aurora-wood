@@ -24,6 +24,8 @@ func _ready() -> void:
 	Settings.path = "user://coop_%s.json" % args[1]
 	Settings.values["touch_controls"] = "off"
 	Settings.values["relay"] = url
+	Settings.values["direct"] = args_world()
+	DB.net["stun"] = []  # all on one computer
 	get_tree().create_timer(100.0).timeout.connect(func() -> void: _end("no end in sight at: " + step))
 	main = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
@@ -199,11 +201,16 @@ func _gather(at: int, amount: int = heroes) -> void:
 	await _until(func() -> bool: return range(1, 5).filter(func(id: int) -> bool: return FileAccess.file_exists(path + str(id))).size() >= amount)
 
 
+func _all_direct() -> bool:
+	return Party.friends().all(func(id: int) -> bool: return Party.is_direct(id))
+
+
 func _travel_together() -> void:
 	var world: World = Game.world
 	step = "in town"
 	await _until(_all_here)
 	_check(world.is_town(), "friends see each other in town")
+	await _until(_all_direct)
 	await _gather(1)
 	step = "travelling"
 	if role == "host":
@@ -256,7 +263,12 @@ func _fight_outside() -> void:
 	var beaten: Array = [0]
 	var count: Callable = func(_id: String) -> void: beaten[0] += 1
 	Events.monster_killed.connect(count)
+	if Party.me == 3:
+		Party._direct._friends[1].line.close()  # one line breaks in the middle of the fight, the others stay
 	await _hunt(func() -> bool: return beaten[0] >= 6)
+	if Party.me != 2:
+		await _until(func() -> bool: return not Party.is_direct(4 - Party.me))
+	_check(Party.is_direct(2 if Party.me != 2 else 1) and Party.members.size() == heroes, "only the broken line goes back to the relay")
 	await _gather(3)
 	await _wait(0.5)
 	Events.monster_killed.disconnect(count)

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0
+
+- **Direct lines between friends**, an option for parties over the internet. You still meet with the room code. If both of you turn it on, your
+  games talk to each other without the relay, and fall back to it when that does not work: [how it works](docs/coop.md#direct-lines)
+- The party window shows the delay to each friend
+- The web version publishes itself to GitHub Pages with every push to `main`, once Pages is on
+- The Windows game now comes with a DLL that has to stay beside it. Without it everything but direct lines works
+
 ## 0.17.0
 
 - **Fight together everywhere.** Friends on the same map fight the same monsters. Everybody gets EXP, quest credit and their own loot

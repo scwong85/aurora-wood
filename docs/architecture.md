@@ -67,6 +67,7 @@ is always in town. `tests/unit/test_dungeon.gd` checks that 60 seeds can be cros
 - `Party` (autoload) holds the members and passes messages on. `Party.SHAPES` lists every message and the types of its parts. `Party.leader` is the
   hero who may start a run.
 - `NetLink` is a line to a relay: `server/relay/server.js` on the internet, or `LanRelay` inside a game. Both speak the same protocol.
+- `DirectLinks` holds direct WebRTC lines beside the relay. `Party.send` picks the way for each friend; nothing else needs to know.
 - `World.shared` is a `SharedMap` while the hero is in a party, else null. In a run with friends it is a `SharedRun` (`World.shared_run()`).
   `World.in_company()` is true while friends are really there; everything that differs in company asks for that.
 - `SharedMap.mine` tells whether this game runs the map. Its monsters are real; in other games they are puppets (`Monster.puppet`) that follow, until

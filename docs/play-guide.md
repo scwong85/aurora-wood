@@ -377,4 +377,6 @@ In the Shifting Wood:
 
 ![A party](media/guide/party.jpg)
 
+The party window shows the delay to each friend. If it is high, both of you can try **Direct lines**.
+
 Setting up the code for playing over the internet takes ten minutes, once: see [Playing with friends](coop.md).

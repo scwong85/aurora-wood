@@ -225,11 +225,11 @@ Then open http://localhost:8000. A ready-made web build, `aurora-wood-web`, and 
 ## Publish it
 
 See [Publishing](docs/publishing.md) for Netlify and GitHub Pages. The web build is single-threaded, so any static host
-works without special headers.
+works without special headers. Every push to `main` updates GitHub Pages once it is switched on.
 
 ## Ready-made Windows game
 
-Unzip `downloads/AuroraWood-windows.zip` and double-click `AuroraWood.exe`. The game is not code-signed, so Windows may
+Unzip `downloads/AuroraWood-windows.zip` and double-click `AuroraWood.exe`. Keep the DLL beside it. The game is not code-signed, so Windows may
 show a SmartScreen box: choose **More info**, then **Run anyway**. On Linux, [build it locally](docs/building.md#linux).
 
 The archive does not update by itself. `tools/package.sh` rebuilds it on Linux. Each rebuild adds about 60 MB to the
@@ -250,4 +250,4 @@ Saves live in the browser or in Godot's user folder. Use Export and Import on th
 - [Music credits](assets/audio/music/CREDITS.md)
 
 All names, maps and art are original to this project. The font is Fredoka (SIL Open Font License 1.1) and the tests use
-GUT (MIT).
+GUT (MIT). Direct lines between friends use webrtc-native (MIT).

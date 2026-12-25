@@ -33,6 +33,7 @@ var values: Dictionary = {
 	"pad_style": "auto", "pad_swap_confirm": false, "rumble": 0.6, "stick_deadzone": 0.4,
 	"touch_controls": "auto", "touch_size": 1.0, "touch_opacity": 0.8, "touch_swap": false,
 	"relay": "",
+	"direct": false,
 }
 var bindings: Dictionary = {}  # action -> {"keys": [names], "pad": [codes]}
 var using_gamepad: bool = false
