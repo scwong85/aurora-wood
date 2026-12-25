@@ -191,6 +191,8 @@ func _swap(give: bool) -> void:
 		hero.inventory.add(item)
 	Game.save()
 	done = true
+	if give:
+		Game.record_quest("do", "trade")
 	Sound.play("coin")
 	Events.inventory_changed.emit()
 	Events.quests_changed.emit()

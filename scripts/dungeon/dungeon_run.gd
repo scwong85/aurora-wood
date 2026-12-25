@@ -23,6 +23,10 @@ var number: int = 0
 var revives: int = 3
 var time: float = 0.0
 var cleared: bool = false
+## The day it belongs to, if it is the wood of the day.
+var daily: int = -1
+## The hero has never been faster.
+var record: bool = false
 
 
 static func steps() -> Array:
@@ -47,6 +51,8 @@ func endless() -> bool:
 
 
 func title() -> String:
+	if daily >= 0:
+		return "Wood of the Day"
 	return "%s, depth %d" % [step["name"], depth] if endless() else str(step["name"])
 
 
@@ -248,10 +254,12 @@ static func open_depth(hero: CharacterData) -> int:
 func finish(hero: CharacterData) -> void:
 	cleared = true
 	hero.flags["runs"] = int(hero.flags.get("runs", 0)) + 1
-	if endless():
+	if endless() and daily < 0:
 		hero.flags["deepest"] = maxi(int(hero.flags.get("deepest", 0)), depth)
+	record = Records.note(hero, self)
+	Game.record_quest("do", "wood")
 
 
 ## Three sizes of number for the counter at the top of the screen.
 func clock() -> String:
-	return "%d:%02d" % [int(time) / 60, int(time) % 60]
+	return Records.clock(time)

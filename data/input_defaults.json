@@ -26,6 +26,7 @@
   "menu_skills": {"name": "Skills", "keys": ["K"], "pad": [], "group": "Menus"},
   "menu_quests": {"name": "Quest log", "keys": ["L"], "pad": [], "group": "Menus"},
   "menu_map": {"name": "World map", "keys": ["M"], "pad": ["hold:btn:4"], "group": "Menus"},
+  "menu_goals": {"name": "Goals", "keys": ["G"], "pad": [], "group": "Menus"},
   "calls": {"name": "Gestures and calls", "keys": ["T"], "pad": ["hold:btn:8"], "group": "Menus"},
   "pause": {"name": "Pause", "keys": ["Escape"], "pad": ["btn:6"], "group": "Menus"}
 }

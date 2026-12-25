@@ -258,14 +258,14 @@ func _on_led_by(id: int) -> void:
 # --- Who is who -----------------------------------------------------------------------------------
 
 func _stranger() -> Dictionary:
-	return {"name": "Friend", "level": 1, "class": "novice", "look": {}, "gear": {}, "map": "", "ready": false, "running": false, "direct": false}
+	return {"name": "Friend", "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "map": "", "ready": false, "running": false, "direct": false}
 
 
 func _myself() -> Dictionary:
 	var gear: Dictionary = {}
 	for slot: String in Game.hero.equipment:
 		gear[slot] = str(Game.hero.equipment[slot]["id"])
-	return {"name": Game.hero.name, "level": Game.hero.level, "class": Game.hero.class_id, "look": Game.hero.look.duplicate(), "gear": gear,
+	return {"name": Game.hero.name, "level": Game.hero.level, "class": Game.hero.class_id, "title": str(Game.hero.flags.get("title", "")), "look": Game.hero.look.duplicate(), "gear": gear,
 		"map": "wood" if Game.world != null and Game.world.run != null else str(Game.world.map.def["id"]) if Game.world != null and Game.world.map != null else Game.hero.map_id,
 		"ready": bool((members.get(me, {}) as Dictionary).get("ready", false)), "running": Game.world != null and Game.world.run != null,
 		"direct": wants_direct()}
@@ -283,7 +283,7 @@ static func _is_on(value: Variant) -> bool:
 
 ## Takes only what fits from what a friend says about themselves.
 static func tidy(info: Dictionary) -> Dictionary:
-	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "look": {}, "gear": {}, "map": "",
+	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "title": "", "look": {}, "gear": {}, "map": "",
 		"ready": _is_on(info.get("ready")), "running": _is_on(info.get("running")), "direct": _is_on(info.get("direct"))}
 	if clean["name"] == "":
 		clean["name"] = "Friend"
@@ -291,6 +291,8 @@ static func tidy(info: Dictionary) -> Dictionary:
 		clean["level"] = clampi(info["level"], 1, DB.level_cap())
 	if info.get("class") is String and DB.classes.has(info["class"]):
 		clean["class"] = info["class"]
+	if Deeds.title_of(info.get("title")) != "":
+		clean["title"] = info["title"]
 	if info.get("map") is String and (info["map"] == "wood" or DB.maps.has(info["map"])):
 		clean["map"] = info["map"]
 	if info.get("look") is Dictionary:

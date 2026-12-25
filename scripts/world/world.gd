@@ -410,6 +410,7 @@ func _tick_help(delta: float) -> void:
 	_help_time += delta
 	if _help_time >= HELP_TIME:
 		shared.help(_helping.id)
+		Game.record_quest("do", "help")
 		_helping = null
 
 
@@ -566,6 +567,10 @@ func _on_monster_died(monster: Monster) -> void:
 	Game.give_exp(amount)
 	Game.record_quest("kill", monster.id)
 	Events.monster_killed.emit(monster.id)
+	if monster.def.has("champion"):
+		Game.record_quest("do", "champion")
+	if monster.def.has("boss") and in_company():
+		Game.record_quest("do", "boss_together")
 	if monster.def.has("boss"):
 		if run == null:
 			again = _boss_wait(monster.id, _respawn_of(monster.id)) > 0.0

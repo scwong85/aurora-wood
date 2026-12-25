@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.21.0
+
+- **Goals**, a new page in the menu (G):
+  - 44 **achievements** with rewards, and titles that friends see under your name
+  - A **monster book** with 49 pages. Stars tell you where a monster is weak and what it carries, and give 2% more damage to it each
+  - **Three tasks a day**, a chest for all three, and a better one every seventh day in a row
+  - **Best times** in the Shifting Wood, alone and with friends, and a list of all heroes on this device
+- **Wood of the Day:** the same paths, monsters and boss for everybody until midnight, to compare times with friends
+
 ## 0.20.0
 
 - **Chapter five: the Shore of Yesterdays**, for levels 98 to 100. A sea that keeps everything people forgot, with a harbor town, eight new maps,

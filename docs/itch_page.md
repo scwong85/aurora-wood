@@ -23,6 +23,7 @@ down to a sea that keeps everything people forgot.
 - Share the whole world with up to three friends, whatever their level
 - Craft gear, scrolls and one of ten class sets
 - Wear gear sets, and ride a sand strider or a seahorse
+- Fill the monster book, earn titles, and race a new wood every day
 - Share a trunk between your heroes, visit the stylist, and race the clock across Moonbell Crossing
 - Face Grandmother Oak, the Aurora King, the Weather Whale and nine more bosses in fights of three or four phases
 - Play Relaxed, Classic or Hardcore

@@ -6,7 +6,7 @@ signal quit_requested
 
 const MENUS: Dictionary = {
 	"menu_inventory": "Bag", "menu_equipment": "Equipment", "menu_stats": "Stats",
-	"menu_skills": "Skills", "menu_quests": "Quests", "menu_map": "Map",
+	"menu_skills": "Skills", "menu_quests": "Quests", "menu_map": "Map", "menu_goals": "Goals",
 }
 
 var world: World = null
@@ -196,6 +196,7 @@ func _toggle(action: String) -> void:
 		"menu_skills": window = SkillsWindow.new()
 		"menu_quests": window = QuestWindow.new()
 		"menu_map": window = MapWindow.new()
+		"menu_goals": window = GoalsWindow.new()
 	Sound.play("click")
 	_show(action, window)
 

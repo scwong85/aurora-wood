@@ -351,8 +351,12 @@ also fill the chest.
 
 ### The Shore of Yesterdays
 
+![Driftlight Harbor](media/guide/harbor.jpg)
+
 From level 98 a boat lies at the brook in Firstlight Hollow. Talk to Ashlin there first. It takes you to Driftlight Harbor, where everything that
 people forget washes up.
+
+![Swimming in the Unsent Reef](media/guide/swimming.jpg)
 
 - **Under water you swim.** Press jump again and again to go up, or hold it. You sink slowly, so there is time to aim.
 - Tall maps have good hunting high up. A Lancer's dive starts from wherever you like.
@@ -360,6 +364,8 @@ people forget washes up.
 - **Lethea** swims through the whole room. Stand on a ledge when the tide comes, and save your potions for the last quarter.
 - The monsters hit harder than those of the Aurora Wood. Dawnwood gear is enough for the flats, a set helps from the Lamplit Drop on.
 - They also live in the Shifting Wood: some of its areas are now under water.
+
+![Lethea](media/guide/lethea.jpg)
 
 ## End game
 
@@ -376,6 +382,23 @@ Two builds worth wearing: five pieces of your class set with the Wood's Blessing
 strong single piece. Your trunk at Mabbit is shared, so one hero can collect for another.
 
 For a change: the jump quest across **Moonbell Crossing** from Stiltwater. Under a minute unlocks Aurora hair.
+
+## Goals
+
+![The monster book](media/guide/monster_book.jpg)
+
+Press G, or choose **Goals** in the menu bar. When rewards wait for you, a line under your health says so.
+
+- **Today:** three small tasks a day from level 10, for EXP, coins and Dream Dust. All three open a chest, and every seventh day in a row the chest
+  has a Protection Charm, or a Dream Heart from level 90. New tasks come at midnight. Take your rewards before that.
+- **Achievements:** 44 of them, with coins, Thread and Hearts. Many give a title, which friends see under your name.
+- **Monster book:** a page for each of 49 monsters. 10, 60 and 250 wins give a star each, bosses need 1, 5 and 15. The first star tells you where a
+  monster is weak, the second what it carries, and every star gives you 2% more damage to it.
+- **Best times:** your fastest visit to each part of the Shifting Wood, alone and with friends, and a list of all heroes on this device.
+- **Wood of the Day:** at Somni's gate. The paths, monsters and boss are the same for everybody who may enter the same part of the wood, until
+  midnight. Play it with a friend's time in mind. It is for one hero at a time and opens no new depth.
+
+What you did before 0.21.0 counts where the game remembers it: level, jobs, quests, bosses, runs and depth. Monsters and places count from now on.
 
 ## Playing with friends
 

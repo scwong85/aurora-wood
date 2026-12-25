@@ -37,6 +37,9 @@ never reference the interface. An open window pauses the scene tree.
   something done in a window, which needs a `text` and calls `Game.record_quest("do", ...)`: `stat`, `skill`, `scroll`, `store`, `salvage`, `craft`
   or `wagon`. `rewards.gear` names one item for each first job. `tests/unit/test_early_quests.gd` plays levels 1 to 30 on paper: it fails when
   that gets slow, a goal is out of reach at its level, or a chain can get stuck.
+- **Achievement**: add it to `deeds.json`. `measure` is something `Deeds.measure()` knows, or anything counted with
+  `Game.record_quest("do", ...)`. That call feeds quests, `Deeds`, `MonsterBook` and `Daily` alike. A new monster or boss needs higher totals in
+  `species_all`, `stars_all` and `bosses_all`; `tests/unit/test_goals.gd` says so.
 - **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on. `"water": true` makes it a map
   to swim in (`Player._swim`), with the seahorse instead of the strider. The Shifting Wood does the same for every area with the `deep` theme.
 

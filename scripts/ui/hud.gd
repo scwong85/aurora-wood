@@ -32,6 +32,7 @@ var _status_key: String = ""
 
 
 func _ready() -> void:
+	Events.goals_changed.connect(_refresh_alerts)
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	_build_vitals()
@@ -234,6 +235,9 @@ func _refresh_alerts() -> void:
 				break
 	if points > 0:
 		lines.append("%d skill points  [%s]" % [points, Settings.glyph("menu_skills")] if Settings.glyph("menu_skills") != "" else "%d skill points" % points)
+	var rewards: int = Deeds.waiting(Game.hero)
+	if rewards > 0:
+		lines.append("%d %s  [%s]" % [rewards, "reward" if rewards == 1 else "rewards", Settings.glyph("menu_goals")] if Settings.glyph("menu_goals") != "" else "%d %s in Goals" % [rewards, "reward" if rewards == 1 else "rewards"])
 	for line: String in lines:
 		_alerts.add_child(UiTheme.label(line, 15, Color("c9f0a8"), true))
 

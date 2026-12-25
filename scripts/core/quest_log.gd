@@ -130,15 +130,8 @@ static func turn_in(hero: CharacterData, id: String) -> String:
 	if rewards.has("gear") and hero.tier() == 0:
 		return "Choose a class first, then there is gear for you"
 	var items: Array = reward_items(hero, id)
-	var needed: Dictionary = {}
-	for reward: Dictionary in items:
-		if not hero.inventory.can_add(str(reward["id"]), int(reward.get("qty", 1))):
-			return "Make room in your bag first"
-		var tab: String = Inventory.tab_of(str(reward["id"]))
-		needed[tab] = int(needed.get(tab, 0)) + 1
-	for tab: String in needed:
-		if hero.inventory.free_slots(tab) < int(needed[tab]):
-			return "Make room in your bag first"
+	if not hero.inventory.has_room(items):
+		return "Make room in your bag first"
 	for goal: Dictionary in quest["objectives"]:
 		if goal["type"] == "collect":
 			hero.inventory.remove(str(goal["target"]), int(goal["count"]))

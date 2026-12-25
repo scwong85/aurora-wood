@@ -37,6 +37,7 @@ GDScript.
 - 344 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 104 quests and random
   item stats.
 - A sand strider to ride on land, and a seahorse to ride under water, where jumping is swimming.
+- Goals: 44 achievements with titles, a monster book, three tasks a day, best times and a Wood of the Day.
 - A shared trunk in every town, stylists, and a timed jump quest.
 - 12 save slots.
 - Keyboard, gamepad and touch controls, and accessibility settings.
@@ -156,7 +157,7 @@ Nintendo names if you have one of those.
 | Skills 1 to 4 | Q W E R | B, Y, RB, RT |
 | Skills 5 to 8 | A S D F | LT + X, LT + Y, LT + B, LT + A |
 | Potions 1 to 4 | 1 2 3 4 | LB, LT + LB, LT + RB, LT + RT |
-| Bag, Equipment, Stats, Skills, Quests, Map | I U C K L M | Back, then LB and RB to switch. LT + Back for the map |
+| Bag, Equipment, Stats, Skills, Quests, Map, Goals | I U C K L M G | Back, then LB and RB to switch. LT + Back for the map |
 | Pause | Esc | Start |
 | In windows | Mouse, or arrows, Enter and Esc | A selects, B closes, LT and RT turn pages, right stick scrolls |
 

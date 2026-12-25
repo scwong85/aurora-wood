@@ -43,10 +43,34 @@ func _fill() -> void:
 			var more: Button = UiTheme.button("+", _change.bind(1))
 			more.disabled = _depth >= top
 			line.add_child(more)
+		if open:
+			var best: float = Records.best(Game.hero, str(step["id"]), _depth if step["id"] == "endless" else 1, 2 if Party.together() else 1)
+			if best > 0.0:
+				text.add_child(UiTheme.label("Best time " + Records.clock(best), 14, UiTheme.good()))
 		var enter: Button = UiTheme.button("Enter", _enter.bind(str(step["id"])))
 		enter.disabled = not open
 		line.add_child(enter)
 		_list.add_child(card)
+	if not Party.together() and Game.hero.level >= int(DungeonRun.steps()[0]["level"]):
+		_list.add_child(_day_card())
+
+
+## The same wood for everybody today, alone and against the clock.
+func _day_card() -> PanelContainer:
+	var card: PanelContainer = UiTheme.card()
+	var line: HBoxContainer = UiTheme.row(10)
+	card.add_child(line)
+	var text: VBoxContainer = UiTheme.column(0)
+	text.size_flags_horizontal = SIZE_EXPAND_FILL
+	line.add_child(text)
+	text.add_child(UiTheme.label("Wood of the Day", 18))
+	var time: float = Records.daily_time(Game.hero)
+	text.add_child(UiTheme.label("The same for everybody until midnight" if time <= 0.0 else "Your time today: " + Records.clock(time), 14, UiTheme.INK_SOFT if time <= 0.0 else UiTheme.good()))
+	line.add_child(UiTheme.button("Enter", func() -> void:
+		var world: World = ui.world
+		ui.close_all()
+		world.enter_dungeon(Records.daily_run(Game.hero))))
+	return card
 
 
 static func _about(step: Dictionary) -> String:

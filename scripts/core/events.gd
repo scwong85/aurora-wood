@@ -7,6 +7,7 @@ signal inventory_changed
 signal skills_changed
 signal hotkeys_changed
 signal quests_changed
+signal goals_changed
 signal settings_changed
 signal toast(text: String, color: Color)
 signal level_up(level: int)

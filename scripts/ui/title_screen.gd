@@ -165,6 +165,8 @@ func _slot_card(slot: int) -> PanelContainer:
 	holder.add_child(doll)
 	card.add_child(holder)
 	card.add_child(UiTheme.label(hero.name, 20))
+	if Deeds.title(hero) != "":
+		card.add_child(UiTheme.label(Deeds.title(hero), 14, UiTheme.INK_SOFT))
 	card.add_child(UiTheme.label("Level %d %s" % [hero.level, hero.class_def()["name"]], 15))
 	card.add_child(UiTheme.label(("Test hero  ·  " if TestBench.active(hero) else "") + "%s  ·  %s" % [DifficultyRules.load_mode(hero.difficulty).display_name, DB.maps[hero.map_id]["name"]], 13, UiTheme.INK_SOFT))
 	card.add_child(UiTheme.button("Play", func() -> void: start_requested.emit(hero, slot)))

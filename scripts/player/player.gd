@@ -472,6 +472,7 @@ func gesture(id: String) -> void:
 		dismount()
 		_gesture = id
 		doll.play(id, true)
+		Game.record_quest("do", "gesture")
 
 
 func can_act_soon() -> bool:

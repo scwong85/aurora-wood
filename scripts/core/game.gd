@@ -29,6 +29,8 @@ func begin(new_hero: CharacterData, save_slot: int) -> void:
 	rules = DifficultyRules.load_mode(hero.difficulty)
 	_autosave = 0.0
 	mark_dirty()
+	Daily.state(hero)
+	Deeds.check(hero, true)
 
 
 func mark_dirty() -> void:
@@ -72,12 +74,14 @@ func give_exp(amount: int) -> void:
 		Events.skills_changed.emit()
 		Events.quests_changed.emit()
 		Events.level_up.emit(hero.level)
+		Deeds.check(hero)
 		save()
 
 
 func record_quest(type: String, target: String) -> void:
 	if QuestLog.record(hero, type, target):
 		Events.quests_changed.emit()
+	Deeds.note(hero, type, target)
 
 
 func turn_in_quest(id: String) -> bool:
@@ -91,6 +95,7 @@ func turn_in_quest(id: String) -> bool:
 	Events.inventory_changed.emit()
 	Events.quests_changed.emit()
 	give_exp(int(DB.quests[id]["rewards"].get("exp", 0)))
+	Deeds.check(hero)
 	save()
 	return true
 
@@ -107,6 +112,7 @@ func advance_job(class_id: String) -> bool:
 		signal_ref.emit()
 	Sound.play("level_up")
 	_cheer()
+	Deeds.check(hero)
 	save()
 	return true
 
