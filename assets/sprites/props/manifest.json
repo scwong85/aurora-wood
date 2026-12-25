@@ -242,5 +242,41 @@
   "vanity": {
     "world": 92.8,
     "anchor": 0.88
+  },
+  "lighthouse": {
+    "world": 252.8,
+    "anchor": 0.88
+  },
+  "beach_hut": {
+    "world": 137.6,
+    "anchor": 0.88
+  },
+  "rowboat": {
+    "world": 112.0,
+    "anchor": 0.88
+  },
+  "sea_shells": {
+    "world": 57.6,
+    "anchor": 0.88
+  },
+  "coral": {
+    "world": 86.4,
+    "anchor": 0.88
+  },
+  "kelp": {
+    "world": 150.4,
+    "anchor": 0.88
+  },
+  "lost_luggage": {
+    "world": 89.6,
+    "anchor": 0.88
+  },
+  "carousel_horse": {
+    "world": 131.2,
+    "anchor": 0.88
+  },
+  "message_bottles": {
+    "world": 67.2,
+    "anchor": 0.88
   }
 }

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.20.0
+
+- **Chapter five: the Shore of Yesterdays**, for levels 98 to 100. A sea that keeps everything people forgot, with a harbor town, eight new maps,
+  five new monsters, 11 quests and new music. The boat is in Firstlight Hollow
+- **Swimming:** under water you sink slowly, and every jump is a stroke. Hold jump to keep going up
+- **A seahorse to ride**, from the postmistress in Driftlight Harbor
+- **Two new bosses:** Madame Nacre, who keeps what she finds, and Lethea, the whale who forgot whom she was bringing home. Both ask something of
+  a party
+- The Homecoming Set: an earring, ring, pendant and cape for every class
+- Some areas of the Shifting Wood are now under water
+- The world map shows the whole name of every place
+
 ## 0.19.0
 
 - **Trade with friends:** gear, potions, materials and coins, wherever you both are. Things change hands when both of you agree

@@ -379,5 +379,52 @@
   },
   "dream_dust": {"name": "Dream Dust", "tab": "misc", "rarity": "uncommon", "price": 60, "stack": 999, "icon": "clump", "tint": "c9b0ff", "desc": "What is left of things nobody dreams of any more. Taken from old gear, and from the Shifting Wood."},
   "dream_thread": {"name": "Dream Thread", "tab": "misc", "rarity": "rare", "price": 1500, "stack": 999, "icon": "reed", "tint": "8ff5e0", "desc": "Spun from a finished dream. The bosses of the Far Wood and beyond leave it."},
-  "dream_heart": {"name": "Dream Heart", "tab": "misc", "rarity": "unique", "price": 30000, "stack": 999, "icon": "heart", "tint": "ff9bd0", "desc": "Warm, and beating slowly. Only the deepest parts of the Shifting Wood have one."}
+  "dream_heart": {"name": "Dream Heart", "tab": "misc", "rarity": "unique", "price": 30000, "stack": 999, "icon": "heart", "tint": "ff9bd0", "desc": "Warm, and beating slowly. Only the deepest parts of the Shifting Wood have one."},
+  "chipped_cup": {
+    "name": "Chipped Cup",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 4200,
+    "icon": "cup",
+    "tint": "ffffff",
+    "desc": "There is still a little warmth in it."
+  },
+  "odd_sock": {"name": "Odd Sock", "tab": "misc", "rarity": "common", "price": 4400, "icon": "sock", "tint": "ffffff", "desc": "It always knew it would be you."},
+  "unsent_letter": {
+    "name": "Unsent Letter",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 4600,
+    "icon": "letter",
+    "tint": "ffffff",
+    "desc": "\"I have been meaning to tell you.\" The rest is wet."
+  },
+  "lamp_fringe": {
+    "name": "Lamp Fringe",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 4800,
+    "icon": "reed",
+    "tint": "ffb7a0",
+    "desc": "It still glows a little, in case somebody comes home late."
+  },
+  "diver_bolt": {
+    "name": "Diver's Bolt",
+    "tab": "misc",
+    "rarity": "common",
+    "price": 5200,
+    "icon": "gear",
+    "tint": "e0a23f",
+    "desc": "It held the helmet on. There was no head."
+  },
+  "black_pearl": {"name": "Black Pearl", "tab": "misc", "rarity": "rare", "price": 150000, "icon": "pearl", "tint": "8f7fc4", "desc": "She counted it every evening."},
+  "kept_name": {
+    "name": "Kept Name",
+    "tab": "misc",
+    "rarity": "rare",
+    "price": 190000,
+    "icon": "star",
+    "tint": "fff0a0",
+    "desc": "Somebody had lost it. Now it can go home."
+  }
 }

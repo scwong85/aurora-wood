@@ -6,12 +6,13 @@
     {"id": "endless", "name": "Endless Wood", "level": 100, "top": 100, "areas": 3, "crowd": 16, "revives": 3, "dust": [22, 32], "thread": [3, 5], "heart": 0.5}
   ],
   "growth": {"hp": 1.13, "attack": 1.05, "loot": 0.08},
-  "bosses": {"old_tusker": 30, "grandmother_oak": 30, "echo_warden": 30, "tidemother": 30, "aurora_king": 60, "the_reflection": 60, "old_sunback": 60, "nimbus": 60, "stargazer": 90, "the_unchosen": 90, "nidra": 100, "aurelion": 100},
+  "bosses": {"old_tusker": 30, "grandmother_oak": 30, "echo_warden": 30, "tidemother": 30, "aurora_king": 60, "the_reflection": 60, "old_sunback": 60, "nimbus": 60, "stargazer": 90, "the_unchosen": 90, "nidra": 100, "aurelion": 100, "madame_nacre": 100, "lethea": 100},
   "together": {
     "old_tusker": ["share", "lantern"], "grandmother_oak": ["snare", "lantern", "apart"], "echo_warden": ["apart", "share"],
     "tidemother": ["apart", "snare", "lantern"], "aurora_king": ["share", "lantern", "apart"], "the_reflection": ["apart", "snare"],
     "old_sunback": ["lantern", "share"], "nimbus": ["apart", "lantern", "share"], "stargazer": ["share", "apart", "lantern"],
-    "the_unchosen": ["snare", "share"], "nidra": ["snare", "lantern", "apart"], "aurelion": ["share", "snare", "lantern", "apart"]
+    "the_unchosen": ["snare", "share"], "nidra": ["snare", "lantern", "apart"], "aurelion": ["share", "snare", "lantern", "apart"],
+    "madame_nacre": ["lantern", "share", "apart"], "lethea": ["lantern", "apart", "snare", "share"]
   },
   "omens": {
     "thick": {"name": "Thick Bark", "desc": "Monsters have 35% more health", "hp": 1.35},

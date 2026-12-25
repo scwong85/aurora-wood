@@ -33,8 +33,12 @@ THEMES = {
                   grass=("86c6a4", "5fa389", "417a6e"), dirt=("8f82aa", "75698f", "5a5075"), wood=("a08a78", "7d6a5c")),
     "aurora": dict(sky=("101a4a", "4fb3a8"), far=("3f8f96", "2f6f86"), mid=("2b5a78", "214564"), near=("1c3a58", "142a45"),
                    grass=("8ff5cf", "4fcfa8", "2f8f86"), dirt=("5f6a9a", "4a5282", "373d66"), wood=("a88fd0", "7f6aac")),
+    "shore": dict(sky=("7a6fc4", "ffc9a0"), far=("a88fd0", "7f7fc4"), mid=("5f8fc4", "3f6fae"), near=("f5d9a8", "d9ae7f"),
+                  grass=("fff0c4", "f5d99a", "dcb478"), dirt=("d9b48a", "c0966c", "9f7654"), wood=("a8b0c0", "7f8aa0")),
+    "deep": dict(sky=("3fb0c8", "163a78"), far=("2f86ac", "22608f"), mid=("235f92", "1a4678"), near=("173a66", "0f2748"),
+                 grass=("8fe8d0", "4fc4b4", "2f8f98"), dirt=("5a7fa8", "46688f", "344f74"), wood=("c8a08f", "9a7468")),
 }
-BARE = {"mine", "snow", "desert"}  # regions without grass tufts
+BARE = {"mine", "snow", "desert", "shore"}  # regions without grass tufts
 
 
 def rgb(text, alpha=255):
@@ -280,6 +284,8 @@ def backgrounds(theme):
             draw.ellipse((x - r, y - r, x + r, y + r), fill=mix(tone["sky"][1], rgb("9fe3ff"), rnd.uniform(0.3, 0.9)))
     elif theme in ("snow", "aurora"):
         sky = aurora(sky, rnd)
+    elif theme == "deep":
+        sky = sunbeams(sky, rnd)
     elif theme == "ruins":
         draw = ImageDraw.Draw(sky)
         for _ in range(190):
@@ -299,8 +305,8 @@ def backgrounds(theme):
 
     if theme == "mine":
         return cave(tone, rnd)
-    if theme in ("desert", "sky", "ruins", "aurora"):
-        return {"desert": dunes, "sky": cloudscape, "ruins": broken_city, "aurora": great_wood}[theme](tone, rnd)
+    if theme in ("desert", "sky", "ruins", "aurora", "shore", "deep"):
+        return {"shore": seaside, "deep": sea_floor, "desert": dunes, "sky": cloudscape, "ruins": broken_city, "aurora": great_wood}[theme](tone, rnd)
     pale = (255, 255, 255, 255)
     far, line = ridge(theme + "f2", 560, 80, (1, 2, 3, 5), mix(tone["far"][0], tone["sky"][1], 0.55), tone["sky"][1])
     front, line = ridge(theme + "f1", 650, 60, (1, 2, 4), tone["far"][0], tone["far"][1], mix(tone["far"][0], pale, 0.25))
@@ -545,6 +551,163 @@ def bank(layer, tone, y, count, low, high, rnd, spread=26):
 
 def smooth(layer):
     return layer.filter(ImageFilter.GaussianBlur(0.8))
+
+
+def sunbeams(sky, rnd):
+    """Light falling through the surface, and bubbles on their way up to it."""
+    rays = Image.new("RGBA", sky.size)
+    draw = ImageDraw.Draw(rays)
+    for i in range(9):
+        x, w, lean, deep = i * BW / 9 + rnd.uniform(-40, 40), rnd.uniform(26, 90), rnd.uniform(90, 170), rnd.uniform(480, 860)
+        for off in (-BW, 0, BW):
+            draw.polygon((x + off, -10, x + off + w, -10, x + off + w * 1.7 - lean, deep, x + off - w * 0.5 - lean, deep), fill=(210, 255, 240, rnd.randint(26, 58)))
+    fade = np.asarray(rays).astype(float)
+    fade[..., 3] *= np.clip(1 - np.arange(BH) / 900, 0, 1)[:, None]
+    sky.alpha_composite(Image.fromarray(np.uint8(fade), "RGBA").filter(ImageFilter.GaussianBlur(9)))
+    draw = ImageDraw.Draw(sky, "RGBA")
+    for _ in range(70):
+        x, y, r = rnd.uniform(10, BW - 10), rnd.uniform(0, BH * 0.85), rnd.uniform(1.5, 6)
+        draw.ellipse((x - r, y - r, x + r, y + r), outline=(220, 255, 250, 120), width=2)
+    return sky
+
+
+def lighthouse(h, light, shade, roof):
+    image = Image.new("RGBA", (h, h + 20))
+    draw = ImageDraw.Draw(image)
+    x = h / 2
+    draw.polygon((x - h * 0.13, h + 20, x + h * 0.13, h + 20, x + h * 0.08, h * 0.24, x - h * 0.08, h * 0.24), fill=light)
+    for a in (0.34, 0.58, 0.82):
+        w = 0.08 + (a - 0.24) * 0.066
+        draw.polygon((x - h * w, h * a, x + h * w, h * a, x + h * (w + 0.008), h * (a + 0.11), x - h * (w + 0.008), h * (a + 0.11)), fill=roof)
+    draw.rectangle((x - h * 0.11, h * 0.21, x + h * 0.11, h * 0.245), fill=shade)
+    draw.rectangle((x - h * 0.055, h * 0.11, x + h * 0.055, h * 0.21), fill=(255, 243, 176, 255))
+    draw.polygon((x - h * 0.09, h * 0.11, x + h * 0.09, h * 0.11, x, h * 0.02), fill=roof)
+    return image
+
+
+def sail(size, hull, cloth):
+    image = Image.new("RGBA", (size, size))
+    draw = ImageDraw.Draw(image)
+    draw.polygon((size * 0.12, size * 0.78, size * 0.88, size * 0.78, size * 0.74, size * 0.98, size * 0.26, size * 0.98), fill=hull)
+    draw.polygon((size * 0.48, size * 0.06, size * 0.48, size * 0.72, size * 0.14, size * 0.72), fill=cloth)
+    draw.polygon((size * 0.53, size * 0.18, size * 0.53, size * 0.72, size * 0.82, size * 0.72), fill=mix(cloth, hull, 0.18))
+    return image
+
+
+def sea(line_y, seed, top, bottom, foam, rows, rnd):
+    """A band of water with rows of small wave crests."""
+    layer, line = ridge(seed, line_y, 5, (6, 9, 14), top, bottom, foam)
+    draw = ImageDraw.Draw(layer, "RGBA")
+    for row in range(rows):
+        y = line_y + 26 + row * 26
+        for i in range(12):
+            x, w = rnd.uniform(0, BW), rnd.uniform(24, 60) * (1 + row * 0.16)
+            for off in (-BW, 0, BW):
+                draw.arc((x + off - w, y - 6, x + off + w, y + 12), 200, 340, fill=foam[:3] + (130,), width=3)
+    return layer
+
+
+def seaside(tone, rnd):
+    """An evening sea: a lighthouse on the far cliffs, boats, then dunes with reeds."""
+    pale = (255, 255, 255, 255)
+    far, line = ridge("shoref", 640, 70, (1, 2, 3, 5), mix(tone["far"][0], tone["sky"][1], 0.35), mix(tone["far"][1], tone["sky"][1], 0.3), mix(tone["far"][0], pale, 0.4))
+    stamp(far, lighthouse(300, mix(rgb("fff5ea"), tone["far"][0], 0.35), mix(rgb("5a6a8f"), tone["far"][0], 0.3), mix(rgb("e8706a"), tone["far"][0], 0.35)), 420, line[420] + 16)
+    far.alpha_composite(sea(716, "shoref2", mix(tone["mid"][0], tone["sky"][1], 0.4), mix(tone["mid"][0], tone["sky"][1], 0.15), mix(tone["sky"][1], pale, 0.6), 3, rnd))
+    save(far, "backgrounds", "shore_far.png")
+    mid = Image.new("RGBA", (BW, BH))
+    for x, y, size, cloth in ((250, 812, 130, "fff0dc"), (920, 806, 96, "ffb0a0"), (1330, 816, 150, "ffe08a")):
+        stamp(mid, sail(size, mix(rgb("8a6a5c"), tone["mid"][0], 0.25), mix(rgb(cloth), tone["mid"][0], 0.15)), x, y)
+    mid.alpha_composite(sea(796, "shorem", tone["mid"][0], tone["mid"][1], mix(tone["mid"][0], pale, 0.6), 5, rnd))
+    save(mid, "backgrounds", "shore_mid.png")
+    near = Image.new("RGBA", (BW, BH))
+    line = 906 + wave("shoren", BW, (1, 2, 4), 20)
+    draw = ImageDraw.Draw(near)
+    for _ in range(170):
+        x = rnd.uniform(0, BW)
+        h, lean, y = rnd.uniform(30, 86), rnd.uniform(-18, 18), line[int(x) % BW] + 14
+        for off in (-BW, 0, BW):
+            draw.polygon((x + off - 4, y, x + off + lean, y - h, x + off + 4, y), fill=mix(rgb("a8b87a"), tone["near"][1], rnd.uniform(0.1, 0.55)))
+    ground, _ = ridge("shoren", 906, 20, (1, 2, 4), tone["near"][0], tone["near"][1], mix(tone["near"][0], pale, 0.5))
+    near.alpha_composite(ground)
+    save(near, "backgrounds", "shore_near.png")
+
+
+def kelp(h, leaf, shade, rnd):
+    image = Image.new("RGBA", (120, h))
+    draw = ImageDraw.Draw(image)
+    turn, lean = rnd.uniform(0, 6.28), rnd.uniform(14, 26)
+    points = [(60 + math.sin(turn + i * 0.55) * lean * (i / 16), h - i * h / 17) for i in range(17)]
+    draw.line(points, fill=shade, width=7, joint="curve")
+    for i in range(2, 16):
+        x, y = points[i]
+        way = 1 if i % 2 else -1
+        size = 34 - i
+        draw.polygon((x, y + 5, x + way * size * 0.6, y - 13, x + way * size, y - 26, x + way * size * 0.3, y - 14), fill=leaf if i % 3 else shade)
+    return image
+
+
+def lost_house(w, h, wall, roof, window):
+    """A house that slid into the sea with its lamps still lit."""
+    image = Image.new("RGBA", (w * 2, h * 2))
+    draw = ImageDraw.Draw(image)
+    x = w / 2
+    draw.rectangle((x, h * 0.9, x + w, h * 2), fill=wall)
+    draw.polygon((x - w * 0.14, h * 0.92, x + w * 1.14, h * 0.92, x + w * 0.62, h * 0.42, x + w * 0.38, h * 0.42), fill=roof)
+    draw.rectangle((x + w * 0.72, h * 0.36, x + w * 0.86, h * 0.7), fill=roof)
+    for row in range(3):
+        for col in range(3):
+            draw.rounded_rectangle((x + w * (0.14 + col * 0.27), h * (1.03 + row * 0.3), x + w * (0.29 + col * 0.27), h * (1.19 + row * 0.3)), 4, fill=window if (row * 2 + col) % 3 else mix(wall, roof, 0.6))
+    return image
+
+
+def sea_floor(tone, rnd):
+    """What people forgot lies here: houses, a clock tower, a wheel from a fair, all of it overgrown."""
+    lamp = rgb("ffe9a0")
+    far, line = ridge("deepf", 660, 46, (1, 2, 3, 5), tone["far"][0], tone["far"][1], mix(tone["far"][0], tone["sky"][0], 0.5))
+    town = Image.new("RGBA", (BW, BH))
+    for i, (x, w, h, lean) in enumerate(((120, 90, 120, 6), (260, 74, 160, -4), (520, 110, 110, 9), (980, 84, 150, -8), (1120, 96, 190, 3), (1440, 100, 120, -6))):
+        house = lost_house(w, h, mix(tone["far"][0], tone["sky"][0], 0.2), mix(tone["far"][1], tone["mid"][0], 0.4), mix(lamp, tone["far"][0], 0.35)).rotate(lean, resample=Image.BICUBIC, expand=True)
+        stamp(town, house, x, line[x] + 60)
+    town.alpha_composite(far)
+    save(town, "backgrounds", "deep_far.png")
+    mid, line = ridge("deepm", 780, 34, (1, 2, 4, 5), tone["mid"][0], tone["mid"][1], mix(tone["mid"][0], tone["sky"][0], 0.35))
+    things = Image.new("RGBA", (BW, BH))
+    draw = ImageDraw.Draw(things)
+    iron, x, y, r = mix(tone["mid"][0], tone["sky"][0], 0.28), 430, 600, 168  # a fairground wheel
+    draw.polygon((x - 90, 840, x - 74, 840, x + 6, y, x - 6, y), fill=iron)
+    draw.polygon((x + 74, 840, x + 90, 840, x + 6, y, x - 6, y), fill=iron)
+    for ring in (r, r - 16):
+        draw.ellipse((x - ring, y - ring, x + ring, y + ring), outline=iron, width=7)
+    for i in range(12):
+        a = i * math.tau / 12 + 0.1
+        draw.line((x, y, x + math.cos(a) * r, y + math.sin(a) * r), fill=iron, width=4)
+        cx, cy = x + math.cos(a) * r, y + math.sin(a) * r + 14
+        draw.rounded_rectangle((cx - 15, cy - 12, cx + 15, cy + 12), 6, fill=mix(rgb(("ff9f8f", "ffd98a", "8fe0c8")[i % 3]), tone["mid"][0], 0.45))
+    clock = lost_house(110, 210, mix(tone["mid"][0], tone["sky"][0], 0.2), mix(tone["mid"][1], tone["near"][0], 0.3), mix(lamp, tone["mid"][0], 0.2))
+    dial = ImageDraw.Draw(clock)
+    dial.ellipse((78, 98, 142, 162), fill=mix(lamp, tone["mid"][0], 0.25))
+    dial.line((110, 130, 110, 108), fill=tone["near"][0], width=5)
+    dial.line((110, 130, 127, 138), fill=tone["near"][0], width=5)
+    stamp(things, clock.rotate(-7, resample=Image.BICUBIC, expand=True), 1190, 880)
+    things.alpha_composite(mid)
+    for _ in range(26):
+        x = rnd.uniform(0, BW)
+        stamp(things, kelp(rnd.randint(120, 300), mix(rgb("3f9f90"), tone["mid"][0], 0.35), mix(rgb("2f7f80"), tone["mid"][1], 0.4), rnd), x, line[int(x) % BW] + 26)
+    save(things, "backgrounds", "deep_mid.png")
+    near = Image.new("RGBA", (BW, BH))
+    line = 912 + wave("deepn", BW, (1, 2, 5), 18)
+    for _ in range(38):
+        x = rnd.uniform(0, BW)
+        stamp(near, kelp(rnd.randint(90, 210), mix(rgb("2f7f80"), tone["near"][0], 0.5), mix(tone["near"][0], tone["near"][1], 0.4), rnd), x, line[int(x) % BW] + 30)
+    draw = ImageDraw.Draw(near)
+    for _ in range(26):  # round corals
+        x, r = rnd.uniform(0, BW), rnd.uniform(16, 44)
+        y = line[int(x) % BW] + 8
+        for off in (-BW, 0, BW):
+            draw.pieslice((x + off - r, y - r, x + off + r, y + r), 180, 360, fill=mix(rgb(rnd.choice(("b0608f", "c07f6f", "6f6fb4"))), tone["near"][0], 0.55))
+    ground, _ = ridge("deepn", 912, 18, (1, 2, 5), tone["near"][0], tone["near"][1], mix(tone["near"][0], rgb("5fc4c4"), 0.35))
+    near.alpha_composite(ground)
+    save(near, "backgrounds", "deep_near.png")
 
 
 def cloudscape(tone, rnd):

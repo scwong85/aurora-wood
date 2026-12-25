@@ -16,6 +16,14 @@ const LAYER_ONE_WAY: int = 2
 const HURT_FACE: float = 0.55
 const LOW_HEALTH: float = 0.25
 const MOUNT_ITEM: String = "strider_whistle"
+const SEA_MOUNT_ITEM: String = "pearl_bridle"
+## Under water everything sinks slowly, and each jump is a stroke that can follow the last.
+const WATER_GRAVITY: float = 760.0
+const WATER_FALL: float = 230.0
+const WATER_PACE: float = 0.88
+const STROKE: float = 0.66
+const STROKE_WAIT: float = 0.26
+const STROKE_HELD: float = 0.42
 const MOUNT_SPEED: float = 1.65
 const SHOOTING_PACE: float = 0.7
 const SADDLE: float = 30.0
@@ -52,6 +60,8 @@ var _regen: float = REGEN_INTERVAL
 var _auto_potion: float = 0.0
 var _safe_spot: Vector2 = Vector2.ZERO
 var _strider: Sprite2D = null
+var _stroke: float = 0.0
+var _bubbles: CPUParticles2D = null
 var _stride: float = 0.0
 var _rest: float = 0.0
 
@@ -227,7 +237,7 @@ func _handle_actions(vertical: float) -> void:
 		return
 	if vertical != 0.0 and not is_climbing() and attack_lock <= 0.0:
 		_try_grab_rope(vertical)
-	if Input.is_action_just_pressed("mount") and Game.world.course == null and Game.hero.inventory.count(MOUNT_ITEM) > 0:
+	if Input.is_action_just_pressed("mount") and Game.world.course == null and Game.hero.inventory.count(mount_item()) > 0:
 		toggle_mount()
 	if Input.is_action_just_pressed("pickup"):
 		Game.world.pickup_near(self)
@@ -277,7 +287,10 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 			_safe_spot = global_position
 	else:
 		_coyote = maxf(0.0, _coyote - delta)
-		velocity.y = minf(velocity.y + GRAVITY * delta, maxf(MAX_FALL, velocity.y))
+		if swims():
+			_swim(delta, act)
+		else:
+			velocity.y = minf(velocity.y + GRAVITY * delta, maxf(MAX_FALL, velocity.y))
 	if direction != 0.0 and attack_lock <= 0.0:
 		facing = 1 if direction > 0.0 else -1
 	var crouching: bool = grounded and vertical > 0.5 and act
@@ -307,7 +320,47 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 	move_and_slide()
 
 
+func swims() -> bool:
+	return Game.world.map.def.get("water", false)
+
+
+## Sinking, and strokes: one for each press, or one after the other while the key is held.
+func _swim(delta: float, act: bool) -> void:
+	# A dive comes in faster than anything sinks, and the water takes only a little of that.
+	var most: float = WATER_FALL if velocity.y <= WATER_FALL or attack_lock <= 0.0 else velocity.y
+	velocity.y = minf(velocity.y + WATER_GRAVITY * delta, maxf(most, velocity.y - 1400.0 * delta))
+	_stroke += delta
+	if act and _coyote <= 0.0 and _dash <= 0.0 and (_buffer > 0.0 and _stroke >= STROKE_WAIT or Input.is_action_pressed("jump") and _stroke >= STROKE_HELD):
+		_buffer = 0.0
+		_stroke = 0.0
+		velocity.y = -float(Game.stats()["jump_velocity"]) * STROKE
+		Sound.play("jump")
+		_blow_bubbles()
+
+
+func _blow_bubbles() -> void:
+	if _bubbles == null:
+		_bubbles = CPUParticles2D.new()
+		_bubbles.texture = load("res://assets/sprites/fx/hazard_bubble.png")
+		_bubbles.amount = 7
+		_bubbles.lifetime = 1.1
+		_bubbles.one_shot = true
+		_bubbles.explosiveness = 0.8
+		_bubbles.local_coords = false
+		_bubbles.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		_bubbles.emission_rect_extents = Vector2(12, 16)
+		_bubbles.position.y = -22.0
+		_bubbles.gravity = Vector2(0, -90)
+		_bubbles.scale_amount_min = 0.05
+		_bubbles.scale_amount_max = 0.16
+		_bubbles.color = Color(1, 1, 1, 0.75)
+		add_child(_bubbles)
+	_bubbles.restart()
+
+
 func _pace(total: Dictionary) -> float:
+	if swims():
+		return float(total["walk"]) * WATER_PACE
 	return float(total["walk"]) if Game.world.course == null else Game.world.course.walk
 
 
@@ -395,6 +448,9 @@ func dash(distance: float, iframes: float, lift: float = 0.0) -> void:
 func _keep_in_bounds() -> void:
 	var bounds: Rect2 = Game.world.map.bounds()
 	global_position.x = clampf(global_position.x, bounds.position.x + 12.0, bounds.end.x - 12.0)
+	if swims() and global_position.y < 56.0:  # the surface
+		global_position.y = 56.0
+		velocity.y = maxf(velocity.y, 0.0)
 	if global_position.y > bounds.end.y + 40.0:
 		place(_safe_spot)
 		if Game.world.course != null:
@@ -461,9 +517,10 @@ func toggle_mount() -> bool:
 		return true
 	if is_climbing() or attack_lock > 0.0 or not can_act():
 		return false
-	if _strider == null:
-		_strider = make_strider()
-		add_child(_strider)  # after the doll, so the saddle covers the rider's legs
+	if Game.hero.inventory.count(mount_item()) == 0:
+		Game.toast("The strider will not go into the water" if swims() else "The seahorse only comes under water")
+		return false
+	_strider = call_mount(self, _strider, swims())  # after the doll, so the saddle covers the rider's legs
 	mounted = true
 	_strider.visible = true
 	doll.position.y = -SADDLE
@@ -472,13 +529,30 @@ func toggle_mount() -> bool:
 	return true
 
 
-static func make_strider() -> Sprite2D:
+static func mount_item() -> String:
+	return SEA_MOUNT_ITEM if Game.world != null and Game.world.map != null and Game.world.map.def.get("water", false) else MOUNT_ITEM
+
+
+## The animal for this place: the one the rider has, or a new one instead of it.
+static func call_mount(rider: Node2D, now: Sprite2D, sea: bool) -> Sprite2D:
+	var kind: String = "tide_seahorse" if sea else "sand_strider"
+	if now != null and now.get_meta("kind") == kind:
+		return now
+	if now != null:
+		now.queue_free()
+	var fresh: Sprite2D = make_strider(kind)
+	rider.add_child(fresh)
+	return fresh
+
+
+static func make_strider(kind: String = "sand_strider") -> Sprite2D:
 	var strider: Sprite2D = Sprite2D.new()
-	strider.texture = load(Monster.DIR + "sand_strider.png")
+	strider.set_meta("kind", kind)
+	strider.texture = load(Monster.DIR + kind + ".png")
 	strider.hframes = 6
 	strider.vframes = 2
 	var frame: float = strider.texture.get_width() / 6.0
-	var factor: float = float(DB.read_json(Monster.DIR + "manifest.json")["sand_strider"]["world"]) / frame
+	var factor: float = float(DB.read_json(Monster.DIR + "manifest.json")[kind]["world"]) / frame
 	strider.scale = Vector2(factor, factor)
 	strider.position.y = -frame * factor * 0.422
 	return strider
@@ -497,7 +571,7 @@ func _animate_mount() -> void:
 	_strider.flip_h = facing < 0
 	_strider.modulate = doll.modulate
 	_stride += get_physics_process_delta_time() * maxf(absf(velocity.x) / 22.0, 4.0)
-	if not is_on_floor():
+	if not is_on_floor() and not swims():
 		_strider.frame = 9
 	else:
 		_strider.frame = (4 if absf(velocity.x) > 10.0 else 0) + floori(_stride) % 4

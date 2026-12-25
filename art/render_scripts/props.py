@@ -753,7 +753,117 @@ def vanity():
     return 2.2, 2.6
 
 
-PROPS = {f.__name__: f for f in (moonbell, raft, lily_float, trunk, vanity, palm_tree, cactus, adobe_house, awning, obelisk, cloud_puff, windsock, sky_house, airship, pillar, pillar_broken, arch, orrery, telescope, star_lamp, camp_tent, willow, lilypads, cattails, stilt_hut, glowcap, snow_pine, snowdrift, snowman, lodge, ice_spires, cart, tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones, glow_tree, lantern_lily, root_gate, tree_house, moss_stone, first_tree)}
+def star_points(outer, inner, points=5):
+    return [(math.sin(math.pi * a / points) * (outer if a % 2 == 0 else inner), math.cos(math.pi * a / points) * (outer if a % 2 == 0 else inner)) for a in range(points * 2)]
+
+
+def lighthouse():
+    ball("8f98a8", (0, 0, 0.1), (1.5, 0.9, 0.5), outline=0.055)
+    cone("f7f0e4", (0, 0, 2.5), 0.95, 0.62, 4.6, bevel=0.04, outline=0.06)
+    for z, r in ((1.2, 0.905), (2.6, 0.795), (4.0, 0.69)): cone("e0605a", (0, 0, z), r + 0.02, r - 0.04, 0.72, outline=0)
+    box("5a3f4f", (0, -0.9, 0.62), (0.44, 0.2, 0.86), outline=0.035, bevel=0.06); ball("ffe08a", (0.12, -1.02, 0.6), 0.045, outline=0.014)
+    for z in (2.0, 3.35): box("ffe9a0", (0.0, -0.8 + z * 0.04, z), (0.26, 0.12, 0.34), outline=0.03, flat=True)
+    tube("5a6a8f", (0, 0, 4.86), 0.94, 0.14, outline=0.045)
+    for a in range(0, 360, 45): tube("5a6a8f", (math.cos(math.radians(a)) * 0.86, math.sin(math.radians(a)) * 0.86, 5.08), 0.026, 0.36, outline=0.014)
+    torus("5a6a8f", (0, 0, 5.26), 0.86, 0.03, outline=0.016)
+    ball("fff3b0", (0, 0, 5.3), (0.42, 0.42, 0.46), outline=0.03, flat=True)
+    for a in (-60, 0, 60): tube("5a6a8f", (math.sin(math.radians(a)) * 0.5, -math.cos(math.radians(a)) * 0.5, 5.3), 0.03, 0.86, outline=0.014)
+    cone("e0605a", (0, 0, 6.04), 0.78, 0.0, 0.72, outline=0.055); ball("ffd35f", (0, 0, 6.46), 0.11, outline=0.03)
+    return 3.2, 7.6
+
+
+def beach_hut():
+    """Painted boards on stilts, with a towel over the rail."""
+    for x in (-0.95, 0.95): tube(WOOD, (x, -0.4, 0.22), 0.09, 0.6, outline=0.04)
+    box("c99a6a", (0, -0.2, 0.52), (2.7, 1.5, 0.14), outline=0.05)
+    for i in range(7): box(("8fd8e0", "fff7ea")[i % 2], (-0.9 + i * 0.3, 0, 1.4), (0.3, 1.0, 1.66), outline=0.03 if i in (0, 6) else 0.02, bevel=0.01)
+    extrude("ff9f8a", [(-1.36, 0), (1.36, 0), (0, 1.0)], 1.5, (0, 0, 2.2), outline=0.055, bevel=0.03)
+    extrude("ffc4b0", [(-0.98, 0.1), (0.98, 0.1), (0, 0.8)], 0.06, (0, -0.8, 2.2), outline=0.02, bevel=0.01)
+    ball("fff7ea", (0, -0.86, 2.5), (0.17, 0.05, 0.17), outline=0.03)
+    box("e0605a", (0.0, -0.54, 1.12), (0.62, 0.08, 1.1), outline=0.035, bevel=0.03); ball("ffe08a", (0.2, -0.62, 1.1), 0.05, outline=0.016)
+    for x in (-1.28, 1.28): tube(WOOD, (x, -0.86, 0.86), 0.05, 0.62, outline=0.03)
+    curve("f0dcb4", [(-1.28, -0.86, 1.1), (-0.8, -0.88, 0.98), (-0.44, -0.86, 1.06)], 0.03, outline=0.018)
+    box("ffd35f", (-0.92, -0.93, 0.82), (0.36, 0.06, 0.44), outline=0.024, bevel=0.02); box("ff7f8f", (-0.92, -0.965, 0.8), (0.36, 0.03, 0.1), outline=0, bevel=0)
+    return 3.1, 4.0
+
+
+def rowboat():
+    boat = empty("i"); boat.location = (0, 0, 0.42); boat.rotation_euler = (math.radians(10), math.radians(-7), 0)
+    extrude("5f9fd0", [(-1.35, 0.36), (1.45, 0.44), (1.1, -0.3), (-1.05, -0.32)], 0.86, (0, 0, 0), parent=boat, outline=0.055, bevel=0.1)
+    box("fff7ea", (0.03, -0.48, 0.3), (2.7, 0.08, 0.15), (0, -2, 0), parent=boat, outline=0.03)
+    for x in (-0.5, 0.45): box("c99a6a", (x, 0, 0.42), (0.22, 0.86, 0.08), parent=boat, outline=0.03)
+    tube("c99a6a", (0.2, -0.52, 0.56), 0.045, 2.2, (0, 78, 0), parent=boat, outline=0.03); ball("c99a6a", (1.3, -0.52, 0.8), (0.3, 0.05, 0.13), (0, -12, 0), parent=boat, outline=0.03)
+    ball("f5d99a", (0, 0, 0), (1.5, 0.8, 0.16), outline=0.03)
+    return 3.2, 1.3
+
+
+def sea_shells():
+    for x, z, r, c, a in ((-0.4, 0.1, 0.3, "ffb0a0", -16), (0.42, 0.06, 0.22, "c9b0f0", 20)):
+        extrude(c, [(0, -r * 0.5)] + [(math.sin(math.radians(t)) * r, math.cos(math.radians(t)) * r) for t in range(-80, 81, 20)], 0.12, (x, 0, z + r * 0.4), (0, a, 0), bevel=0.04, outline=0.035)
+        for t in (-45, 0, 45): curve("fff7ea", [(x + math.sin(math.radians(a)) * -r * 0.3, -0.09, z + r * 0.1), (x + math.sin(math.radians(t + a)) * r * 0.85, -0.09, z + r * 0.4 + math.cos(math.radians(t)) * r * 0.8)], 0.016, outline=0)
+    extrude("ffd35f", star_points(0.26, 0.12, 5), 0.1, (0.02, -0.3, 0.13), (-24, 8, 0), bevel=0.03, outline=0.03)
+    return 1.5, 0.7
+
+
+def coral():
+    for x, h, lean, c in ((-0.55, 1.2, -0.3, "ff8fa8"), (0.05, 1.6, 0.12, "ffa87f"), (0.6, 1.0, 0.4, "c98fe8")):
+        curve(c, [(x * 0.6, 0, -0.1), (x, 0, h * 0.5), (x + lean, 0, h)], 0.13, [1.3, 1, 0.8], outline=0.045)
+        for s, z in ((-1, 0.42), (1, 0.62)): curve(c, [(x + lean * z, 0, h * z), (x + lean * z + s * 0.26, -0.04, h * z + 0.12), (x + lean * z + s * 0.3, -0.04, h * z + 0.4)], 0.09, [1, 0.95, 0.8], outline=0.035)
+        ball("fff0e0", (x + lean, -0.06, h), 0.07, outline=0)
+    ball("5a7fa8", (0, 0, 0), (0.95, 0.5, 0.2), outline=0.045)
+    return 2.4, 2.1
+
+
+def kelp():
+    for x, h, seed in ((-0.45, 2.6, 0.0), (0.1, 3.4, 1.4), (0.55, 2.0, 2.7)):
+        pts = [(x + math.sin(seed + i * 0.9) * 0.17, 0, h * i / 7) for i in range(8)]
+        curve("2f8f80", pts, 0.06, [1.2] + [1] * 6 + [0.3], outline=0.03)
+        for i in range(1, 8):
+            s = 1 if i % 2 else -1
+            extrude("4fc49a" if i % 3 else "8fe8b0", [(0, 0), (0.13, 0.2), (0, 0.52), (-0.1, 0.2)], 0.04, pts[i], (0, s * 58, 0), bevel=0.012, outline=0.026)
+    return 2.0, 4.4
+
+
+def lost_luggage():
+    """Whoever packed these meant to come back."""
+    for x, z, w, h, c, a in ((-0.1, 0.36, 1.3, 0.7, "a86a4a", 0), (0.04, 0.98, 1.0, 0.5, "5f9f9a", -5)):
+        node = empty("i"); node.location = (x, 0, z); node.rotation_euler = (0, math.radians(a), 0)
+        box(c, (0, 0, 0), (w, 0.6, h), parent=node, outline=0.05, bevel=0.08)
+        for g in (-0.3, 0.3): box("e8c98a", (g * w, -0.3, 0), (0.12, 0.05, h), parent=node, outline=0.02, bevel=0.01); box("ffd35f", (g * w, -0.34, h * 0.1), (0.15, 0.04, 0.12), parent=node, outline=0.016, bevel=0.01)
+    curve("5a3f33", [(-0.12, 0, 1.24), (-0.08, 0, 1.4), (0.2, 0, 1.38), (0.24, 0, 1.2)], 0.045, outline=0.026)
+    box("ffb0a0", (-0.1, -0.35, 0.44), (0.24, 0.03, 0.18), (0, 14, 0), outline=0.012, bevel=0)
+    ball("f5c98a", (0.92, -0.1, 0.32), (0.26, 0.24, 0.3), outline=0.04); ball("f5c98a", (0.92, -0.14, 0.76), 0.23, outline=0.04)  # a bear
+    for s in (-1, 1): ball("f5c98a", (0.92 + s * 0.17, -0.1, 0.95), 0.09, outline=0.03); ball("3b2a3a", (0.92 + s * 0.08, -0.37, 0.8), 0.028, outline=0, flat=True)
+    ball("fff0d8", (0.92, -0.33, 0.7), (0.1, 0.07, 0.08), outline=0)
+    return 2.5, 1.6
+
+
+def carousel_horse():
+    """It still goes up and down a little, when nobody looks."""
+    tube("ffd35f", (0, 0, 1.5), 0.05, 3.2, outline=0.035)
+    ball("ffd35f", (0, 0, 3.14), 0.13, outline=0.035)
+    ball("f5f0ff", (0, 0, 1.2), (0.72, 0.36, 0.42), outline=0.05)
+    curve("f5f0ff", [(0.5, 0, 1.3), (0.8, 0, 1.75), (0.84, 0, 2.0)], 0.24, [1.2, 0.95, 0.9], outline=0.05)
+    ball("f5f0ff", (1.0, 0, 2.02), (0.36, 0.2, 0.2), (0, 26, 0), outline=0.045)
+    for i in range(4): ball("ff8fa8", (0.66 - i * 0.07, 0, 2.2 - i * 0.24), (0.15, 0.12, 0.17), outline=0.03)
+    curve("ff8fa8", [(-0.66, 0, 1.3), (-1.0, 0, 1.4), (-1.1, 0, 1.0), (-1.25, 0, 0.8)], 0.13, [0.8, 1.1, 1, 0.1], outline=0.035)
+    for x, d, k in ((0.45, 0.36, 0.2), (0.3, 0.5, -0.1), (-0.45, -0.34, -0.2), (-0.3, -0.12, 0.2)): curve("f5f0ff", [(x, -0.12 if k > 0 else 0.12, 0.95), (x + d * 0.6, -0.12 if k > 0 else 0.12, 0.66), (x + d * 0.3, -0.12 if k > 0 else 0.12, 0.4)], 0.09, [1.2, 1, 0.8], outline=0.035); ball("ffd35f", (x + d * 0.3, -0.12 if k > 0 else 0.12, 0.37), 0.1, outline=0.03)
+    ball("5fb8d8", (-0.02, 0, 1.44), (0.36, 0.38, 0.24), outline=0.04); torus("ffd35f", (-0.02, 0, 1.4), 0.38, 0.04, outline=0.02)
+    ball("3b2a5f", (1.02, -0.18, 2.1), 0.045, outline=0, flat=True); curve("e0605a", [(0.86, -0.2, 1.84), (1.12, -0.2, 1.98), (1.16, 0, 2.14)], 0.03, outline=0.014)
+    tube("b48fe0", (0, 0, 0.04), 0.62, 0.16, outline=0.045); torus("ffd35f", (0, 0, 0.1), 0.6, 0.04, outline=0.02)
+    return 2.9, 3.8
+
+
+def message_bottles():
+    for x, y, a, c in ((-0.42, 0, 62, "8fe0b8"), (0.4, -0.1, -14, "8fd0f0")):
+        node = empty("i"); node.location = (x, y, 0.24 if abs(a) > 40 else 0.4); node.rotation_euler = (0, math.radians(a), 0)
+        tube(c, (0, 0, -0.05), 0.22, 0.6, parent=node, bevel=0.06, outline=0.04); cone(c, (0, 0, 0.33), 0.2, 0.09, 0.18, parent=node, outline=0.035); tube(c, (0, 0, 0.48), 0.085, 0.2, parent=node, outline=0.03)
+        tube("a86a4a", (0, 0, 0.62), 0.075, 0.12, parent=node, outline=0.024); tube("fff6df", (0, -0.13, -0.04), 0.1, 0.4, parent=node, outline=0.018, flat=True); ball("ffffff", (-0.1, -0.2, 0.08), (0.035, 0.02, 0.14), parent=node, outline=0, flat=True)
+    return 1.8, 1.2
+
+
+PROPS = {f.__name__: f for f in (moonbell, raft, lily_float, trunk, vanity, palm_tree, cactus, adobe_house, awning, obelisk, cloud_puff, windsock, sky_house, airship, pillar, pillar_broken, arch, orrery, telescope, star_lamp, camp_tent, willow, lilypads, cattails, stilt_hut, glowcap, snow_pine, snowdrift, snowman, lodge, ice_spires, cart, tree, bush, flowers, windmill, well, lamp, fence, sign, barrel, mushroom_big, mushroom_small, sunflower, hive, tent, campfire, minecart, crystal, rock, beam, roots, bones, glow_tree, lantern_lily, root_gate, tree_house, moss_stone, first_tree,
+                              lighthouse, beach_hut, rowboat, sea_shells, coral, kelp, lost_luggage, carousel_horse, message_bottles)}
 PROPS["house_red"] = lambda: house("f7e7c8", "d9604a")
 PROPS["house_blue"] = lambda: house("fff3dc", "5f8fc9")
 
@@ -1253,6 +1363,33 @@ def i_saddle():
     curve(N, [(-0.8, 0, 0.45), (-0.4, 0, 0.0), (0.2, 0, -0.02), (0.7, 0, 0.55)], 0.3, [0.7, 1.1, 1.1, 0.7], outline=0.065)
     extrude(N, [(-0.3, 0), (0.35, 0), (0.28, -0.55), (-0.22, -0.55)], 0.16, (0, -0.3, 0.0), outline=0.055, bevel=0.05)
     torus(D, (0.03, -0.36, -0.72), 0.2, 0.05, (90, 0, 0), outline=0.035)
+
+
+def i_cup():
+    cone(N, (-0.08, 0, -0.1), 0.46, 0.7, 0.9, bevel=0.06, outline=0.065); torus(N, (-0.08, 0, 0.36), 0.66, 0.07, outline=0.04)
+    torus(N, (0.7, 0, -0.02), 0.27, 0.085, (90, 0, 0), outline=0.05); tube("a86a4a", (-0.08, 0, 0.36), 0.58, 0.04, outline=0)
+    for x in (-0.34, 0.16): extrude("ff9fb8", star_points(0.17, 0.09, 5), 0.05, (x, -0.62, -0.1), outline=0.02, bevel=0)
+    extrude(D, [(0, 0), (0.16, -0.12), (0.04, -0.3), (0.2, -0.46)], 0.02, (0.24, -0.6, 0.3), outline=0, bevel=0)
+
+
+def i_sock():
+    curve(N, [(-0.22, 0, 0.78), (-0.2, 0, 0.1), (-0.14, 0, -0.42), (0.24, 0, -0.6), (0.62, 0, -0.52)], 0.33, [1, 1, 1.12, 1.02, 0.86], outline=0.065)
+    for z in (0.2, 0.44): tube("ff7f8f", (-0.21, 0, z), 0.345, 0.1, outline=0)
+    ball("5fb8d8", (0.62, 0, -0.52), (0.33, 0.32, 0.32), outline=0.05); ball("5fb8d8", (-0.2, 0, -0.5), (0.3, 0.34, 0.3), outline=0.04)
+    tube("ff7f8f", (-0.22, 0, 0.8), 0.38, 0.24, bevel=0.06, outline=0.055)
+
+
+def i_letter():
+    node = empty("i"); node.rotation_euler = (0, math.radians(-10), 0)
+    box(N, (0, 0, 0), (1.7, 0.12, 1.12), parent=node, outline=0.065, bevel=0.05)
+    for s in (-1, 1): curve(D, [(s * 0.8, -0.09, 0.5), (0, -0.1, -0.08)], 0.028, parent=node, outline=0); curve(D, [(s * 0.8, -0.08, -0.5), (s * 0.24, -0.09, -0.02)], 0.022, parent=node, outline=0)
+    ball("e8574a", (0, -0.12, -0.08), (0.22, 0.08, 0.22), parent=node, outline=0.035); extrude("ffb0a0", star_points(0.12, 0.05, 5), 0.03, (0, -0.2, -0.08), parent=node, outline=0, bevel=0)
+
+
+def i_pearl():
+    extrude("b48fe0", [(0, -0.72)] + [(math.sin(math.radians(a)) * 0.92, math.cos(math.radians(a)) * 0.78) for a in range(-84, 85, 21)], 0.2, (0, 0.1, -0.02), outline=0.065, bevel=0.06)
+    for a in (-52, -18, 18, 52): curve("e8d9ff", [(math.sin(math.radians(a)) * 0.2, -0.05, -0.3), (math.sin(math.radians(a)) * 0.78, -0.05, math.cos(math.radians(a)) * 0.64)], 0.035, outline=0)
+    ball(N, (0, -0.24, -0.16), 0.42, outline=0.055); ball("ffffff", (-0.14, -0.6, 0.0), (0.1, 0.05, 0.1), outline=0, flat=True)
 
 
 ICONS = {name[2:]: f for name, f in list(globals().items()) if name.startswith("i_")}

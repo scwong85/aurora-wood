@@ -28,15 +28,15 @@ GDScript.
 - Levels 1 to 100: start as a Novice, become a Vanguard, Spellweaver, Ranger or Shade at level 10, pick one of ten second
   jobs at level 30, master it as a third job at level 60, and
   finish it as a fourth job at level 90.
-- 55 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky, a ruined
-  city and the Aurora Wood itself, with ropes, ladders, one-way platforms and portals.
-- 57 monsters, including ten bosses that fight in three or four phases with telegraphed attacks.
+- 63 maps across a village, a meadow, an old mine, a misty fen, snowy peaks, a desert, islands in the sky, a ruined
+  city, the Aurora Wood itself and the sea behind it, with ropes, ladders, one-way platforms and portals.
+- 66 monsters, including twelve bosses that fight in three or four phases with telegraphed attacks.
 - The Shifting Wood: random dungeons from level 30, with an endless one at level 100.
 - Co-op: up to four heroes share the whole world, over the internet or the same Wi-Fi. Trade, dance, and beat bosses that need all of you.
 - Crafting: gear, scrolls, potions and ten class sets.
-- 340 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 57 quests and random
+- 344 pieces of equipment that show on your hero, gear sets with bonuses, 10 upgrade scrolls, shops, 68 quests and random
   item stats.
-- A sand strider to ride.
+- A sand strider to ride on land, and a seahorse to ride under water, where jumping is swimming.
 - A shared trunk in every town, stylists, and a timed jump quest.
 - 12 save slots.
 - Keyboard, gamepad and touch controls, and accessibility settings.

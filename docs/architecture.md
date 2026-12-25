@@ -34,7 +34,8 @@ never reference the interface. An open window pauses the scene tree.
   weapon. Later jobs open at the levels in `JobWindow.LEVELS`, after the quests in
   `JobWindow.TRIALS`.
 - **Quest**: add it to `quests.json` with its giver, objectives and rewards.
-- **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on.
+- **Map**: add a file in `data/maps/`. Units are 32 px tiles, and `y` is the row whose top edge things stand on. `"water": true` makes it a map
+  to swim in (`Player._swim`), with the seahorse instead of the strider. The Shifting Wood does the same for every area with the `deep` theme.
 
 To remove a skill, delete its data, look and icon, and add its id and tier to `CharacterData.RETIRED`, so saved heroes get
 their points back.

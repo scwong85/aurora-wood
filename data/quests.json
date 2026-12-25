@@ -696,5 +696,126 @@
     "done_text": "Ninety-six pockets, if you count the ones behind the others. Nobody ever has.",
     "objectives": [{"type": "collect", "target": "spirit_ribbon", "count": 15}, {"type": "collect", "target": "hollow_plate", "count": 15}],
     "rewards": {"exp": 420000, "coins": 240000, "items": [], "expand": {"equip": 8, "use": 8, "misc": 8}}
+  },
+  "where_things_wash_up": {
+    "name": "Where Things Wash Up",
+    "giver": "keeper_ashlin",
+    "turn_in": "keeper_marlo",
+    "level": 98,
+    "after": [],
+    "desc": "The brook behind the big tree runs all the way to a sea. This morning a bottle came up it. Against the water, dear. There was a light in it, and it was not one of ours. Whoever sent it needs help. Take the boat.",
+    "done_text": "You found the bottle? Good. I sent forty. Come in, wipe your feet, and do not step on anybody's memories.",
+    "objectives": [{"type": "talk", "target": "keeper_marlo"}],
+    "rewards": {"exp": 3600000, "coins": 900000, "items": [{"id": "dawn_elixir", "qty": 5}]}
+  },
+  "tea_for_nobody": {
+    "name": "Tea for Nobody",
+    "giver": "keeper_marlo",
+    "turn_in": "keeper_marlo",
+    "level": 99,
+    "after": ["where_things_wash_up"],
+    "desc": "Everything that people forget drifts to this shore, and we give it back. That is the job. But the crabs have moved into the good teapots and now they throw tea. Bring me twenty-five cups, and we can at least offer our guests something.",
+    "done_text": "Chipped, all of them. Good. A cup without a chip has never been to a proper party.",
+    "objectives": [{"type": "collect", "target": "chipped_cup", "count": 25}],
+    "rewards": {"exp": 2800000, "coins": 820000, "items": [{"id": "lighthouse_cocoa", "qty": 5}]}
+  },
+  "how_to_sink": {
+    "name": "How to Sink",
+    "giver": "old_finn",
+    "turn_in": "old_finn",
+    "level": 99,
+    "after": ["where_things_wash_up"],
+    "desc": "Going down is easy, everybody can do that. The trick is up. Jump, and then jump again, there is always more water to push against. Go to the Sunken Lane, and see off twenty of those socks while you practise.",
+    "done_text": "Not bad. You only looked frightened the first six times. Here, for the evenings.",
+    "objectives": [{"type": "visit", "target": "sunken_lane"}, {"type": "kill", "target": "sock_eel", "count": 20}],
+    "rewards": {"exp": 2800000, "coins": 800000, "items": [{"id": "fish_pie", "qty": 5}]}
+  },
+  "the_other_one": {
+    "name": "The Other One",
+    "giver": "halla",
+    "turn_in": "halla",
+    "level": 100,
+    "after": ["how_to_sink"],
+    "desc": "I have nine hundred and twelve socks in this hut, and every single one is a left. The rights have gone feral out in the lane. Twenty-five of them, please. I have a very long evening planned.",
+    "done_text": "A pair! Do you know how long it has been since I saw a pair? Do not look at me, I have sand in my eye.",
+    "objectives": [{"type": "collect", "target": "odd_sock", "count": 25}],
+    "rewards": {"exp": 3000000, "coins": 860000, "items": [{"id": "undertow_earring", "qty": 1}]}
+  },
+  "late_is_not_never": {
+    "name": "Late Is Not Never",
+    "giver": "postmistress_quince",
+    "turn_in": "postmistress_quince",
+    "level": 100,
+    "after": ["how_to_sink"],
+    "desc": "People write a letter, and then they lose their nerve. The letters come here. They have grown fins, which is against every regulation. Catch twenty-five of them and I will sort them.",
+    "done_text": "Hm. Yes. Three of these are for people you know, I think. Sit down a moment.",
+    "objectives": [{"type": "collect", "target": "unsent_letter", "count": 25}],
+    "rewards": {"exp": 3200000, "coins": 900000, "items": [{"id": "mirror_tonic", "qty": 2}]}
+  },
+  "three_letters": {
+    "name": "Three Letters",
+    "giver": "postmistress_quince",
+    "turn_in": "postmistress_quince",
+    "level": 100,
+    "after": ["late_is_not_never"],
+    "desc": "One for a bellkeeper across the mist. One for a gentleman who lives with the wind. One for your own Mentor, and that one is very old. They should have been sent years ago. You have legs. Would you?",
+    "done_text": "All three? What did she say, your Mentor? Nothing? For how long? Ah. Then it was the right letter. Take this, the mail seahorse is getting fat.",
+    "objectives": [{"type": "talk", "target": "bellkeeper_oriel"}, {"type": "talk", "target": "old_gale"}, {"type": "talk", "target": "mentor_isolde"}],
+    "rewards": {"exp": 3400000, "coins": 950000, "items": [{"id": "pearl_bridle", "qty": 1}]}
+  },
+  "somebody_left_it_on": {
+    "name": "Somebody Left It On",
+    "giver": "sunny",
+    "turn_in": "sunny",
+    "level": 100,
+    "after": ["the_other_one"],
+    "desc": "The lamps in the Drop were left on for people who were coming home late. Then nobody came, and they got cross. Can you bring me twenty-five fringes? Marlo says I may sit up with them until they feel better.",
+    "done_text": "They like it when I sing. I only know the one song. Do you think somebody is sitting up for me?",
+    "objectives": [{"type": "collect", "target": "lamp_fringe", "count": 25}],
+    "rewards": {"exp": 3600000, "coins": 980000, "items": [{"id": "dream_thread", "qty": 6}]}
+  },
+  "nobody_home": {
+    "name": "Nobody Home",
+    "giver": "old_finn",
+    "turn_in": "old_finn",
+    "level": 100,
+    "after": ["somebody_left_it_on"],
+    "desc": "I had a crew once. We dived for the old fair, and one evening we left the suits down there and went home and got old. The suits never noticed. They are still at work. Tell thirty of them the shift is over.",
+    "done_text": "I should have gone down and told them myself. Thank you. Number four was mine. Did he look well?",
+    "objectives": [{"type": "kill", "target": "hollow_diver", "count": 30}],
+    "rewards": {"exp": 4200000, "coins": 1050000, "items": [{"id": "weapon_scroll_10", "qty": 6}]}
+  },
+  "finders_keepers": {
+    "name": "Finders, Keepers",
+    "giver": "keeper_marlo",
+    "turn_in": "keeper_marlo",
+    "level": 100,
+    "after": ["somebody_left_it_on"],
+    "desc": "Madame Nacre has a rule: what lies on the floor is hers. Pearls, watches, a brass band. And names. Sunny's name lay on the floor for one minute, and she closed on it. She holds court behind the old fair. Ask nicely. Then ask the other way.",
+    "done_text": "She had already swapped it? For what? To whom? Oh. Oh no. Then it went out with the tide, and there is only one place the tide takes things.",
+    "objectives": [{"type": "kill", "target": "madame_nacre", "count": 1}],
+    "rewards": {"exp": 5200000, "coins": 1300000, "items": [{"id": "weapon_scroll_10", "qty": 6}, {"id": "dawn_elixir", "qty": 10}]}
+  },
+  "what_the_tide_forgot": {
+    "name": "What the Tide Forgot",
+    "giver": "keeper_marlo",
+    "turn_in": "keeper_marlo",
+    "level": 100,
+    "after": ["finders_keepers"],
+    "desc": "She is called Lethea. She is the oldest whale there is, and she used to carry the light herself, on her back, to bring the lost ones home. Then she forgot who they were, and now she swallows names to find out which one it was. You cannot win against a tide. But you can stand in it until it turns. Bring friends.",
+    "done_text": "She remembered? Do you hear that? No, listen. That is her, out past the reef. She is calling them all, one after the other. She has not missed one yet.",
+    "objectives": [{"type": "kill", "target": "lethea", "count": 1}],
+    "rewards": {"exp": 9000000, "coins": 2200000, "items": [{"id": "weapon_scroll_10", "qty": 10}, {"id": "dream_heart", "qty": 2}, {"id": "mirror_tonic", "qty": 3}]}
+  },
+  "a_red_door": {
+    "name": "A Red Door",
+    "giver": "sunny",
+    "turn_in": "sunny",
+    "level": 100,
+    "after": ["what_the_tide_forgot"],
+    "desc": "I heard it! She said it twice. My name is Wilhelmina, that is terrible, please go on saying Sunny. And the red door is in Hearthwick! Elder Maren lost a granddaughter in a fog, a long time ago. Time is strange out here. Would you go and ask if there is still supper?",
+    "done_text": "She said what? \"It is getting cold\"? That is what she always says. That is exactly what she always says. Will you walk with me? Not yet. In a minute. I want to look at the lamp once more.",
+    "objectives": [{"type": "talk", "target": "elder_maren"}],
+    "rewards": {"exp": 4000000, "coins": 1500000, "items": [{"id": "homelight_pendant", "qty": 1}]}
   }
 }

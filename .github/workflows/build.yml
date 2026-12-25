@@ -114,7 +114,7 @@ jobs:
       group: pages
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.again.outputs.page_url || steps.deploy.outputs.page_url }}
     steps:
       - id: ask
         env:
@@ -137,4 +137,11 @@ jobs:
           path: web
       - if: steps.ask.outputs.on == 'true'
         id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # GitHub sometimes does not find the upload it got a few seconds ago.
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - if: steps.deploy.outcome == 'failure'
+        id: again
         uses: actions/deploy-pages@v4

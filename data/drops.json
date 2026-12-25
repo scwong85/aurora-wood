@@ -887,5 +887,50 @@
     ]
   },
   "heart_ward": {"coins": [0, 0], "items": []},
-  "root_snare": {"coins": [0, 0], "items": []}
+  "root_snare": {"coins": [0, 0], "items": []},
+  "teapot_hermit": {
+    "class_set": 0.002,
+    "coins": [1700, 2800],
+    "coin_chance": 0.7,
+    "items": [{"id": "chipped_cup", "chance": 0.4}, {"id": "dewdrop_tonic", "chance": 0.035}, {"id": "starflower_tea", "chance": 0.03}, {"id": "dream_dust", "chance": 0.08}, {"id": "dream_thread", "chance": 0.006}, {"id": "dawn_elixir", "chance": 0.01}, {"id": "weapon_scroll_10", "chance": 0.005}]
+  },
+  "sock_eel": {
+    "class_set": 0.002,
+    "coins": [1750, 2900],
+    "coin_chance": 0.7,
+    "items": [{"id": "odd_sock", "chance": 0.4}, {"id": "dewdrop_tonic", "chance": 0.035}, {"id": "starflower_tea", "chance": 0.03}, {"id": "dream_dust", "chance": 0.08}, {"id": "dream_thread", "chance": 0.006}, {"id": "dawn_elixir", "chance": 0.01}, {"id": "armor_scroll_10", "chance": 0.005}]
+  },
+  "letter_ray": {
+    "class_set": 0.0022,
+    "coins": [1800, 3000],
+    "coin_chance": 0.7,
+    "items": [{"id": "unsent_letter", "chance": 0.4}, {"id": "dewdrop_tonic", "chance": 0.035}, {"id": "starflower_tea", "chance": 0.03}, {"id": "dream_dust", "chance": 0.08}, {"id": "dream_thread", "chance": 0.006}, {"id": "dawn_elixir", "chance": 0.01}, {"id": "undertow_earring", "chance": 0.0015}, {"id": "mirror_tonic", "chance": 0.001}]
+  },
+  "lampshade_jelly": {
+    "class_set": 0.0022,
+    "coins": [1850, 3100],
+    "coin_chance": 0.7,
+    "items": [{"id": "lamp_fringe", "chance": 0.4}, {"id": "dewdrop_tonic", "chance": 0.035}, {"id": "starflower_tea", "chance": 0.03}, {"id": "dream_dust", "chance": 0.08}, {"id": "dream_thread", "chance": 0.006}, {"id": "dawn_elixir", "chance": 0.01}, {"id": "undertow_earring", "chance": 0.002}, {"id": "protection_charm", "chance": 0.004}]
+  },
+  "hollow_diver": {
+    "class_set": 0.0026,
+    "coins": [2100, 3500],
+    "coin_chance": 0.7,
+    "items": [{"id": "diver_bolt", "chance": 0.4}, {"id": "dewdrop_tonic", "chance": 0.035}, {"id": "starflower_tea", "chance": 0.03}, {"id": "dream_dust", "chance": 0.08}, {"id": "dream_thread", "chance": 0.006}, {"id": "dawn_elixir", "chance": 0.01}, {"id": "undertow_earring", "chance": 0.0025}, {"id": "dream_heart", "chance": 0.0008}, {"id": "weapon_scroll_10", "chance": 0.006}]
+  },
+  "madame_nacre": {
+    "class_set": 0.6,
+    "coins": [600000, 800000],
+    "coin_chance": 1,
+    "items": [{"id": "black_pearl", "chance": 1, "qty": [2, 3]}, {"id": "promise_ring", "chance": 0.35}, {"id": "weapon_scroll_10", "chance": 1, "qty": [2, 4]}, {"id": "armor_scroll_10", "chance": 1, "qty": [1, 2]}, {"id": "clean_slate_scroll", "chance": 1}, {"id": "protection_charm", "chance": 1}, {"id": "mirror_tonic", "chance": 0.5}, {"id": "dawn_elixir", "chance": 1, "qty": [4, 8]}, {"id": "dream_thread", "chance": 1, "qty": [2, 4]}],
+    "pools": [["dreamroot_sword", "dreamroot_greatsword", "dreamroot_spear", "dreamroot_mace", "dreamroot_wand", "dreamroot_staff", "dreamroot_bow", "dreamroot_crossbow", "dreamroot_claw", "dreamroot_dagger"], ["undertow_earring", "chime_ring", "bramble_shield"]]
+  },
+  "pearl_page": {"coins": [0, 0], "items": []},
+  "lethea": {
+    "class_set": 0.9,
+    "coins": [850000, 1100000],
+    "coin_chance": 1,
+    "items": [{"id": "kept_name", "chance": 1, "qty": [2, 3]}, {"id": "homelight_pendant", "chance": 0.3}, {"id": "sailcloth_mantle", "chance": 0.35}, {"id": "dream_heart", "chance": 0.5}, {"id": "weapon_scroll_10", "chance": 1, "qty": [2, 4]}, {"id": "armor_scroll_10", "chance": 1, "qty": [1, 2]}, {"id": "clean_slate_scroll", "chance": 1}, {"id": "protection_charm", "chance": 1}, {"id": "mirror_tonic", "chance": 0.5}, {"id": "dawn_elixir", "chance": 1, "qty": [4, 8]}, {"id": "dream_thread", "chance": 1, "qty": [2, 4]}],
+    "pools": [["dawncrown_sword", "dawncrown_greatsword", "dawncrown_spear", "dawncrown_mace", "dawncrown_wand", "dawncrown_staff", "dawncrown_bow", "dawncrown_crossbow", "dawncrown_claw", "dawncrown_dagger"], ["dawncrown_heavy_hat", "dawncrown_heavy_top", "dawncrown_cloth_hat", "dawncrown_cloth_top", "dawncrown_light_hat", "dawncrown_light_top", "dawncrown_trousers", "dawncrown_boots", "dawncrown_gloves"]]
+  }
 }

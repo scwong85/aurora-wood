@@ -107,9 +107,8 @@ func swing(anim: String, duration: float) -> void:
 
 
 func _ride(on: bool) -> void:
-	if on and _strider == null:
-		_strider = Player.make_strider()
-		add_child(_strider)
+	if on:
+		_strider = Player.call_mount(self, _strider, Game.world.map.def.get("water", false))
 	if _strider != null:
 		_strider.visible = on
 		_strider.flip_h = facing < 0

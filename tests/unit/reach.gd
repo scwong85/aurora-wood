@@ -14,6 +14,10 @@ static func from(map: MapData, start: Vector2i) -> Dictionary:
 				var reach: int = [2, 3, 3][dy + 2] if dy <= 0 else 3
 				if absi(dx) <= reach:
 					next.append(cell + Vector2i(dx, dy))
+		if map.def.get("water", false):  # swimming goes up as far as there is water
+			for dx: int in range(-7, 8):
+				for dy: int in range(-9, 1):
+					next.append(cell + Vector2i(dx, dy))
 		for rope: Array in map.def["ropes"]:
 			var x: int = int(rope[0])
 			if absi(cell.x - x) <= 1 and cell.y >= int(rope[1]) and cell.y <= int(rope[2]) + 1:

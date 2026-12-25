@@ -52,12 +52,14 @@ Touch controls appear when you touch the screen. Everything can be changed in Se
 | 80 to 90 | Starfall Ruins | The Stargazer, 90 |
 | 90 | Hall of Tomorrows: your fourth job | The Unchosen |
 | 90 to 100 | The Aurora Wood | Nidra, 97, and Aurelion, 100 |
+| 98 to 100 | The Shore of Yesterdays | Madame Nacre, 101, and Lethea, 103 |
 
 ![The world map](media/guide/map.jpg)
 
 - Level 100 takes about seven hours of fighting, less with quests.
 - Pell the wagoner takes you to any town you have visited.
 - At level 60, Juni in Saltwell gives you a sand strider. It is 65% faster than walking.
+- At level 100, the letters of Quince in Driftlight Harbor bring you a seahorse. It is the same speed, for the maps under water.
 - Bosses come back 20 to 25 minutes after you beat them, counted while you play.
 - From level 30 the Shifting Wood is a good place to level, because its monsters always fit you.
 
@@ -248,6 +250,7 @@ Wear several pieces of a set for more. The Equipment window shows what is on.
 | Sunweave, Stormglass, Starforged, Dawnwood | 60 to 90 | Hat, top, trousers, boots, gloves | Every class, up to 4 pieces |
 | Three Skies | 70 to 88 | Noon Ring, Whalesong Cape, Last Star Pendant | Everyone |
 | The Wood's Blessing | 97 to 100 | Dreamer's Ring, Aurora Mantle, Heart of Dawn | Everyone |
+| Homecoming | 99 to 100 | Undertow Earring, Ring of a Kept Promise, Homelight Pendant, Sailcloth Mantle | Everyone |
 | Dawncrown | 100 | Hat, top, trousers, boots, gloves, from Aurelion | Every class, 5 pieces |
 
 ### Class sets
@@ -268,7 +271,7 @@ damage, attack speed and extra hits.
 | Twin Moon | Nightblade | 50% chance of a second Moon from a caught star |
 | Masquerade | Duelist | A kill from behind hides you for 3 seconds |
 
-They drop from Aurelion (most often), Nidra and the Stargazer, rarely from the monsters of the Aurora Wood, and in the Endless Wood. Brindle can also make each piece.
+They drop from Lethea and Aurelion (most often), Madame Nacre, Nidra and the Stargazer, rarely from the monsters of the Aurora Wood and the Shore, and in the Endless Wood. Brindle can also make each piece.
 
 ## Scrolls
 
@@ -332,12 +335,24 @@ fills the chest a little more.
 **Omens.** From depth 3 the wood adds a twist: sturdier, fiercer, faster, more restless or more monsters, or a revive fewer. Omens
 also fill the chest.
 
+### The Shore of Yesterdays
+
+From level 98 a boat lies at the brook in Firstlight Hollow. Talk to Ashlin there first. It takes you to Driftlight Harbor, where everything that
+people forget washes up.
+
+- **Under water you swim.** Press jump again and again to go up, or hold it. You sink slowly, so there is time to aim.
+- Tall maps have good hunting high up. A Lancer's dive starts from wherever you like.
+- **Madame Nacre** does not move, but fills the court with pearls. When the cage closes, look for the way out and walk.
+- **Lethea** swims through the whole room. Stand on a ledge when the tide comes, and save your potions for the last quarter.
+- The monsters hit harder than those of the Aurora Wood. Dawnwood gear is enough for the flats, a set helps from the Lamplit Drop on.
+- They also live in the Shifting Wood: some of its areas are now under water.
+
 ## End game
 
 At level 100, a good evening looks like this:
 
 1. **Aurelion** on the Antler Crown and **Nidra** in the Dreaming Roots, whenever they are back. They drop the Dawncrown Set, class sets and
-   the Wood's Blessing.
+   the Wood's Blessing. **Lethea** and **Madame Nacre** have the Homecoming Set, and Lethea class sets too.
 2. **The Endless Wood** in between, for Dust, Thread, Hearts and class sets.
 3. **Brindle** for the class set pieces that would not drop. Make a piece again for a better roll.
 4. **Scrolls** on the pieces you keep.

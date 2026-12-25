@@ -130,5 +130,29 @@
   },
   "tidemother": {
     "world": 250
+  },
+  "teapot_hermit": {
+    "world": 80
+  },
+  "lampshade_jelly": {
+    "world": 83
+  },
+  "sock_eel": {
+    "world": 93
+  },
+  "letter_ray": {
+    "world": 102
+  },
+  "hollow_diver": {
+    "world": 99
+  },
+  "madame_nacre": {
+    "world": 288
+  },
+  "lethea": {
+    "world": 380
+  },
+  "tide_seahorse": {
+    "world": 93
   }
 }
