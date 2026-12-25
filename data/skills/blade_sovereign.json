@@ -8,7 +8,7 @@
     "desc": "One cut from the sky to the floor. Every swing that lands adds an Edge.",
     "kind": "melee",
     "mpCost": "40 + 2*lvl",
-    "damagePercent": "400 + 16*lvl",
+    "damagePercent": "447 + 18*lvl",
     "hits": 2,
     "targets": 8,
     "range": 230,

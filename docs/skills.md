@@ -78,7 +78,7 @@ From level 30. Follows Vanguard.
 | <img src="../assets/ui/skills/spear_mastery.png" width="40"> | **Spear Mastery** | passive | 15 |  |  | Steadier damage and better aim with spears. The higher you are, the harder you hit. |
 | <img src="../assets/ui/skills/iron_will.png" width="40"> | **Iron Will** | passive | 15 |  |  | Hardens body and mind against every kind of harm. |
 | <img src="../assets/ui/skills/vault.png" width="40"> | **Vault** | movement | 10 | 10 | 1.5 s | Plant the spear and leap high over danger. A dive that connects makes it ready again. |
-| <img src="../assets/ui/skills/dragon_sweep.png" width="40"> | **Dragon Sweep** | active | 20 | 46 | 4.5 s | A roaring sweep to both sides that carries you up into the air. |
+| <img src="../assets/ui/skills/dragon_sweep.png" width="40"> | **Dragon Sweep** | active | 20 | 46 | 3.5 s | A roaring sweep to both sides that carries you up into the air. |
 | <img src="../assets/ui/skills/follow_through.png" width="40"> | **Follow Through** | passive | 15 |  |  | Your attacks sometimes land one more hit. |
 | <img src="../assets/ui/skills/hyper_body.png" width="40"> | **Hyper Body** | buff | 15 | 44 | 5.0 s | Swells with vigour: much higher maximum HP and MP. |
 | <img src="../assets/ui/skills/piercing_dive.png" width="40"> | **Piercing Dive** | active | 20 | 30 | 1.2 s | Plunge to the ground. The further you fall, the harder it hits, and hitting an enemy throws you back up. |
@@ -92,7 +92,7 @@ From level 60. Follows Lancer.
 | <img src="../assets/ui/skills/wyrm_thrust.png" width="40"> | **Wyrm Thrust** | active | 20 | 38 |  | Three thrusts with the reach of a dragon's neck. From the air they also sweep the ground below. |
 | <img src="../assets/ui/skills/scale_hide.png" width="40"> | **Scale Hide** | passive | 20 |  |  | Skin that remembers being armour. |
 | <img src="../assets/ui/skills/dragon_blood.png" width="40"> | **Dragon Blood** | passive | 20 |  |  | Old blood wakes: more attack, and wounds that close by themselves. |
-| <img src="../assets/ui/skills/heavenfall.png" width="40"> | **Heavenfall** | active | 30 | 110 | 8.0 s | Signature. Leap out of sight and come down like a comet. The higher you start, the worse it lands. |
+| <img src="../assets/ui/skills/heavenfall.png" width="40"> | **Heavenfall** | active | 30 | 110 | 8.0 s | Signature. Leap out of sight and come down like a comet. The higher you start, the worse it lands. A hit throws you back up. |
 | <img src="../assets/ui/skills/long_reach.png" width="40"> | **Long Reach** | passive | 20 |  |  | Critical hits land harder, and height counts for more. |
 | <img src="../assets/ui/skills/call_wyvern.png" width="40"> | **Wyvern Lift** | movement | 20 | 20 | 4.0 s | A wyvern snatches you up and throws you high above the fight. Works in the air too. |
 

@@ -188,4 +188,5 @@ IndexedDB.
 ## Tests
 
 `tools/test.sh` runs each test file in its own headless Godot process, in parallel and faster than real time.
+`tools/balance/run.py` lets a bot play fights with every job and prints the tables of [balance.md](balance.md).
 Integration tests play the real game with simulated input: movement, every map, every skill, every boss, every window.

@@ -3,7 +3,7 @@ extends Playstyle
 ## Pyromancer and Emberlord: every fire spell builds Heat, which strengthens all of them. At full Heat spells are
 ## stronger still but burn the caster, until Vent, Phoenix or Supernova lets it out. Detonate blows up burning enemies.
 
-const SCORCH: float = 0.04  # share of maximum HP lost by casting at full Heat
+const SCORCH: float = 0.03  # share of maximum HP lost by casting at full Heat
 const SCORCH_BONUS: float = 1.25
 const COOL: float = 0.03
 

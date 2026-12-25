@@ -127,13 +127,16 @@ and shots fly back.
 
 ![Wyrm Breath](media/guide/wyrmlord.jpg)
 
-**Gauge: Height.** The further you fall, the harder a dive hits. A dive that connects throws you back up and makes Vault ready.
+**Gauge: Height.** The further you fall, the harder a dive hits. A dive that connects throws you back up, makes Vault ready and keeps
+you safe for a moment. The gauge says "Dive!" when you are high enough and a dive is ready.
 
 - **Bread and butter:** Vault, Skewer at the top, Piercing Dive, and again
 - **On the ground:** Dragon Sweep carries you up, then dive
 - **Boss, level 60:** Wyvern Lift, Wyrm Thrust on the way, Heavenfall from as high as you can
 - **Level 90:** Skyrend keeps you flying, Wyrm Breath holds you in the air, Dragonfall ends it
-- Dives that hit nothing leave you standing in the crowd. Aim first
+- After each attack in the air you float for a third of a second, so there is time to choose. Hold down to drop at once
+- You may press the next skill a little early. It comes out as soon as the last one is over
+- A dive bends towards the enemy closest to where it would land. A dive that hits nothing still leaves you standing in the crowd
 
 ### Crusher, Earthbreaker, Titan
 
@@ -326,8 +329,8 @@ Talk to **Somni** in any town. The paths, monsters and boss are different every 
 You have three revives. Falling costs one and nothing else, on every difficulty. Only a hero with permadeath still risks everything.
 When none are left the wood sends you home, and you keep what you picked up.
 
-**Depth.** Every finished run of the Endless Wood opens one depth more. Each depth gives monsters 13% more health and 5% more attack, and
-fills the chest a little more.
+**Depth.** Every finished run of the Endless Wood opens one depth more. Each depth gives monsters 10% more health and 5% more attack, and
+fills the chest by another tenth.
 
 **Omens.** From depth 3 the wood adds a twist: sturdier, fiercer, faster, more restless or more monsters, or a revive fewer. Omens
 also fill the chest.

@@ -5,20 +5,27 @@ extends Playstyle
 
 const PIP: float = 40.0  # pixels of height for one step of the gauge
 const HANG_FALL: float = 24.0
-const HANG_TIME: float = 2.6
+const HANG_TIME: float = 3.2
+const LINGER: float = 0.35  # still floating this long after an attack, time to choose the next one
+const EARLY: float = 0.25
 const DIVE_SPEED: float = 1150.0
 const DIVE_DRIFT: float = 220.0
+const DIVE_STEER: float = 520.0
+const BESIDE: float = 40.0  # where a dive lands next to its enemy
+const SAFE_BOUNCE: float = 0.4
 const PER_PIP: float = 0.16
 const ENDLESS: float = 640.0
 const REACH_DOWN: float = 170.0
 
 var _hang: float = HANG_TIME
+var _linger: float = 0.0
 var _dive: Dictionary = {}
 var _top: float = 0.0
 var _falling: bool = false
 var _wait: float = 0.0
 var _from: float = 0.0
 var _goal: float = 0.0
+var _prey: Monster = null
 
 
 func clear() -> void:
@@ -32,6 +39,20 @@ func busy() -> bool:
 	return not _dive.is_empty()
 
 
+## Skills pressed a little too soon count as soon as the last move is over.
+func early() -> float:
+	return EARLY
+
+
+## The gauge says when a dive is worth it.
+func note() -> String:
+	var high: bool = not busy() and player.gauge.value >= ceili(player.gauge.most() * 0.4)
+	for id: String in ["piercing_dive", "heavenfall"]:
+		if high and Game.hero.skill_level(id) > 0 and not player.cooldowns.has(id):
+			return "Dive!"
+	return "Height"
+
+
 func airborne() -> bool:
 	return not player.is_on_floor() and not player.is_climbing()
 
@@ -39,11 +60,13 @@ func airborne() -> bool:
 func tick(delta: float) -> void:
 	var height: float = Game.world.map.floor_below(player.global_position) - player.global_position.y
 	player.gauge.value = clampi(roundi(height / PIP), 0, player.gauge.most()) if airborne() else 0
+	_linger = LINGER if player.attack_lock > 0.0 else maxf(0.0, _linger - delta)
 	if not airborne():
 		_hang = HANG_TIME
+		_linger = 0.0
 	if not _dive.is_empty():
 		_plunge(delta)
-	elif airborne() and player.attack_lock > 0.0 and _hang > 0.0 and player.velocity.y > 0.0:
+	elif airborne() and _linger > 0.0 and _hang > 0.0 and player.velocity.y > 0.0 and not (player.attack_lock <= 0.0 and Input.is_action_pressed("move_down")):
 		_hang -= delta
 		player.velocity.y = minf(player.velocity.y, HANG_FALL)
 
@@ -67,7 +90,15 @@ func _plunge(delta: float) -> void:
 		_land()
 		return
 	player.fall_through(player.global_position.y < _goal - DIVE_SPEED * delta - 4.0)
-	player.velocity = Vector2(player.facing * DIVE_DRIFT, DIVE_SPEED)
+	player.velocity = Vector2(_steer(delta), DIVE_SPEED)
+
+
+## A dive bends towards the enemy it is meant for.
+func _steer(delta: float) -> float:
+	if not is_instance_valid(_prey) or not _prey.is_hittable():
+		return player.facing * DIVE_DRIFT
+	var gap: float = _prey.global_position.x - player.global_position.x
+	return clampf(signf(gap) * maxf(0.0, absf(gap) - BESIDE) / delta, -DIVE_STEER, DIVE_STEER)
 
 
 ## How deep the dive goes: to the nearest enemy below, else back to where a leap began, else to the first ground.
@@ -75,10 +106,13 @@ func _plunge(delta: float) -> void:
 func _aim_for() -> float:
 	var goal: float = INF
 	var x: float = player.global_position.x + player.facing * 60.0
+	_prey = null
 	for monster: Monster in Game.world.monsters():
 		var floor_y: float = Game.world.map.floor_below(monster.global_position - Vector2(0, 8))
 		if monster.is_hittable() and absf(monster.global_position.x - x) < 220.0 and floor_y > _top + 20.0:
 			goal = minf(goal, floor_y)
+			if _prey == null or absf(monster.global_position.x - x) < absf(_prey.global_position.x - x):
+				_prey = monster
 	return goal if goal < INF else _from
 
 
@@ -101,10 +135,11 @@ func _land() -> void:
 	var met: bool = Game.world.monsters().any(func(m: Monster) -> bool: return m.is_hittable() and area.intersects(m.hurt_rect()))
 	SkillCaster.hit_area(player, area, spec)
 	# Endless Sky turns every dive into the start of the next one.
-	var bounce: float = float(spec["skill"].get("bounce", ENDLESS if Game.hero.skill_level("endless_sky") > 0 else 0.0))
+	var bounce: float = maxf(float(spec["skill"].get("bounce", 0.0)), ENDLESS if Game.hero.skill_level("endless_sky") > 0 else 0.0)
 	if met and bounce > 0.0:
 		player.velocity.y = -bounce
 		player.cooldowns.erase("vault")
+		player.invulnerable = maxf(player.invulnerable, SAFE_BOUNCE)
 		player.attack_lock = 0.1
 
 

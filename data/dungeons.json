@@ -5,7 +5,7 @@
     {"id": "deep", "name": "Deep Wood", "level": 90, "top": 100, "areas": 3, "crowd": 15, "revives": 3, "dust": [16, 24], "thread": [2, 4], "heart": 0.25},
     {"id": "endless", "name": "Endless Wood", "level": 100, "top": 100, "areas": 3, "crowd": 16, "revives": 3, "dust": [22, 32], "thread": [3, 5], "heart": 0.5}
   ],
-  "growth": {"hp": 1.13, "attack": 1.05, "loot": 0.08},
+  "growth": {"hp": 1.10, "attack": 1.05, "loot": 0.10},
   "bosses": {"old_tusker": 30, "grandmother_oak": 30, "echo_warden": 30, "tidemother": 30, "aurora_king": 60, "the_reflection": 60, "old_sunback": 60, "nimbus": 60, "stargazer": 90, "the_unchosen": 90, "nidra": 100, "aurelion": 100},
   "omens": {
     "thick": {"name": "Thick Bark", "desc": "Monsters have 35% more health", "hp": 1.35},

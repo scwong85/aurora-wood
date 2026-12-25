@@ -49,6 +49,11 @@ func busy() -> bool:
 	return false
 
 
+## How long before the end of an attack the next skill may already be pressed.
+func early() -> float:
+	return 0.0
+
+
 # --- Casting ----------------------------------------------------------------------------------
 
 ## May refuse an attack, for example with an empty crossbow. Basic attacks pass an empty skill.

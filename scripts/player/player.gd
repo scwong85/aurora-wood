@@ -36,6 +36,8 @@ var style: Playstyle = Playstyle.new()
 var _combo: int = 0
 var _combo_time: float = 0.0
 var mounted: bool = false
+var _early: String = ""  # a skill pressed just before the last attack was over
+var _early_time: float = 0.0
 
 var _rope: Dictionary = {}
 var _rope_block: float = 0.0
@@ -137,6 +139,7 @@ func _tick_timers(delta: float) -> void:
 	_hurt = maxf(0.0, _hurt - delta)
 	_dash = maxf(0.0, _dash - delta)
 	_buffer = maxf(0.0, _buffer - delta)
+	_early_time = maxf(0.0, _early_time - delta)
 	_auto_potion = maxf(0.0, _auto_potion - delta)
 	if _drop > 0.0:
 		_drop -= delta
@@ -218,6 +221,12 @@ func _handle_actions(vertical: float) -> void:
 			Game.toast("Only running and jumping count here")
 		return
 	if is_climbing() or style.busy() or _raise_guard() or attack_lock > 0.0:
+		_remember_press()
+		return
+	if _early_time > 0.0:
+		_early_time = 0.0
+		dismount()
+		SkillCaster.cast(self, _early)
 		return
 	if Input.is_action_pressed("attack"):
 		dismount()
@@ -231,6 +240,13 @@ func _handle_actions(vertical: float) -> void:
 				return
 			SkillCaster.cast(self, id, Input.is_action_just_pressed("skill_%d" % (i + 1)))
 			return
+
+
+func _remember_press() -> void:
+	for i: int in CharacterData.SKILL_SLOTS:
+		if style.early() > 0.0 and Game.hero.skill_keys[i] != "" and Input.is_action_just_pressed("skill_%d" % (i + 1)):
+			_early = Game.hero.skill_keys[i]
+			_early_time = style.early()
 
 
 ## A guard may cut a swing short, and wins over a held attack key.

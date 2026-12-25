@@ -8,7 +8,7 @@
     "desc": "Five cuts from hands that are not quite there.",
     "kind": "melee",
     "mpCost": "40 + 2*lvl",
-    "damagePercent": "84 + 1.9*lvl",
+    "damagePercent": "78 + 2*lvl",
     "hits": 5,
     "targets": 8,
     "range": 170,

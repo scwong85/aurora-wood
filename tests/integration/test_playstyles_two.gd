@@ -56,6 +56,63 @@ func test_spear_attacks_hang_in_the_air_and_reach_down() -> void:
 	assert_gt(_loss(monster), 0, "hits what stands below")
 
 
+## Steps until the dive is over. True when the hit threw the hero back up.
+func _bounces(skill: String, monster: Monster) -> bool:
+	_cast(skill)
+	for i: int in 150:
+		await wait_physics_frames(1)
+		if _loss(monster) > 0:
+			return player.velocity.y < -200.0
+	return false
+
+
+func test_heavenfall_throws_the_hero_back_up_too() -> void:
+	await _hero("dragoon")
+	player.cooldowns["vault"] = 3.0
+	assert_true(await _bounces("heavenfall", _dummy(50.0)))
+	assert_false(player.cooldowns.has("vault"), "the leap is ready again")
+
+
+func test_a_dive_bends_towards_its_enemy() -> void:
+	await _hero("dragoon")
+	player.place(MapData.feet(20, 20) - Vector2(0, 300))
+	player.facing = 1
+	var monster: Monster = world.spawn_monster("clay_golem", MapData.feet(20, 20) + Vector2(230, 0))
+	monster.def = monster.def.duplicate()
+	monster.def["avoid"] = 0
+	monster.hp = 100000000
+	monster.set_physics_process(false)
+	var from: float = player.global_position.x
+	assert_true(await _bounces("piercing_dive", monster))
+	assert_gt(player.global_position.x - from, 90.0, "further than a dive drifts alone")
+
+
+func test_a_leap_pressed_a_little_early_still_happens() -> void:
+	await _hero("dragoon")
+	player.cooldowns.clear()
+	Game.hero.mp = 9999
+	Game.hero.skill_keys[0] = "vault"
+	player.attack_lock = 0.15
+	Input.action_press("skill_1")
+	await wait_physics_frames(3)
+	Input.action_release("skill_1")
+	assert_false(player.cooldowns.has("vault"), "the last attack is not over")
+	await wait_physics_frames(12)
+	assert_true(player.cooldowns.has("vault"), "remembered")
+
+
+func test_the_hero_floats_a_moment_after_an_attack() -> void:
+	await _hero("dragoon")
+	player.place(MapData.feet(28, 20) - Vector2(0, 250))
+	await wait_physics_frames(3)
+	player.velocity = Vector2.ZERO
+	player.attack_lock = 0.05
+	await wait_physics_frames(18)
+	assert_lt(player.velocity.y, 60.0, "still floating")
+	await wait_physics_frames(15)
+	assert_gt(player.velocity.y, 100.0, "and then falls")
+
+
 # --- Earthbreaker -----------------------------------------------------------------------------
 
 func _slam(hold: int) -> void:

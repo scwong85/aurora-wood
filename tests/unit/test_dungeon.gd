@@ -43,8 +43,18 @@ func test_monsters_fit_the_level_of_the_run() -> void:
 		for stat: String in ["hp", "attack"]:
 			assert_between(float(def[stat]) / DungeonRun.curve(stat, 40), 0.25, 3.0, "%s %s" % [id, stat])
 	var deep: DungeonRun = DungeonRun.create("endless", 100, 11, 5)
-	assert_gt(deep.scaled("owlbear")["hp"], 3 * int(DB.monsters["owlbear"]["hp"]))
+	assert_gt(deep.scaled("owlbear")["hp"], 2 * int(DB.monsters["owlbear"]["hp"]))
 	assert_eq(int(DB.monsters["owlbear"]["level"]), 97, "the original stays as it was")
+
+
+func test_early_bosses_stay_a_fight_at_a_high_level() -> void:
+	for id: String in DB.monsters:
+		var def: Dictionary = DB.monsters[id]
+		if not def.has("boss"):
+			continue
+		assert_eq(int(DungeonRun.at_level(id, int(def["level"]))["hp"]), int(def["hp"]), id)
+		if int(def["level"]) <= 70:
+			assert_gt(float(DungeonRun.at_level(id, 100)["hp"]), 85.0 * DungeonRun.curve("hp", 100), id)
 
 
 func test_chests_hold_real_things_the_hero_can_use() -> void:

@@ -8,7 +8,7 @@
     "desc": "A flare off the sun's own edge. It gathers two Heat at a time.",
     "kind": "projectile",
     "mpCost": "56 + 3*lvl",
-    "damagePercent": "332 + 9*lvl",
+    "damagePercent": "349 + 9*lvl",
     "hits": 2,
     "targets": 8,
     "range": 420,

@@ -6,6 +6,8 @@ extends RefCounted
 const CHAMPION_HP: float = 7.0
 const GEAR_CHANCE: float = 0.03
 const DUST_CHANCE: float = 0.22
+## Health of a boss far above its own level, in ordinary monsters for each level. Early bosses would fall in seconds without it.
+const BOSS_WORTH: float = 0.9
 
 static var _curves: Dictionary = {}
 
@@ -121,6 +123,10 @@ static func at_level(id: String, to: int) -> Dictionary:
 	var from: int = int(def["level"])
 	for stat: String in ["hp", "exp", "attack", "defense", "avoid", "accuracy"]:
 		def[stat] = float(def[stat]) * curve(stat, to) / maxf(1.0, curve(stat, from))
+	if def.has("boss") and to > from:
+		var worth: float = lerpf(1.0, maxf(1.0, BOSS_WORTH * to * curve("hp", to) / float(def["hp"])), minf((to - from) / 30.0, 1.0))
+		def["hp"] = float(def["hp"]) * worth
+		def["exp"] = float(def["exp"]) * worth
 	if def.has("inflict") and def["inflict"].has("power"):
 		def["inflict"]["power"] = float(def["inflict"]["power"]) * curve("attack", to) / curve("attack", from)
 	def["hp"] = maxi(1, roundi(def["hp"]))

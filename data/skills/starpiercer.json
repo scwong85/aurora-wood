@@ -8,7 +8,7 @@
     "desc": "A bolt with a star for a tip. It goes through ten enemies and keeps going.",
     "kind": "projectile",
     "mpCost": "48 + 2*lvl",
-    "damagePercent": "600 + 18*lvl",
+    "damagePercent": "526 + 16*lvl",
     "hits": 1,
     "targets": 6,
     "range": 600,
