@@ -1,7 +1,7 @@
 class_name LanRelay
 extends Node
 ## The relay from server/relay, inside the game of the hero who hosts, for friends on the same network.
-## It has a single room without a code.
+## It has a single room without a code, and ends with the game that carries it.
 
 const HEROES: int = 4
 const SILENCE: float = 60.0
@@ -82,7 +82,7 @@ func _control(guest: Dictionary, text: String) -> void:
 			if taken.is_empty():
 				_version = str(message.get("v", ""))
 				guest["id"] = 1
-				_tell(guest, {"t": "room", "room": "", "id": 1, "peers": []})
+				_tell(guest, {"t": "room", "room": "", "id": 1, "peers": [], "lead": 1})
 		"join":
 			if not 1 in taken:
 				_refuse(guest, "There is no party here")
@@ -95,7 +95,7 @@ func _control(guest: Dictionary, text: String) -> void:
 				while id in taken:
 					id += 1
 				guest["id"] = id
-				_tell(guest, {"t": "room", "room": "", "id": id, "peers": taken})
+				_tell(guest, {"t": "room", "room": "", "id": id, "peers": taken, "lead": 1})
 				for other: Dictionary in _guests:
 					if int(other["id"]) in taken:
 						_tell(other, {"t": "peer", "id": id})

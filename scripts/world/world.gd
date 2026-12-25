@@ -8,7 +8,10 @@ const RESPAWN: Vector2 = Vector2(8.0, 15.0)
 const PORTAL_RANGE: float = 30.0
 const NPC_RANGE: float = 46.0
 const PICKUP_RANGE: float = 46.0
+const HELP_TIME: float = 2.0  # to get a fallen friend back on their feet
 const MAX_NUMBERS: int = 40
+const START_MAP: String = "hearthwick"
+const EXP_REACH: int = 8  # friends teach a hero no more than monsters this many levels above them
 
 signal talk_requested(npc_id: String)
 
@@ -19,8 +22,8 @@ var course: Course = null
 ## The random dungeon the hero is in, if any.
 var run: DungeonRun = null
 var area: DungeonArea = null
-## Set while friends are in the same run.
-var shared: SharedRun = null
+## Set while the hero is in a party. In a run with friends it is a SharedRun.
+var shared: SharedMap = null
 var ui_open: bool = false
 var _actors: Node2D = Node2D.new()
 var _fx: Node2D = Node2D.new()
@@ -28,6 +31,10 @@ var _art: Array[Resource] = []
 var _slots: Array[Dictionary] = []
 var _monsters: Array[Monster] = []
 var _travelling: bool = false
+var _joining: int = 0  # the friend to stand next to on arrival
+var _helping: Ally = null
+var _help_time: float = 0.0
+var _help_spot: Vector2 = Vector2.ZERO
 var _input_block: float = 0.0
 var _shake: float = 0.0
 var _fade: ColorRect = ColorRect.new()
@@ -70,6 +77,8 @@ func _exit_tree() -> void:
 func _physics_process(delta: float) -> void:
 	_input_block = maxf(0.0, _input_block - delta)
 	_tick_spawns(delta)
+	if _helping != null:
+		_tick_help(delta)
 	_shake = move_toward(_shake, 0.0, 24.0 * delta)
 	var amount: float = _shake if Settings.get_value("screen_shake") else 0.0
 	Game.player.camera.offset = Vector2(randf_range(-amount, amount), randf_range(-amount, amount))
@@ -82,9 +91,9 @@ func _on_settings() -> void:
 		view.modulate = scenery_tone()
 
 
-## Friends share one clock, so the slower game speed waits until the run is over.
+## Friends share one clock, so the slower game speed waits until the hero is alone.
 func _pace() -> float:
-	return float(Settings.get_value("game_speed")) if shared == null else 1.0
+	return float(Settings.get_value("game_speed")) if not in_company() else 1.0
 
 
 ## Darker, flatter scenery makes heroes, monsters and warnings stand out.
@@ -110,12 +119,9 @@ func _load(id: String, portal_id: String) -> void:
 		area.queue_free()
 		area = null
 	if not DungeonMaps.is_dungeon(id):
-		if shared != null:
-			shared.leave()
-			shared.queue_free()
-			remove_child(shared)
-			shared = null
-			_on_settings()
+		if shared_run() != null:
+			shared_run().leave()
+			_share(null)
 		run = null
 		DungeonRun.close()
 	_monsters.clear()
@@ -156,16 +162,19 @@ func _load(id: String, portal_id: String) -> void:
 		_actors.add_child(gate)
 	for entry: Dictionary in map.def["spawns"]:
 		for i: int in int(entry.get("max", 1)):
-			_slots.append({"def": entry, "monster": null, "timer": 0.0})
+			_slots.append({"def": entry, "monster": null, "timer": 0.0, "index": _slots.size()})
 
 	if run != null:
 		run.number = int(id.trim_prefix(DungeonMaps.PREFIX))
 		area = DungeonArea.new()
 		area.run = run
 		add_child(area)
+	Game.hero.map_id = id
+	_helping = null
+	if shared == null and Party.together():
+		_share(SharedMap.new())
 	if shared != null:
 		shared.arrived()
-	Game.hero.map_id = id
 	if is_town():
 		Game.hero.town_id = id
 	Game.hero.remember_town(Game.hero.town_id)
@@ -215,12 +224,123 @@ func travel(map_id: String, portal_id: String) -> void:
 
 ## True if a friend's game moves the monsters.
 func follows() -> bool:
-	return shared != null and not shared.host
+	return shared != null and not shared.mine
+
+
+## The run with friends the hero is in, if any.
+func shared_run() -> SharedRun:
+	return shared as SharedRun
+
+
+## True while friends are on this map, or in this run.
+func in_company() -> bool:
+	return shared != null and shared.company() > 0
+
+
+func _share(next: SharedMap) -> void:
+	if shared != null:
+		remove_child(shared)
+		shared.queue_free()
+	shared = next
+	if shared != null:
+		shared.world = self
+		add_child(shared)
+	company_changed()
+
+
+func party_begins() -> void:
+	if shared == null:
+		_share(SharedMap.new())
+	if not _travelling:
+		shared.arrived(true)
+
+
+func party_over() -> void:
+	if shared == null:
+		return
+	shared.alone()
+	if shared_run() == null:
+		_share(null)
+
+
+## Friends came or went: the clock, the pause and the strength of the monsters follow.
+func company_changed() -> void:
+	_on_settings()
+	if is_inside_tree():
+		get_tree().paused = ui_open and not in_company()
+	if run == null and map != null:
+		for monster: Monster in _monsters:
+			if monster.is_hittable():
+				monster.rescale(_strength(monster.id))
+
+
+## A story monster as this hero meets it. With friends around it is at least as strong as the hero, so nobody has to
+## hold back; it never gets weaker, so nobody is carried past their level.
+func _strength(id: String) -> Dictionary:
+	var def: Dictionary = DB.monsters[id]
+	if not in_company():
+		return def
+	if int(def["level"]) < Game.hero.level:
+		def = DungeonRun.at_level(id, Game.hero.level)
+	if def.has("boss"):
+		def = def.duplicate()
+		def["hp"] = roundi(float(def["hp"]) * (1.0 + 0.7 * shared.company()))
+	return def
+
+
+## Trials and races are for one hero.
+static func is_solo(id: String) -> bool:
+	return DB.maps[id].has("trial") or DB.maps[id].has("course")
+
+
+## The level a hero needs to have come to a map on foot.
+static func level_for(id: String) -> int:
+	var needs: Dictionary = {START_MAP: 1}
+	var open: Array = [START_MAP]
+	while not open.is_empty():
+		var at: String = open.pop_front()
+		for portal: Dictionary in DB.maps[at]["portals"]:
+			var to: String = str(portal["map"])
+			var need: int = maxi(needs[at], int(portal.get("requires", {}).get("level", 1)))
+			if DB.maps.has(to) and need < int(needs.get(to, 999)):
+				needs[to] = need
+				open.append(to)
+	return int(needs.get(id, 999))
+
+
+## Why the hero cannot go to a friend now, or nothing.
+func why_not_to(friend: int) -> String:
+	var info: Dictionary = Party.members.get(friend, {})
+	var id: String = str(info.get("map", ""))
+	if run != null or Game.player.dead or is_solo(str(map.def["id"])):
+		return "You cannot leave from here"
+	if id == "wood":
+		return "In the Shifting Wood"
+	if id == "" or is_solo(id):
+		return "Nobody can follow there"
+	if Game.hero.level < level_for(id):
+		return "From level %d" % level_for(id)
+	return "Right here" if id == map.def["id"] else ""
+
+
+func go_to(friend: int) -> void:
+	if why_not_to(friend) == "" and not _travelling:
+		_joining = friend
+		travel(Party.members[friend]["map"], "")
+
+
+## A friend has been seen on this map.
+func reached(friend: Ally) -> void:
+	if friend.id != _joining or _travelling:
+		return
+	_joining = 0
+	Game.player.place(Vector2(friend.position.x, map.floor_below(friend.position - Vector2(0, 24))))
+	Game.player.invulnerable = 2.0
 
 
 ## The hero a monster goes after: the closest one it can see.
 func prey(monster: Monster) -> Node2D:
-	if shared == null:
+	if not in_company():
 		return Game.player
 	var heroes: Array[Node2D] = shared.prey()
 	if not Game.player.dead and not Game.player.unseen():
@@ -241,19 +361,17 @@ func keep_drops() -> void:
 		drop.collect()
 
 
-func enter_dungeon(new_run: DungeonRun, friends: Array = []) -> void:
+func enter_dungeon(new_run: DungeonRun, friends: Array = [], starter: int = 0) -> void:
 	if _travelling:
 		if new_run.shared:
 			Party.send("left")
 		return
 	if new_run.shared:
-		shared = SharedRun.new()
-		shared.world = self
-		shared.run = new_run
-		shared.host = Party.hosting()
-		shared.others = friends
-		add_child(shared)
-		_on_settings()
+		var together: SharedRun = SharedRun.new()
+		together.run = new_run
+		together.starter = starter
+		together.others = friends
+		_share(together)
 	new_run.open()
 	run = new_run
 	for id: String in run.omens:
@@ -263,14 +381,46 @@ func enter_dungeon(new_run: DungeonRun, friends: Array = []) -> void:
 
 ## Stands up again where the hero fell. Costs one of the run's revives.
 func stand_up() -> void:
-	if shared == null:
+	if shared_run() == null:
 		run.revives -= 1
-	Game.hero.hp = maxi(1, floori(float(Game.stats()["max_hp"]) * 0.7))
+	stand_up_again(0.7)
+
+
+func stand_up_again(share: float) -> void:
+	Game.hero.hp = maxi(1, floori(float(Game.stats()["max_hp"]) * share))
 	Game.hero.mp = maxi(Game.hero.mp, floori(float(Game.stats()["max_mp"]) * 0.5))
 	Game.player.dead = false
 	Game.player.invulnerable = 3.0
 	Game.player.doll.play("idle", true)
 	Events.stats_changed.emit()
+
+
+## Stays with a fallen friend until they can stand. Walking off or getting hurt ends it.
+func _help_up(friend: Ally) -> void:
+	_helping = friend
+	_help_time = 0.0
+	_help_spot = Game.player.global_position
+	number(friend.center() - Vector2(0, 40), "Hold on...", Color("c9f0a8"))
+
+
+func _tick_help(delta: float) -> void:
+	if not is_instance_valid(_helping) or not _helping.dead or Game.player.is_staggered() or Game.player.global_position.distance_to(_help_spot) > 40.0:
+		_helping = null
+		return
+	_help_time += delta
+	if _help_time >= HELP_TIME:
+		shared.help(_helping.id)
+		_helping = null
+
+
+## A friend has helped the hero up where they fell. What the fall cost comes back.
+func helped_up(by: String) -> void:
+	if run != null or not Game.player.dead or Game.hero.permadeath:
+		return
+	Game.undo_death(str(map.def["id"]))
+	stand_up_again(0.5)
+	Game.toast("%s helped you up" % by, Color("c9f0a8"))
+	Events.hero_rose.emit()
 
 
 func revive(hurt: bool = true) -> void:
@@ -298,7 +448,7 @@ func input_locked() -> bool:
 
 ## Nothing can hurt the hero now. With friends the fight goes on behind an open window.
 func is_safe() -> bool:
-	return _travelling or (ui_open or _input_block > 0.0) and shared == null
+	return _travelling or (ui_open or _input_block > 0.0) and not in_company()
 
 
 ## Swallows input briefly after a window closes so the closing key is not also a jump or attack.
@@ -332,14 +482,19 @@ func _tick_spawns(delta: float) -> void:
 		var id: String = str(entry["monster"])
 		if entry.get("once", false):
 			# Dungeon monsters come once, a few at a time.
-			_slots.erase(slot)
-			spawn_monster(id, MapData.feet(float(entry["x"]), float(entry["y"])), entry.get("champion", false))
+			spawn_monster(id, MapData.feet(float(entry["x"]), float(entry["y"])), entry.get("champion", false), slot["index"])
 			return
-		if DB.monsters[id].has("boss") and _boss_wait(id, float(entry.get("respawn", 1200))) > 0.0:
+		if DB.monsters[id].has("boss") and _boss_wait(id, float(entry.get("respawn", 1200))) > 0.0 and not (shared != null and shared.somebody_is_due()):
 			slot["timer"] = 5.0
 			continue
-		slot["monster"] = spawn_monster(id, MapData.feet(float(entry["x"]), float(entry["y"])))
-		slot["timer"] = Game.rng.randf_range(RESPAWN.x, RESPAWN.y)
+		spawn_monster(id, MapData.feet(float(entry["x"]), float(entry["y"])), false, slot["index"])
+
+
+func _respawn_of(id: String) -> float:
+	for entry: Dictionary in map.def["spawns"]:
+		if entry["monster"] == id:
+			return float(entry.get("respawn", 1200))
+	return 1200.0
 
 
 ## Seconds of play time left before a defeated boss returns.
@@ -348,16 +503,48 @@ func _boss_wait(id: String, respawn: float) -> float:
 	return 0.0 if not Game.hero.flags.has(key) else float(Game.hero.flags[key]) + respawn - Game.hero.playtime
 
 
+## True if this map has a boss that this hero has not beaten lately.
+func boss_is_back() -> bool:
+	return run == null and map.def["spawns"].any(func(entry: Dictionary) -> bool:
+		return DB.monsters[entry["monster"]].has("boss") and _boss_wait(str(entry["monster"]), float(entry.get("respawn", 1200))) <= 0.0)
+
+
+## Dungeon monsters that have not come out yet, for the other games.
+func waiting_slots() -> PackedInt32Array:
+	return PackedInt32Array(_slots.filter(func(slot: Dictionary) -> bool: return slot["def"].get("once", false)).map(func(slot: Dictionary) -> int: return slot["index"]))
+
+
+func keep_slots(waits: PackedInt32Array) -> void:
+	_slots = _slots.filter(func(slot: Dictionary) -> bool: return not slot["def"].get("once", false) or slot["index"] in waits)
+
+
+## Takes a monster away without a fight, because another game says it is not there.
+func forget(monster: Monster) -> void:
+	_monsters.erase(monster)
+	monster.queue_free()
+	_actors.remove_child(monster)
+
+
+func forget_monsters() -> void:
+	for monster: Monster in _monsters.duplicate():
+		forget(monster)
+
+
 ## Monsters still to be beaten on this map.
 func waiting() -> int:
 	return _slots.size() + _monsters.filter(func(m: Monster) -> bool: return m.is_hittable()).size()
 
 
-func spawn_monster(id: String, feet: Vector2, champion: bool = false) -> Monster:
+func spawn_monster(id: String, feet: Vector2, champion: bool = false, slot: int = -1) -> Monster:
 	var monster: Monster = Monster.create(id)
-	if run != null:
-		monster.def = run.scaled(id, champion)
-		monster.hp = int(monster.def["hp"])
+	monster.slot = slot
+	monster.def = run.scaled(id, champion) if run != null else _strength(id)
+	monster.hp = int(monster.def["hp"])
+	for place: Dictionary in _slots.filter(func(one: Dictionary) -> bool: return one["index"] == slot):
+		place["monster"] = monster
+		place["timer"] = Game.rng.randf_range(RESPAWN.x, RESPAWN.y)
+		if place["def"].get("once", false):
+			_slots.erase(place)
 	monster.place(feet, map.surface_span(Vector2i(floori(feet.x / MapData.TILE), roundi(feet.y / MapData.TILE))))
 	monster.died.connect(_on_monster_died)
 	_monsters.append(monster)
@@ -371,12 +558,19 @@ func _on_monster_died(monster: Monster) -> void:
 	if shared != null:
 		shared.died(monster)
 	var amount: int = maxi(1, roundi(float(monster.def["exp"]) * Formulas.level_exp_mult(Game.hero.level, int(monster.def["level"]))))
+	var again: bool = false
+	if in_company():
+		if run == null:
+			amount = mini(amount, roundi(DungeonRun.curve("exp", Game.hero.level + EXP_REACH) * (float(monster.def["exp"]) / DungeonRun.curve("exp", int(monster.def["level"])))))
+		amount = roundi(amount * (1.0 + 0.1 * shared.company()))
 	Game.give_exp(amount)
 	Game.record_quest("kill", monster.id)
 	Events.monster_killed.emit(monster.id)
 	if monster.def.has("boss"):
 		if run == null:
-			Game.hero.flags["boss_" + monster.id] = Game.hero.playtime
+			again = _boss_wait(monster.id, _respawn_of(monster.id)) > 0.0
+			if not again:
+				Game.hero.flags["boss_" + monster.id] = Game.hero.playtime
 		shake(14.0)
 		for minion: Monster in monster.minions:
 			if is_instance_valid(minion) and minion.is_hittable():
@@ -384,6 +578,9 @@ func _on_monster_died(monster: Monster) -> void:
 		Game.toast(str(monster.def["name"]) + " has been defeated!", Color("ffe07a"))
 	if run != null:
 		spill(run.loot(monster, Game.rng, Game.hero), monster.center())
+		return
+	if again:
+		Game.toast("You beat it not long ago, so its treasure is for your friends", Color("ffd9a0"))
 		return
 	var loot: Dictionary = Loot.roll(DB.drops[monster.id], Game.rng, Game.rules.charm_drop_multiplier)
 	var items: Array = (loot["items"] as Array).duplicate()
@@ -439,7 +636,7 @@ func interactable_near(point: Vector2) -> Node2D:
 	var best: Node2D = null
 	var best_distance: float = INF
 	for node: Node in _actors.get_children():
-		if node is Portal or node is Npc or (node is DungeonChest and not (node as DungeonChest).opened):
+		if node is Portal or node is Npc or (node is DungeonChest and not (node as DungeonChest).opened) or (node is Ally and (node as Ally).dead and run == null and _helping == null):
 			var offset: Vector2 = (node as Node2D).global_position - point
 			var limit: float = PORTAL_RANGE if node is Portal else NPC_RANGE
 			if absf(offset.x) < limit and absf(offset.y) < 40.0 and absf(offset.x) < best_distance:
@@ -448,8 +645,20 @@ func interactable_near(point: Vector2) -> Node2D:
 	return best
 
 
+## What the hero can do with it, for the button and the hint.
+static func prompt_for(node: Node2D) -> String:
+	if node is Npc:
+		return "Talk to " + str(DB.npcs[(node as Npc).id]["name"])
+	if node is Ally:
+		return "Help %s up" % (node as Ally).hero_name
+	return "Open" if node is DungeonChest else "Enter"
+
+
 func interact(player: Player) -> bool:
 	var target: Node2D = interactable_near(player.global_position)
+	if target is Ally:
+		_help_up(target as Ally)
+		return true
 	if target is Npc:
 		Game.record_quest("talk", (target as Npc).id)
 		talk_requested.emit((target as Npc).id)
@@ -459,8 +668,8 @@ func interact(player: Player) -> bool:
 		return true
 	if target is Portal:
 		var portal: Dictionary = (target as Portal).def
-		if shared != null and DungeonMaps.is_dungeon(str(portal["map"])):
-			shared.ask_onward(Party.me)
+		if shared_run() != null and DungeonMaps.is_dungeon(str(portal["map"])):
+			shared_run().ask_onward(Party.me)
 			return true
 		var needed: int = int(portal.get("requires", {}).get("level", 0))
 		if Game.hero.level < needed:
@@ -664,7 +873,7 @@ func darken(seconds: float, color: Color = Color(0.3, 0.28, 0.45)) -> void:
 
 ## Holds the whole scene for a blink, so a big hit lands with weight.
 func freeze(seconds: float) -> void:
-	if not Fx.full() or shared != null:
+	if not Fx.full() or in_company():
 		return
 	_frozen += 1
 	Engine.time_scale = 0.05
@@ -704,3 +913,15 @@ func number(point: Vector2, text: String, color: Color, big: bool = false) -> vo
 func shake(amount: float) -> void:
 	_shake = maxf(_shake, amount)
 	Settings.rumble(amount / 10.0, 0.18)
+
+
+## Words above a hero's head for a moment.
+func bubble(speaker: Node2D, text: String) -> void:
+	var old: Node = speaker.get_node_or_null("Bubble")
+	if old != null:
+		speaker.remove_child(old)
+		old.queue_free()
+	var words: SpeechBubble = SpeechBubble.new()
+	words.name = "Bubble"
+	words.text = text
+	speaker.add_child(words)

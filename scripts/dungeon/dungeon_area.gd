@@ -49,8 +49,8 @@ func _finish() -> void:
 	var gate: Array = Game.world.map.def["gate"]
 	var spot: Vector2 = MapData.feet(float(gate[0]), float(gate[1]))
 	Sound.play("quest")
-	if Game.world.shared != null:
-		Game.world.shared.rise()
+	if Game.world.shared_run() != null:
+		Game.world.shared_run().rise()
 	if kind == "boss":
 		run.finish(Game.hero)
 		spot = MapData.feet(float(gate[0]) + 7.0, float(gate[1]))

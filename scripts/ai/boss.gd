@@ -68,6 +68,13 @@ func _cry() -> void:
 		Game.toast(str(def["script"]["cries"][phase - 2]), Color("ffb36b"))
 
 
+func come_alive() -> void:
+	super()
+	modulate.a = 1.0
+	_engaged = _engaged or aggro > 0.0 or phase > 1
+	_timer = maxf(_timer, 1.5)
+
+
 ## A friend's game says how far the fight is.
 func follow(row: PackedFloat32Array) -> void:
 	super(row)

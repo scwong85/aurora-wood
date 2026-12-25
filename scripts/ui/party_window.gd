@@ -16,6 +16,7 @@ var _wait: Label = null
 func _build() -> void:
 	set_title("Play with friends")
 	body.add_child(_content)
+	_code = Party.last_room  # to come back after a lost connection
 	Party.changed.connect(refresh)
 	Party.ended.connect(func(why: String) -> void:
 		_note = why
@@ -44,7 +45,7 @@ func _fill() -> void:
 
 
 func _fill_alone() -> void:
-	_content.add_child(UiTheme.wrapped("Up to four heroes can go through the Shifting Wood together. Levels may differ: everybody fights monsters of their own level, and finds their own loot.", 680, 15, UiTheme.INK_SOFT))
+	_content.add_child(UiTheme.wrapped("Up to four heroes can share the whole world. Levels may differ: monsters are never weaker than you, and everybody finds their own loot.", 680, 15, UiTheme.INK_SOFT))
 	if _note != "":
 		_content.add_child(UiTheme.wrapped(_note, 680, 15, UiTheme.bad()))
 	var columns: HBoxContainer = UiTheme.row(14)
@@ -164,7 +165,7 @@ func _fill_party() -> void:
 			Game.toast("Copied")))
 		_content.add_child(line)
 		_content.add_child(UiTheme.label("Friends type this code to join.", 15, UiTheme.INK_SOFT))
-	elif Party.hosting():
+	elif Party.carries():
 		_content.add_child(UiTheme.label("Friends on this Wi-Fi join", 15, UiTheme.INK_SOFT))
 		_content.add_child(UiTheme.label("  or  ".join(Party.addresses) if not Party.addresses.is_empty() else "No network found", 24))
 	for id: int in Party.members:
@@ -175,17 +176,34 @@ func _fill_party() -> void:
 		var text: Label = UiTheme.label("%s%s  ·  Lv %d %s" % [info["name"], " (you)" if id == Party.me else "", int(info["level"]), DB.classes[info["class"]]["name"]], 17)
 		text.size_flags_horizontal = SIZE_EXPAND_FILL
 		line.add_child(text)
-		line.add_child(UiTheme.label("leads" if id == Party.HOST else "in the wood" if info["running"] else "ready" if info["ready"] else "not ready", 15,
-			UiTheme.good() if info["ready"] or id == Party.HOST else UiTheme.INK_SOFT))
+		line.add_child(UiTheme.label("leads" if id == Party.leader else "ready" if info["ready"] else "", 15, UiTheme.good()))
+		if id != Party.me:
+			line.add_child(UiTheme.label(Party.where(id), 15, UiTheme.INK_SOFT))
+			line.add_child(travel_button(ui, id))
 		_content.add_child(card)
 	var ready: bool = Party.members[Party.me]["ready"]
-	_content.add_child(UiTheme.wrapped("When your friends are ready, talk to Somni in a town and choose a way." if Party.hosting()
-		else "%s opens the gate. You go in from wherever you are." % Party.members[Party.HOST]["name"], 560, 15, UiTheme.INK_SOFT))
+	_content.add_child(UiTheme.wrapped("For the Shifting Wood: when your friends are ready, choose a way." if Party.leads()
+		else "For the Shifting Wood: say that you are ready, and %s opens the gate." % Party.members.get(Party.leader, info_of_nobody())["name"], 640, 15, UiTheme.INK_SOFT))
 	var buttons: HBoxContainer = UiTheme.row(10)
 	_content.add_child(buttons)
-	if Party.hosting():
+	if Party.leads():
 		if ui.world.run == null:
 			buttons.add_child(UiTheme.button("Choose a way", ui.open_dungeon, 200))
 	elif ui.world.run == null:
 		buttons.add_child(UiTheme.button("Not ready yet" if ready else "I am ready", Party.set_ready.bind(not ready), 200))
+	buttons.add_child(UiTheme.button("Call out", ui.open_calls, 130))
 	buttons.add_child(UiTheme.button("Leave the party", Party.leave, 200))
+
+
+static func info_of_nobody() -> Dictionary:
+	return {"name": "a friend"}
+
+
+## Goes to a friend, or says why that is not possible.
+static func travel_button(game_ui: GameUi, id: int) -> Button:
+	var problem: String = game_ui.world.why_not_to(id)
+	var button: Button = UiTheme.button("Go there" if problem == "" else problem, func() -> void:
+		game_ui.close_all()
+		game_ui.world.go_to(id), 130)
+	button.disabled = problem != ""
+	return button

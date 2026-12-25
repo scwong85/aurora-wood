@@ -64,20 +64,24 @@ is always in town. `tests/unit/test_dungeon.gd` checks that 60 seeds can be cros
 
 [How it works](coop.md#how-it-works) for players and hosts. In the code:
 
-- `Party` (autoload) holds the members and passes messages on. `Party.SHAPES` lists every message and the types of its parts. Messages that only
-  the host may send are in `FROM_HOST`.
-- `NetLink` is a line to a relay: `server/relay/server.js` on the internet, or `LanRelay` inside the host's game. Both speak the same protocol.
-- `World.shared` is the `SharedRun`, or null when playing alone. Everything that differs in a shared run asks for it.
-- The host's monsters are real. In other games they are puppets (`Monster.puppet`) that follow the host. Friends are `Ally` nodes.
-- Looks travel as a skill and a part of it (`SharedRun.look`), so a new skill is seen by friends without extra work if it uses `SkillCaster`.
-- The tree never pauses in a shared run. `World.is_safe()` tells whether the hero can be hurt, `input_locked()` only whether keys count.
+- `Party` (autoload) holds the members and passes messages on. `Party.SHAPES` lists every message and the types of its parts. `Party.leader` is the
+  hero who may start a run.
+- `NetLink` is a line to a relay: `server/relay/server.js` on the internet, or `LanRelay` inside a game. Both speak the same protocol.
+- `World.shared` is a `SharedMap` while the hero is in a party, else null. In a run with friends it is a `SharedRun` (`World.shared_run()`).
+  `World.in_company()` is true while friends are really there; everything that differs in company asks for that.
+- `SharedMap.mine` tells whether this game runs the map. Its monsters are real; in other games they are puppets (`Monster.puppet`) that follow, until
+  `come_alive()` hands them over. A hit on a puppet goes to the owner with `ask_owner`. Friends are `Ally` nodes.
+- `World._strength()` gives story monsters the hero's level in company. `Monster.rescale()` changes them on the spot and keeps their share of health.
+- A map with `"trial": true` or a `course` is never shared (`World.is_solo`).
+- Looks travel as a skill and a part of it (`SharedMap.look`), so a new skill is seen by friends without extra work if it uses `SkillCaster`.
+- The tree never pauses in company. `World.is_safe()` tells whether the hero can be hurt, `input_locked()` only whether keys count.
 
-`tools/coop_test.sh` starts several real copies of the game that play whole runs. CI runs it on every push.
+`tools/coop_test.sh` starts several real copies of the game that play runs and roam the world, and kills one of them. CI runs it on every push.
 
 ## Play guide
 
-`tools/guide.sh` makes `docs/skills.md` and the pictures of the guide again. Run it after changing skills or windows. `coop.jpg` and `party.jpg`
-are made by hand.
+`tools/guide.sh` makes `docs/skills.md` and the pictures of the guide again. Run it after changing skills or windows. `coop.jpg`,
+`party.jpg`, `together.jpg`, `friends_map.jpg` and `field.jpg` are made by hand.
 
 ## Touch and accessibility
 

@@ -19,7 +19,7 @@ on to a desert, a harbor in the clouds, a city that counted stars, and at last i
 - Explore 55 hand-laid maps with ropes, ladders and hidden ledges
 - Find gear that shows on your hero, and risk upgrade scrolls on it
 - Enter the Shifting Wood, a dungeon that is new every time and never ends
-- Play it with up to three friends, whatever their level
+- Share the whole world with up to three friends, whatever their level
 - Craft gear, scrolls and one of ten class sets
 - Wear gear sets, and ride a sand strider
 - Share a trunk between your heroes, visit the stylist, and race the clock across Moonbell Crossing

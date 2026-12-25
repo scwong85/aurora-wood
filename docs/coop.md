@@ -1,6 +1,6 @@
 # Playing with friends
 
-Up to four heroes go through the Shifting Wood together. The rest of the world stays your own.
+Up to four heroes share the whole world: towns, fields, bosses and the Shifting Wood.
 
 - **On the same Wi-Fi** nothing needs to be set up. Works between the Windows, Linux, macOS and Android versions.
 - **Over the internet** you need a small relay server. It is in this repository, is free to run for a few friends, and takes about ten
@@ -8,26 +8,49 @@ Up to four heroes go through the Shifting Wood together. The rest of the world s
 
 ## Play
 
-1. One of you opens the party: pause menu (Esc), **Play with friends**. This hero is the host.
-2. The others open the same window and join with the six-digit code, or, on the same Wi-Fi, with the address the host sees.
-3. The others press **I am ready**. They can keep playing until it starts.
-4. The host presses **Choose a way** in the same window, or talks to Somni, and picks a part of the wood. Everybody who is ready and has the
-   level for it goes in.
+1. One of you opens the party: pause menu (Esc), **Play with friends**.
+2. The others open the same window and join with the six-digit code, or, on the same Wi-Fi, with the address the first one sees.
 
-Good to know:
+From then on you see each other wherever you are on the same map.
 
-- **Levels may differ.** Everybody fights monsters of their own level, so a level 35 and a level 100 hero can play together.
-- Everybody gets their own loot, coins, EXP and chest. Each friend adds 10% to EXP and to the chests. Monsters have more health.
+### Out in the world
+
+- **Find each other.** The world map (M) shows where everybody is. **Go to** takes you to a friend, if your level opens the way there. Not from or
+  to a trial, Moonbell Crossing or the Shifting Wood.
+- **Call out** with T, right stick click while holding LT, or the speech button on a touch screen. Eight lines, no typing.
+- **You fight the same monsters.** Everybody on the map gets EXP, quest credit and their own loot when one falls, whoever hit it. Each friend there
+  adds 10% EXP.
+- **Levels may differ.** While friends are on your map, monsters are at least as strong as you are. They never get weaker, so nobody can be carried
+  into places above their level, and EXP stops growing at monsters 8 levels above you.
+- **Bosses** come if they are back for any one of you, and are sturdier for each friend. Whoever beat one lately can help and gets EXP and quest
+  credit, but no treasure, and their own wait does not start again.
+- **Help a fallen friend.** Stand beside them, press Up and stay for two seconds without being hurt. They get up where they fell and lose nothing.
+  Hardcore heroes with permadeath cannot be helped.
+- **Quests stay your own.** You talk to villagers and hand in quests yourself.
+- **Trials and Moonbell Crossing** are for one hero each.
+- Windows pause the game only while no friend is on your map. The slower game speed setting waits as long.
+
+### Into the Shifting Wood
+
+1. The others press **I am ready**. They can keep playing until it starts.
+2. The hero who leads presses **Choose a way** in the same window, or talks to Somni, and picks a part of the wood. Everybody who is ready and has
+   the level for it goes in.
+
+- Everybody fights monsters of their own level and gets their own chest. Each friend adds 10% to EXP and to the chests. Monsters have more health.
 - The party shares its revives. Without any left, a fallen hero gets up when the others clear the area. The run ends when nobody stands.
 - When somebody uses an open gate, the party follows five seconds later, or at once when everybody has used it. Loot on the ground comes along.
+
+### Good to know
+
 - Healing skills and holy ground heal friends too.
-- The game does not pause for windows during a shared run, and the slower game speed setting waits until it is over.
-- If the host leaves before the end, the run is over for everybody, and all keep what they picked up.
+- If somebody leaves, the others play on, in the wood as well. If the hero who leads leaves, the next one leads. Only on the same Wi-Fi does the
+  party end with the hero who opened it, because everything runs through that game.
+- After a lost connection the window still has the code. Join again with it while somebody is in the party.
 - Everybody needs the same version of the game.
 
 ### On the same Wi-Fi
 
-The host presses **Open a party here** and reads out the address, for example `192.168.0.12`. If Windows asks whether the game may use the
+One of you presses **Open a party here** and reads out the address, for example `192.168.0.12`. If Windows asks whether the game may use the
 network, allow it for private networks. The game uses TCP port 8910.
 
 It does not work when: the Wi-Fi keeps devices apart (many guest and hotel networks do), or somebody plays in a browser. Use the server then.
@@ -45,7 +68,11 @@ Render reads `render.yaml` from this repository.
 3. When it is live, copy its address, for example `https://aurora-wood-relay-xxxx.onrender.com`. Opening it in a browser shows "Aurora Wood relay".
 
 A free server [falls asleep after 15 minutes without players](https://render.com/docs/your-first-deploy) and needs about a minute to wake up. The
-game waits for that. Render may also restart it now and then, which ends a run. A paid plan does neither.
+game waits for that. Render may also restart it now and then, which ends the party. A paid plan does neither.
+
+The free plan includes [5 GB of traffic a month](https://render.com/hosting/static-sites). Four heroes in a busy fight use about 15 KB a second, so
+that is roughly 90 hours of play together; two heroes, or heroes on different maps, use much less. Without a payment method Render stops the
+server for the rest of the month when it is used up.
 
 ### On your own computer or server
 
@@ -91,22 +118,29 @@ To try a server without a new build, type its address into **Play with friends**
 | You see | Try |
 | --- | --- |
 | Nobody answers at this address | Open the server's address in a browser. On Wi-Fi: same network, the firewall of the host, and the address again |
-| There is no party with this code | The host has closed the party. Codes change every time |
+| There is no party with this code | Everybody has left it. Codes change every time |
 | The party plays version ... | Update, so that both have the same version |
 | Another program uses this connection | A second copy of the game hosts already |
-| Nothing moves for a friend | The host's game must stay open and visible. Browsers and phones stop games in the background |
+| Monsters stand still for two or three seconds | The game that moved them has stopped, for example in a hidden browser tab. Another one takes over |
+| Everything stops on the same Wi-Fi | The game that opened the party must stay open and visible |
 
 ## How it works
 
-`Party` (`scripts/net/party.gd`) keeps the list of heroes and the messages, `NetLink` the connection, and `SharedRun` the run. `LanRelay` is the same relay as
+`Party` (`scripts/net/party.gd`) keeps the list of heroes and the messages, `NetLink` the connection, `SharedMap` the map friends are on, and
+`SharedRun` adds what a dungeon needs. `LanRelay` is the same relay as
 `server/relay/server.js`, inside the game.
 
 - The relay understands four JSON messages (`create`, `join`, `ping` and its answers) and passes binary frames on. Byte 0 is the receiver, and becomes
   the sender. The rest is a Godot array without objects. `Party.SHAPES` lists every message; anything that does not fit is dropped.
-- The host sends the seed of the run, and every game builds the same areas from it.
-- The host's game moves the monsters and sends their places 12 times a second. Every game decides for itself what hits its own hero, so a slow
+- The relay names the hero who leads, and the next one when they leave. A party on the internet lasts until it is empty.
+- **One game runs each map:** the one that was there first. It moves the monsters and sends what has changed up to 12 times a second, 10 bytes for
+  a monster. When it leaves, or is silent for 2.5 seconds, the next hero on the map takes over with the same monsters where they are. Every change
+  of hands raises a number (`SharedMap.term`), so a game that comes back late knows that it has to follow.
+- In the wood, whoever leads sends the seed of the run, and every game builds the same areas from it.
+- Every game decides for itself what hits its own hero, so a slow
   connection never feels unfair.
 - Damage travels as a share of a monster's health. That is what lets heroes of different levels fight the same monster.
 - This is a game among friends. A changed game could cheat, and the relay does not try to prevent it.
 
-`tools/coop_test.sh` plays whole runs with several copies of the game at once, over both relays.
+`tools/coop_test.sh` plays with several copies of the game at once, over both relays: whole runs, and a round out in the world in which the game that
+runs the map first hangs and is later killed.

@@ -92,6 +92,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _window != null and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
 		get_viewport().set_input_as_handled()
 		close_all()
+	elif event.is_action_pressed("calls") and Party.together() and _kind in ["", "calls"]:
+		get_viewport().set_input_as_handled()
+		if _window == null:
+			open_calls()
+		else:
+			close_all()
 	elif _window == null and event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
 		_open_pause()
@@ -145,7 +151,7 @@ func _show(kind: String, window: Control) -> void:
 		button.set_pressed_no_signal(button.get_meta("action") == kind)
 	_dimmer.visible = kind != "dialogue"
 	world.ui_open = true
-	get_tree().paused = world.shared == null  # friends play on
+	get_tree().paused = not world.in_company()  # friends play on
 
 
 func _drop_window() -> void:
@@ -210,7 +216,7 @@ func _fell_in_dungeon() -> void:
 	var leave: Array = ["Leave the wood", func() -> void:
 		close_all()
 		world.revive()]
-	if world.shared != null:
+	if world.shared_run() != null:
 		_fell_among_friends(left, leave)
 		return
 	if left <= 0:
@@ -227,13 +233,17 @@ func _fell_among_friends(left: int, leave: Array) -> void:
 		return
 	_show("death", _panel("You fell", "The party has %d %s left." % [left, "revive" if left == 1 else "revives"], [["Get up again", func() -> void:
 		if world.run.revives > 0:
-			world.shared.ask_rise()
+			world.shared_run().ask_rise()
 		else:
 			_fell_in_dungeon()], leave]))
 
 
 func open_party() -> void:
 	_show("party", PartyWindow.new())
+
+
+func open_calls() -> void:
+	_show("calls", CallWindow.new())
 
 
 func open_dungeon() -> void:
@@ -307,6 +317,8 @@ func _on_died(lost_exp: int, lost_item: String) -> void:
 		text += "\nYou lost %d EXP." % lost_exp
 	if lost_item != "" and not Game.hero.permadeath:
 		text += "\nYou dropped your %s." % lost_item
+	if world.in_company() and world.run == null and not Game.hero.permadeath:
+		text += "\nA friend who stays beside you can help you up, and then nothing is lost."
 	await get_tree().create_timer(1.2).timeout
 	if not is_inside_tree() or not Game.player.dead:
 		return

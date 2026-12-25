@@ -27,9 +27,10 @@ var cooldown: float = 0.0
 var summon_timer: float = 6.0
 var minions: Array[Monster] = []
 var moves: MonsterMoves = null
-## In a shared run: its number for all games, and whether a friend's game moves it.
+## With friends: its number for all games, and whether a friend's game moves it.
 var number: int = 0
 var puppet: bool = false
+var slot: int = -1  # its place on the map, or -1 for helpers and pieces of others
 var _goal: Vector2 = Vector2.INF
 
 var _roam_timer: float = 0.0
@@ -170,7 +171,7 @@ func _think(delta: float) -> void:
 			_ranged(delta, player, hunting)
 
 
-## Takes over what the host's game says about this monster. See SharedRun for the numbers.
+## Takes over what a friend's game says about this monster. See SharedMap for the numbers.
 func follow(row: PackedFloat32Array) -> void:
 	var spot: Vector2 = Vector2(row[1], row[2])
 	if _goal == Vector2.INF or position.distance_to(spot) > 160.0:
@@ -190,6 +191,26 @@ func follow(row: PackedFloat32Array) -> void:
 		_bar_time = 4.0
 	if state_time > 0.4:
 		modulate.a = clampf(row[7], 0.0, 1.0)
+
+
+## This game moves it from now on, from where it stands.
+func come_alive() -> void:
+	puppet = false
+	_goal = Vector2.INF
+	cooldown = maxf(cooldown, 0.8)
+	if not is_flying():
+		position.y = home.y
+	set_state(State.ROAM)
+	if def.has("summon"):
+		minions.assign(Game.world.monsters().filter(func(m: Monster) -> bool: return m.id == def["summon"]["monster"] and m.slot < 0 and m.is_hittable()))
+
+
+## Becomes stronger or weaker and keeps the same share of its health.
+func rescale(next: Dictionary) -> void:
+	if is_same(def, next):
+		return
+	hp = clampi(ceili(hp / float(def["hp"]) * float(next["hp"])), 1, int(next["hp"]))
+	def = next
 
 
 ## A friend's hit, as a share of the health.
@@ -346,7 +367,7 @@ func daze(seconds: float, way: int) -> void:
 	if state == State.DEAD:
 		return
 	if puppet:
-		Party.send("daze", [number, seconds, way], Party.HOST)
+		Game.world.shared.ask_owner("daze", [number, seconds, way])
 	_daze = seconds
 	_daze_facing = way
 	facing = way
@@ -357,7 +378,7 @@ func shove(speed: float) -> void:
 	if state == State.DEAD or def.has("boss"):
 		return
 	if puppet:
-		Party.send("push", [number, speed], Party.HOST)
+		Game.world.shared.ask_owner("push", [number, speed])
 	else:
 		_knock = speed
 
@@ -380,7 +401,7 @@ func inflict(effect: String, duration: float, power: float) -> void:
 		return
 	status.apply(effect, duration * resisted, power)
 	if puppet:
-		Party.send("afflict", [number, effect, duration], Party.HOST)
+		Game.world.shared.ask_owner("afflict", [number, effect, duration])
 
 
 func _die() -> void:

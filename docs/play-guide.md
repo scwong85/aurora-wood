@@ -32,6 +32,7 @@ Not sure what to become? Create a **Test hero**. It can be any class at any leve
 | Skills 1 to 8 | Q W E R A S D F | B, Y, RB, RT, and hold LT for the other four |
 | Potions 1 to 4 | 1 2 3 4 | LB, and hold LT for the other three |
 | Ride | V | Left stick click |
+| Call out to friends | T | Hold LT, right stick click |
 | Bag, equipment, stats, skills, quests, map | I U C K L M | Back, then LB and RB |
 
 Touch controls appear when you touch the screen. Everything can be changed in Settings.
@@ -349,16 +350,31 @@ For a change: the jump quest across **Moonbell Crossing** from Stiltwater. Under
 
 ## Playing with friends
 
+![Two friends in Hearthwick](media/guide/together.jpg)
+
+Up to four heroes can play the whole game together. Open the pause menu and choose **Play with friends**. One opens a party, the others join with
+a code, or with an address on the same Wi-Fi.
+
+![Where a friend is, and the way there](media/guide/friends_map.jpg)
+
+- The world map shows your friends. **Go to** takes you to one, if your level opens the way.
+- Press T to call out: hello, follow me, help, and five more.
+- Everybody on a map gets EXP, quest credit and their own loot from every monster that falls. Friends add 10% EXP each.
+- Monsters are never weaker than you while a friend is near. A strong friend helps, but does not win your fights for you.
+- Stay beside a fallen friend and press Up. After two seconds they stand again and have lost nothing.
+- A boss that is back for one of you is there for all. The treasure goes to those who have not beaten it lately.
+
+![A Lancer and a Stormsage share a fight](media/guide/field.jpg)
+
+In the Shifting Wood:
+
 ![Two heroes in the same wood](media/guide/coop.jpg)
 
-Up to four heroes can go through the Shifting Wood together. Open the pause menu and choose **Play with friends**. One opens a party, the
-others join with a code, or with an address on the same Wi-Fi.
-
-![A party that is ready](media/guide/party.jpg)
-
-- Everybody fights monsters of their own level and finds their own loot. Friends add 10% each to EXP and to the chests.
+- Friends say that they are ready, and the hero who leads chooses the way.
 - The party shares its revives. Out of revives, you get up when the others clear the area.
 - Stay close to a Cleric. Their heals reach you.
 - A monster that one of you freezes, stuns or slows is held for everybody.
+
+![A party](media/guide/party.jpg)
 
 Setting up the code for playing over the internet takes ten minutes, once: see [Playing with friends](coop.md).

@@ -27,6 +27,7 @@ func _ready() -> void:
 	resized.connect(arrange)
 	for changed: Signal in [Events.settings_changed, Events.inventory_changed]:
 		changed.connect(arrange)
+	Party.changed.connect(arrange)
 	for told: Signal in [Events.input_device_changed, Events.map_changed]:
 		told.connect(arrange.unbind(1))
 	arrange()
@@ -69,6 +70,8 @@ func arrange() -> void:
 	# The menu buttons stay beside the minimap.
 	pads["pause"] = {"at": Vector2(size.x - 268.0, 42.0), "r": 30.0, "call": func() -> void: ui._open_pause()}
 	pads["menu"] = {"at": Vector2(size.x - 344.0, 42.0), "r": 30.0, "call": func() -> void: ui._toggle("menu_inventory")}
+	if Party.together():
+		pads["calls"] = {"at": Vector2(size.x - 268.0, 118.0), "r": 30.0, "call": func() -> void: ui.open_calls()}
 	queue_redraw()
 
 
@@ -101,7 +104,7 @@ func _offer_talk() -> void:
 			pads.erase("talk")
 		return
 	pads["talk"] = {"at": Vector2(size.x * 0.5, size.y - 178.0), "r": 40.0, "action": "move_up",
-		"text": "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Open" if near is DungeonChest else "Enter"}
+		"text": World.prompt_for(near)}
 
 
 func _notification(what: int) -> void:
@@ -280,6 +283,11 @@ func _draw_pad(id: String, pad: Dictionary) -> void:
 		"menu":
 			for y: float in [-9.0, 0.0, 9.0]:
 				draw_rect(Rect2(at + Vector2(-12, y - 2.5), Vector2(24, 5)), INK)
+		"calls":
+			draw_circle(at - Vector2(0, 3), 13.0, INK, true, -1.0, true)
+			draw_colored_polygon(PackedVector2Array([at + Vector2(-9, 5), at + Vector2(1, 8), at + Vector2(-10, 16)]), INK)
+			for x: float in [-6.0, 0.0, 6.0]:
+				draw_circle(at + Vector2(x, -3), 2.0, FACE, true, -1.0, true)
 	if art != "":
 		var half: float = r * (0.74 if id.begins_with("skill_") else 0.62)
 		if not _art.has(art):

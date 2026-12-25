@@ -20,8 +20,8 @@ func refresh() -> void:
 
 
 func _fill() -> void:
-	if Party.together() and not Party.hosting():
-		_list.add_child(UiTheme.wrapped("%s leads the party and chooses the way. Say that you are ready, then wait for the gate to open." % Party.members[Party.HOST]["name"], 640, 16))
+	if Party.together() and not Party.leads():
+		_list.add_child(UiTheme.wrapped("%s leads the party and chooses the way. Say that you are ready, then wait for the gate to open." % Party.members.get(Party.leader, PartyWindow.info_of_nobody())["name"], 640, 16))
 		_list.add_child(UiTheme.button("Party", ui.open_party))
 		return
 	for step: Dictionary in DungeonRun.steps():

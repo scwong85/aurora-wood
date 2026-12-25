@@ -1,6 +1,7 @@
 extends Node
-## One player of tools/coop_test.sh. Several copies of the game run at once and play a dungeon together for real:
-## -- <host|guest> <name> <level> <class> <address or ""> <file with the room code> <heroes>
+## One player of tools/coop_test.sh. Several copies of the game run at once and play together for real, a dungeon
+## ("wood") or out in the world ("world"):
+## -- <host|guest> <name> <level> <class> <address or ""> <file with the room code> <heroes> <wood|world>
 
 var role: String = ""
 var url: String = ""
@@ -9,6 +10,7 @@ var heroes: int = 2
 var main: Main = null
 var failed: bool = false
 var step: String = "start"
+var _learned: int = 0  # what the hero knew before this area
 
 
 func _ready() -> void:
@@ -22,7 +24,7 @@ func _ready() -> void:
 	Settings.path = "user://coop_%s.json" % args[1]
 	Settings.values["touch_controls"] = "off"
 	Settings.values["relay"] = url
-	get_tree().create_timer(85.0).timeout.connect(func() -> void: _end("no end in sight at: " + step))
+	get_tree().create_timer(100.0).timeout.connect(func() -> void: _end("no end in sight at: " + step))
 	main = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
 	await _wait(0.2)
@@ -36,9 +38,21 @@ func _ready() -> void:
 
 func _play() -> void:
 	await _meet()
+	if args_world():
+		await _travel_together()
+		await _fight_outside()
+		await _help_a_friend()
+		await _boss_for_one()
+		await _host_freezes()
+		await _host_vanishes()
+		return
 	await _walk_the_wood()
 	await _all_fall()
 	await _host_walks_out()
+
+
+func args_world() -> bool:
+	return OS.get_cmdline_user_args()[7] == "world"
 
 
 func _meet() -> void:
@@ -50,9 +64,10 @@ func _meet() -> void:
 			Party.host_online()
 		await _until(Party.together)
 		FileAccess.open(file, FileAccess.WRITE).store_string(Party.room if url != "" else "127.0.0.1")
-		await _until(func() -> bool: return Party.friends().size() == heroes - 1 and Party.friends().all(func(id: int) -> bool: return Party.members[id]["ready"]))
+		await _until(func() -> bool: return Party.friends().size() == heroes - 1 and Party.friends().all(func(id: int) -> bool: return Party.members[id]["ready"] or args_world() and Party.members[id]["name"] != "Friend"))
 		_check(Party.friends().all(func(id: int) -> bool: return Party.members[id]["name"] != "Friend"), "everybody has a name")
-		Party.start("near", 1)
+		if not args_world():
+			Party.start("near", 1)
 	else:
 		await _until(func() -> bool: return FileAccess.get_file_as_string(file) != "")
 		await _wait(0.3 * Party.me)
@@ -62,6 +77,8 @@ func _meet() -> void:
 			Party.join_nearby("127.0.0.1")
 		await _until(Party.together)
 		await _wait(0.4)
+		if args_world():
+			return
 		main._ui._open_pause()  # an open window must not keep a friend behind
 		Party.set_ready(true)
 
@@ -70,13 +87,14 @@ func _walk_the_wood() -> void:
 	var world: World = Game.world
 	step = "entering"
 	await _until(func() -> bool: return world.run != null and world.area != null and not world._travelling)
-	var shared: SharedRun = world.shared
+	var shared: SharedRun = world.shared_run()
 	var run: DungeonRun = world.run
 	_check(shared != null and shared.others.size() == heroes - 1, "everybody is in the run")
 	_check(main._ui._window == null and not get_tree().paused, "windows close when the run begins")
 	_check(run.level == maxi(30, Game.hero.level), "monsters are of the hero's own level")
 	for number: int in run.areas.size():
 		step = "area %d" % number
+		_learned = _knows()
 		await _until(func() -> bool: return run.number == number and not world._travelling and shared.allies.size() == heroes - 1)
 		await _wait(1.0)
 		if number == 0:
@@ -102,7 +120,7 @@ func _walk_the_wood() -> void:
 	await _wait(0.5)
 	world.travel(Game.hero.town_id, "")
 	await _until(func() -> bool: return world.run == null and not world._travelling)
-	_check(world.shared == null, "home again")
+	_check(world.shared_run() == null and world.shared != null, "home again")
 
 
 ## Into the wood again, for the ends nobody hopes for.
@@ -122,7 +140,7 @@ func _again(what: String) -> void:
 
 func _all_fall() -> void:
 	await _again("all fall")
-	var shared: SharedRun = Game.world.shared
+	var shared: SharedRun = Game.world.shared_run()
 	if role == "host":
 		Game.world.run.revives = 0
 	await _until(func() -> bool: return Game.world.run.revives == 0)
@@ -139,14 +157,227 @@ func _host_walks_out() -> void:
 	await _again("host leaves")
 	if role == "host":
 		Game.world.travel(Game.hero.town_id, "")
-	await _until(func() -> bool: return Game.world.run == null and not Game.world._travelling)
-	_check(Game.world.is_town() and not Game.player.dead, "friends come home when the host leaves")
-	await _wait(1.0)
+		await _until(func() -> bool: return Game.world.run == null and not Game.world._travelling)
+	else:
+		var world: World = Game.world
+		var left: int = world.waiting()
+		_learned = _knows()
+		await _until(func() -> bool: return world.shared_run().others.size() == heroes - 2)
+		await _until(func() -> bool: return world.shared.mine or world.shared.owner_id > 1)
+		_check(world.run != null and absi(world.waiting() - left) <= 1, "the run goes on without the host: %d of %d left" % [world.waiting(), left])
+		_check(world.shared.mine == (Party.me == 2), "the next hero moves the monsters")
+		await _fight(world, 0)
+		_check(world.area.open, "the area can be finished")
+		world.travel(Game.hero.town_id, "")
+		await _until(func() -> bool: return world.run == null and not world._travelling)
+	await _wait(1.5)
 	if role == "host":
 		Party.leave()
-	else:
+	elif url == "":
 		await _until(func() -> bool: return not Party.together())
-	_check(Party.members.is_empty(), "the party is over")
+	else:
+		await _until(func() -> bool: return Party.leader == 2)
+		_check(Party.together() and Party.friends().size() == heroes - 2, "the party outlives its host")
+		await _wait(0.5)
+		Party.leave()
+	_check(Party.members.is_empty() and Game.world.shared == null, "the party is over")
+
+
+# --- Out in the world ---------------------------------------------------------------------------------
+
+const FIELD: String = "sunpetal_meadow"
+
+
+func _all_here() -> bool:
+	return not Game.world._travelling and Game.world.shared != null and Game.world.shared.allies.size() == heroes - 1
+
+
+## Everybody waits until everybody has got this far.
+func _gather(at: int, amount: int = heroes) -> void:
+	var path: String = file + ".step%d." % at
+	FileAccess.open(path + str(Party.me), FileAccess.WRITE).store_string("x")
+	await _until(func() -> bool: return range(1, 5).filter(func(id: int) -> bool: return FileAccess.file_exists(path + str(id))).size() >= amount)
+
+
+func _travel_together() -> void:
+	var world: World = Game.world
+	step = "in town"
+	await _until(_all_here)
+	_check(world.is_town(), "friends see each other in town")
+	await _gather(1)
+	step = "travelling"
+	if role == "host":
+		world.travel(FIELD, "")
+		await _until(func() -> bool: return world.monsters().size() > 4 and not world._travelling)
+		_check(world.shared.mine and world.shared.here.is_empty(), "the first hero runs the map")
+		_check(world.monsters()[0].def["level"] < 20, "alone, monsters are as always")
+		main._ui._open_pause()
+		_check(get_tree().paused, "alone, a window stops the game")
+		Game.player.place(Game.player.global_position + Vector2(200, 0))
+	else:
+		await _until(func() -> bool: return Party.members[1]["map"] == FIELD)
+		_check(world.why_not_to(1) == "", "nothing keeps friends from following")
+		world.go_to(1)
+	await _until(_all_here)
+	await _wait(1.2)
+	if role == "host":
+		_check(not get_tree().paused, "with friends here the game goes on")
+		main._ui.close_all()
+	else:
+		_check(Game.player.global_position.distance_to(world.shared.ally(1).position) < 90.0, "arrives beside the friend")
+		_check(world.follows() and world.monsters().all(func(m: Monster) -> bool: return m.puppet), "the first hero moves the monsters")
+	_check(world.monsters().all(func(m: Monster) -> bool: return int(m.def["level"]) == Game.hero.level), "monsters are as strong as this hero")
+	_same_list(2)
+	await _gather(2)
+
+
+## Writes down which monsters there are, and compares with what the others wrote.
+func _same_list(at: int) -> void:
+	var list: Array = Game.world.monsters().filter(func(m: Monster) -> bool: return m.is_hittable()).map(func(m: Monster) -> String: return "%d %s" % [m.number, m.id])
+	list.sort()
+	FileAccess.open(file + ".list%d.%d" % [at, Party.me], FileAccess.WRITE).store_string("\n".join(list))
+	for id: int in Party.members:
+		var other: String = FileAccess.get_file_as_string(file + ".list%d.%d" % [at, id]) if FileAccess.file_exists(file + ".list%d.%d" % [at, id]) else ""
+		_check(other == "" or other == "\n".join(list), "everybody has the same monsters")
+
+
+## Beats what is there for a while. Every hero must get credit for the same victims.
+func _hunt(until: Callable) -> void:
+	while not until.call():
+		Game.player.invulnerable = 2.0
+		for monster: Monster in Game.world.monsters().duplicate():
+			if monster.is_hittable() and not until.call():
+				monster.take_hit({"miss": false, "crit": false, "damage": ceili(float(monster.def["hp"]) * 0.2)}, 1)
+		await _wait(0.3)
+
+
+func _fight_outside() -> void:
+	step = "fighting outside"
+	var beaten: Array = [0]
+	var count: Callable = func(_id: String) -> void: beaten[0] += 1
+	Events.monster_killed.connect(count)
+	await _hunt(func() -> bool: return beaten[0] >= 6)
+	await _gather(3)
+	await _wait(0.5)
+	Events.monster_killed.disconnect(count)
+	FileAccess.open(file + ".kills%d" % Party.me, FileAccess.WRITE).store_string(str(beaten[0]))
+	await _gather(4)
+	_check(int(FileAccess.get_file_as_string(file + ".kills1")) == beaten[0], "a shared victory counts for everybody")
+
+
+func _help_a_friend() -> void:
+	step = "helping a friend"
+	var world: World = Game.world
+	if Party.me == 2:
+		Game.hero.exp_points = 1000
+		Game.player.invulnerable = 0.0
+		Game.rules = DifficultyRules.load_mode("classic")
+		Game.player._lose_hp(99999999, Color.RED)
+		_check(Game.hero.exp_points < 1000, "a fall costs something")
+		await _until(func() -> bool: return not Game.player.dead)
+		_check(Game.hero.exp_points >= 1000 and Game.hero.map_id == FIELD and world.map.def["id"] == FIELD, "help brings it back")
+	else:
+		Game.player.invulnerable = 60.0
+		await _until(func() -> bool: return world.shared.ally(2).dead)
+		await _wait(0.4 * Party.me)
+		Game.player.place(Vector2(world.shared.ally(2).position.x, world.map.floor_below(world.shared.ally(2).position - Vector2(0, 20))))
+		await _until(func() -> bool: return Game.player.is_on_floor() or not world.shared.ally(2).dead)
+		if world.shared.ally(2).dead:
+			world.interact(Game.player)
+		await _until(func() -> bool: return not world.shared.ally(2).dead)
+	Party.call_out(Party.me)
+	await _gather(5)
+	await _wait(0.4)
+	_check(world.shared.ally(world.shared.here[0]).has_node("Bubble"), "calls are seen")
+
+
+## The boss is back for one hero only. All fight it, and only that one is paid.
+func _boss_for_one() -> void:
+	step = "a boss for one"
+	var world: World = Game.world
+	var key: String = "boss_old_tusker"
+	if Party.me != 2:
+		Game.hero.flags[key] = Game.hero.playtime
+	if Party.me == 1:
+		world.travel("tusker_glade", "")
+	await _until(func() -> bool: return Party.members[1]["map"] == "tusker_glade")
+	if Party.me != 1:
+		_check(world.why_not_to(1) == "", "a boss can be visited: " + world.why_not_to(1))
+		world.go_to(1)
+	await _until(_all_here)
+	await _until(func() -> bool: return world.monsters().any(func(m: Monster) -> bool: return m.def.has("boss")))
+	_check(is_equal_approx(float(world.monsters().filter(func(m: Monster) -> bool: return m.def.has("boss"))[0].def["hp"]),
+		roundf(float(DungeonRun.at_level("old_tusker", Game.hero.level)["hp"]) * (1.0 + 0.7 * (heroes - 1)))), "a boss is sturdier for more heroes")
+	var before: Variant = Game.hero.flags.get(key)
+	var dead: Array = [false]
+	Events.monster_killed.connect(func(id: String) -> void: dead[0] = dead[0] or id == "old_tusker")
+	await _hunt(func() -> bool: return dead[0])
+	await _wait(1.0)
+	_check((world.drops().size() > 0) == (Party.me == 2), "only the hero it was back for gets its treasure: %d" % world.drops().size())
+	_check((Game.hero.flags.get(key) == before) == (Party.me != 2), "the wait of the others does not start again")
+	await _gather(6)
+
+
+## The game that moves the monsters hangs. Another takes over, and there is no quarrel when it comes back.
+func _host_freezes() -> void:
+	step = "the host hangs"
+	var world: World = Game.world
+	if Party.me == 1:
+		world.travel(FIELD, "")
+	else:
+		await _until(func() -> bool: return Party.members[1]["map"] == FIELD)
+		world.go_to(1)
+	await _until(_all_here)
+	await _until(func() -> bool: return world.monsters().size() > 4)
+	await _wait(1.0)
+	_check(world.shared.mine == (Party.me == 1), "one game runs the map")
+	await _gather(7)
+	if Party.me == 1:
+		await _wait(0.5)
+		OS.delay_msec(4500)
+		await _until(func() -> bool: return world.follows() and world.shared.owner_id == 2 and world.shared._filled)
+	else:
+		var there: Array = world.monsters().map(func(m: Monster) -> int: return m.number)
+		await _until(func() -> bool: return world.shared.mine or world.shared.owner_id == 2)
+		_check(world.shared.mine == (Party.me == 2), "the next hero takes the map over")
+		_check(there.all(func(n: int) -> bool: return world.monsters().any(func(m: Monster) -> bool: return m.number == n)), "the same monsters are still there")
+	await _gather(8)
+	await _wait(1.6)
+	_check(world.shared.mine == (Party.me == 2), "still one game runs the map")
+	_same_list(8)
+	await _gather(9)
+
+
+func _host_vanishes() -> void:
+	step = "the host is gone"
+	var world: World = Game.world
+	if Party.me == 2:
+		# Back to the host first, so that the game that is killed is the one that runs the map.
+		world.travel("hearthwick", "")
+		await _until(func() -> bool: return not world._travelling and Party.members[1]["map"] == FIELD)
+		await _wait(1.5)
+		world.go_to(1)
+	await _wait(3.5)
+	await _until(_all_here)
+	_check(world.shared.mine == (Party.me == 1), "the map changes hands when its hero walks off")
+	await _gather(10)
+	if Party.me == 1:
+		await _wait(0.6)
+		if not failed:
+			print("COOP PASS host")
+			OS.kill(OS.get_process_id())
+		return
+	var beaten: Array = [0]
+	Events.monster_killed.connect(func(_id: String) -> void: beaten[0] += 1)
+	await _hunt(func() -> bool: return not Party.members.has(1))
+	await _until(func() -> bool: return world.shared.mine or world.shared.owner_id == 2)
+	_check(Party.leader == 2 and world.shared.mine == (Party.me == 2), "the next hero leads and moves the monsters")
+	var so_far: int = beaten[0]
+	await _hunt(func() -> bool: return beaten[0] >= so_far + 4)
+	await _gather(11, heroes - 1)
+	await _wait(1.0)
+	_same_list(11)
+	await _wait(0.5)
 
 
 ## Both games must show the same monsters in about the same places, and each other.
@@ -176,9 +407,12 @@ func _look_around(world: World, shared: SharedRun) -> void:
 	await _wait(0.3)
 
 
+func _knows() -> int:
+	return Game.hero.exp_points + Game.hero.level * 1000000
+
+
 func _fight(world: World, number: int) -> void:
 	step = "fighting in area %d" % number
-	var before: int = Game.hero.exp_points + Game.hero.level * 1000000
 	var share: float = 0.22 if number < world.run.areas.size() - 1 else 0.06
 	while not world.area.open:
 		Game.player.invulnerable = 2.0
@@ -190,7 +424,7 @@ func _fight(world: World, number: int) -> void:
 				if randf() < 0.3:
 					monster.inflict("burn", 2.0, 5.0)
 		await _wait(0.35)
-	_check(Game.hero.exp_points + Game.hero.level * 1000000 > before or Game.hero.level >= 100, "everybody learns from the fight")
+	_check(_knows() > _learned or Game.hero.level >= 100, "everybody learns from the fight")
 
 
 ## One hero falls, spends a shared revive, and stands again in every game.

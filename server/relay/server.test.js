@@ -64,13 +64,22 @@ test('turns away wrong codes, other versions and a fifth hero', async () => {
   assert.match((await guesser.next()).why, /Too many/);
 });
 
-test('tells the others who left, and closes the room with its host', async () => {
-  const { heroes: [a, b, c] } = await party(3);
+test('tells the others who left, and hands the lead on', async () => {
+  const { heroes: [a, b, c], room } = await party(3);
   b.close();
   assert.deepEqual(await a.next(), { t: 'gone', id: 2 });
   assert.deepEqual(await c.next(), { t: 'gone', id: 2 });
   a.close();
-  assert.deepEqual(await c.next(), { t: 'closed' });
+  assert.deepEqual(await c.next(), { t: 'gone', id: 1 });
+  assert.deepEqual(await c.next(), { t: 'lead', id: 3 });
+  const back = await open();
+  back.tell({ t: 'join', room, v: '1' });
+  assert.deepEqual(await back.next(), { t: 'room', room, id: 1, peers: [3], lead: 3 });
+  back.close();
+  assert.deepEqual(await c.next(), { t: 'peer', id: 1 });
+  assert.deepEqual(await c.next(), { t: 'gone', id: 1 });
+  c.close();
+  await new Promise((resolve) => setTimeout(resolve, 50));
   assert.equal(relay.rooms.size, 0);
 });
 

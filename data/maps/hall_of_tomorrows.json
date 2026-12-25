@@ -5,6 +5,7 @@
   "theme": "ruins",
   "bgm": "ruins",
   "town": false,
+  "trial": true,
   "size": [96, 30],
   "world_pos": [1.4, 1],
   "start": [3, 26],

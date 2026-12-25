@@ -7,6 +7,8 @@ const LETTERS: int = 13
 const COLUMNS: int = 12
 const ROWS: int = 7
 
+var _friends: HBoxContainer = UiTheme.row(10)
+
 
 ## Dungeon areas are on no map.
 static func places() -> Array:
@@ -18,6 +20,15 @@ func _build() -> void:
 	var board: MapBoard = MapBoard.new()
 	board.custom_minimum_size = Vector2(cell().x * COLUMNS, cell().y * ROWS + 10)
 	body.add_child(board)
+	Party.changed.connect(board.queue_redraw)
+	for id: int in Party.friends():
+		if ui.world.why_not_to(id) == "":
+			var button: Button = PartyWindow.travel_button(ui, id)
+			button.text = "Go to %s" % Party.members[id]["name"]
+			_friends.add_child(button)
+	var header: Control = _title_label.get_parent()
+	header.add_child(_friends)
+	header.move_child(_friends, 1)
 
 
 ## The board grows with the text and scrolls when that makes it wider than the screen.
@@ -56,3 +67,13 @@ class MapBoard:
 			for i: int in lines.size():
 				draw_string_outline(font, spot + Vector2(-MapWindow.cell().x * 0.5, (33 + i * 14) * grow), lines[i], HORIZONTAL_ALIGNMENT_CENTER, MapWindow.cell().x, letters, 8, Color("fbf0d0"))
 				draw_string(font, spot + Vector2(-MapWindow.cell().x * 0.5, (33 + i * 14) * grow), lines[i], HORIZONTAL_ALIGNMENT_CENTER, MapWindow.cell().x, letters, UiTheme.INK)
+		for map: Dictionary in MapWindow.places():
+			var spot: Vector2 = _spot(map)
+			var friends: Array = Party.friends().filter(func(id: int) -> bool: return Party.members[id]["map"] == map["id"])
+			for i: int in friends.size():
+				var at: Vector2 = spot + Vector2(15.0 - i * 15.0, -15.0)
+				draw_circle(at, 8.0, UiTheme.INK, true, -1.0, true)
+				draw_circle(at, 6.0, Color("6fd0ff"), true, -1.0, true)
+				var name_at: Vector2 = spot + Vector2(-MapWindow.cell().x * 0.5, -24.0 - i * 13.0 * grow)
+				draw_string_outline(font, name_at, Party.members[friends[i]]["name"], HORIZONTAL_ALIGNMENT_CENTER, MapWindow.cell().x, letters, 8, Color("1f4a66"))
+				draw_string(font, name_at, Party.members[friends[i]]["name"], HORIZONTAL_ALIGNMENT_CENTER, MapWindow.cell().x, letters, Color("d8f3ff"))

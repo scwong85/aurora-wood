@@ -114,10 +114,10 @@ back to it for a few coins.
 
 ## Play with friends
 
-Pause menu, **Play with friends**. On the same Wi-Fi it works right away. Over the internet, friends join with a six-digit code, for which you
+The whole world can be shared by up to four heroes of any level. Pause menu, **Play with friends**. On the same Wi-Fi it works right away. Over the internet, friends join with a six-digit code, for which you
 set up a small free relay server once: [Playing with friends](docs/coop.md).
 
-![Two heroes in the same wood](docs/media/guide/coop.jpg)
+![Two friends in Hearthwick](docs/media/guide/together.jpg)
 
 ## Storage, pockets and hair
 

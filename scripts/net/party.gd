@@ -1,6 +1,6 @@
 extends Node
-## Friends playing together: who is in the party, and the messages between their games. A shared dungeon run is looked
-## after by SharedRun; everything outside a dungeon stays every hero's own.
+## Friends playing together: who is in the party, and the messages between their games. What they do together on a
+## map is looked after by SharedMap, and in a dungeon by SharedRun.
 
 signal changed
 signal ended(why: String)
@@ -10,12 +10,15 @@ signal run_starting
 enum State { ALONE, CONNECTING, TOGETHER }
 
 const HEROES: int = 4
-const HOST: int = 1
+## What heroes can call out: the words, and the face that goes with them.
+const CALLS: Array = [["Hello!", "happy"], ["Follow me!", "fierce"], ["Wait for me!", "worried"], ["Help!", "hurt"],
+	["Thank you!", "happy"], ["Well done!", "happy"], ["Let's go!", "fierce"], ["Sorry!", "hurt"]]
 ## Every message and the types of its parts. Whatever does not fit is dropped.
 const SHAPES: Dictionary = {
 	"who": [TYPE_DICTIONARY], "ready": [TYPE_BOOL], "start": [TYPE_STRING, TYPE_INT, TYPE_INT, TYPE_ARRAY],
-	"here": [TYPE_INT], "all": [TYPE_INT, TYPE_ARRAY], "spawn": [TYPE_INT, TYPE_STRING, TYPE_VECTOR2, TYPE_BOOL],
-	"snap": [TYPE_INT, TYPE_INT, TYPE_BOOL, TYPE_INT, TYPE_FLOAT, TYPE_PACKED_FLOAT32_ARRAY], "die": [TYPE_INT],
+	"here": [TYPE_INT, TYPE_BOOL, TYPE_INT, TYPE_BOOL], "all": [TYPE_INT, TYPE_INT, TYPE_ARRAY, TYPE_PACKED_INT32_ARRAY],
+	"spawn": [TYPE_INT, TYPE_STRING, TYPE_VECTOR2, TYPE_BOOL, TYPE_INT],
+	"snap": [TYPE_INT, TYPE_INT, TYPE_BOOL, TYPE_PACKED_BYTE_ARRAY, TYPE_ARRAY], "die": [TYPE_INT],
 	"hit": [TYPE_INT, TYPE_FLOAT, TYPE_INT], "afflict": [TYPE_INT, TYPE_STRING, TYPE_FLOAT], "push": [TYPE_INT, TYPE_FLOAT],
 	"daze": [TYPE_INT, TYPE_FLOAT, TYPE_INT],
 	"shot": [TYPE_INT, TYPE_INT, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_FLOAT, TYPE_FLOAT],
@@ -24,16 +27,21 @@ const SHAPES: Dictionary = {
 	"look": [TYPE_STRING, TYPE_INT, TYPE_STRING, TYPE_VECTOR2, TYPE_INT], "fly": [TYPE_STRING, TYPE_INT, TYPE_VECTOR2, TYPE_VECTOR2, TYPE_FLOAT],
 	"pillar": [TYPE_VECTOR2], "heal": [TYPE_FLOAT, TYPE_RECT2], "onward": [], "countdown": [TYPE_FLOAT], "area": [TYPE_INT],
 	"rise": [], "risen": [TYPE_INT, TYPE_INT], "over": [], "left": [],
+	"help": [], "call": [TYPE_INT],
 }
-const FROM_HOST: Array[String] = ["start", "all", "spawn", "snap", "die", "shot", "hazard", "countdown", "area", "risen", "over"]
 
 var state: State = State.ALONE
 var me: int = 0
+## Chooses the way in the Shifting Wood. The next one leads when they leave.
+var leader: int = 0
 var room: String = ""
+var last_room: String = ""  # to come back after a lost connection
 ## Addresses to tell friends when this game hosts on the local network.
 var addresses: Array[String] = []
-## Number -> {name, level, class, look, gear, ready, running}. Includes this game's own hero.
+## Number -> {name, level, class, look, gear, map, ready, running}. Includes this game's own hero.
 var members: Dictionary = {}
+## Number -> which map a friend is on, as SharedMap.place.
+var places: Dictionary = {}
 var _link: NetLink = null
 var _lan: LanRelay = null
 var _known: String = ""
@@ -48,12 +56,23 @@ func together() -> bool:
 	return state == State.TOGETHER
 
 
-func hosting() -> bool:
-	return me == HOST
+func leads() -> bool:
+	return me == leader
+
+
+## True if the party runs through this very game, on the local network.
+func carries() -> bool:
+	return _lan != null
 
 
 func friends() -> Array:
 	return members.keys().filter(func(id: int) -> bool: return id != me)
+
+
+## Where a friend is, in words.
+func where(id: int) -> String:
+	var map: String = str((members.get(id, {}) as Dictionary).get("map", ""))
+	return "the Shifting Wood" if map == "wood" else str(DB.maps[map]["name"]) if DB.maps.has(map) else "on the way"
 
 
 func waited() -> float:
@@ -117,6 +136,7 @@ func _call(url: String, code: String, patience: float, keep: bool = false) -> vo
 	_link.joined.connect(_on_joined)
 	_link.peer_joined.connect(_on_peer_joined)
 	_link.peer_left.connect(_on_peer_left)
+	_link.led_by.connect(_on_led_by)
 	_link.received.connect(_on_received)
 	_link.closed.connect(_on_closed)
 	add_child(_link)
@@ -139,11 +159,13 @@ func leave() -> void:
 	me = 0
 	room = ""
 	addresses.clear()
+	leader = 0
 	members.clear()
+	places.clear()
 	_known = ""
+	if Game.world != null:
+		Game.world.party_over()
 	changed.emit()
-	if _shared() != null:
-		_shared().alone()
 
 
 func _on_closed(why: String) -> void:
@@ -152,15 +174,19 @@ func _on_closed(why: String) -> void:
 	ended.emit(why)
 
 
-func _on_joined(id: int, code: String, peers: Array) -> void:
+func _on_joined(id: int, code: String, peers: Array, led: int) -> void:
 	state = State.TOGETHER
 	me = id
+	leader = led
 	room = code
+	last_room = code
 	members = {me: _myself()}
 	for peer: Variant in peers:
 		if peer is float and int(peer) in range(1, HEROES + 1):
 			members[int(peer)] = _stranger()
 	_introduce(0)
+	if Game.world != null:
+		Game.world.party_begins()
 	changed.emit()
 
 
@@ -169,6 +195,8 @@ func _on_peer_joined(id: int) -> void:
 		return
 	members[id] = _stranger()
 	_introduce(id)
+	if _shared() != null:
+		_shared()._announce(id)
 	Sound.play("quest")
 	changed.emit()
 
@@ -178,15 +206,23 @@ func _on_peer_left(id: int) -> void:
 		return
 	Game.toast(str(members[id]["name"]) + " has left the party", Color("ffd9a0"))
 	members.erase(id)
+	places.erase(id)
 	if _shared() != null:
 		_shared().gone(id)
+	changed.emit()
+
+
+func _on_led_by(id: int) -> void:
+	leader = id
+	if members.has(id):
+		Game.toast("You lead the party now" if id == me else "%s leads the party now" % members[id]["name"], Color("ffe07a"))
 	changed.emit()
 
 
 # --- Who is who -----------------------------------------------------------------------------------
 
 func _stranger() -> Dictionary:
-	return {"name": "Friend", "level": 1, "class": "novice", "look": {}, "gear": {}, "ready": false, "running": false}
+	return {"name": "Friend", "level": 1, "class": "novice", "look": {}, "gear": {}, "map": "", "ready": false, "running": false}
 
 
 func _myself() -> Dictionary:
@@ -194,7 +230,8 @@ func _myself() -> Dictionary:
 	for slot: String in Game.hero.equipment:
 		gear[slot] = str(Game.hero.equipment[slot]["id"])
 	return {"name": Game.hero.name, "level": Game.hero.level, "class": Game.hero.class_id, "look": Game.hero.look.duplicate(), "gear": gear,
-		"ready": bool((members.get(me, {}) as Dictionary).get("ready", false)), "running": _shared() != null}
+		"map": "wood" if Game.world != null and Game.world.run != null else str(Game.world.map.def["id"]) if Game.world != null and Game.world.map != null else Game.hero.map_id,
+		"ready": bool((members.get(me, {}) as Dictionary).get("ready", false)), "running": Game.world != null and Game.world.run != null}
 
 
 func _introduce(target: int) -> void:
@@ -209,7 +246,7 @@ static func _is_on(value: Variant) -> bool:
 
 ## Takes only what fits from what a friend says about themselves.
 static func tidy(info: Dictionary) -> Dictionary:
-	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "look": {}, "gear": {},
+	var clean: Dictionary = {"name": str(info.get("name", "")).strip_escapes().strip_edges().left(16), "level": 1, "class": "novice", "look": {}, "gear": {}, "map": "",
 		"ready": _is_on(info.get("ready")), "running": _is_on(info.get("running"))}
 	if clean["name"] == "":
 		clean["name"] = "Friend"
@@ -217,6 +254,8 @@ static func tidy(info: Dictionary) -> Dictionary:
 		clean["level"] = clampi(info["level"], 1, DB.level_cap())
 	if info.get("class") is String and DB.classes.has(info["class"]):
 		clean["class"] = info["class"]
+	if info.get("map") is String and (info["map"] == "wood" or DB.maps.has(info["map"])):
+		clean["map"] = info["map"]
 	if info.get("look") is Dictionary:
 		for part: String in ["skin", "hair", "hair_color"]:
 			var value: Variant = info["look"].get(part, 0)
@@ -270,7 +309,7 @@ static func fits(message: Array) -> bool:
 
 
 func _on_received(from: int, message: Array) -> void:
-	if not members.has(from) or from == me or not fits(message) or (message[0] in FROM_HOST and from != HOST):
+	if not members.has(from) or from == me or not fits(message) or message[0] == "start" and from != leader:
 		return
 	match str(message[0]):
 		"who":
@@ -284,14 +323,39 @@ func _on_received(from: int, message: Array) -> void:
 			if _shared() != null:
 				_shared().dress(from)
 			changed.emit()
+		"here":
+			places[from] = message[1]
+			if _shared() != null:
+				_shared().hear(from, message)
+		"call":
+			_hear_call(from, message[1])
 		"start":
-			_begin(message[1], message[2], message[3], message[4])
+			_begin(from, message[1], message[2], message[3], message[4])
 		_:
 			if _shared() != null:
 				_shared().hear(from, message)
 
 
-func _shared() -> SharedRun:
+## Says one of the ready-made lines.
+func call_out(which: int) -> void:
+	send("call", [which])
+	if Game.player != null:
+		Game.player.doll.face.express(CALLS[which][1], 2.0)
+		Game.world.bubble(Game.player, CALLS[which][0])
+
+
+func _hear_call(from: int, which: int) -> void:
+	if which < 0 or which >= CALLS.size() or _shared() == null:
+		return
+	var friend: Ally = _shared().ally(from)
+	if friend == null:
+		Game.toast("%s: %s" % [members[from]["name"], CALLS[which][0]], Color("bfe9ff"))
+		return
+	friend.doll.face.express(CALLS[which][1], 2.0)
+	Game.world.bubble(friend, CALLS[which][0])
+
+
+func _shared() -> SharedMap:
 	return Game.world.shared if Game.world != null else null
 
 
@@ -308,10 +372,10 @@ func start(step_id: String, depth: int) -> void:
 	var ids: Array = [me] + coming(step)
 	var run_seed: int = randi()
 	send("start", [step_id, depth, run_seed, ids])
-	_begin(step_id, depth, run_seed, ids)
+	_begin(me, step_id, depth, run_seed, ids)
 
 
-func _begin(step_id: String, depth: int, run_seed: int, ids: Array) -> void:
+func _begin(starter: int, step_id: String, depth: int, run_seed: int, ids: Array) -> void:
 	if not me in ids or Game.world == null or not DungeonRun.steps().any(func(s: Dictionary) -> bool: return s["id"] == step_id):
 		return
 	members[me]["ready"] = false
@@ -320,4 +384,4 @@ func _begin(step_id: String, depth: int, run_seed: int, ids: Array) -> void:
 		return
 	var run: DungeonRun = DungeonRun.create(step_id, Game.hero.level, clampi(depth, 1, 9999), run_seed, clampi(ids.size(), 1, HEROES), true)
 	run_starting.emit()
-	Game.world.enter_dungeon(run, ids.filter(func(id: Variant) -> bool: return id is int and id != me and members.has(id)))
+	Game.world.enter_dungeon(run, ids.filter(func(id: Variant) -> bool: return id is int and id != me and members.has(id)), starter)

@@ -106,7 +106,7 @@ func test_splitter_and_respawn() -> void:
 	for monster: Monster in world.monsters():
 		pebbles += 1 if monster.id == "coal_pebble" else 0
 	assert_eq(pebbles, 2)
-	world._slots.append({"def": {"monster": "mossling", "x": 40, "y": 18}, "monster": null, "timer": 0.2})
+	world._slots.append({"def": {"monster": "mossling", "x": 40, "y": 18}, "monster": null, "timer": 0.2, "index": 99})
 	await wait_physics_frames(20)
 	assert_true(world.monsters().any(func(m: Monster) -> bool: return m.id == "mossling"))
 

@@ -8,8 +8,6 @@ func test_only_well_formed_messages_pass() -> void:
 	for bad: Array in [[], [3], ["nothing"], ["hit"], ["hit", 3, 0.5], ["hit", "3", 0.5, 1], ["hit", 3, NAN, 1], ["hit", 3, 0.5, 1, 2],
 			["pillar", Vector2(INF, 0)], ["heal", 0.5, Rect2(0, 0, INF, 3)]]:
 		assert_false(Party.fits(bad), str(bad))
-	for kind: String in Party.FROM_HOST:
-		assert_true(Party.SHAPES.has(kind), kind)
 
 
 func test_a_friend_cannot_claim_nonsense() -> void:
@@ -80,3 +78,49 @@ func test_a_shared_run_is_the_same_wood_at_every_level() -> void:
 	assert_eq(high.level, 100)
 	assert_gt(high.scaled("owlbear")["hp"], low.scaled("owlbear")["hp"])
 	assert_gt(low.richness(), DungeonRun.create("near", 34, 1, 7).richness())
+
+
+func test_a_monster_fits_in_ten_bytes() -> void:
+	var monster: Monster = Monster.create("tidemother")
+	add_child_autofree(monster)
+	monster.set_physics_process(false)
+	monster.number = 517
+	monster.position = Vector2(2871.25, -40.5)
+	monster.facing = 1
+	monster.state = Monster.State.WINDUP
+	monster.set("phase", 3)
+	monster.modulate.a = 1.0
+	monster.hp = int(monster.def["hp"]) / 2
+	var row: PackedByteArray = SharedMap.pack_row(monster)
+	assert_eq(row.size(), SharedMap.ROW)
+	var back: PackedFloat32Array = SharedMap.unpack_row(row, 0)
+	assert_eq([back[0], back[1], back[2], back[4], back[6], back[7]], [517.0, 2871.25, -40.5, 1.0, 3.0, 1.0])
+	assert_eq(int(back[3]) % 10, int(Monster.State.WINDUP))
+	assert_almost_eq(back[5], 0.5, 0.01)
+
+
+func test_friends_can_only_be_followed_where_a_hero_could_walk() -> void:
+	assert_eq(World.level_for("hearthwick"), 1)
+	assert_eq(World.level_for("sunpetal_meadow"), 1)
+	assert_eq(World.level_for("rootbound_heart"), 25)
+	assert_eq(World.level_for("antler_crown"), 98)
+	for id: String in DB.maps:
+		assert_lte(World.level_for(id), DB.level_cap(), id)
+	for id: String in ["hall_of_echoes", "mirror_halls", "hall_of_tomorrows", "moonbell_crossing"]:
+		assert_true(World.is_solo(id), id)
+	assert_false(World.is_solo("tusker_glade"))
+
+
+func test_a_fall_can_be_undone() -> void:
+	var before: CharacterData = Game.hero
+	Game.hero = CharacterData.create("Tester", "hardcore")
+	Game.hero.exp_points = 50
+	Game.hero.inventory.add_id("straw_hat")
+	var rules: DifficultyRules = DifficultyRules.load_mode("hardcore")
+	Game._fall = Game.hero.apply_death(rules, RandomNumberGenerator.new())
+	Game.undo_death("hearthwick")
+	assert_eq(Game.hero.exp_points, 50)
+	assert_eq(Game.hero.inventory.count("straw_hat"), 1)
+	Game.undo_death("hearthwick")
+	assert_eq(Game.hero.exp_points, 50, "only once")
+	Game.hero = before

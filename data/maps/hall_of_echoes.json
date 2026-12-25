@@ -5,6 +5,7 @@
   "theme": "mine",
   "bgm": "mine",
   "town": false,
+  "trial": true,
   "size": [64, 26],
   "world_pos": [0, 1],
   "start": [3, 22],

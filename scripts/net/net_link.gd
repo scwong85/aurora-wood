@@ -3,9 +3,10 @@ extends Node
 ## One line to a relay: our own server for friends far away, or the LanRelay inside a friend's game. Both speak the
 ## same language, see docs/coop.md. Text frames manage the room, binary frames carry the game.
 
-signal joined(id: int, room: String, peers: Array)
+signal joined(id: int, room: String, peers: Array, leader: int)
 signal peer_joined(id: int)
 signal peer_left(id: int)
+signal led_by(id: int)
 signal received(from: int, message: Array)
 signal closed(why: String)
 
@@ -46,7 +47,7 @@ func _connect() -> void:
 	_try = 0.0
 	_greeted = false
 	_socket = WebSocketPeer.new()
-	_socket.inbound_buffer_size = 1 << 18
+	_socket.inbound_buffer_size = 1 << 20
 	_socket.outbound_buffer_size = 1 << 18
 	_socket.connect_to_url(_url)
 
@@ -114,11 +115,14 @@ func _control(text: String) -> void:
 	match str(message.get("t", "")):
 		"room":
 			_in_room = true
-			joined.emit(int(message.get("id", 0)), str(message.get("room", "")).left(8), message.get("peers", []) if message.get("peers", []) is Array else [])
+			joined.emit(int(message.get("id", 0)), str(message.get("room", "")).left(8), message.get("peers", []) if message.get("peers", []) is Array else [],
+				int(message.get("lead", 1)))
 		"peer":
 			peer_joined.emit(int(message.get("id", 0)))
 		"gone":
 			peer_left.emit(int(message.get("id", 0)))
+		"lead":
+			led_by.emit(int(message.get("id", 0)))
 		"closed":
 			_end("The host has left the party")
 		"error":

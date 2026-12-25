@@ -115,17 +115,26 @@ func omen(key: String, start: float) -> float:
 	return value
 
 
-## A monster from anywhere in the world, brought to the level of this run.
-func scaled(id: String, champion: bool = false) -> Dictionary:
+## A monster with the strength of another level. Its place in the order of monsters of its own level stays.
+static func at_level(id: String, to: int) -> Dictionary:
 	var def: Dictionary = (DB.monsters[id] as Dictionary).duplicate(true)
 	var from: int = int(def["level"])
+	for stat: String in ["hp", "exp", "attack", "defense", "avoid", "accuracy"]:
+		def[stat] = float(def[stat]) * curve(stat, to) / maxf(1.0, curve(stat, from))
+	if def.has("inflict") and def["inflict"].has("power"):
+		def["inflict"]["power"] = float(def["inflict"]["power"]) * curve("attack", to) / curve("attack", from)
+	def["hp"] = maxi(1, roundi(def["hp"]))
+	def["exp"] = maxi(1, roundi(def["exp"]))
+	def["attack"] = roundf(def["attack"])
+	def["level"] = to
+	return def
+
+
+## A monster from anywhere in the world, brought to the level of this run.
+func scaled(id: String, champion: bool = false) -> Dictionary:
+	var def: Dictionary = at_level(id, level)
 	var growth: Dictionary = DB.dungeons["growth"]
 	var deeper: int = depth - 1
-	for stat: String in ["hp", "exp", "attack", "defense", "avoid", "accuracy"]:
-		def[stat] = float(def[stat]) * curve(stat, level) / maxf(1.0, curve(stat, from))
-	if def.has("inflict") and def["inflict"].has("power"):
-		def["inflict"]["power"] = float(def["inflict"]["power"]) * curve("attack", level) / curve("attack", from)
-	def["level"] = level
 	def["hp"] = maxi(1, roundi(def["hp"] * pow(float(growth["hp"]), deeper) * omen("hp", 1.0) * (1.0 + 0.7 * (party - 1)) * (CHAMPION_HP if champion else 1.0)))
 	def["attack"] = roundf(def["attack"] * pow(float(growth["attack"]), deeper) * omen("attack", 1.0) * (1.25 if champion else 1.0))
 	def["exp"] = maxi(1, roundi(def["exp"] * (5.0 if champion else 1.0)))

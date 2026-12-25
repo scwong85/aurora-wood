@@ -15,6 +15,7 @@ var player: Player = null
 var _derived: Dictionary = {}
 var _dirty: bool = true
 var _autosave: float = 0.0
+var _fall: Dictionary = {}  # what the last fall cost, in case a friend helps
 
 
 func _ready() -> void:
@@ -64,8 +65,6 @@ func toast(text: String, color: Color = Color("fff3d6")) -> void:
 func give_exp(amount: int) -> void:
 	if amount <= 0 or hero.level >= DB.level_cap():
 		return
-	if world != null and world.shared != null:
-		amount = roundi(amount * (1.0 + 0.1 * world.shared.others.size()))
 	var gained: int = hero.gain_exp(amount)
 	Events.exp_gained.emit(amount)
 	if gained > 0:
@@ -181,6 +180,7 @@ func handle_death() -> void:
 		Events.player_died.emit(0, "")
 		return
 	report = hero.apply_death(rules, rng)
+	_fall = report
 	if hero.permadeath:
 		SaveManager.delete(slot)
 		slot = -1
@@ -193,3 +193,15 @@ func handle_death() -> void:
 		toast("Your Respawn Charm crumbled and took the penalty", Color("ffe07a"))
 	Events.inventory_changed.emit()
 	Events.player_died.emit(int(report["exp"]), str(report["item"]))
+
+
+## A friend came in time: the hero stays on the map and keeps everything.
+func undo_death(map_id: String) -> void:
+	hero.exp_points += int(_fall.get("exp", 0))
+	if _fall.get("charm", false):
+		hero.inventory.add_id("respawn_charm")
+	if not (_fall.get("gone", {}) as Dictionary).is_empty():
+		hero.inventory.add(_fall["gone"])
+	_fall = {}
+	hero.map_id = map_id
+	Events.inventory_changed.emit()

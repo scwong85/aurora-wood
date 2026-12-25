@@ -422,6 +422,7 @@ func apply_death(rules: DifficultyRules, rng: RandomNumberGenerator) -> Dictiona
 				filled.append(i)
 		if not filled.is_empty():
 			var gone: Dictionary = inventory.take_slot("equip", filled[rng.randi_range(0, filled.size() - 1)])
+			report["gone"] = gone
 			report["item"] = ItemFactory.display_name(gone)
 	return report
 

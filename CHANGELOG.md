@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.17.0
+
+- **Fight together everywhere.** Friends on the same map fight the same monsters. Everybody gets EXP, quest credit and their own loot
+  - Monsters are never weaker than you while a friend is near, and never weaker than they were
+  - A boss comes if it is back for one of you, is sturdier for each friend, and gives its treasure to those who have not beaten it lately
+  - Help a fallen friend up: stay beside them for two seconds, and the fall costs them nothing
+  - When a hero leaves a map, or their game stops, another game takes over the same monsters
+- Runs through the Shifting Wood go on when somebody leaves, also when it is the hero who opened the gate
+- Less traffic: only what changes is sent
+
+## 0.16.0
+
+- **The whole world together.** See friends on every map and in town, not only in the Shifting Wood
+  - The world map shows where they are, and **Go to** takes you there if your level opens the way
+  - Call out to them: eight lines on T, on a controller or by touch
+  - A party on the internet goes on when the hero who opened it leaves. The next one leads
+  - Windows pause the game only while no friend is on your map
+
 ## 0.15.0
 
 - **Play with friends.** Up to four heroes go through the Shifting Wood together, from the pause menu or Somni

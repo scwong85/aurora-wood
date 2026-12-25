@@ -250,20 +250,20 @@ func _process(_delta: float) -> void:
 	if area != null:
 		_course.text = "%s  ·  %s  ·  %d revives  ·  %s%s" % [Game.world.map.def["name"],
 			"Gate open" if area.open and not area.run.cleared else "Cleared" if area.run.cleared else "%d left" % area.left(), area.run.revives, area.run.clock(),
-			"  ·  moving on in %d" % ceili(Game.world.shared.countdown) if Game.world.shared != null and Game.world.shared.countdown >= 0.0 else ""]
+			"  ·  moving on in %d" % ceili(Game.world.shared_run().countdown) if Game.world.shared_run() != null and Game.world.shared_run().countdown >= 0.0 else ""]
 		_course.add_theme_color_override("font_color", Color("ffe07a") if area.open else UiTheme.CREAM)
 	if course != null:
 		_course.text = course.status_text()
 		_course.add_theme_color_override("font_color", Color("ffe07a") if course.finished else UiTheme.CREAM)
 	var near: Node2D = Game.world.interactable_near(Game.player.global_position)
 	_prompt.text = "" if near == null or Settings.touch_active() or Game.world.input_locked() or Game.player.is_climbing() else "[%s] %s" % [
-		Settings.glyph("move_up"), "Talk to " + str(DB.npcs[(near as Npc).id]["name"]) if near is Npc else "Open" if near is DungeonChest else "Enter"]
+		Settings.glyph("move_up"), World.prompt_for(near)]
 
 
-## Name and health of everybody else in a shared run.
+## Name and health of friends, or where they are.
 func _show_friends() -> void:
-	var shared: SharedRun = Game.world.shared
-	var ids: Array = shared.others if shared != null else []
+	var shared: SharedMap = Game.world.shared
+	var ids: Array = [] if shared == null else Game.world.shared_run().others if Game.world.shared_run() != null else Party.friends()
 	while _friends.get_child_count() > ids.size():
 		_friends.remove_child(_friends.get_child(-1))
 	while _friends.get_child_count() < ids.size():
@@ -273,7 +273,7 @@ func _show_friends() -> void:
 		var info: Dictionary = Party.members.get(ids[i], {})
 		var bar: StatBar = _friends.get_child(i)
 		bar.set_value(friend.health if friend != null else 0.0, 1.0, "%s  Lv %d%s" % [info.get("name", ""), int(info.get("level", 1)),
-			"  on the way" if friend == null else "  down" if friend.dead else ""])
+			"  ·  " + Party.where(ids[i]) if friend == null else "  down" if friend.dead else ""])
 
 
 func _update_status() -> void:

@@ -156,7 +156,7 @@ func test_every_window_fits_at_every_text_size() -> void:
 	var screen: Rect2 = Rect2(Vector2.ZERO, Vector2(get_viewport().get_visible_rect().size))
 	for text: float in [1.0, 1.15, 1.45]:
 		Settings.set_value("text_scale", text)
-		var opened: Array[Callable] = [ui.open_job, ui.open_storage, ui.open_stylist, ui.open_test, ui.open_dungeon, ui.open_crafting, ui.open_party, ui.open_shop.bind("bram"), ui._open_pause,
+		var opened: Array[Callable] = [ui.open_job, ui.open_storage, ui.open_stylist, ui.open_test, ui.open_dungeon, ui.open_crafting, ui.open_party, ui.open_calls, ui.open_shop.bind("bram"), ui._open_pause,
 			ui._open_dialogue.bind("mentor_isolde"), func() -> void: ui._show("settings", SettingsWindow.new())]
 		for action: String in GameUi.MENUS:
 			opened.append(ui._toggle.bind(action))
@@ -167,6 +167,30 @@ func test_every_window_fits_at_every_text_size() -> void:
 			assert_true(screen.encloses(rect), "%s at %s: %s in %s" % [ui._kind, text, rect, screen])
 			if GameUi.MENUS.has(ui._kind):
 				assert_gte(rect.position.y, ui._menu_bar.get_global_rect().end.y, ui._kind + " leaves the menu bar free")
+
+
+func test_windows_fit_with_a_full_party() -> void:
+	await _open("hearthwick", 60, "vanguard")
+	Settings.values["touch_controls"] = "on"
+	Party.state = Party.State.TOGETHER
+	Party.me = 2
+	Party.leader = 1
+	Party.room = "123456"
+	for id: int in 4:
+		Party.members[id + 1] = Party.tidy({"name": "Sixteen letters%d" % id, "level": 100, "class": "wildwarden", "ready": true,
+			"map": ["rootbound_heart", "hearthwick", "wood", "sunpetal_meadow"][id]})
+	Party.changed.emit()
+	assert_true(touch.pads.has("calls"))
+	var screen: Rect2 = Rect2(Vector2.ZERO, Vector2(get_viewport().get_visible_rect().size))
+	for text: float in [1.0, 1.45]:
+		Settings.set_value("text_scale", text)
+		for open: Callable in [ui.open_party, ui.open_calls, ui.open_dungeon, ui._toggle.bind("menu_map")]:
+			open.call()
+			await wait_process_frames(4)
+			assert_true(screen.encloses(ui._window.get_global_rect()), "%s at %s: %s" % [ui._kind, text, ui._window.get_global_rect()])
+	Party.leave()
+	await wait_process_frames(2)
+	assert_false(touch.pads.has("calls"))
 
 
 func test_text_size_changes_at_once() -> void:

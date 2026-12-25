@@ -1,7 +1,7 @@
 'use strict';
 // A room relay for Aurora Wood. Text frames are JSON control messages, binary frames are game data.
 // The first byte of a binary frame says who gets it (0 is everybody else); the relay puts the sender's number there
-// and passes it on unread. Nothing is stored. The game contains the same relay for one Wi-Fi: scripts/net/lan_relay.gd.
+// and passes it on unread. When the hero who leads leaves, the one who has been there longest leads. Nothing is stored. The game contains the same relay for one Wi-Fi: scripts/net/lan_relay.gd.
 const http = require('node:http');
 const crypto = require('node:crypto');
 const { WebSocketServer } = require('ws');
@@ -19,7 +19,7 @@ const LIMITS = {
 };
 
 function start(port, limits = LIMITS) {
-  const rooms = new Map(); // code -> { version, members: Map(number -> socket) }
+  const rooms = new Map(); // code -> { version, lead, members: Map(number -> socket) }
   const addresses = new Map(); // address -> { open, wrong, since }
   const server = http.createServer((request, response) => {
     response.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
@@ -50,9 +50,9 @@ function start(port, limits = LIMITS) {
     if (message.t === 'create') {
       if (rooms.size >= limits.rooms) return refuse(socket, 'The server is full. Try again later');
       const code = freeCode();
-      rooms.set(code, { version, members: new Map([[1, socket]]) });
+      rooms.set(code, { version, lead: 1, members: new Map([[1, socket]]) });
       Object.assign(socket, { code, number: 1 });
-      return tell(socket, { t: 'room', room: code, id: 1, peers: [] });
+      return tell(socket, { t: 'room', room: code, id: 1, peers: [], lead: 1 });
     }
     const guest = visitor(socket.address);
     if (guest.wrong >= limits.wrongCodes) return refuse(socket, 'Too many wrong codes. Wait ten minutes');
@@ -64,12 +64,12 @@ function start(port, limits = LIMITS) {
     }
     if (room.version !== version) return refuse(socket, `The party plays version ${room.version}, you have ${version}`);
     if (room.members.size >= limits.heroes) return refuse(socket, 'The party is full');
-    let number = 2;
+    let number = 1;
     while (room.members.has(number)) number += 1;
     const others = [...room.members.keys()];
     room.members.set(number, socket);
     Object.assign(socket, { code, number });
-    tell(socket, { t: 'room', room: code, id: number, peers: others });
+    tell(socket, { t: 'room', room: code, id: number, peers: others, lead: room.lead });
     for (const other of others) tell(room.members.get(other), { t: 'peer', id: number });
   }
 
@@ -77,15 +77,12 @@ function start(port, limits = LIMITS) {
     const room = rooms.get(socket.code);
     if (!room || room.members.get(socket.number) !== socket) return;
     room.members.delete(socket.number);
-    if (socket.number === 1) {
-      rooms.delete(socket.code);
-      for (const other of room.members.values()) {
-        tell(other, { t: 'closed' });
-        hangUp(other);
-      }
-      return;
-    }
+    if (room.members.size === 0) return void rooms.delete(socket.code);
     for (const other of room.members.values()) tell(other, { t: 'gone', id: socket.number });
+    if (room.lead === socket.number) {
+      room.lead = room.members.keys().next().value;
+      for (const other of room.members.values()) tell(other, { t: 'lead', id: room.lead });
+    }
   }
 
   function pass(socket, data) {
