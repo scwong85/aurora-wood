@@ -10,6 +10,7 @@ var _tabs: HBoxContainer = UiTheme.row(6)
 var _grid: GridContainer = GridContainer.new()
 var _detail: VBoxContainer = UiTheme.column(6)
 var _coins: Label = UiTheme.label("", 17)
+var _sorts: HBoxContainer = UiTheme.row(6)
 
 
 func _build() -> void:
@@ -26,7 +27,16 @@ func _build() -> void:
 	frame.custom_minimum_size = Vector2(COLUMNS * (UiTheme.slot_side() + 6.0), 176)
 	frame.add_child(_detail)
 	body.add_child(frame)
-	body.add_child(_coins)
+	var foot: HBoxContainer = UiTheme.row(6)
+	_coins.size_flags_horizontal = SIZE_EXPAND_FILL
+	foot.add_child(_coins)
+	foot.add_child(_sorts)
+	body.add_child(foot)
+	_sorts.add_child(UiTheme.label("Sort by", 15, UiTheme.INK_SOFT))
+	for order: String in BagSorter.ORDERS:
+		var button: Button = UiTheme.button(order.capitalize(), _sort.bind(order))
+		button.set_meta("order", order)
+		_sorts.add_child(button)
 
 
 func _open_tab(tab: String) -> void:
@@ -39,6 +49,9 @@ func refresh() -> void:
 	for i: int in _tabs.get_child_count():
 		(_tabs.get_child(i) as Button).set_pressed_no_signal(Inventory.TABS[i] == _tab)
 	_coins.text = "%d coins" % Game.hero.coins
+	for button: Node in _sorts.get_children():
+		if button.get_meta("order", "") == "level":
+			(button as Button).visible = _tab == "equip"  # nothing else has one
 	rebuild(_grid, _fill_grid)
 	rebuild(_detail, _fill_detail)
 
@@ -54,6 +67,13 @@ func _fill_grid() -> void:
 			slot.payload = {"kind": "item", "id": slots[i]["id"]}
 		slot.pressed.connect(_select.bind(i))
 		_grid.add_child(slot)
+
+
+func _sort(order: String) -> void:
+	Game.hero.inventory.sort(_tab, order)
+	_index = -1
+	Sound.play("equip")
+	Events.inventory_changed.emit()
 
 
 func _select(index: int) -> void:

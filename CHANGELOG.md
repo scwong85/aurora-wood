@@ -2,6 +2,7 @@
 
 ## Next
 
+- **Sort your bag** by type, level, rarity or name. The best comes first, split stacks become one and free slots go to the end. The shared trunk sorts too
 - **No more pits without a way out.** Steps lead up from the pit in the Honeycomb Cliffs and from the last room of the Mirror Halls. A test now
   looks for such pits on every map and in random dungeons
 

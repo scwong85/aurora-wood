@@ -127,6 +127,10 @@ func take_slot(tab: String, index: int) -> Dictionary:
 	return item
 
 
+func sort(tab: String, order: String = "type") -> void:
+	tabs[tab] = BagSorter.sorted(slots(tab), order)
+
+
 func expand(tab: String, amount: int) -> void:
 	for i: int in amount:
 		if slots(tab).size() < MAX_SLOTS:

@@ -70,6 +70,15 @@ func used() -> int:
 	return SLOTS - slots.count({})
 
 
+func sort() -> String:
+	var before: Array = slots
+	slots = BagSorter.sorted(slots, "type")
+	if not save():
+		slots = before
+		return "Could not write the trunk"
+	return ""
+
+
 ## Moves a whole bag slot into the trunk. Returns "" or the reason it stayed.
 func put(hero: CharacterData, tab: String, index: int) -> String:
 	var item: Dictionary = hero.inventory.slots(tab)[index]

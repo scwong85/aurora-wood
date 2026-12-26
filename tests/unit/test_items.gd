@@ -103,3 +103,32 @@ func test_scroll_bonus_reaches_stats() -> void:
 	assert_eq(int(ItemFactory.total_stats(sword)["wa"]), 33)
 	assert_eq(ItemFactory.display_name(sword), "Iron Sword (+1)")
 	assert_eq(int(DB.item("iron_sword")["stats"]["wa"]), 32, "shared definition is untouched")
+
+
+func test_sorting_puts_the_best_first_and_loses_nothing() -> void:
+	var bag: Inventory = Inventory.new()
+	for id: String in ["town_scroll", "blue_potion", "weapon_scroll_60", "orange_potion"]:
+		bag.add_id(id, 3)
+	bag.slots("use")[9] = ItemFactory.create("red_potion", 60)
+	bag.slots("use")[7] = ItemFactory.create("red_potion", 70)
+	bag.sort("use")
+	var ids: Array = bag.slots("use").map(func(slot: Dictionary) -> String: return slot.get("id", ""))
+	assert_eq(ids.slice(0, 8), ["orange_potion", "red_potion", "red_potion", "blue_potion", "town_scroll", "weapon_scroll_60", "", ""])
+	assert_eq([bag.slots("use")[1]["qty"], bag.slots("use")[2]["qty"]], [100, 30], "one full stack and the rest")
+	assert_eq(ids.size(), Inventory.START_SLOTS)
+	var gear: Array = DB.items.keys().filter(func(id: String) -> bool: return Inventory.tab_of(id) == "equip")
+	for i: int in Inventory.START_SLOTS:
+		var item: Dictionary = ItemFactory.create(gear[(i * 37) % gear.size()])
+		item["bonus"] = {"def": i}
+		bag.add(item)
+	var key: Callable = func(a: Dictionary, b: Dictionary) -> bool: return int(a["bonus"]["def"]) < int(b["bonus"]["def"])
+	var before: Array = bag.slots("equip").duplicate(true)
+	before.sort_custom(key)
+	for order: String in BagSorter.ORDERS:
+		bag.sort("equip", order)
+		var after: Array = bag.slots("equip").duplicate(true)
+		if order == "level":
+			for i: int in range(1, after.size()):
+				assert_gte(int(DB.item(after[i - 1]["id"])["level"]), int(DB.item(after[i]["id"])["level"]))
+		after.sort_custom(key)
+		assert_eq(after, before, "every piece keeps what is special about it, by " + order)

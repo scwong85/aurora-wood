@@ -537,6 +537,9 @@ They drop from Lethea and Aurelion (most often), Madame Nacre, Nidra and the Sta
 
 ![Using a scroll](media/guide/scrolls.jpg)
 
+The bag sorts by type, level, rarity or name, with the buttons at its bottom. The best comes first, and split stacks become one. The shared trunk has a
+**Sort** button for each side.
+
 Gear has upgrade slots. Use a scroll from your bag, then choose the item. Each try uses a slot, whether it works or not.
 
 | Scroll | Weapon | Armor | When |

@@ -24,7 +24,11 @@ func _build() -> void:
 	var left: VBoxContainer = UiTheme.column(8)
 	_trunk_label.custom_minimum_size.y = 38
 	_trunk_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	left.add_child(_trunk_label)
+	var head: HBoxContainer = UiTheme.row(6)
+	_trunk_label.size_flags_horizontal = SIZE_EXPAND_FILL
+	head.add_child(_trunk_label)
+	head.add_child(UiTheme.button("Sort", func() -> void: _finish(trunk.sort()), 70))
+	left.add_child(head)
 	var right: VBoxContainer = UiTheme.column(8)
 	_tabs.add_to_group(PadMenu.TABS)
 	right.add_child(_tabs)
@@ -33,6 +37,16 @@ func _build() -> void:
 		button.toggle_mode = true
 		button.set_meta("tab", tab)
 		_tabs.add_child(button)
+	var tidy: Button = UiTheme.button("Sort", func() -> void:
+		Game.hero.inventory.sort(_tab)
+		_finish(""), 70)
+	var gap: Control = Control.new()
+	gap.size_flags_horizontal = SIZE_EXPAND_FILL
+	var top: HBoxContainer = UiTheme.row(4)
+	right.remove_child(_tabs)
+	for part: Control in [_tabs, gap, tidy]:
+		top.add_child(part)
+	right.add_child(top)
 	for part: Array in [[left, _trunk_grid, _trunk_coins, "Take", -1], [right, _bag_grid, _bag_coins, "Store", 1]]:
 		(part[1] as GridContainer).columns = COLUMNS
 		part[0].add_child(UiTheme.scroll(part[1], Vector2(COLUMNS * (UiTheme.slot_side() + 6.0), 326)))
