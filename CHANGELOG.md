@@ -2,8 +2,8 @@
 
 ## Next
 
-- **Upgrades show on your gear.** The icon carries a green +2 for two scrolls that worked, the text counts what worked, failed and is left and names
-  what was added. The upgrade window says how each try went, and stays open after the last scroll
+- **Upgrades show on your gear.** The icon carries a violet +2 for two scrolls that worked, and what they added stands in violet behind each stat
+  and in the Equipment window. The text counts what worked, failed and is left. The upgrade window says how each try went, and stays open after the last scroll
 
 ## 0.31.0
 

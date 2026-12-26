@@ -97,17 +97,20 @@ static func describe(item: Dictionary, compare: bool = false, rich: bool = false
 		var change: Dictionary = GearCompare.with_worn(item) if compare else {}
 		lines.append_array(GearCompare.notes(change, rich))
 		lines.append_array(GearCompare.stat_lines(item, change, rich))
-		var extra: PackedStringArray = []
-		for key: String in item.get("bonus", {}):
-			if int(item["bonus"][key]) != 0:
-				extra.append("%s %+d" % [STAT_NAMES.get(key, key), int(item["bonus"][key])])
-		if not extra.is_empty():
-			lines.append("Added to this piece, and counted above: " + ", ".join(extra))
 		lines.append(describe_upgrades(item, rich))
 	if def.has("set"):
 		lines.append(describe_set(str(def["set"])))
 	lines.append("Sells for %d coins" % sell_price(str(item["id"])) if def.get("price", 0) else "Cannot be sold")
 	return "\n".join(lines)
+
+
+## What scrolls and crafting added to a piece, "Weapon Attack +6, STR +1". Empty if nothing.
+static func describe_added(item: Dictionary) -> String:
+	var parts: PackedStringArray = []
+	for key: String in item.get("bonus", {}):
+		if int(item["bonus"][key]) != 0:
+			parts.append("%s %+d" % [STAT_NAMES.get(key, key), int(item["bonus"][key])])
+	return ", ".join(parts)
 
 
 ## How the scrolls on a piece of gear went: "Upgrades: 2 worked, 1 failed, 4 left".

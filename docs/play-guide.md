@@ -544,7 +544,8 @@ The bag sorts by type, level, rarity or name, with the buttons at its bottom. Th
 **Sort** button for each side.
 
 Gear has upgrade slots. Use a scroll from your bag, then choose the item. Each try uses a slot, whether it works or not. The window tells
-how it went, the icon carries a green **+2** for two scrolls that worked, and the text of the item counts what worked, what failed and what is left.
+how it went, the icon carries a violet **+2** for two scrolls that worked, and what
+they added stands in violet behind each stat, as in "+38 (32 **+6**)". The Equipment window shows it under the name. The text of the item counts what worked, what failed and what is left.
 
 | Scroll | Weapon | Armor | When |
 | --- | --- | --- | --- |

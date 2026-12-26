@@ -58,6 +58,12 @@ func _slots(names: Array[String]) -> VBoxContainer:
 		text.add_child(UiTheme.label(slot_name.capitalize(), 13, UiTheme.INK_SOFT))
 		text.add_child(UiTheme.label("Empty" if item.is_empty() else ItemFactory.display_name(item), 15,
 			UiTheme.INK_SOFT if item.is_empty() else UiTheme.INK))
+		var added: String = ItemFactory.describe_added(item)
+		if added != "":
+			var line_of_added: Label = UiTheme.label(added, 12, UiTheme.ADDED)
+			line_of_added.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			line_of_added.custom_minimum_size.x = UiTheme.wide(180)
+			text.add_child(line_of_added)
 		line.add_child(text)
 		column.add_child(line)
 	return column

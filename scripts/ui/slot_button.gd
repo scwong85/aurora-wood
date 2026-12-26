@@ -3,7 +3,8 @@ extends Button
 ## Square slot showing an icon, a stack count and an optional key hint.
 ## Skills and potions can be dragged onto hotbar slots with the mouse.
 
-var _compared: Dictionary = {}  # the piece of gear whose tooltip compares it with what is worn
+var _shown: Dictionary = {}
+var _compares: bool = true  # whether the tooltip compares the item with what is worn
 var payload: Dictionary = {}  # {"kind": "skill"|"item", "id": String}
 var accepts: String = ""  # payload kind this slot takes when something is dropped on it
 var on_drop: Callable = Callable()
@@ -71,7 +72,8 @@ func show_skill(skill: Dictionary, amount: String = "", border: Color = Color.WH
 
 
 func show_item(item: Dictionary, compare: bool = true) -> void:
-	_compared = item if compare else {}
+	_shown = item
+	_compares = compare
 	if item.is_empty():
 		show_icon("", Color.WHITE)
 		tooltip_text = ""
@@ -84,21 +86,21 @@ func show_item(item: Dictionary, compare: bool = true) -> void:
 	GearSprite.paint_icon(_icon, def)
 	if int(item.get("ups", 0)) > 0:  # scrolls that worked
 		_count.text = "+%d" % int(item["ups"])
-		_count.add_theme_color_override("font_color", Color("b8f58a"))
+		_count.add_theme_color_override("font_color", UiTheme.ADDED_LIGHT)
 	_rank = ["common", "uncommon", "rare", "unique"].find(rarity)
 	_dots.queue_redraw()
 	tooltip_text = ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item, compare)
 
 
 func _make_custom_tooltip(_for_text: String) -> Object:
-	return gear_tip(_compared)
+	return gear_tip(_shown, _compares)
 
 
-## A tooltip with the better and the worse in colour, or null for the plain one.
-static func gear_tip(item: Dictionary) -> Control:
-	if GearCompare.with_worn(item).is_empty():
+## A tooltip with colours for what is better, worse or added by upgrades. Null for the plain one.
+static func gear_tip(item: Dictionary, compare: bool = true) -> Control:
+	if item.is_empty() or DB.item(str(item["id"])).get("tab", "") != "equip":
 		return null
-	return UiTheme.rich(ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item, true, true), 360, 15)
+	return UiTheme.rich(ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item, compare, true), 360, 15)
 
 
 ## Dots for rarity, for eyes that cannot tell the frames apart.

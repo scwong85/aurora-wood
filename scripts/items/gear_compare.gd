@@ -59,6 +59,9 @@ static func stat_lines(item: Dictionary, change: Dictionary, rich: bool) -> Pack
 		if amount == 0 and step == 0:
 			continue
 		var text: String = "%s: %+d" % [ItemFactory.STAT_NAMES.get(key, key), amount] if amount != 0 else "%s: none" % ItemFactory.STAT_NAMES.get(key, key)
+		var added: int = int(item.get("bonus", {}).get(key, 0))
+		if added != 0:  # what it had before, and what scrolls and crafting put on top
+			text += " (%d %s)" % [amount - added, _painted("%+d" % added, UiTheme.ADDED, rich)]
 		lines.append(text if change.is_empty() or step == 0 else text + " " + tinted("(%+d)" % step, step > 0, rich))
 	return lines
 
@@ -80,4 +83,8 @@ static func notes(change: Dictionary, rich: bool) -> PackedStringArray:
 
 
 static func tinted(text: String, better: bool, rich: bool) -> String:
-	return "[color=#%s]%s[/color]" % [(UiTheme.good() if better else UiTheme.bad()).to_html(false), text] if rich else text
+	return _painted(text, UiTheme.good() if better else UiTheme.bad(), rich)
+
+
+static func _painted(text: String, color: Color, rich: bool) -> String:
+	return "[color=#%s]%s[/color]" % [color.to_html(false), text] if rich else text

@@ -73,7 +73,9 @@ func test_upgrades_show_on_the_piece_and_its_icon() -> void:
 	sword["slots"] = most - 3
 	sword["bonus"] = {"wa": 4}
 	assert_eq(ItemFactory.describe_upgrades(sword), "Upgrades: 2 worked, 1 failed, %d left" % (most - 3))
-	assert_string_contains(ItemFactory.describe(sword), "counted above: Weapon Attack +4")
+	assert_string_contains(ItemFactory.describe(sword), "Weapon Attack: +21 (17 +4)")
+	assert_string_contains(ItemFactory.describe(sword, false, true), "(17 [color=#%s]+4[/color])" % UiTheme.ADDED.to_html(false))
+	assert_eq(ItemFactory.describe_added(sword), "Weapon Attack +4")
 	icon.show_item(sword)
 	assert_eq(icon._count.text, "+2")
 	icon.show_item(ItemFactory.create("red_potion", 5))

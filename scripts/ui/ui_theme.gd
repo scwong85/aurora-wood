@@ -7,6 +7,8 @@ const INK_SOFT: Color = Color("8a6b4f")
 const CREAM: Color = Color("fff3d6")
 const GOOD: Color = Color("3f8a3a")
 const BAD: Color = Color("c0392b")
+const ADDED: Color = Color("7d3bc4")  # what upgrades added, also told apart from good and bad
+const ADDED_LIGHT: Color = Color("e0bcff")  # the same on dark outlines
 const DIR: String = "res://assets/ui/"
 
 ## Okabe and Ito's colours stay apart for every common kind of colour blindness.
