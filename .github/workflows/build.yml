@@ -2,6 +2,7 @@ name: Build
 
 on:
   push:
+    paths-ignore: [switches.json]  # the web version reads it from GitHub, nothing has to be built
   pull_request:
   workflow_dispatch:
 

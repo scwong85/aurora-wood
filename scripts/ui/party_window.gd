@@ -180,7 +180,7 @@ func _fill_party() -> void:
 		var text: Label = UiTheme.label("%s%s  ·  Lv %d %s" % [info["name"], " (you)" if id == Party.me else "", int(info["level"]), DB.classes[info["class"]]["name"]], 17)
 		text.size_flags_horizontal = SIZE_EXPAND_FILL
 		line.add_child(text)
-		line.add_child(UiTheme.label(("test hero, leads" if id == Party.leader else "test hero") if info["test"] else "leads" if id == Party.leader else "ready" if info["ready"] else "", 15, UiTheme.good()))
+		line.add_child(UiTheme.label(", ".join((["test hero"] if info["test"] else []) + (["leads"] if id == Party.leader else ["ready"] if info["ready"] else [])), 15, UiTheme.good()))
 		if id != Party.me:
 			line.add_child(UiTheme.label(Party.where(id), 15, UiTheme.INK_SOFT))
 			var speed: Label = UiTheme.label("", 14, UiTheme.INK_SOFT)
@@ -191,19 +191,12 @@ func _fill_party() -> void:
 			line.add_child(travel_button(ui, id))
 		_content.add_child(card)
 	var ready: bool = Party.members[Party.me]["ready"]
-	var barred: bool = TestBench.active(Game.hero)
 	var about_wood: String = "For the Shifting Wood: when your friends are ready, choose a way." if Party.leads() \
 		else "For the Shifting Wood: say that you are ready, and %s opens the gate." % Party.members.get(Party.leader, info_of_nobody())["name"]
-	if barred:
-		about_wood = TestBench.NO_WOOD + "." + (" For your friends to go, one of them has to open the party." if Party.leads() else "")
-	elif Party.members.get(Party.leader, info_of_nobody())["test"]:
-		about_wood = "A test hero leads, so the party cannot enter the Shifting Wood. Let somebody else open the party."
 	_content.add_child(UiTheme.wrapped(about_wood, 640, 15, UiTheme.INK_SOFT))
 	var buttons: HBoxContainer = UiTheme.row(10)
 	_content.add_child(buttons)
-	if barred:
-		pass
-	elif Party.leads():
+	if Party.leads():
 		if ui.world.run == null:
 			buttons.add_child(UiTheme.button("Choose a way", ui.open_dungeon, 200))
 	elif ui.world.run == null:
@@ -222,7 +215,7 @@ func _fill_party() -> void:
 
 
 static func info_of_nobody() -> Dictionary:
-	return {"name": "a friend", "test": false}
+	return {"name": "a friend"}
 
 
 ## Goes to a friend, or says why that is not possible.

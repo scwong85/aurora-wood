@@ -8,7 +8,7 @@ var _list: VBoxContainer = UiTheme.column(8)
 
 func _build() -> void:
 	set_title("The Shifting Wood")
-	_depth = DungeonRun.open_depth(Game.hero)
+	_depth = 1 if TestBench.active(Game.hero) else DungeonRun.open_depth(Game.hero)
 	body.add_child(UiTheme.wrapped("The paths are new every time you enter. Clear each area to open its gate, then face what waits at the end. " \
 		+ "Falling costs a revive and nothing else. When they run out, the wood sends you home with whatever you picked up.", 640, 15, UiTheme.INK_SOFT))
 	body.add_child(_list)
@@ -20,9 +20,6 @@ func refresh() -> void:
 
 
 func _fill() -> void:
-	if TestBench.active(Game.hero):
-		_list.add_child(UiTheme.wrapped(TestBench.NO_WOOD + ", alone or with friends. Its treasure and best times are for heroes who made the whole journey.", 640, 16))
-		return
 	if Party.together() and not Party.leads():
 		_list.add_child(UiTheme.wrapped("%s leads the party and chooses the way. Say that you are ready, then wait for the gate to open." % Party.members.get(Party.leader, PartyWindow.info_of_nobody())["name"], 640, 16))
 		_list.add_child(UiTheme.button("Party", ui.open_party))

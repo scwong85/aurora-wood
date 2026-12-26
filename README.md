@@ -148,7 +148,10 @@ Turn on **Test hero** when you create a hero. Test Tools then opens by itself, a
 - Heal, take coins and potions, or switch on **Never faint**
 - Go straight to any map, with its boss back
 
-Test heroes are marked on the title screen. They cannot enter the Shifting Wood, alone or with friends, nor the Wood of the Day. Your other heroes never get these tools.
+Test heroes are marked on the title screen and in a party. They can enter the Shifting Wood like everybody else, alone or with friends, and every depth
+down to 50 is open to them. Their runs are not on the board of best depths, and they have a trunk of their own. Your other heroes never get these tools.
+
+The web version offers test heroes only while `web_test_hero` in [switches.json](switches.json) is `true`. See [Publishing](docs/publishing.md#switches).
 
 ## Controls
 
@@ -178,7 +181,7 @@ any button first so the browser shows the controller to the game. Importing a sa
 ### Touch
 
 On a phone or tablet, open the web version and hold the device sideways. The left thumb walks and climbs, the right thumb
-jumps, attacks and uses skills. The EXP you get stands beside the EXP bar. The saddle above the stick is for riding. Talking and doors get their own button when you are near. Choose size, visibility and side in
+jumps, attacks and uses skills. The EXP you get stands beside the EXP bar. The saddle above the stick is for riding. Tapping a skill twice in the Skills window uses it without a button. Talking and doors get their own button when you are near. Choose size, visibility and side in
 Settings, Touch.
 
 ![Touch controls in Hearthwick](docs/media/touch.png)

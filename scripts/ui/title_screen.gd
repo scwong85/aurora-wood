@@ -24,6 +24,7 @@ var _back: Callable = Callable()  # what Escape or the back button does on this 
 
 
 func _ready() -> void:
+	Switches.ask(self)
 	add_child(_root)
 	_root.theme = UiTheme.shared()
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -434,12 +435,13 @@ func _show_creation() -> void:
 	modes.add_child(about)
 	modes.add_child(perma)
 	show_mode.call()
-	var test: CheckButton = CheckButton.new()
-	test.text = "Test hero"
-	test.tooltip_text = "Adds Test Tools to the pause menu: pick any level, class and map."
-	test.toggled.connect(func(on: bool) -> void: _draft["test"] = on)
-	modes.add_child(test)
-	modes.add_child(UiTheme.wrapped("For trying builds. Pick any level, class and map from the pause menu.", 300, 14, UiTheme.INK_SOFT))
+	if Switches.test_hero:
+		var test: CheckButton = CheckButton.new()
+		test.text = "Test hero"
+		test.tooltip_text = "Adds Test Tools to the pause menu: pick any level, class and map."
+		test.toggled.connect(func(on: bool) -> void: _draft["test"] = on)
+		modes.add_child(test)
+		modes.add_child(UiTheme.wrapped("For trying builds. Pick any level, class and map from the pause menu.", 300, 14, UiTheme.INK_SOFT))
 
 	var actions: HBoxContainer = UiTheme.row()
 	actions.alignment = BoxContainer.ALIGNMENT_END

@@ -6,7 +6,7 @@ const NEEDED: Array[String] = ["ascend", "release", "formation", "stance", "guar
 const FLAG: String = "test_hero"
 const NO_FAINT: String = "no_faint"
 const BOTTLES: int = 50
-const NO_WOOD: String = "Test heroes cannot enter the Shifting Wood"
+const DEPTH: int = 50  # endless depths open to test heroes from the start
 
 
 static func active(hero: CharacterData) -> bool:

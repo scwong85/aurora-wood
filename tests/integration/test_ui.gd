@@ -293,3 +293,63 @@ func test_quitting_to_the_title_takes_the_world_away_at_once() -> void:
 	assert_not_null(main._title)
 	main.free()
 	SaveManager.root = root
+
+
+func _click(at: Vector2) -> void:
+	for down: bool in [true, false]:
+		var event: InputEventMouseButton = InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = down
+		event.position = at
+		event.global_position = at
+		get_viewport().push_input(event, true)
+		await wait_process_frames(1)
+
+
+func test_a_double_click_uses_a_skill_that_has_no_button() -> void:
+	await _open(60, "blademaster")
+	TestBench.rebuild(Game.hero, "blademaster", 60, true, true)
+	Game.hero.mp = int(Game.stats()["max_mp"])
+	for i: int in Game.hero.skill_keys.size():
+		Game.hero.skill_keys[i] = ""
+	ui.layer = 200  # in front of the panel of the test tool
+	ui._toggle("menu_skills")
+	var window: SkillsWindow = ui._window
+	window._open_tab(str(DB.skills["rally"]["class"]))
+	await wait_process_frames(3)
+	var spot: Vector2 = (window._tree._spots["rally"] as Control).get_global_rect().get_center()
+	await _click(spot)
+	assert_eq(ui._kind, "menu_skills", "one click only selects")
+	assert_eq(window._picked, "rally")
+	await _click(spot)
+	assert_eq(ui._kind, "", "the window closes")
+	await wait_seconds(0.5)
+	assert_true(Game.hero.buffs.has("rally"))
+
+
+func test_a_skill_that_cannot_be_used_says_why() -> void:
+	await _open(60, "blademaster")
+	TestBench.rebuild(Game.hero, "blademaster", 60, true, true)
+	ui._toggle("menu_skills")
+	var window: SkillsWindow = ui._window
+	Game.hero.mp = 0
+	window._pick("rally")
+	window._pick("rally")
+	assert_eq(ui._kind, "menu_skills")
+	assert_eq(window._refusal, "Not enough MP")
+	Game.hero.mp = 999
+	player.cooldowns["rally"] = 5.0
+	window._pick("rally")
+	window._pick("rally")
+	assert_eq(window._refusal, "Ready again in 5 s")
+	assert_almost_eq(float(player._early_time), 0.0, 0.01)
+
+
+func test_only_a_clear_yes_offers_test_heroes_on_the_web() -> void:
+	assert_true(Switches.test_hero, "always, away from the web")
+	for text: String in ['{"web_test_hero": false}', "not json", "[]", '{"web_test_hero": "true"}', ""]:
+		Switches.read(text)
+		assert_false(Switches.test_hero, text)
+	Switches.read('{"web_test_hero": true}')
+	assert_true(Switches.test_hero)
+	assert_true(JSON.parse_string(FileAccess.get_file_as_string("res://switches.json"))["web_test_hero"] is bool, "the real one can be read")

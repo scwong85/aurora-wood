@@ -11,6 +11,7 @@ const COYOTE_TIME: float = 0.08
 const JUMP_BUFFER: float = 0.1
 const DROP_TIME: float = 0.18
 const LONG_SAFE: float = 1.5  # protection as after getting up, longer than any dodge
+const ASKED_TIME: float = 1.2  # how long a skill chosen in the skills window waits for its turn
 const HURT_INVULNERABLE: float = 1.2
 const LENT_SHIELD_TIME: float = 12.0  # how long a shield from a friend holds
 const REGEN_INTERVAL: float = 4.0
@@ -134,6 +135,12 @@ func catch(roots: Ward) -> void:
 
 func is_held() -> bool:
 	return is_instance_valid(_held) and _held.is_hittable()
+
+
+## Uses a skill without its button, as soon as the hero is free to act.
+func use_soon(id: String) -> void:
+	_early = id
+	_early_time = ASKED_TIME
 
 
 func can_act() -> bool:

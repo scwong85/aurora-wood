@@ -254,7 +254,7 @@ func chest(rng: RandomNumberGenerator, hero: CharacterData, last: bool) -> Array
 
 ## The deepest endless run a hero may start.
 static func open_depth(hero: CharacterData) -> int:
-	return int(hero.flags.get("deepest", 0)) + 1
+	return maxi(int(hero.flags.get("deepest", 0)) + 1, TestBench.DEPTH if TestBench.active(hero) else 1)
 
 
 func finish(hero: CharacterData) -> void:

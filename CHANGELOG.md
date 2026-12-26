@@ -1,5 +1,12 @@
 # Changelog
 
+## Next
+
+- **Skills without a button.** Double-click a skill in the Skills window, or tap it twice, to use it at once. The window closes for it, and says why if
+  the skill cannot be used yet
+- **Test heroes may enter the Shifting Wood**, alone, in a party or as its leader, with every endless depth down to 50 open. Their runs stay off the board
+- **Test heroes on the web can be switched off on GitHub**, in `switches.json`, without publishing again. See [Publishing](docs/publishing.md#switches)
+
 ## 0.30.0
 
 - **The Duelist line has a Rival.** Slip Through, or a first hit from behind, marks one enemy with two crossed rapiers. Attacks on the Rival earn one more

@@ -35,7 +35,8 @@ Who to look for on the way:
 | 14 to 20 | Dorrit, Jory and Pell in Lanternrest | The Old Mine, the wagon, playing with friends |
 | 20 to 30 | Jory, Dorrit, Kestrel, Tessa, Wren | A hat and two weapons for your job, and what ails Grandmother Oak |
 
-Not sure what to become? Create a **Test hero**. It can be any class at any level, right away. The Shifting Wood stays closed to test heroes.
+Not sure what to become? Create a **Test hero**. It can be any class at any level, right away, and enter the Shifting Wood at any
+depth down to 50.
 
 ## Controls
 
@@ -100,7 +101,9 @@ Touch controls appear when you touch the screen. Everything can be changed in Se
 
 ![The skills window](media/guide/skills.jpg)
 
-- **Square** icons are active: put them on a button. **Round** icons are passive: they always work.
+- **Double-click** (or tap twice) a learned active skill to use it at once. The window closes and your hero casts it, so skills you use rarely, such as
+  buffs, need no button.
+- **Square** icons are active: put them on a button, or use them from here. **Round** icons are passive: they always work.
 - Every job has its own points. Points of an earlier job stay for that job's skills, so nothing is lost by waiting.
 - An arrow means the skill above has to reach a level first.
 - Fourth jobs have an **ultimate** that can be used once a minute.

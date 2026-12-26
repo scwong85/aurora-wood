@@ -84,3 +84,18 @@ Open the address, click once so the browser allows sound, create a hero, then re
 | Heroes are missing | Saves belong to one browser and one address. Press **Save folder** on the title screen and choose the folder of before, or use Export and Import |
 | The game asks for the folder again | Chrome asks a second question after the folder, if the site may edit files. Press **Allow** there |
 | No folder can be chosen | Only Chrome and Edge can, on `https` or `localhost`, and not while the game is embedded in another page, as on itch.io |
+
+## Switches
+
+The web version reads [switches.json](../switches.json) from the `main` branch on GitHub each time it starts, so a change there needs no new build.
+
+| Switch | `true` | `false` |
+| --- | --- | --- |
+| `web_test_hero` | New heroes on the web can be test heroes | The choice is gone. Test heroes that already exist stay, with their tools |
+
+1. Open `switches.json` on GitHub and click the pencil.
+2. Change `true` to `false`, or back, and commit to `main`.
+3. Wait about five minutes, then reload the game.
+
+If GitHub cannot be reached, the web version offers no test heroes. Windows, Linux, macOS and Android always do. The repository has to be public. In a
+copy of this repository, change the address in `scripts/core/switches.gd` first.

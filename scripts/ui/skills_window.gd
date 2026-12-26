@@ -2,8 +2,12 @@ class_name SkillsWindow
 extends GameWindow
 ## Skill tree for each class the hero has been, laid out by prerequisite depth.
 
+const TWICE: int = 450  # the most milliseconds between two clicks on a skill that use it
+
 var _tab: String = ""
 var _picked: String = ""
+var _picked_at: int = -TWICE
+var _refusal: String = ""  # why the skill could not be used
 var _tabs: HBoxContainer = UiTheme.row(6)
 var _tree: SkillTreeView = SkillTreeView.new()
 var _detail: VBoxContainer = UiTheme.column(6)
@@ -38,7 +42,7 @@ func _legend() -> HBoxContainer:
 		mark.custom_minimum_size = Vector2(18, 18)
 		mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		line.add_child(mark)
-		line.add_child(UiTheme.label("Passive: always on" if passive else "Active: you press a button", 14, UiTheme.INK_SOFT))
+		line.add_child(UiTheme.label("Passive: always on" if passive else "Active: you use it", 14, UiTheme.INK_SOFT))
 		if not passive:
 			line.add_child(VSeparator.new())
 	return line
@@ -49,9 +53,36 @@ static func kind_name(skill: Dictionary) -> String:
 
 
 func _pick(id: String) -> void:
+	var twice: bool = id == _picked and Time.get_ticks_msec() - _picked_at <= TWICE
 	_picked = id
+	_picked_at = -TWICE if twice else Time.get_ticks_msec()
+	_refusal = ""
+	if twice and _use():
+		return
 	Sound.play("click")
 	refresh()
+
+
+## Closes the window and uses the picked skill, if the hero can do that now.
+func _use() -> bool:
+	if Game.hero.skill_level(_picked) <= 0 or DB.skills[_picked]["type"] == "passive":
+		return false  # the text below says so already
+	var player: Player = Game.player
+	if player.dead or player.is_held() or player.is_climbing() or player.status.has("stun"):
+		_refusal = "You cannot use a skill right now"
+	elif player.status.has("seal"):
+		_refusal = "Your skills are sealed"
+	elif Game.world.course != null:
+		_refusal = "Only running and jumping count here"
+	elif player.cooldowns.has(_picked):
+		_refusal = "Ready again in %.0f s" % ceilf(player.cooldowns[_picked])
+	elif Game.hero.mp < int(Scaling.value(DB.skills[_picked].get("mpCost"), Game.hero.skill_level(_picked))):
+		_refusal = "Not enough MP"
+	if _refusal != "":
+		return false
+	player.use_soon(_picked)
+	closed.emit()
+	return true
 
 
 func refresh() -> void:
@@ -74,19 +105,25 @@ func _fill_tabs() -> void:
 func _open_tab(id: String) -> void:
 	_tab = id
 	_picked = ""
+	_refusal = ""
 	refresh()
 
 
 func _fill_detail() -> void:
 	if _picked == "":
-		_detail.add_child(UiTheme.wrapped("Select a skill to read about it. Then choose the button it goes on." if Settings.touch_active() else
-			"Select a skill to read about it. Drag a learned skill onto the hotbar, or assign it with the buttons here.", 520, 15, UiTheme.INK_SOFT))
+		_detail.add_child(UiTheme.wrapped("Select a skill to read about it. Tap a learned one twice to use it, or choose a button for it." if Settings.touch_active() else
+			"Select a skill to read about it. Double-click a learned one to use it. Drag it onto the hotbar, or assign it with the buttons here.", 520, 15, UiTheme.INK_SOFT))
 		return
 	var skill: Dictionary = DB.skills[_picked]
 	var level: int = Game.hero.skill_level(_picked)
 	var heading: HBoxContainer = UiTheme.row(10)
 	heading.add_child(UiTheme.label("%s  %d/%d" % [skill["name"], level, int(skill["maxLevel"])], 19))
-	heading.add_child(UiTheme.label("Passive, always on once learned" if skill["type"] == "passive" else "Active, needs a button", 14, UiTheme.INK_SOFT))
+	var usage: String = "Tap twice to use it" if Settings.touch_active() else "Double-click to use it"
+	if skill["type"] == "passive":
+		usage = "Passive, always on once learned"
+	elif level <= 0:
+		usage = "Active"
+	heading.add_child(UiTheme.label(usage if _refusal == "" else _refusal, 14, UiTheme.INK_SOFT if _refusal == "" else UiTheme.bad()))
 	_detail.add_child(heading)
 	_detail.add_child(UiTheme.wrapped(str(skill["desc"]), 520, 14))
 	if level > 0:
