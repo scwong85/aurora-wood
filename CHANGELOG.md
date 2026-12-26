@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.30.0
+
+- **The Duelist line has a Rival.** Slip Through, or a first hit from behind, marks one enemy with two crossed rapiers. Attacks on the Rival earn one more
+  combo point, finishers cut it 20% deeper, and when it falls Slip Through is ready at once. Last Waltz deals 12% less in return
+- **Bosses mean what they ask of a party.** Shared blows, standing apart, lanterns and roots now cost a share of your health, whatever your armour, and
+  never miss by luck. Before, a party could ignore them
+- **Smoother with friends.** Friends' effects are drawn less often and with fewer particles. In a fight of four, effects take about a third of the time
+- **EXP on touch screens** stands beside the EXP bar, and quick kills add up. On a computer it stays at the lower right
+- **Rides show in the hotbar** with their key (V) once you own one. The [play guide](docs/play-guide.md#rides) says how to get them
+- `tools/balance/party.py` lets real parties of one to four games fight a boss
+
 ## 0.29.1
 
 - The Windmate looks the way you look, and sits on the shoulder behind you. The wind of Sprint, Quick Step and Haste turns with you too

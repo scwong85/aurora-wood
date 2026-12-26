@@ -4,7 +4,8 @@ extends Node
 ## group: six monsters that come back. still: a boss-sized target that hits back every three seconds. boss: the real fight.
 ## Every line is played through its own rules (parry, dive, charge, heat, shatter, light, pack, aim, shadow, backstab).
 
-const GROUND: float = 640.0
+var ground: float = 640.0
+var edges: Vector2 = Vector2(50.0, 2060.0)  # how far to step out of marked ground
 const LEFT: float = 380.0
 const RIGHT: float = 1760.0
 const ENDLESS_HP: int = 2000000000
@@ -57,7 +58,7 @@ func _fight() -> void:
 	for monster: Monster in world.monsters().duplicate():
 		monster.free()
 	world._slots.clear()
-	player.place(Vector2(1000, GROUND))
+	player.place(Vector2(1000, ground))
 	hero.skill_keys.fill("")
 	hero.item_keys.fill("")
 	hero.full_heal()
@@ -180,7 +181,7 @@ func _strength(id: String) -> Dictionary:
 
 
 func _spawn(id: String, x: float) -> Monster:
-	var monster: Monster = world.spawn_monster(id, Vector2(x, GROUND))
+	var monster: Monster = world.spawn_monster(id, Vector2(x, ground))
 	monster.def = _strength(id)
 	# Elements are left out, so that no line is lucky with the monsters picked here.
 	monster.def["weak"] = []
@@ -214,7 +215,7 @@ func _spawn_boss(mode: String) -> void:
 		foe.died.connect(func(_m: Monster) -> void:
 			_count["dealt"] = health
 			foe = null)
-		player.place(Vector2(760, GROUND))
+		player.place(Vector2(760, ground))
 		return
 	foe = _spawn("clay_golem", 1130.0)
 	var def: Dictionary = _strength(id)
@@ -313,7 +314,7 @@ func _reached(skill: Dictionary, way: int, list: Array) -> Array:
 			var size: Vector2 = Vector2(float(skill["aoe"]["w"]), float(skill["aoe"]["h"]))
 			var middle: Vector2 = from + Vector2(way * float(skill["aoe"].get("ahead", 0)), 0)
 			if skill["kind"] == "dive":
-				middle.y = GROUND - size.y * 0.5
+				middle.y = ground - size.y * 0.5
 			var rect: Rect2 = Rect2(middle - size * 0.5, size)
 			if kind == "aoe":
 				rect = player.style.reach(rect, {})
@@ -382,7 +383,7 @@ func _worth(id: String, way: int, list: Array, hit: float) -> float:
 	match kind:
 		"dive":
 			var rise: float = float(skill["hop"]) if player.is_on_floor() else maxf(0.0, -player.velocity.y)
-			power += minf((GROUND - player.global_position.y + rise * rise / 3600.0) / SkyStyle.PIP, most) * SkyStyle.PER_PIP
+			power += minf((ground - player.global_position.y + rise * rise / 3600.0) / SkyStyle.PIP, most) * SkyStyle.PER_PIP
 		"field":
 			power *= _value(id, "duration") / float(skill["every"]) * 0.7
 		"dance":
@@ -641,7 +642,7 @@ func _dodge() -> bool:
 				Input.action_press("jump")
 		elif left < 0.75 and left > -0.7:
 			bad.append(Vector2(hazard.area.position.x - 14.0, hazard.area.end.x + 14.0))
-	var clear: Callable = func(x: float) -> bool: return x > 50.0 and x < 2060.0 and not bad.any(func(b: Vector2) -> bool: return x > b.x and x < b.y)
+	var clear: Callable = func(x: float) -> bool: return x > edges.x and x < edges.y and not bad.any(func(b: Vector2) -> bool: return x > b.x and x < b.y)
 	if clear.call(here):
 		return false
 	for step: int in range(1, 24):

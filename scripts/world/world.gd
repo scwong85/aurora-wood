@@ -843,8 +843,6 @@ func mark_heroes(monster: Monster, kind: String, ids: Array, seconds: float) -> 
 	mark.kind = kind
 	mark.ids = PackedInt32Array(ids)
 	mark.seconds = seconds
-	mark.source = monster.def
-	mark.attack = float(monster.def["attack"])
 	_fx.add_child(mark)
 
 

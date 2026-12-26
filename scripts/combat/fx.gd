@@ -427,6 +427,23 @@ func _shape_reticle(p: float) -> void:
 	_circle(Vector2.ZERO, 2.5, Color(core, alpha))
 
 
+## Two crossed rapiers with a petal where they meet, over the Duelist's Rival. size.
+func _shape_rapiers(_p: float) -> void:
+	var alpha: float = _presence(0.12, 0.2)
+	var size: float = _n("size", 22.0) * (1.0 + 0.05 * sin(_time * 4.0) + 0.9 * (1.0 - _out(_time * 5.0)))
+	for way: int in [1, -1]:
+		var line: Vector2 = Vector2(way * 0.62, 0.78)
+		var side: Vector2 = line.orthogonal()
+		var grip: Vector2 = -line * size * 0.55
+		_solid([line * size, grip + side * size * 0.13, grip - side * size * 0.13], core, alpha, 2.5)
+		_line(grip - side * size * 0.3, grip + side * size * 0.3, Color(edge, alpha), size * 0.26)
+		_line(grip - side * size * 0.24, grip + side * size * 0.24, Color(tint, alpha), size * 0.12)
+		_line(grip, grip - line * size * 0.34, Color(edge, alpha), size * 0.22)
+		_circle(grip - line * size * 0.36, size * 0.13, Color(tint, alpha))
+	_circle(Vector2(0, size * 0.02), size * 0.26, Color(edge, alpha))
+	_circle(Vector2(0, size * 0.02), size * 0.17, Color(tint, alpha))
+
+
 ## Tall panes of glass standing around the hero. n, r, h.
 func _shape_panes(p: float) -> void:
 	var alpha: float = _presence(0.15, 0.25)

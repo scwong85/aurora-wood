@@ -52,7 +52,7 @@
     "tier": 2,
     "type": "movement",
     "maxLevel": 10,
-    "desc": "Vanish and appear behind the enemy ahead, who needs a moment to turn round. Hits from behind are far stronger.",
+    "desc": "Vanish and appear behind the enemy ahead, who becomes your Rival. Attacks on the Rival earn one more combo point, and finishers cut 20% deeper. When the Rival falls, this is ready again.",
     "mpCost": [16, 15, 14, 13, 12, 12, 11, 10, 9, 8],
     "cooldown": "2 - 0.1*lvl",
     "dash": "200 + 7*lvl",

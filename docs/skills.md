@@ -501,7 +501,7 @@ From level 30. Follows Shade.
 | <img src="../assets/ui/skills/flurry.png" width="40"> | **Flurry** | active | 20 | 24 |  | Four quick cuts. Every attack that connects gives a combo point, or two from behind. |
 | <img src="../assets/ui/skills/dagger_mastery.png" width="40"> | **Dagger Mastery** | passive | 15 |  |  | Steadier damage and better aim with daggers. |
 | <img src="../assets/ui/skills/duelists_poise.png" width="40"> | **Duelist's Poise** | buff | 15 | 32 | 5.0 s | Every opening is yours: attack and critical rate rise. |
-| <img src="../assets/ui/skills/slip_through.png" width="40"> | **Slip Through** | movement | 10 | 8 | 1.0 s | Vanish and appear behind the enemy ahead, who needs a moment to turn round. Hits from behind are far stronger. |
+| <img src="../assets/ui/skills/slip_through.png" width="40"> | **Slip Through** | movement | 10 | 8 | 1.0 s | Vanish and appear behind the enemy ahead, who becomes your Rival. Attacks on the Rival earn one more combo point, and finishers cut 20% deeper. When the Rival falls, this is ready again. |
 | <img src="../assets/ui/skills/thousand_cuts.png" width="40"> | **Thousand Cuts** | active | 20 | 46 | 3.5 s | Finisher. A whirl of steel around you, stronger for every combo point spent. |
 | <img src="../assets/ui/skills/pickpocket.png" width="40"> | **Pickpocket** | passive | 15 |  |  | Monsters part with far more coins than they meant to. |
 | <img src="../assets/ui/skills/light_fingers.png" width="40"> | **Light Fingers** | passive | 10 |  |  | Faster hands. |

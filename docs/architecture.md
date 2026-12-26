@@ -167,6 +167,9 @@ Effects draw through `DrawBatch` (`_fan`, `_strip`, `_line`, `_circle`, `_ring`)
 layer. Do not use Godot's own `draw_` calls in effects: each makes its own buffer. Anything needed during a fight must be in
 `World._gather_art`, because reading a picture from disk mid-fight freezes the game.
 
+An effect is drawn again at most about 60 times a second. Effects of friends (`FxBase.for_friend`) are drawn about 30 times a second with half the
+particles, which keeps a party of four smooth and your own effects in front.
+
 `data/effects/` says how each skill looks and sounds. It never changes damage, range or cooldown. Every skill that
 can be used needs an entry. An entry can hold:
 
@@ -230,5 +233,6 @@ folder, writes one file after the other and tries again if that fails. `SaveFold
 ## Tests
 
 `tools/test.sh` runs each test file in its own headless Godot process, in parallel and faster than real time.
-`tools/balance/run.py` lets a bot play fights with every job and prints the tables of [balance.md](balance.md).
+`tools/balance/run.py` lets a bot play fights with every job and prints the tables of [balance.md](balance.md). `tools/balance/party.py` does the same
+with a real party of up to four games. With `MEASURE=1` it also tells how much work a frame is.
 Integration tests play the real game with simulated input: movement, every map, every skill, every boss, every window.

@@ -10,6 +10,7 @@ const CLIMB_SPEED: float = 100.0
 const COYOTE_TIME: float = 0.08
 const JUMP_BUFFER: float = 0.1
 const DROP_TIME: float = 0.18
+const LONG_SAFE: float = 1.5  # protection as after getting up, longer than any dodge
 const HURT_INVULNERABLE: float = 1.2
 const LENT_SHIELD_TIME: float = 12.0  # how long a shield from a friend holds
 const REGEN_INTERVAL: float = 4.0
@@ -707,7 +708,28 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 		invulnerable = 0.6
 		Game.world.number(center(), "MISS", Color("cfd8e6"))
 		return false
-	var damage: int = Formulas.contact_damage(attack, float(total["mdef" if magical else "def"]))
+	_suffer(Formulas.contact_damage(attack, float(total["mdef" if magical else "def"])), from_x, attacker)
+	if not dead and source.has("inflict"):
+		var inflict: Dictionary = source["inflict"]
+		if Game.rng.randf() * 100.0 < float(inflict["chance"]):
+			status.apply(str(inflict["id"]), float(inflict["duration"]), float(inflict.get("power", 0)))
+			Game.toast(str(DB.statuses[inflict["id"]]["name"]) + "!", Color(str(DB.statuses[inflict["id"]]["color"])))
+	return true
+
+
+## A blow meant for the whole party takes a share of the health, whatever the armour. Luck and the moment after another
+## hit do not help, a parry does.
+func party_blow(share: float, from_x: float) -> void:
+	if dead or guard.safe > 0.0 or invulnerable > LONG_SAFE or style.hidden() or Game.world.is_safe():
+		return
+	if guard.is_up():
+		guard.parry(from_x, null)
+		return
+	_suffer(ceili(share * float(Game.stats()["max_hp"])), from_x, null)
+
+
+func _suffer(damage: int, from_x: float, attacker: Node2D) -> void:
+	var total: Dictionary = Game.stats()
 	var barrier: float = clampf(float(total["barrier"]) / 100.0, 0.0, 0.8)
 	if barrier > 0.0:
 		var absorbed: int = mini(floori(damage * barrier), Game.hero.mp)
@@ -729,12 +751,6 @@ func hurt(source: Dictionary, attack: float, from_x: float, magical: bool = fals
 	dismount()
 	doll.face.express("hurt", HURT_FACE)
 	_lose_hp(damage, Color("ff6f61"))
-	if not dead and source.has("inflict"):
-		var inflict: Dictionary = source["inflict"]
-		if Game.rng.randf() * 100.0 < float(inflict["chance"]):
-			status.apply(str(inflict["id"]), float(inflict["duration"]), float(inflict.get("power", 0)))
-			Game.toast(str(DB.statuses[inflict["id"]]["name"]) + "!", Color(str(DB.statuses[inflict["id"]]["color"])))
-	return true
 
 
 ## The price of a spell; it never knocks the hero out.

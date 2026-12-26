@@ -117,7 +117,9 @@ static func _stance(style: Playstyle) -> int:
 
 ## The stance of a friend from the Windhover line, or the arrows around one from the Fletcher line.
 func _stand(flags: int) -> void:
+	FxBase.for_friend = true
 	WindStyle.show_stance(doll, _job, DB.item(_weapon), flags & Flag.HOVER, flags & Flag.BOTH)
+	FxBase.for_friend = false
 	if DB.classes[_job].get("style", "") != "feather":
 		if _quiver != null:
 			_quiver.queue_free()

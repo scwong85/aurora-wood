@@ -44,3 +44,26 @@ func test_aegis_washes_and_shields_a_friend() -> void:
 	assert_eq(player._spend_lent_shield(11), 10, "what is left takes a part")
 	assert_false(Game.hero.buffs.has("aegis_of_dawn"), "used up")
 	assert_eq(Game.hero.hp, full)
+
+
+func test_a_party_blow_takes_a_share_of_the_health() -> void:
+	await start("sunpetal_meadow", "vanguard", 30)
+	var most: int = int(Game.stats()["max_hp"])
+	Game.hero.hp = most
+	player.invulnerable = 0.5
+	player.party_blow(0.3, player.global_position.x)
+	assert_eq(most - Game.hero.hp, ceili(most * 0.3), "whatever the armour, and even right after another hit")
+	Game.hero.hp = most
+	player.invulnerable = 3.0
+	player.party_blow(0.3, player.global_position.x)
+	assert_eq(Game.hero.hp, most, "but not a hero who has just got up")
+
+
+func test_effects_of_friends_are_lighter() -> void:
+	FxBase.for_friend = true
+	var theirs: Fx = autofree(Fx.new())
+	theirs.setup({"shape": "motes", "n": 10}, Color.WHITE)
+	FxBase.for_friend = false
+	var mine: Fx = autofree(Fx.new())
+	mine.setup({"shape": "motes", "n": 10}, Color.WHITE)
+	assert_eq([theirs._count(8), mine._count(8)], [5, 10])

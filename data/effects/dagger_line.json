@@ -23,6 +23,7 @@
     ]
   },
   "slip_through": {
+    "sign": {"shape": "rapiers", "size": 22, "c": "ff7fa8", "core": "fff0f5", "edge": "6a2044"},
     "gesture": "cross", "sound": "blade_thrust", "ghosts": 9,
     "cast": [
       {"shape": "cuts", "len": 260, "w": 8, "angle": 0, "x": 100, "life": 0.4, "c": "ff9fc0"},

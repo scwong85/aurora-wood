@@ -279,3 +279,39 @@ func test_the_phones_back_button() -> void:
 	title._show_credits()
 	title.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	assert_false(title._back.is_valid(), "back on the page with the heroes")
+
+
+func test_exp_stands_beside_its_bar_on_touch_and_adds_up() -> void:
+	await _open()
+	var hud: Hud = ui._hud
+	Events.exp_gained.emit(5)
+	await wait_process_frames(1)
+	assert_false(hud._gain.visible, "a message on a computer")
+	assert_eq(hud._toasts.get_child_count(), 1)
+	Settings.using_touch = true
+	hud.refresh()
+	Events.exp_gained.emit(100)
+	Events.exp_gained.emit(20)
+	await wait_process_frames(2)
+	assert_true(hud._gain.visible)
+	assert_eq(hud._gain.text, "+120 EXP")
+	assert_eq(hud._toasts.get_child_count(), 1, "not twice")
+	var mine: Rect2 = hud._gain.get_global_rect()
+	assert_false(mine.intersects(hud._exp.get_global_rect()))
+	for id: String in touch.pads:
+		var spot: Vector2 = touch.pads[id]["at"]
+		assert_gt(spot.distance_to(spot.clamp(mine.position, mine.end)), float(touch.pads[id]["r"]), id)
+	assert_gt(touch.home.distance_to(touch.home.clamp(mine.position, mine.end)), TouchControls.STICK, "clear of the stick")
+
+
+func test_a_ride_shows_in_the_hotbar_once_it_is_yours() -> void:
+	await _open()
+	var slot: SlotButton = ui._hud._ride
+	assert_false(slot.visible)
+	Game.hero.inventory.add_id("strider_whistle", 1)
+	Events.inventory_changed.emit()
+	assert_true(slot.visible)
+	slot.pressed.emit()
+	assert_true(player.mounted)
+	slot.pressed.emit()
+	assert_false(player.mounted)

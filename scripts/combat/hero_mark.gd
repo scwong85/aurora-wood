@@ -4,15 +4,14 @@ extends Node2D
 ## "burst" hits everybody at once. Each game works out what its own hero gets.
 
 const NEAR: float = 100.0
-const SHARE: float = 2.6  # the whole blow, in attacks of the boss
-const APART: float = 1.15
-const BURST: float = 0.8
+## What they cost, as a share of the hero's own health, so that armour and level do not make them harmless.
+const SHARE: float = 0.8  # split between everybody in the ring
+const APART: float = 0.35
+const BURST: float = 0.3
 
 var kind: String = "share"
 var ids: PackedInt32Array = []
 var seconds: float = 3.0
-var source: Dictionary = {}
-var attack: float = 10.0
 var _time: float = 0.0
 
 
@@ -58,16 +57,16 @@ func _strike() -> void:
 	match kind:
 		"burst":
 			if Party.me in ids:
-				player.hurt(source, attack * BURST, player.global_position.x)
+				player.party_blow(BURST, player.global_position.x)
 		"share":
 			var target: Node2D = hero(ids[0])
 			var close: int = standing().filter(func(id: int) -> bool: return hero(id).center().distance_to(target.center()) <= NEAR).size()
 			if player.center().distance_to(target.center()) <= NEAR:
-				player.hurt(source, attack * SHARE / maxi(1, close), target.global_position.x)
+				player.party_blow(SHARE / maxi(1, close), target.global_position.x)
 		"apart":
 			for id: int in ids:
 				if id != Party.me and hero(id) != null and hero(id).center().distance_to(player.center()) <= NEAR:
-					player.hurt(source, attack * APART, hero(id).global_position.x)
+					player.party_blow(APART, hero(id).global_position.x)
 					return
 
 

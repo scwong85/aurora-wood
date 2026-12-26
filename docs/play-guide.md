@@ -74,8 +74,7 @@ Touch controls appear when you touch the screen. Everything can be changed in Se
 - Level 30 takes about 40 minutes if you follow the quests. Level 100 takes seven to eight hours of fighting, less with quests.
 - Gear from quests marked for your trade fits your first job. Tessa and Jory have a weapon for you at levels 12, 20 and 24.
 - Pell the wagoner takes you to any town you have visited.
-- At level 60, Juni in Saltwell gives you a sand strider. It is 65% faster than walking.
-- At level 100, the letters of Quince in Driftlight Harbor bring you a seahorse. It is the same speed, for the maps under water.
+- At level 60 you can ride. See [Rides](#rides).
 - Bosses come back 20 to 25 minutes after you beat them, counted while you play.
 - From level 30 the Shifting Wood is a good place to level, because its monsters always fit you.
 
@@ -85,6 +84,17 @@ Touch controls appear when you touch the screen. Everything can be changed in Se
 - A shaded area on the ground is where something will land. Leave it before it fills.
 - Shots with a dark red rim are theirs. They can curve, bounce, home in or come back, so do not count on standing still.
 - Bosses change what they do when their health drops, and cry out when it happens.
+
+### Rides
+
+| Ride | From level | How to get it | Where it goes |
+| --- | --- | --- | --- |
+| Sand strider | 60 | "A Saddle for Sunny" from Juni in Saltwell Oasis: 20 dune skitters | Everywhere on land |
+| Tide seahorse | 100 | "Late Is Not Never", then "Three Letters", from Quince in Driftlight Harbor | Under water |
+
+- Both are 65% faster than walking. **Get on and off** with V on a keyboard, by clicking the left stick on a controller, or with the saddle button above
+  the stick on a phone. The saddle also stands in the hotbar once you own a ride, with its key.
+- An attack, a climb or a hit makes you get off. Timed courses do not allow rides.
 
 ## Skills
 
@@ -156,7 +166,7 @@ For big groups, the Marksman, the Fletcher or the Pyromancer. For something that
 
 | | Duelist | Windhover |
 | --- | --- | --- |
-| Looks for | One enemy, and the back of it | A whole line of enemies |
+| Looks for | One Rival, and the back of it | A whole line of enemies |
 | Steps through | One, and stops right behind | Everyone ahead, and comes out on the other side |
 | Then | Stays there and stabs | Turns, and throws slashes from a distance |
 | Range | Arm's length, always | Close in Stoop, far in Hover |
@@ -406,13 +416,20 @@ It is personal. Pick one enemy, stay behind that back, build a combo with quick 
 
 | Duelist, level 30 | Phantom, level 60 | Wraithdancer, level 90 |
 | --- | --- | --- |
-| Slip Through, Flurry and Thousand Cuts | Vanish, and the Last Waltz | Danse Macabre from back to back, and the Final Curtain |
+| A Rival, Flurry and Thousand Cuts | Vanish, and the Last Waltz | Danse Macabre from back to back, and the Final Curtain |
 
 **Best at:** One enemy, more than any other line. **Watch out for:** groups, and enemies that keep turning round. **To learn:** hard.
 
 ![Danse Macabre](media/guide/wraithdancer.jpg)
 
 **Gauge: Combo.** Hits from behind are stronger and give two points. Finishers spend them.
+
+**The Rival.** Two crossed rapiers float over one enemy: your Rival. It is whoever you go behind with Slip Through, or else the first one you hit
+from behind.
+
+- Every attack that hits your Rival gives one more combo point, and finishers cut it 20% deeper
+- When your Rival falls, Slip Through is ready at once, for the next one
+- To choose another, use Slip Through on them. Without a hit for 12 seconds the duel is forgotten
 
 - **Bread and butter:** Slip Through, Flurry, Flurry, Thousand Cuts
 - **One tough enemy:** Slip Through, Ambush from behind

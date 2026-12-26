@@ -90,7 +90,7 @@ under the health bar:
 | **Marksman, Hawkshot, Starpiercer** | Stand still, aim, and make the last of five bolts count. Tumble reloads | Lines of enemies from very far away |
 | **Fletcher, Arrowwing, Seraph** | Arrows float around you in one of three formations, and become wings when you have them all | Groups, and staying out of reach on wings |
 | **Nightblade, Moonshade, Nightweaver** | Stars come back and cut again, and your shadow throws what you throw | Enemies between you and your shadow, many or one |
-| **Duelist, Phantom, Wraithdancer** | Slip behind one enemy, build a combo with quick stabs, and finish it | One enemy, more than any other line |
+| **Duelist, Phantom, Wraithdancer** | Slip behind one enemy to make it your Rival, build a combo with quick stabs, and finish it | One enemy, more than any other line |
 | **Windhover, Galewing, Skyreaver** | Dash through the whole crowd for Wind, turn, and send it back as flying slashes | Crowds in a line, and strong single hits up close |
 
 Portraits of every job, combos for each level and tips are in the [play guide](docs/play-guide.md#classes), and every skill is in the
@@ -104,7 +104,7 @@ Portraits of every job, combos for each level and tips are in the [play guide](d
 - The Aurora Wood starts behind the Observatory, and opens at level 90.
 - The Shore of Yesterdays starts with a boat in Firstlight Hollow, and opens at level 98. Under water, jump again and again to swim, or hold jump.
 - Juni in Saltwell Oasis gives you a sand strider for a small favour. Press V, or put the Strider Whistle on your hotbar,
-  to ride 65% faster. Attacking, climbing or getting hit makes you dismount.
+  to ride 65% faster. Attacking, climbing or getting hit makes you dismount. You need level 60, and the seahorse level 100.
 - Quince in Driftlight Harbor has a seahorse for you. It is as fast, and only comes under water. The same key calls it.
 
 Once you have visited a town, the wagoner there takes you
@@ -178,7 +178,7 @@ any button first so the browser shows the controller to the game. Importing a sa
 ### Touch
 
 On a phone or tablet, open the web version and hold the device sideways. The left thumb walks and climbs, the right thumb
-jumps, attacks and uses skills. Talking and doors get their own button when you are near. Choose size, visibility and side in
+jumps, attacks and uses skills. The EXP you get stands beside the EXP bar. The saddle above the stick is for riding. Talking and doors get their own button when you are near. Choose size, visibility and side in
 Settings, Touch.
 
 ![Touch controls in Hearthwick](docs/media/touch.png)

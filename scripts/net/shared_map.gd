@@ -189,7 +189,9 @@ func hear(from: int, m: Array) -> void:
 			if ally(from) != null and Game.player.dead and ally(from).position.distance_to(Game.player.global_position) < 200.0:
 				world.helped_up(ally(from).hero_name)
 		"swing", "look", "fly", "pillar":
+			FxBase.for_friend = true
 			_hear_art(from, m)
+			FxBase.for_friend = false
 		_:
 			if mine and from in here:
 				_hear_as_owner(m)

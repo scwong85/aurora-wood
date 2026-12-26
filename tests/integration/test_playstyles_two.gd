@@ -373,7 +373,7 @@ func test_blink_lands_behind_and_backstabs_score_twice() -> void:
 	Game.hero.mp = 9999
 	SkillCaster.cast(player, "ghost_flurry")
 	await wait_physics_frames(40)
-	assert_eq(player.gauge.value, 2)
+	assert_eq(player.gauge.value, 3, "two from behind, one for the Rival")
 	SkillCaster.cast(player, "thousand_cuts")
 	assert_eq(player.gauge.value, 0, "the finisher spends them")
 
@@ -393,7 +393,33 @@ func test_a_strike_can_follow_a_blink_at_once() -> void:
 	await tap("skill_2")
 	await wait_physics_frames(30)
 	assert_gt(_loss(monster), 0)
-	assert_eq(player.gauge.value, 2, "in the back")
+	assert_eq(player.gauge.value, 3, "in the back of the Rival")
+
+
+func test_slip_through_makes_one_enemy_the_rival() -> void:
+	await _hero("duelist")
+	var style: GhostStyle = player.style
+	var first: Monster = _dummy(100.0)
+	first.facing = -1
+	_cast("slip_through")
+	assert_eq(style.rival(), first)
+	var finisher: Dictionary = {"skill": DB.skills["thousand_cuts"]}
+	var second: Monster = _dummy(-300.0)
+	second.facing = first.facing
+	player.global_position.x = first.global_position.x - 40.0
+	assert_almost_eq(style.damage_mult(first, finisher), GhostStyle.RIVALRY * style.damage_mult(first, {"skill": {}}), 0.001, "a finisher cuts deeper")
+	style.landed(second, {"skill": {}})
+	assert_eq(style.rival(), first, "a hit on somebody else changes nothing")
+	player.cooldowns["slip_through"] = 1.5
+	first._die()
+	await wait_physics_frames(3)
+	assert_null(style.rival())
+	assert_eq(float(player.cooldowns.get("slip_through", 0.0)), 0.0, "ready for the next one")
+	second.facing = -1 if second.global_position.x < player.global_position.x else 1
+	style.landed(second, {"skill": {}})
+	assert_eq(style.rival(), second, "without a Rival a hit from behind picks one")
+	style.clear()
+	assert_null(style.rival())
 
 
 func test_a_blink_with_nobody_near_is_a_short_dash() -> void:

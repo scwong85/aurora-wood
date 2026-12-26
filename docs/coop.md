@@ -57,10 +57,12 @@ attacks. A line at the top of the screen says what to do.
 
 | You see | Do this |
 | --- | --- |
-| A green circle around one hero | Stand together in it. The blow is shared, and it is too much for one |
-| Orange circles around everybody | Stand apart. Whoever is too close to another hero is hit |
-| Pink lanterns, and a shield around the boss | Break them all. Nothing hurts the boss until then. After 14 seconds they heal it and burst |
-| Roots around a hero | Cut the roots. The hero cannot move or attack, and is squeezed after 9 seconds |
+| A green circle around one hero | Stand together in it. The blow takes 80% of the health of one hero alone, 40% of each of two, 20% of each of four |
+| Orange circles around everybody | Stand apart. Whoever is too close to another hero loses 35% of their health |
+| Pink lanterns, and a shield around the boss | Break them all. Nothing hurts the boss until then. After 14 seconds they heal it and burst, for 30% of your health |
+| Roots around a hero | Cut the roots. The hero cannot move or attack, and is squeezed after 9 seconds, for 30% |
+
+Armour, luck and level do not make these blows smaller. A parry or a shield does.
 
 If only one of you is still standing, the boss stops asking. Bosses that are weaker than your heroes grow to your level and have more health.
 The best time of a party is kept apart from your times alone.

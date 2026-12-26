@@ -111,6 +111,42 @@ New in 0.28.0. Measured like the Windhover, against the average of all twelve jo
 
 It is better in groups than against one enemy. In return it moves while it shoots, and the Halo and Guardian Quill make it hard to bring down.
 
+## The Rival of the Duelist line
+
+New in 0.30.0. Four fights of 30 seconds each, compared with the same fights before:
+
+| Job | Level | Group | One target |
+| --- | --- | --- | --- |
+| Duelist | 45 | +21% | +2% |
+| Phantom | 60 | -7% | 0% |
+| Phantom | 75 | +6% | +4% |
+| Wraithdancer | 90 | +9% | +7% |
+| Wraithdancer | 100 | +18% | +3% |
+
+Differences in a group below about 10% mean nothing. Last Waltz deals 12% less than before, because the Rival makes it stronger.
+
+## Parties against bosses
+
+`tools/balance/party.py` starts one copy of the game for each hero, joins them over the local network and lets them fight the boss of the wood,
+with everything it asks of a party. Shop gear, one fight each, a sword, a cleric, a hunter and a star thrower:
+
+| Level | Boss | 1 hero | 2 heroes | 4 heroes (minutes) |
+| --- | --- | --- | --- | --- |
+| 45 | Old Tusker | 0.8 | 0.8 | 0.8 |
+| 45 | Grandmother Oak | 1.0 | 0.9 | 0.8 |
+| 45 | Tidemother | 1.5 | 1.4 | 1.4 |
+| 75 | The Reflection | 0.7 | 0.6 | 0.5 |
+| 75 | Nimbus | 1.9 | 1.9 | 1.8 |
+| 75 | Aurora King | 1.3 | 0.9 | 0.9 |
+| 100 | Old Tusker | 1.1 | 1.0 | 0.8 |
+| 100 | Stargazer | 1.8 | 1.3 | 1.2 |
+| 100 | Lethea | 3.4 | 3.4 | 3.4 |
+| 100 | Aurelion | 3.5 | 3.8 | 2.7 |
+
+So 70% more health for each friend is right, and it stays. What had to change is what the boss asks of a party. The shared blow cost a lone hero only
+15 to 47% of the health, and could miss, so a party that ignored everything did just as well. Now these blows take a share of the health. Four heroes who
+ignore the Aurora King drink 2.5 potions each instead of 0.2. Nobody fell in either case: a mistake hurts, but does not end the run.
+
 ## The Lancer line
 
 The numbers were low, and the rhythm was easy to lose. With a pause of a moment before each action, a Dragoon kept only 60% of the damage.
@@ -182,6 +218,6 @@ The Titan and the Wildheart gain the most, the Sunheart the least.
 ## What only playing can tell
 
 - Whether the Dragoon now feels right: the float, the bend of the dive, and pressing early.
-- Bosses with friends. The numbers assume that every hero deals as much as alone, and nobody was simulated together.
+- Bosses with friends who are not bots: how clear the tasks are in the middle of a fight, and how much fun.
 - How hard the special attacks of monsters are to see and dodge. The bot sees them all.
 - Supports: healing and blessings help others, which these tables do not count.

@@ -4,6 +4,7 @@ extends Control
 
 const TOAST_LIMIT: int = 6
 const TRACKED: int = 4
+const GAIN_TIME: float = 2.4
 
 var ui: GameUi = null
 var _hp: StatBar = StatBar.new(Color("e8574a"), Vector2(240, 24))
@@ -14,6 +15,10 @@ var _name: Label = UiTheme.label("", 18, UiTheme.CREAM, true)
 var _status: HBoxContainer = UiTheme.row(4)
 var _skills: Array[SlotButton] = []
 var _items: Array[SlotButton] = []
+var _ride: SlotButton = SlotButton.new(50)
+var _gain: Label = UiTheme.label("", 20, Color("ffe07a"), true)
+var _gained: int = 0
+var _gain_time: float = 0.0
 var _toasts: VBoxContainer = UiTheme.column(2)
 var _tracker: VBoxContainer = UiTheme.column(2)
 var _map_frame: PanelContainer = UiTheme.card()
@@ -41,6 +46,7 @@ func _ready() -> void:
 	_build_boss()
 	_toasts.grow_vertical = GROW_DIRECTION_BEGIN
 	add_child(_toasts)
+	add_child(_gain)
 	_prompt.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM)
 	_prompt.offset_top = -160
 	_prompt.offset_bottom = -136
@@ -48,8 +54,10 @@ func _ready() -> void:
 	add_child(_prompt)
 	Events.toast.connect(_toast)
 	Events.ultimate_cast.connect(func(id: String) -> void: add_child(CutIn.create(DB.skills[id])))
-	Events.exp_gained.connect(func(amount: int) -> void: _toast("+%d EXP" % amount, Color("ffe58a")))
-	Events.map_changed.connect(func(_id: String) -> void: _refresh_map())
+	Events.exp_gained.connect(_show_gain)
+	Events.map_changed.connect(func(_id: String) -> void:
+		_refresh_map()
+		refresh())
 	for signal_ref: Signal in [Events.quests_changed, Events.inventory_changed, Events.hotkeys_changed, Events.skills_changed, Events.stats_changed, Events.settings_changed]:
 		signal_ref.connect(refresh)
 	Events.input_device_changed.connect(func(_pad: bool) -> void: refresh())
@@ -89,6 +97,11 @@ func _build_hotbar() -> void:
 				Game.use_item(Game.hero.item_keys[i]))
 		_items.append(slot)
 		line.add_child(slot)
+	_ride.focus_mode = FOCUS_NONE
+	_ride.pressed.connect(func() -> void:
+		if Game.world.course == null and not Game.world.input_locked():
+			Game.player.toggle_mount())
+	line.add_child(_ride)
 	_exp.trails = false
 	_exp.size_flags_horizontal = SIZE_EXPAND_FILL
 	column.add_child(_exp)
@@ -149,6 +162,15 @@ func _arrange() -> void:
 	_toasts.offset_right = _toasts.offset_left
 	_toasts.offset_bottom = -330.0 if touch else -128.0
 	_toasts.offset_top = _toasts.offset_bottom
+	# On touch the EXP of a kill stands beside its bar, on the side of the stick, where no button is.
+	var swapped: bool = Settings.get_value("touch_swap")
+	_gain.set_anchors_preset(PRESET_CENTER_BOTTOM)
+	_gain.grow_horizontal = GROW_DIRECTION_END if swapped else GROW_DIRECTION_BEGIN
+	_gain.offset_left = 214.0 if swapped else -214.0
+	_gain.offset_right = _gain.offset_left
+	_gain.grow_vertical = GROW_DIRECTION_BEGIN
+	_gain.offset_bottom = -4.0
+	_gain.offset_top = -4.0
 	var tall: float = maxf(1.0, UiTheme.wide(1.0))
 	_hp.custom_minimum_size.y = 24.0 * tall
 	_mp.custom_minimum_size.y = 24.0 * tall
@@ -188,6 +210,11 @@ func refresh() -> void:
 			_items[i].modulate.a = 1.0 if count > 0 else 0.5
 		_items[i].tooltip_text = "Empty item slot" if id == "" else DB.item_name(id)
 		_items[i].set_hint(Settings.glyph("item_%d" % (i + 1)))
+	var mount: String = Player.mount_item()
+	_ride.visible = hero.inventory.count(mount) > 0 and (Game.world == null or Game.world.course == null)
+	_ride.show_icon(str(DB.item(mount)["icon"]), Color(str(DB.item(mount)["tint"])))
+	_ride.set_hint(Settings.glyph("mount"))
+	_ride.tooltip_text = "Ride or dismount"
 	_refresh_tracker()
 	_refresh_alerts()
 
@@ -242,7 +269,20 @@ func _refresh_alerts() -> void:
 		_alerts.add_child(UiTheme.label(line, 15, Color("c9f0a8"), true))
 
 
+## EXP just earned. On touch, kills in quick succession add up to one number.
+func _show_gain(amount: int) -> void:
+	if not Settings.touch_active():
+		_toast("+%d EXP" % amount, Color("ffe58a"))
+		return
+	_gained = amount + (_gained if _gain_time > 0.0 else 0)
+	_gain_time = GAIN_TIME
+	_gain.text = "+%s EXP" % String.num_int64(_gained) if _gained < 1000000 else "+%.2f M EXP" % (_gained / 1000000.0)
+
+
 func _process(delta: float) -> void:
+	_gain_time = maxf(0.0, _gain_time - delta)
+	_gain.visible = _gain_time > 0.0 and Settings.touch_active()
+	_gain.modulate.a = clampf(_gain_time * 2.0, 0.0, 1.0)
 	_task_time -= delta
 	_task.visible = _task_time > 0.0
 	_task.modulate.a = clampf(_task_time * 2.0, 0.0, 1.0)

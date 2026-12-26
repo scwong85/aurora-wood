@@ -3,6 +3,12 @@ extends DrawBatch
 ## Life cycle and drawing helpers shared by every effect shape. See Fx.
 
 const ARC_STEPS: int = 20
+## Seconds between two drawings. Nobody sees more than sixty a second, and friends' effects only stand in the background.
+const REDRAW: float = 1.0 / 75.0
+const REDRAW_FRIEND: float = 1.0 / 32.0
+
+## On while the effects of a friend are being made.
+static var for_friend: bool = false
 
 static var _glow: Texture2D = null
 static var _add: CanvasItemMaterial = null
@@ -20,6 +26,8 @@ var ending: bool = false
 var _time: float = 0.0
 var _fade: float = 1.0
 var _offset: Vector2 = Vector2.ZERO
+var _friend: bool = false
+var _since: float = 1.0
 var _seeds: PackedFloat32Array = PackedFloat32Array()
 
 
@@ -29,6 +37,7 @@ static func full() -> bool:
 
 func setup(data: Dictionary, base: Color) -> void:
 	recipe = data
+	_friend = for_friend
 	_shape = "_shape_" + str(data["shape"])
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	tint = Color(str(data["c"])) if data.has("c") else base
@@ -64,7 +73,10 @@ func _process(delta: float) -> void:
 	if _fade <= 0.0 or (not loop and _time >= life):
 		queue_free()
 		return
-	queue_redraw()
+	_since += delta
+	if visible and _since >= (REDRAW_FRIEND if _friend else REDRAW):
+		_since = 0.0
+		queue_redraw()
 
 
 func _draw() -> void:
@@ -81,7 +93,7 @@ func _n(key: String, fallback: float) -> float:
 
 func _count(fallback: int) -> int:
 	var amount: int = int(recipe.get("n", fallback))
-	return amount if full() else maxi(1, ceili(amount * 0.5))
+	return amount if full() and not (_friend and _shape == &"_shape_motes") else maxi(1, ceili(amount * 0.5))
 
 
 ## 0 to 1 number that stays the same for this layer's whole life.
