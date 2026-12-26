@@ -165,11 +165,11 @@ func _around() -> Array:
 func test_each_stance_has_its_own_aura_and_colour() -> void:
 	await _hero("windhover")
 	await wait_physics_frames(2)
-	assert_true("wind" in _around() and not "wings" in _around())
+	assert_true("wind" in _around() and not "vane" in _around())
 	var folded: Color = player.style.tone()
 	_open()
 	await wait_physics_frames(2)
-	assert_true("wings" in _around() and not "wind" in _around())
+	assert_true("vane" in _around() and not "wind" in _around())
 	assert_ne(player.style.tone(), folded)
 	TestBench.rebuild(Game.hero, "duelist", 60, true, true)
 	Events.stats_changed.emit()

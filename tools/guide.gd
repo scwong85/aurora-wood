@@ -7,7 +7,7 @@ const OUT: String = "res://docs/"
 const SHOTS: Dictionary = {
 	"blade_sovereign": ["thousand_swords", 48], "wyrmlord": ["wyrm_breath", 26], "titan": ["avalanche", 30],
 	"sunheart": ["burning_sky", 50], "stormcrown": ["worldstorm", 44], "dawnkeeper": ["sunspear", 24],
-	"wildheart": ["storm_of_feathers", 14], "starpiercer": ["falling_star", 44], "nightweaver": ["black_moon", 40],
+	"wildheart": ["heart_of_the_wood", 66], "starpiercer": ["falling_star", 44], "nightweaver": ["black_moon", 40],
 	"wraithdancer": ["danse_macabre", 22],
 	"skyreaver": ["open_sky", 60], "seraph": ["ten_thousand_feathers", 70],
 }

@@ -154,7 +154,7 @@
       {"shape": "motes", "follow": true, "kind": "feather", "n": 12, "w": 170, "h": 140, "size": 9, "sink": true, "life": 1.2, "c": "ffb36b", "edge": "a8281c"}
     ],
     "shot": [
-      {"shape": "beast", "kind": "owl", "size": 74, "reach": 0, "life": 60, "c": "ff9a3c", "edge": "c83a1c", "core": "ffe9a0"},
+      {"shape": "beast", "kind": "falcon", "tail": 3, "size": 84, "reach": 0, "beat": 14, "c": "ff9a3c", "edge": "c83a1c", "core": "ffe9a0"},
       {"shape": "ribbon", "n": 3, "len": 170, "w": 16, "wave": 12, "gap": 20, "c": "ff8a3c", "edge": "b82c1c", "core": "ffe07a"},
       {"shape": "motes", "kind": "glint", "n": 8, "w": 120, "h": 60, "x": -40, "size": 8, "c": "ffcf6b"}
     ],
@@ -265,7 +265,7 @@
       {"shape": "flames", "w": 70, "h": 80, "n": 4, "y": 22, "life": 0.4, "c": "ff9a3c", "edge": "a8281c", "core": "fffbd0"}
     ],
     "charged": [
-      {"shape": "wings", "follow": true, "r": 140, "y": -16, "life": 0.8, "c": "ffb04a", "edge": "a8281c", "core": "fffbd0"},
+      {"shape": "flames", "on": "feet", "follow": true, "w": 200, "h": 150, "n": 11, "life": 0.8, "c": "ffb04a", "edge": "a8281c", "core": "fffbd0"},
       {"shape": "rays", "follow": true, "n": 16, "r": 170, "life": 0.6, "c": "ffe07a"}
     ]
   }

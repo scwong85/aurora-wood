@@ -332,6 +332,12 @@ func _shape_motes(_p: float) -> void:
 				_needle(spot - lean * 0.8, spot + lean * 0.8, size * 0.7, Color(tint, alpha), 0.4)
 			"feather", "star":
 				_thing(kind, spot, sin(_time * 3.0 + i) * 40.0 + (70.0 if kind == "feather" else _time * 200.0), size * 2.0, alpha * clampf(size, 0.0, 1.0))
+			"curl":  # a small eddy of wind
+				var line: PackedVector2Array = PackedVector2Array()
+				for step: int in 9:
+					line.append(spot + _polar(step * 48.0 + _time * 260.0 + i * 60.0, size * (0.25 + 0.17 * step)))
+				_polyline(line, Color(edge, alpha * 0.8), 4.0)
+				_polyline(line, Color(tint if i % 2 == 0 else core, alpha), 2.0)
 			"snow":
 				for arm: int in 3:
 					var way: Vector2 = _polar(arm * 60.0 + _time * 60.0, size)

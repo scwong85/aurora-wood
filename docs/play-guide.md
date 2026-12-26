@@ -208,7 +208,7 @@ shots.
 
 ### Hunter, Wildwarden, Wildheart
 
-![Storm of Feathers](media/guide/wildheart.jpg)
+![Heart of the Wood](media/guide/wildheart.jpg)
 
 **Gauge: Pack Order.** Your wolf, and later an owl and a white wolf, fight beside you. Hunt makes them attack everything. Guard keeps them
 close and protects you.
@@ -282,7 +282,7 @@ Formation changes how they float. Hold up for the Halo or down for the Spear.
 
 **Gauge: Wind.** Two stances, and your main attack is another one in each. Your dagger turns into the Vane, which folds and opens with them.
 
-| | Stoop: teal wind, blade folded | Hover: golden wings, blade open |
+| | Stoop: teal wind, blade folded | Hover: a golden weather vane, blade open |
 | --- | --- | --- |
 | Main attack | Dash through everyone ahead. One Wind for each enemy passed, three at most | Spends one Wind on a slash that flies through the whole line. Without Wind it is only a breeze |
 | Also | Walks faster. Hold the key to go back and forth through a crowd | Plain attacks fly too, and you fall slowly while cutting |

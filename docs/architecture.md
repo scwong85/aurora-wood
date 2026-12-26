@@ -144,6 +144,9 @@ A job line gets its own way of playing from a few parts, all driven by data:
 - **Floating arrows** (`FeatherStyle`, `Quiver`): the gauge is the number of arrows. `Quiver` draws them, and the wings, for heroes and friends alike from
   one number (`Quiver.code_of`), which travels with the flags of `Ally.report`. `DrawBatch._fletching` keeps
   every finished shape, so a dozen of them cost next to nothing. `Playstyle.hop` gives a style a second jump.
+- **Who owns which motif**: worn `wings` and `fletching` are the Fletcher line's, `vane`, `gale` and `curl` the Windhover's, `moon` the Nightblade's,
+  `panes` the Duelist's, `halo` over the head and `pillar` rows the Cleric's, `vines`, `paw` and `leaf` the Hunter's, `reticle` the Marksman's. `sigil` is for
+  casters, the Cleric and the Nightblade, `rays` in ultimates for fire and light. Check this list before you add an effect.
 - `mobile` in `classes.json` lets a job walk while it shoots.
 
 ## Combat

@@ -74,3 +74,16 @@ func test_gesture_beats_match_their_frames() -> void:
 			assert_eq((def["beats"] as Array).size(), (def["frames"] as Array).size(), id)
 		for frame: int in def["frames"]:
 			assert_lt(frame, 96, id)
+
+
+## Wings say "Fletcher". The others may show them for a moment where a skill is about them.
+func test_only_the_fletcher_line_wears_wings() -> void:
+	var seen: Array = []
+	for id: String in DB.effects:
+		for part: String in DB.effects[id]:
+			if DB.effects[id][part] is Array:
+				for layer: Dictionary in DB.effects[id][part]:
+					if layer.get("shape", "") == "wings" and not id in seen:
+						seen.append(id)
+	seen.sort()
+	assert_eq(seen, ["choir_of_dawn", "phoenix", "ten_thousand_feathers"])

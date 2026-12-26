@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.29.0
+
+- **Every line looks like itself.** All twelve lines were compared, and effects that several of them shared were redrawn. Damage and timing are the same
+  - **Wings belong to the Fletcher line.** Only the Phoenix and the Choir of Dawn still show some for a moment. The Seraph's halo is gone, that one is the Cleric's
+  - **Windhover, Galewing, Skyreaver:** Hover opens the four blades of a weather vane. The Windmate is a real falcon. Open Sky sends great blades of wind
+    across the ground from both sides, and hits leave teal crescents instead of white cuts
+  - **Phoenix and Hawk Eye** show a bird of prey instead of an owl
+  - **Blademaster, Sword Saint, Blade Sovereign:** steel with golden rims, to tell them from the Cleric
+  - **Seraph:** more mint, less violet. Ten Thousand Feathers ends in a rain of fletchings
+  - The star circle on the floor is left to magic and the moon, and sunrays to fire and light
+  - Shadow Leap has a moon, Quick Step a breeze, Storm of Feathers leaves and wind
+
 ## 0.28.1
 
 - **New floating arrows.** Only the fletching is there now: three swept vanes around a quill of light, in mint and violet, slowly turning. Shots, Arrowfall

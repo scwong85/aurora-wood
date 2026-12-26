@@ -95,8 +95,7 @@
   "call_wyvern": {
     "gesture": "rise", "sound": "dragon",
     "cast": [
-      {"shape": "wings", "r": 130, "y": -40, "life": 0.8, "c": "ff9a5c", "edge": "8a2f1c", "core": "ffe0b0", "follow": true},
-      {"shape": "beast", "kind": "dragon", "size": 60, "reach": 60, "angle": -70, "y": -50, "life": 0.7, "c": "ff9a5c", "edge": "8a2f1c", "core": "ffe0b0", "follow": true},
+      {"shape": "beast", "kind": "dragon", "size": 84, "reach": 60, "angle": -70, "y": -50, "life": 0.7, "c": "ff9a5c", "edge": "8a2f1c", "core": "ffe0b0", "follow": true},
       {"shape": "twister", "on": "feet", "w": 110, "h": 150, "n": 7, "life": 0.6, "c": "ffd0a0", "edge": "a85a3c"},
       {"shape": "dust", "on": "feet", "r": 90, "size": 13, "n": 9, "life": 0.6, "c": "e9d9b8"}
     ]
@@ -132,7 +131,6 @@
   "dragonfall": {
     "gesture": "dive", "sound": "roar", "ghosts": 12, "darken": 2.6, "spread": 0.08, "freeze": 0.05, "impact_sound": "impact_heavy", "land_sound": "nova_burst", "land_shake": 22,
     "cast": [
-      {"shape": "wings", "follow": true, "r": 170, "y": -20, "life": 1.2, "c": "8fd8ff", "edge": "1f4a8a", "core": "ffffff"},
       {"shape": "twister", "on": "feet", "w": 170, "h": 260, "n": 9, "life": 0.8, "c": "dff4ff", "edge": "1f4a8a"}
     ],
     "strike": [

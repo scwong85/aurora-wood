@@ -185,8 +185,7 @@
     "gesture": "pound", "sound": "charge", "darken": 3.0, "linger": 0.6, "spread": 0.1, "finish_at": 0.62, "finish_sound": "quake_big", "finish_shake": 26, "freeze": 0.06, "impact_sound": "impact_heavy",
     "cast": [
       {"shape": "orbit", "follow": true, "kind": "rock", "n": 12, "r": 170, "len": 44, "spin": 160, "sq": 0.6, "speed": 200, "life": 1.1, "c": "d9a86a", "edge": "4a2f1c", "core": "ffe0a8"},
-      {"shape": "glow", "follow": true, "r": 110, "y": -60, "add": true, "life": 0.9, "c": "ffcf6b"},
-      {"shape": "sigil", "on": "feet", "r": 310, "points": 4, "speed": 20, "life": 1.4, "c": "ffcf6b", "edge": "6a3a1c"}
+      {"shape": "glow", "follow": true, "r": 110, "y": -60, "add": true, "life": 0.9, "c": "ffcf6b"}
     ],
     "strike": [
       {"shape": "cracks", "on": "feet", "n": 16, "r": 380, "w": 20, "life": 1.3, "c": "ff9a3c", "edge": "4a2010"},

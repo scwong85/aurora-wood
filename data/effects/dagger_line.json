@@ -119,11 +119,10 @@
     ]
   },
   "danse_macabre": {
-    "gesture": "spin", "sound": "waltz", "spread": 0.04, "darken": 1.4, "impact_sound": "impact_blade",
+    "gesture": "spin", "sound": "waltz", "spread": 0.04, "impact_sound": "impact_blade",
     "cast": [
       {"shape": "ribbon", "follow": true, "n": 3, "len": 200, "w": 12, "wave": 18, "life": 0.7, "c": "ff9fd0", "edge": "7a2a5a"},
-      {"shape": "motes", "follow": true, "kind": "note", "n": 9, "w": 130, "h": 100, "size": 10, "life": 0.9, "c": "ffc0e0"},
-      {"shape": "sigil", "on": "feet", "r": 110, "points": 6, "speed": 240, "life": 0.8, "c": "ff9fd0", "edge": "7a2a5a"}
+      {"shape": "motes", "follow": true, "kind": "note", "n": 9, "w": 130, "h": 100, "size": 10, "life": 0.9, "c": "ffc0e0"}
     ],
     "stand": [
       {"shape": "panes", "n": 5, "r": 44, "h": 70, "speed": 500, "life": 0.4, "c": "ffc0e0", "edge": "7a2a5a"},

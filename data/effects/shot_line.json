@@ -19,7 +19,7 @@
   "hawk_eye": {
     "gesture": "kneel", "sound": "hawk",
     "cast": [
-      {"shape": "beast", "kind": "owl", "size": 50, "reach": 90, "y": -30, "life": 0.7, "c": "ffd86b", "edge": "8a5a1c", "core": "fff6d8"},
+      {"shape": "beast", "kind": "falcon", "size": 64, "reach": 90, "y": -30, "life": 0.7, "c": "ffd86b", "edge": "8a5a1c", "core": "fff6d8"},
       {"shape": "reticle", "follow": true, "r": 54, "y": -20, "delay": 0.15, "life": 0.8, "c": "ffd86b", "edge": "8a5a1c"}
     ],
     "aura": [
@@ -154,8 +154,8 @@
     "gesture": "kneel", "sound": "cannon", "darken": 1.7, "speed": 1700, "shake": 24, "linger": 0.05, "impact_sound": "impact_heavy", "ghosts": 4,
     "cast": [
       {"shape": "reticle", "follow": true, "x": 230, "y": -6, "r": 90, "speed": 400, "life": 0.6, "c": "fff6d0", "edge": "5a3a1c"},
-      {"shape": "sigil", "follow": true, "x": 50, "r": 110, "sq": 1.0, "points": 8, "speed": 220, "life": 0.8, "c": "bfe0ff", "edge": "2f5a9a"},
-      {"shape": "sigil", "follow": true, "x": 100, "r": 76, "sq": 1.0, "points": 5, "speed": -320, "life": 0.8, "c": "ffe07a", "edge": "8a5a1c"},
+      {"shape": "reticle", "follow": true, "x": 130, "y": -6, "r": 62, "speed": 220, "life": 0.8, "c": "bfe0ff", "edge": "2f5a9a"},
+      {"shape": "reticle", "follow": true, "x": 190, "y": -6, "r": 38, "speed": -320, "life": 0.8, "c": "ffe07a", "edge": "8a5a1c"},
       {"shape": "motes", "follow": true, "kind": "glint", "n": 20, "w": 240, "h": 180, "x": 40, "size": 12, "life": 0.7, "c": "ffffff"}
     ],
     "strike": [

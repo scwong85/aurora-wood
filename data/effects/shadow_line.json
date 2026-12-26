@@ -60,7 +60,7 @@
   "shadow_leap": {
     "gesture": "dive", "sound": "shadow", "ghosts": 8,
     "cast": [
-      {"shape": "wings", "follow": true, "r": 64, "y": -10, "life": 0.5, "c": "6a5a94", "edge": "241c44", "core": "b8a0f0"},
+      {"shape": "moon", "follow": true, "y": -14, "r": 50, "life": 0.5, "c": "8f7fd6", "edge": "241c44", "core": "d9c9ff"},
       {"shape": "smoke", "on": "feet", "n": 8, "w": 80, "h": 30, "size": 15, "life": 0.5, "c": "6a5a94", "edge": "2a2048"}
     ]
   },

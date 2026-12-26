@@ -38,12 +38,11 @@
   "quick_step": {
     "gesture": "cross", "sound": "wing",
     "cast": [
-      {"shape": "wings", "on": "feet", "follow": true, "r": 40, "y": -8, "life": 0.7, "c": "b4f0c0", "edge": "3f8a5a", "core": "ffffff"},
-      {"shape": "wind", "follow": true, "n": 9, "w": 130, "h": 70, "len": 50, "size": 5, "life": 0.5, "c": "d5ffd9"},
-      {"shape": "motes", "follow": true, "kind": "feather", "n": 6, "w": 80, "h": 70, "size": 8, "life": 0.8, "c": "dfffe4", "edge": "3f8a5a"}
+      {"shape": "wind", "follow": true, "n": 13, "w": 130, "h": 80, "len": 50, "size": 5, "life": 0.5, "c": "d5ffd9"},
+      {"shape": "motes", "follow": true, "kind": "leaf", "n": 6, "w": 80, "h": 70, "size": 8, "life": 0.8, "c": "dfffe4", "edge": "3f8a5a"}
     ],
     "aura": [
-      {"shape": "wings", "r": 15, "y": -5, "c": "b4f0c0", "edge": "3f8a5a"}
+      {"shape": "wind", "on": "feet", "x": -12, "y": -8, "n": 3, "w": 54, "h": 14, "len": 22, "size": 3, "c": "b4f0c0"}
     ]
   },
   "piercing_arrow": {
@@ -177,8 +176,8 @@
   "storm_of_feathers": {
     "gesture": "rapid", "sound": "volley", "speed": 820, "spread": 0.06, "shake": 3,
     "strike": [
-      {"shape": "motes", "kind": "feather", "n": 14, "w": 130, "h": 100, "x": 50, "size": 12, "life": 0.6, "c": "f4ffe0", "edge": "2f5a34"},
-      {"shape": "wings", "r": 80, "y": -10, "life": 0.45, "c": "d8f5b0", "edge": "2f5a34", "core": "ffffff"}
+      {"shape": "motes", "kind": "leaf", "n": 12, "w": 130, "h": 100, "x": 50, "size": 11, "life": 0.5, "c": "b4e88a", "edge": "2f5a34"},
+      {"shape": "wind", "n": 8, "w": 170, "h": 90, "x": 110, "len": 60, "size": 6, "life": 0.35, "c": "d8f5b0"}
     ],
     "shot": [
       {"shape": "missile", "kind": "arrow", "n": 5, "gap": 15, "lag": 26, "wave": 7, "len": 44, "trail": 100, "c": "d8f5b0", "edge": "2f5a34", "core": "ffffff"},
@@ -213,7 +212,6 @@
     "gesture": "raise", "sound": "roar", "darken": 3.0, "linger": 0.6, "spread": 0.12, "finish_at": 1.1, "finish_sound": "wild_hunt", "finish_shake": 20, "freeze": 0.05,
     "cast": [
       {"shape": "vines", "on": "feet", "n": 16, "w": 640, "h": 170, "life": 2.0, "c": "7ac05a", "edge": "2f5a34", "core": "e4ffb0"},
-      {"shape": "sigil", "on": "feet", "r": 300, "points": 7, "speed": 26, "life": 1.9, "c": "b4e88a", "edge": "2f5a34"},
       {"shape": "motes", "kind": "glint", "n": 30, "w": 640, "h": 300, "size": 11, "y": -60, "life": 1.9, "c": "d8f5b0"}
     ],
     "strike": [

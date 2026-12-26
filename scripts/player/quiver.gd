@@ -113,8 +113,6 @@ func _paint(sheet: Sheet) -> void:
 	if _open > 0.0:
 		if not front:
 			_draw_wings(sheet)
-		elif rank >= 3:
-			_draw_crown(sheet)
 	if _open >= 1.0:
 		return
 	var small: float = [1.0, 0.92, 0.78][clampi(rank - 2, 0, 2)]
@@ -173,14 +171,6 @@ func _draw_feather(sheet: Sheet, from: Vector2, way: Vector2, width: float, tone
 
 
 ## The ring of light above the head of an Arrowwing.
-func _draw_crown(sheet: Sheet) -> void:
-	var line: PackedVector2Array = PackedVector2Array()
-	for i: int in 25:
-		line.append(Vector2(cos(i * TAU / 24.0) * 17.0, -74.0 + sin(i * TAU / 24.0) * 5.0 + sin(_time * 2.5) * 1.5))
-	sheet._polyline(line, Color(DARK, _open * 0.7), 6.0)
-	sheet._polyline(line, Color(MINT.lightened(0.3), _open), 3.0)
-
-
 ## Ribbons of aurora behind a Seraph.
 func _draw_trails(sheet: Sheet, root: Vector2) -> void:
 	for band: int in 4:

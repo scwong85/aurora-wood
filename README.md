@@ -98,7 +98,7 @@ under the health bar:
 - **Duelist, Phantom**: Slip Through puts you behind the enemy ahead. Hits from behind are stronger and give two combo
   points; finishers spend them. Vanish hides you until your next strike.
 - **Windhover, Galewing**: two stances. In Stoop, with teal wind around you, attacks dash through enemies and gather Wind. In
-  Hover, with golden wings, they spend it on slashes that fly through the whole line. Turn the Wind changes between them.
+  Hover, before a golden weather vane, they spend it on slashes that fly through the whole line. Turn the Wind changes between them.
 
 ## Getting around
 

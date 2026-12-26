@@ -185,6 +185,48 @@ func _shape_wings(p: float) -> void:
 			_needle(root, root + way * 0.75, size * 0.08, Color(core, alpha), 0.5)
 
 
+## The four open blades of a weather vane, turning. Each is folded along its middle, so it has a light and a dark half.
+## r, n, speed.
+func _shape_vane(p: float) -> void:
+	var alpha: float = _presence(0.12, 0.25)
+	var size: float = _n("r", 60.0) * (1.0 if loop else 0.5 + 0.5 * _out(p * 3.0))
+	var turn: float = _time * _n("speed", 70.0) + (0.0 if loop else -200.0 * (1.0 - _out(p * 2.0)))
+	var count: int = int(_n("n", 4))
+	for i: int in count:
+		var way: float = turn + i * 360.0 / count
+		var tip: Vector2 = _polar(way, size)
+		var front: Vector2 = _polar(way + 25.0, size * 0.62)
+		var back: Vector2 = _polar(way - 13.0, size * 0.42)
+		var root: Vector2 = _polar(way, size * 0.13)
+		_solid([root, front, tip, back], tint, alpha)
+		_fan([root, tip, back], Color(tint.lerp(edge, 0.45), alpha))
+		_line(root, tip, Color(core, alpha), 2.0)
+	_circle(Vector2.ZERO, size * 0.12 + 2.5, Color(edge, alpha))
+	_circle(Vector2.ZERO, size * 0.12, Color(core, alpha))
+
+
+## Great blades of wind that cross the whole ground, from the left and from the right in turn. n, w, r, thick, stagger.
+## `c2` is the colour of those that come from the right.
+func _shape_gale(_p: float) -> void:
+	var near: Color = tint
+	var near_edge: Color = edge
+	for i: int in int(_n("n", 4)):
+		var way: float = 1.0 if i % 2 == 0 else -1.0
+		var u: float = (_time - i * _n("stagger", 0.22)) / _n("cross", 0.42)
+		if u <= 0.0 or u >= 1.0:
+			continue
+		if way < 0.0 and recipe.has("c2"):
+			tint = Color(str(recipe["c2"]))
+			edge = tint.darkened(0.5)
+		var lean: float = (0.16 if i % 4 < 2 else -0.16) * way
+		_place(Vector2(way * (u - 0.5) * _n("w", 640.0), 0), lean + (0.0 if way > 0.0 else PI))
+		for k: int in 2:
+			_arc_blade(_n("r", 150.0) * (1.0 - 0.2 * k), _n("thick", 46.0) * (1.0 - 0.45 * k), -74.0, 74.0, 1.0, sin(PI * u) * (1.0 - 0.45 * k), Vector2(-_n("r", 150.0) * 0.7 - k * 34.0, 0))
+		tint = near
+		edge = near_edge
+	_place(Vector2.ZERO)
+
+
 ## A flat ring that hangs in the air, such as a halo. r, sq.
 func _shape_halo(_p: float) -> void:
 	var alpha: float = _presence()
@@ -232,7 +274,9 @@ func _shape_beast(p: float) -> void:
 	var size: float = _n("size", 60.0) * (0.8 + 0.3 * _out(p * 2.0))
 	var at: Vector2 = Vector2(_n("reach", 120.0) * _out(p * 1.5), 0).rotated(deg_to_rad(_n("angle", 0.0)))
 	_place(at, deg_to_rad(_n("angle", 0.0)), Vector2.ONE * size / 60.0)
-	if kind == "owl":
+	if kind == "falcon":
+		_draw_falcon(_presence(0.1, 0.25) * _n("a", 0.95))
+	elif kind == "owl":
 		_draw_owl(at, size / 60.0, p, alpha)
 	elif kind == "wolf_face":
 		_draw_wolf_face(at, size / 60.0, p, alpha)
@@ -252,6 +296,36 @@ func _shape_beast(p: float) -> void:
 			_solid([Vector2(-22, -20), Vector2(-26, -48), Vector2(-4, -25)], tint, alpha)
 		_needle(Vector2(2, -18), Vector2(18, -13), 7.0, Color(core, alpha))
 	_place(Vector2.ZERO)
+
+
+## A falcon seen from the side, flying forward: long pointed wings that beat, a hooked beak and a narrow tail.
+## `tail` adds streaming plumes, as a phoenix has.
+func _draw_falcon(alpha: float) -> void:
+	var beat: float = sin(_time * _n("beat", 11.0))
+	for i: int in int(_n("tail", 0.0)):
+		var end: Vector2 = Vector2(-104.0 - 14.0 * (i % 2), (i - 1) * 17.0 + sin(_time * 10.0 + i * 1.6) * 9.0)
+		_needle(Vector2(-30, 2), end, 15.0, Color(edge, alpha * 0.8), 0.7)
+		_needle(Vector2(-30, 2), end * 0.96, 9.0, Color(tint if i % 2 == 0 else core, alpha), 0.7)
+	_solid([Vector2(-22, -3), Vector2(-60, -9), Vector2(-64, 0), Vector2(-58, 8), Vector2(-22, 6)], tint.lerp(edge, 0.25), alpha)
+	_falcon_wing(Vector2(12, -6), beat * 0.8, 0.8, tint.lerp(edge, 0.45), alpha)
+	_solid([Vector2(-28, 0), Vector2(-8, -10), Vector2(14, -11), Vector2(23, -15), Vector2(33, -14), Vector2(37, -8), Vector2(33, -1), Vector2(14, 9), Vector2(-10, 9)], tint, alpha)
+	_fan([Vector2(-14, 5), Vector2(10, 0), Vector2(29, -3), Vector2(13, 8), Vector2(-8, 8)], Color(core, alpha))
+	_fan([Vector2(34, -12), Vector2(42, -8), Vector2(41, -1), Vector2(37, -5), Vector2(34, -5)], Color("ffb03c", alpha))
+	_circle(Vector2(30, -9), 2.6, Color("241a2c", alpha))
+	_falcon_wing(Vector2(3, -5), beat, 1.0, tint, alpha)
+
+
+## Four long feathers that share one bent leading edge, the outermost the longest.
+func _falcon_wing(root: Vector2, beat: float, size: float, color: Color, alpha: float) -> void:
+	var wrist: Vector2 = root + Vector2(14, -25 + 13.0 * beat) * size
+	var tip: Vector2 = wrist + Vector2(-62, -40 + 34.0 * beat) * size
+	for i: int in 5:
+		var u: float = i / 4.0
+		var from: Vector2 = root.lerp(wrist, 1.0 - u * 0.8)
+		var to: Vector2 = tip.lerp(root + Vector2(-34, 4) * size, u)
+		_needle(from, to, (24.0 - i * 1.5) * size, Color(edge, alpha), 0.3)
+		_needle(from.lerp(to, 0.03), from.lerp(to, 0.95), (18.0 - i * 1.5) * size, Color(color if i % 2 == 0 else color.lerp(core, 0.35), alpha), 0.3)
+	_solid([root + Vector2(-9, 3) * size, root + Vector2(9, 2) * size, wrist + Vector2(3, 0), wrist + Vector2(-8, -3) * size], color, alpha)
 
 
 ## Owls glide in upright and facing the player, whichever way they travel.

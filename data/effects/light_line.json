@@ -31,7 +31,7 @@
     "gesture": "raise", "sound": "chime",
     "cast": [
       {"shape": "rays", "follow": true, "y": -60, "n": 10, "r": 100, "speed": 30, "life": 0.9, "c": "ffe07a"},
-      {"shape": "motes", "follow": true, "kind": "feather", "n": 8, "w": 110, "h": 120, "size": 9, "sink": true, "life": 1.1, "c": "ffffff", "edge": "c9a04a"},
+      {"shape": "motes", "follow": true, "kind": "glint", "n": 8, "w": 110, "h": 120, "size": 9, "sink": true, "life": 1.1, "c": "ffffff", "edge": "c9a04a"},
       {"shape": "halo", "follow": true, "r": 30, "y": -66, "w": 4, "life": 1.0, "c": "ffe07a", "edge": "a87a2c"}
     ],
     "aura": [
@@ -82,7 +82,7 @@
       {"shape": "ring", "r": 50, "w": 12, "life": 0.26, "c": "fff3c9"}
     ],
     "charged": [
-      {"shape": "wings", "r": 84, "life": 0.5, "c": "fff0b8", "edge": "c9943c", "follow": true},
+      {"shape": "rays", "follow": true, "n": 12, "r": 110, "life": 0.5, "c": "ffe9a0"},
       {"shape": "halo", "r": 26, "y": -62, "w": 4, "life": 0.5, "c": "ffe58a", "follow": true}
     ]
   },
@@ -177,7 +177,6 @@
   "first_morning": {
     "gesture": "raise", "sound": "choir", "darken": 3.2, "linger": 0.8, "spread": 0.12, "finish_at": 0.9, "finish_sound": "dawn_burst", "finish_shake": 20, "freeze": 0.05, "impact_sound": "impact_holy",
     "cast": [
-      {"shape": "wings", "follow": true, "r": 210, "y": -30, "life": 2.3, "c": "fffbe8", "edge": "c9a04a", "core": "ffffff"},
       {"shape": "halo", "follow": true, "y": -70, "r": 40, "w": 6, "life": 2.0, "c": "ffe9a0", "edge": "c9a04a", "core": "ffffff"},
       {"shape": "sigil", "on": "feet", "r": 320, "points": 12, "speed": 18, "life": 2.0, "c": "ffe9a0", "edge": "b98a3c"}
     ],
@@ -196,7 +195,7 @@
       {"shape": "pillar", "w": 340, "h": 520, "life": 0.9, "c": "fff0b8", "core": "ffffff"},
       {"shape": "ring", "y": -20, "r": 390, "sq": 0.32, "w": 34, "life": 0.7, "c": "fff6d0"},
       {"shape": "ring", "y": -20, "r": 300, "sq": 0.32, "w": 22, "delay": 0.14, "life": 0.7, "c": "ffe07a"},
-      {"shape": "motes", "y": -90, "kind": "feather", "n": 34, "w": 680, "h": 300, "size": 13, "sink": true, "life": 1.7, "c": "ffffff", "edge": "c9a04a"}
+      {"shape": "motes", "y": -90, "kind": "glint", "n": 34, "w": 680, "h": 300, "size": 13, "sink": true, "life": 1.7, "c": "ffffff", "edge": "c9a04a"}
     ],
     "impact": [
       {"shape": "pillar", "w": 40, "h": 190, "y": 24, "life": 0.4, "c": "fff8d8", "core": "ffffff"},
