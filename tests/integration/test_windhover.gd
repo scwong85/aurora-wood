@@ -274,6 +274,21 @@ func test_storm_front_is_another_skill_in_each_stance() -> void:
 
 # --- Skyreaver --------------------------------------------------------------------------------
 
+func test_the_windmate_looks_where_the_hero_looks() -> void:
+	await _hero("skyreaver", 100)
+	Game.hero.skills["windmate"] = 5
+	player.facing = -1
+	_cast("windmate")
+	await wait_process_frames(3)
+	var auras: BuffAuras = player.find_children("*", "BuffAuras", false, false)[0]
+	var falcon: Fx = auras._shown["windmate"][0]
+	for way: int in [-1, 1, -1]:
+		player.facing = way
+		await wait_process_frames(2)
+		assert_eq(signf(falcon.scale.x), float(way), "it faces the same way")
+		assert_eq(signf(falcon.position.x), float(-way), "and sits on the shoulder behind")
+
+
 func test_the_windmate_takes_the_other_stance() -> void:
 	await _hero("skyreaver", 100)
 	Game.hero.skills["windmate"] = 5

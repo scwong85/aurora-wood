@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.1
+
+- The Windmate looks the way you look, and sits on the shoulder behind you. The wind of Sprint, Quick Step and Haste turns with you too
+- The [play guide](docs/play-guide.md#classes) shows a portrait of every job, and says how each line plays, what it is best at and how hard it is
+
 ## 0.29.0
 
 - **Every line looks like itself.** All twelve lines were compared, and effects that several of them shared were redrawn. Damage and timing are the same
@@ -11,7 +16,6 @@
   - **Seraph:** more mint, less violet. Ten Thousand Feathers ends in a rain of fletchings
   - The star circle on the floor is left to magic and the moon, and sunrays to fire and light
   - Shadow Leap has a moon, Quick Step a breeze, Storm of Feathers leaves and wind
-- The [play guide](docs/play-guide.md#classes) shows a portrait of every job, and says how each line plays, what it is best at and how hard it is
 
 ## 0.28.1
 
