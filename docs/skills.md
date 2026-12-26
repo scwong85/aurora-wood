@@ -5,6 +5,8 @@ Every skill in the game, by class. This page is made from the game's own data by
 
 Level is the most points a skill takes. Mana and wait are at that level. Passive skills always work; everything else goes on a button.
 
+![The four first jobs](media/guide/portrait_first_jobs.jpg)
+
 ## Novice
 
 From level 1.
@@ -29,6 +31,8 @@ From level 10.
 | <img src="../assets/ui/skills/dash_guard.png" width="40"> | **Brace** | buff | 15 | 16 | 18.0 s | Plant your feet behind a wall of light. Much higher defense for a while. |
 
 ### Blademaster
+
+![Blademaster](media/guide/portrait_blademaster.jpg)
 
 From level 30. Follows Vanguard.
 
@@ -70,6 +74,8 @@ From level 90. Follows Sword Saint.
 
 ### Lancer
 
+![Lancer](media/guide/portrait_lancer.jpg)
+
 From level 30. Follows Vanguard.
 
 | | Skill | Kind | Level | Mana | Wait | What it does |
@@ -109,6 +115,8 @@ From level 90. Follows Dragoon.
 | <img src="../assets/ui/skills/endless_sky.png" width="40"> | **Endless Sky** | passive | 5 |  |  | Every dive that connects throws you back up, and height counts for more steps. |
 
 ### Crusher
+
+![Crusher](media/guide/portrait_crusher.jpg)
 
 From level 30. Follows Vanguard.
 
@@ -163,6 +171,8 @@ From level 10.
 
 ### Pyromancer
 
+![Pyromancer](media/guide/portrait_pyromancer.jpg)
+
 From level 30. Follows Spellweaver.
 
 | | Skill | Kind | Level | Mana | Wait | What it does |
@@ -203,6 +213,8 @@ From level 90. Follows Emberlord.
 
 ### Frostcaller
 
+![Frostcaller](media/guide/portrait_frostcaller.jpg)
+
 From level 30. Follows Spellweaver.
 
 | | Skill | Kind | Level | Mana | Wait | What it does |
@@ -242,6 +254,8 @@ From level 90. Follows Stormsage.
 | <img src="../assets/ui/skills/splinters.png" width="40"> | **Splinters** | passive | 5 |  |  | Shards of a shattered enemy chill others deeply, and every shatter brings Skybreak closer. |
 
 ### Cleric
+
+![Cleric](media/guide/portrait_cleric.jpg)
 
 From level 30. Follows Spellweaver.
 
@@ -296,6 +310,8 @@ From level 10.
 
 ### Hunter
 
+![Hunter](media/guide/portrait_hunter.jpg)
+
 From level 30. Follows Ranger.
 
 | | Skill | Kind | Level | Mana | Wait | What it does |
@@ -336,6 +352,8 @@ From level 90. Follows Wildwarden.
 
 ### Marksman
 
+![Marksman](media/guide/portrait_marksman.jpg)
+
 From level 30. Follows Ranger.
 
 | | Skill | Kind | Level | Mana | Wait | What it does |
@@ -375,6 +393,8 @@ From level 90. Follows Hawkshot.
 | <img src="../assets/ui/skills/unblinking.png" width="40"> | **Unblinking** | passive | 5 |  |  | You keep your aim after a shot and on the move, and carry more bolts. |
 
 ### Fletcher
+
+![Fletcher](media/guide/portrait_fletcher.jpg)
 
 From level 30. Follows Ranger.
 
@@ -430,6 +450,8 @@ From level 10.
 
 ### Nightblade
 
+![Nightblade](media/guide/portrait_nightblade.jpg)
+
 From level 30. Follows Shade.
 
 | | Skill | Kind | Level | Mana | Wait | What it does |
@@ -470,6 +492,8 @@ From level 90. Follows Moonshade.
 
 ### Duelist
 
+![Duelist](media/guide/portrait_duelist.jpg)
+
 From level 30. Follows Shade.
 
 | | Skill | Kind | Level | Mana | Wait | What it does |
@@ -509,6 +533,8 @@ From level 90. Follows Phantom.
 | <img src="../assets/ui/skills/afterimage.png" width="40"> | **Afterimage** | passive | 5 |  |  | After stepping behind an enemy, your next strike is 10% stronger per level and earns one more combo point. |
 
 ### Windhover
+
+![Windhover](media/guide/portrait_windhover.jpg)
 
 From level 30. Follows Shade.
 

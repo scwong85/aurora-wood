@@ -37,11 +37,12 @@ func _write_skills() -> void:
 	var lines: PackedStringArray = ["# All skills", "",
 		"Every skill in the game, by class. This page is made from the game's own data by `tools/guide.sh`. How to use them well is in the",
 		"[play guide](play-guide.md#classes).", "",
-		"Level is the most points a skill takes. Mana and wait are at that level. Passive skills always work; everything else goes on a button.", ""]
+		"Level is the most points a skill takes. Mana and wait are at that level. Passive skills always work; everything else goes on a button.", "",
+		"![The four first jobs](media/guide/portrait_first_jobs.jpg)", ""]
 	for id: String in _in_order(""):
 		var def: Dictionary = _db.classes[id]
 		lines.append_array(["%s %s" % ["###" if int(def["tier"]) > 1 else "##", def["name"]], "",
-			"From level %d.%s" % [int(def["level"]), "" if int(def["tier"]) < 2 else " Follows %s." % _db.classes[def["from"]]["name"]], "",
+			("" if int(def["tier"]) != 2 else "![%s](media/guide/portrait_%s.jpg)\n\n" % [def["name"], id]) + "From level %d.%s" % [int(def["level"]), "" if int(def["tier"]) < 2 else " Follows %s." % _db.classes[def["from"]]["name"]], "",
 			"| | Skill | Kind | Level | Mana | Wait | What it does |", "| --- | --- | --- | --- | --- | --- | --- |"])
 		for skill: Dictionary in _db.skills.values():
 			if skill["class"] == id:

@@ -35,4 +35,4 @@ Works with keyboard, gamepad or touch, with text sizes, colour-blind friendly co
 
 **Images:** `docs/media/title.png`, `docs/media/village.png`, `docs/media/meadow.gif`, `docs/media/boss.gif`,
 `docs/media/fen.png`, `docs/media/throne.png`, `docs/media/oasis.png`, `docs/media/observatory.png`,
-`docs/media/firstlight.png`, `docs/media/antler_crown.png`, `docs/media/guide/harbor.jpg`, `docs/media/guide/lethea.jpg`, `docs/media/touch.png`
+`docs/media/firstlight.png`, `docs/media/antler_crown.png`, `docs/media/guide/portrait_classes.jpg`, `docs/media/guide/portrait_first_jobs.jpg`, `docs/media/guide/harbor.jpg`, `docs/media/guide/lethea.jpg`, `docs/media/touch.png`

@@ -93,7 +93,9 @@ is always in town. `tests/unit/test_dungeon.gd` checks that 60 seeds can be cros
 
 ## Play guide
 
-`tools/guide.sh` makes `docs/skills.md` and the pictures of the guide again. Run it after changing skills or windows. `coop.jpg`,
+`tools/guide.sh` makes `docs/skills.md` and the pictures of the guide again. Run it after changing skills, windows or
+gear. `tools/portraits.gd` (`tools/guide.sh portraits`) makes the portraits: one entry in `LINES` for each line, with its look, poses and effects.
+A new line needs one there, one in `SHOTS` of `tools/guide.gd` and a section in the guide. `coop.jpg`,
 `party.jpg`, `together.jpg`, `friends_map.jpg` and `field.jpg` are made by hand.
 
 ## Touch and accessibility

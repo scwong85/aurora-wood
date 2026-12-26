@@ -113,7 +113,26 @@ An Antidote or Clear Tonic helps when it is you.
 
 ## Classes
 
-Each second job has its own rhythm, shown by the gauge under your health. Third and fourth jobs add to it.
+You choose a first job at level 10. Each of the four has three lines, and you choose yours at level 30. After that the line goes on
+at level 60 and at level 90, each time after a trial with Isolde.
+
+### The four first jobs
+
+![Vanguard, Spellweaver, Ranger and Shade](media/guide/portrait_first_jobs.jpg)
+
+| | Plays like | Start with |
+| --- | --- | --- |
+| **Vanguard** | Up close with sword, axe, spear or mace. The most health, and Brace when it gets rough | Slash Burst for groups, Power Strike for one |
+| **Spellweaver** | From the middle distance with wand or staff. Mana is your second health bar with Barrier | Arcane Bolt through two, Ember Burst when they surround you |
+| **Ranger** | From far away with bow or crossbow. Shoot, step back, shoot | Double Shot, and Frost Arrow to slow them down |
+| **Shade** | Quick and hard to hit, with claw or dagger. Shadow Step goes through danger | Triple Throw from afar, Venom Edge up close |
+
+### The twelve lines
+
+![All twelve lines at level 90](media/guide/portrait_classes.jpg)
+
+Each line has its own rhythm, shown by the gauge under your health. The portraits below show every job in gear of its level. At level 90 they
+wear the [class set](#class-sets) of their line, which you can craft or find at level 100.
 
 | First job | Second, third and fourth job | Main stat | Weapon | Plays like |
 | --- | --- | --- | --- | --- |
@@ -130,7 +149,31 @@ Each second job has its own rhythm, shown by the gauge under your health. Third 
 | Shade | Duelist, Phantom, Wraithdancer | LUK | Dagger | Always behind them |
 | Shade | Windhover, Galewing, Skyreaver | LUK | Dagger | Dash through, turn, send slashes back |
 
+**Not sure?** For a first hero, take the Hunter, the Cleric or the Frostcaller. For friends, the Cleric. For bosses, the Duelist or the Blademaster.
+For big groups, the Marksman, the Fletcher or the Pyromancer. For something that needs practice, the Lancer, the Nightblade or the Duelist.
+
+**Two lines with a dagger.** Both step through enemies, so they feel close at level 30. This is what sets them apart:
+
+| | Duelist | Windhover |
+| --- | --- | --- |
+| Looks for | One enemy, and the back of it | A whole line of enemies |
+| Steps through | One, and stops right behind | Everyone ahead, and comes out on the other side |
+| Then | Stays there and stabs | Turns, and throws slashes from a distance |
+| Range | Arm's length, always | Close in Stoop, far in Hover |
+| At level 60 | Vanishes, and strikes from hiding | Every cut lands a second time |
+| At level 90 | Dances from back to back | Fights in both stances at once, with a falcon |
+
 ### Blademaster, Sword Saint, Blade Sovereign
+
+![Blademaster, Sword Saint and Blade Sovereign](media/guide/portrait_blademaster.jpg)
+
+You stand your ground and wait. The enemy strikes, you parry, and the answer is one deep cut. It is the calmest line, and the one that rewards watching.
+
+| Blademaster, level 30 | Sword Saint, level 60 | Blade Sovereign, level 90 |
+| --- | --- | --- |
+| Parry and spend Edge | Perfect Draw: five Edge in a single stroke | Heaven Cleave and a garden of a thousand swords |
+
+**Best at:** Bosses and single duels. **Watch out for:** large groups, until Sword Storm and Crescent Wave are strong. **To learn:** medium.
 
 ![Thousand Swords](media/guide/blade_sovereign.jpg)
 
@@ -144,6 +187,16 @@ and shots fly back.
 - Too much at once? Steel Mirror parries from every side
 
 ### Lancer, Dragoon, Wyrmlord
+
+![Lancer, Dragoon and Wyrmlord](media/guide/portrait_lancer.jpg)
+
+The ground is where you land for a moment between two jumps. Rise, thrust at the top, dive, and the dive throws you up again.
+
+| Lancer, level 30 | Dragoon, level 60 | Wyrmlord, level 90 |
+| --- | --- | --- |
+| Vault and Piercing Dive | Wyvern Lift and Heavenfall, higher and deeper | Wyrm Breath from the air, and Dragonfall |
+
+**Best at:** Jumping over danger, and heavy hits from above. **Watch out for:** groups at first, and low ceilings. **To learn:** hard.
 
 ![Wyrm Breath](media/guide/wyrmlord.jpg)
 
@@ -160,6 +213,16 @@ you safe for a moment. The gauge says "Dive!" when you are high enough and a div
 
 ### Crusher, Earthbreaker, Titan
 
+![Crusher, Earthbreaker and Titan](media/guide/portrait_crusher.jpg)
+
+Slow and heavy. You hold a blow while they hit you, let go, and the ground answers. Your own rock pillars are walls first and ammunition later.
+
+| Crusher, level 30 | Earthbreaker, level 60 | Titan, level 90 |
+| --- | --- | --- |
+| Charge, raise a pillar, shatter it | Stone Garden and Fault Line, three pillars at once | Avalanche raises five, World's End shatters them all |
+
+**Best at:** Shrugging off hits, and blocking monsters and shots. **Watch out for:** speed: every big blow has to be held first. **To learn:** medium.
+
 ![Avalanche](media/guide/titan.jpg)
 
 **Gauge: Force.** Hold a skill to charge it. You shrug off hits meanwhile. A full Ground Slam raises a rock pillar that stops monsters and
@@ -172,6 +235,16 @@ shots.
 
 ### Pyromancer, Emberlord, Sunheart
 
+![Pyromancer, Emberlord and Sunheart](media/guide/portrait_pyromancer.jpg)
+
+You play against your own temperature. The hotter you are, the harder you hit, and one spell too many burns you. Set them alight, blow them up, let the Heat out.
+
+| Pyromancer, level 30 | Emberlord, level 60 | Sunheart, level 90 |
+| --- | --- | --- |
+| Burn, Detonate, Vent | Chain Fire carries the flames on, Phoenix lets them out | Burning Sky, and a Second Sun |
+
+**Best at:** Groups that stand close together. **Watch out for:** your own Heat, and long fights with one enemy. **To learn:** medium.
+
 ![Burning Sky](media/guide/sunheart.jpg)
 
 **Gauge: Heat.** Each fire spell adds Heat and makes you stronger. At full Heat, casting burns you.
@@ -182,6 +255,16 @@ shots.
 - **Level 90:** Burning Sky, Detonate while it rains, Second Sun at full Heat
 
 ### Frostcaller, Stormsage, Stormcrown
+
+![Frostcaller, Stormsage and Stormcrown](media/guide/portrait_frostcaller.jpg)
+
+Two steps, again and again: ice until they stand still, lightning until they break. The shards hit everyone near, so the second step is the good one.
+
+| Frostcaller, level 30 | Stormsage, level 60 | Stormcrown, level 90 |
+| --- | --- | --- |
+| Freeze, then shatter | Thunder Web and Skybreak | Absolute Zero and a storm as wide as the screen |
+
+**Best at:** Groups, and keeping everybody where they are. **Watch out for:** bosses, which turn brittle but never freeze. **To learn:** easy.
 
 ![Worldstorm](media/guide/stormcrown.jpg)
 
@@ -194,6 +277,16 @@ shots.
 - Bosses do not freeze, but turn brittle: keep them there
 
 ### Cleric, Lightbringer, Dawnkeeper
+
+![Cleric, Lightbringer and Dawnkeeper](media/guide/portrait_cleric.jpg)
+
+You choose a place and it becomes yours. On holy ground you heal, too much healing becomes a shield, and the shield makes you strong.
+
+| Cleric, level 30 | Lightbringer, level 60 | Dawnkeeper, level 90 |
+| --- | --- | --- |
+| Sanctuary, Mend and Judgement | Hallowed Ground and the Choir of Dawn | Sunspear heals as it hits, First Morning saves the day |
+
+**Best at:** Staying alive, and keeping friends alive. **Watch out for:** quick kills on one enemy. **To learn:** easy.
 
 ![Sunspear](media/guide/dawnkeeper.jpg)
 
@@ -208,6 +301,16 @@ shots.
 
 ### Hunter, Wildwarden, Wildheart
 
+![Hunter, Wildwarden and Wildheart](media/guide/portrait_hunter.jpg)
+
+You are never alone. Point at someone, walk backwards and shoot, and the pack does the rest. More animals join as you grow.
+
+| Hunter, level 30 | Wildwarden, level 60 | Wildheart, level 90 |
+| --- | --- | --- |
+| A wolf, and Mark Prey | An owl, and Wild Hunt | A white wolf, and the Heart of the Wood |
+
+**Best at:** Fighting while you walk, and groups on the way to level 60. **Watch out for:** orders: a pack without a mark runs everywhere. **To learn:** easy.
+
 ![Heart of the Wood](media/guide/wildheart.jpg)
 
 **Gauge: Pack Order.** Your wolf, and later an owl and a white wolf, fight beside you. Hunt makes them attack everything. Guard keeps them
@@ -221,6 +324,16 @@ close and protects you.
 
 ### Marksman, Hawkshot, Starpiercer
 
+![Marksman, Hawkshot and Starpiercer](media/guide/portrait_marksman.jpg)
+
+The one who stands still. Take aim, count five bolts, make the last one hurt, roll away and start again.
+
+| Marksman, level 30 | Hawkshot, level 60 | Starpiercer, level 90 |
+| --- | --- | --- |
+| Aim, Steady Shot and Tumble | Comet Bolt and Skyfall Bolt | Falling Star, and One Shot |
+
+**Best at:** Lines of enemies from very far away. **Watch out for:** anyone who gets close, and moving while you aim. **To learn:** medium.
+
 ![Falling Star](media/guide/starpiercer.jpg)
 
 **Gauge: Bolts.** Stand still until it says Aimed. You have five bolts and the last one is heavy. Tumble reloads at once.
@@ -232,6 +345,16 @@ close and protects you.
 - Stay far away. Long Watch and Far Sight reward it
 
 ### Fletcher, Arrowwing, Seraph
+
+![Fletcher, Arrowwing and Seraph](media/guide/portrait_fletcher.jpg)
+
+Your arrows float with you and work by themselves. How they float is your choice: to guard, to shoot along or to pierce. When all are there, they become wings.
+
+| Fletcher, level 30 | Arrowwing, level 60 | Seraph, level 90 |
+| --- | --- | --- |
+| Three formations, Release and one pair of wings | Two pairs, and two formations at once | Three pairs, Constellation and Ten Thousand Feathers |
+
+**Best at:** Groups, and staying out of reach on wings. **Watch out for:** one tough enemy, and the time between two flights. **To learn:** medium.
 
 ![Ten Thousand Feathers](media/guide/seraph.jpg)
 
@@ -256,6 +379,16 @@ Formation changes how they float. Hold up for the Halo or down for the Spear.
 
 ### Nightblade, Moonshade, Nightweaver
 
+![Nightblade, Moonshade and Nightweaver](media/guide/portrait_nightblade.jpg)
+
+There are two of you. What you throw, your shadow throws, and everything flies back. The best place is always the other side of them.
+
+| Nightblade, level 30 | Moonshade, level 60 | Nightweaver, level 90 |
+| --- | --- | --- |
+| Shadow Twin, and stars that come back | Moonlit Step and Eclipse Storm | Black Moon pulls them in, Crossing Blades cuts them |
+
+**Best at:** Enemies between you and your shadow, many or one. **Watch out for:** fighting without a shadow, or on the wrong side of it. **To learn:** hard.
+
 ![Black Moon](media/guide/nightweaver.jpg)
 
 **Gauge: Moons.** Stars come back and cut again. Catch them to gather Moons. Shadow Twin leaves a shadow that throws what you throw.
@@ -267,6 +400,16 @@ Formation changes how they float. Hold up for the Halo or down for the Spear.
 
 ### Duelist, Phantom, Wraithdancer
 
+![Duelist, Phantom and Wraithdancer](media/guide/portrait_duelist.jpg)
+
+It is personal. Pick one enemy, stay behind that back, build a combo with quick stabs and end it with a finisher at arm's length.
+
+| Duelist, level 30 | Phantom, level 60 | Wraithdancer, level 90 |
+| --- | --- | --- |
+| Slip Through, Flurry and Thousand Cuts | Vanish, and the Last Waltz | Danse Macabre from back to back, and the Final Curtain |
+
+**Best at:** One enemy, more than any other line. **Watch out for:** groups, and enemies that keep turning round. **To learn:** hard.
+
 ![Danse Macabre](media/guide/wraithdancer.jpg)
 
 **Gauge: Combo.** Hits from behind are stronger and give two points. Finishers spend them.
@@ -277,6 +420,16 @@ Formation changes how they float. Hold up for the Halo or down for the Spear.
 - **Level 90:** Danse Macabre through the crowd, Last Waltz, Final Curtain, which fills the combo, and Last Waltz again
 
 ### Windhover, Galewing, Skyreaver
+
+![Windhover, Galewing and Skyreaver](media/guide/portrait_windhover.jpg)
+
+A tide: in through the whole crowd, and then back out as flying slashes. You never aim at a back and never stand still, you only choose the moment to turn.
+
+| Windhover, level 30 | Galewing, level 60 | Skyreaver, level 90 |
+| --- | --- | --- |
+| Stoop, Hover and Turn the Wind | Every cut lands twice, and Storm Front is another skill in each stance | A Windmate in the other stance, and Open Sky, which is both |
+
+**Best at:** Crowds in a line, and strong single hits up close. **Watch out for:** running out of Wind in the wrong stance. **To learn:** medium.
 
 ![Open Sky](media/guide/skyreaver.jpg)
 

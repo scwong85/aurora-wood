@@ -72,33 +72,29 @@ level 90, is behind the next one: the Hall of Tomorrows.
 | Shade | Duelist | Phantom | Wraithdancer |
 | Shade | Windhover | Galewing | Skyreaver |
 
+![All twelve lines at level 90](docs/media/guide/portrait_classes.jpg)
+
 Each third job adds six skills, one of them a signature skill. Each fourth job adds five: among them a passive skill that
 changes how the line plays, and an ultimate you can use once a minute. Every line has its own way of fighting, and its own gauge
 under the health bar:
 
-- **Blademaster, Sword Saint**: use Parry just before a hit lands. You take no damage, strike back and gain Edge, shown as
-  swords under the health bar. Then spend it with Edge Cut or Perfect Draw.
-- **Hunter, Wildwarden**: a wolf, and later an owl, fight at your side. Hold the attack key and walk back while you shoot.
-  Pack Order switches the animals between hunting and guarding, and Mark Prey tells them whom to attack first.
-- **Fletcher, Arrowwing**: arrows float around you in one of three formations. Release fires them all, and Ascend turns them into
-  wings that last until the last feather is gone.
-- **Lancer, Dragoon**: fight in the air. Leap with Vault, then use Piercing Dive: the further you fall, the harder it hits,
-  and hitting an enemy throws you back up with Vault ready again. The gauge says "Dive!" when it is time.
-- **Crusher, Earthbreaker**: hold a skill key to charge the blow while you shrug off hits. A full charge raises a pillar of
-  rock that stops monsters and their shots. Fault Line and Bull Rush shatter pillars for more damage.
-- **Pyromancer, Emberlord**: every fire spell builds Heat and makes you stronger, but at full Heat casting burns you. Set
-  enemies alight, blow them all up with Detonate, and let the Heat out with Vent, Phoenix or Supernova.
-- **Frostcaller, Stormsage**: ice piles Chill on enemies, and five layers freeze them. Lightning then shatters them, and
-  the shards hit everyone near. Bosses do not stop, but turn brittle.
-- **Cleric, Lightbringer**: healing beyond full health becomes a shield of Light that makes you stronger. Fight on your holy
-  ground, jump back to it with Light Step, or throw the whole shield at one enemy with Judgement.
-- **Marksman, Hawkshot**: stand still to take aim. You have five bolts and the last one is heavy; Tumble reloads at once.
-- **Nightblade, Moonshade**: stars come back and cut again, and catching them gathers Moons. Shadow Twin leaves a shadow
-  that throws what you throw. Press it again to change places.
-- **Duelist, Phantom**: Slip Through puts you behind the enemy ahead. Hits from behind are stronger and give two combo
-  points; finishers spend them. Vanish hides you until your next strike.
-- **Windhover, Galewing**: two stances. In Stoop, with teal wind around you, attacks dash through enemies and gather Wind. In
-  Hover, before a golden weather vane, they spend it on slashes that fly through the whole line. Turn the Wind changes between them.
+| Line | How it plays | Best at |
+| --- | --- | --- |
+| **Blademaster, Sword Saint, Blade Sovereign** | Parry just before a hit lands, gain Edge, and spend it in one deep cut | Bosses and single duels |
+| **Lancer, Dragoon, Wyrmlord** | Leap, thrust and dive. The further you fall, the harder it hits, and a hit throws you up again | Jumping over danger, and heavy hits from above |
+| **Crusher, Earthbreaker, Titan** | Hold a blow while you shrug off hits, raise rock pillars and shatter them | Shrugging off hits, and blocking monsters and shots |
+| **Pyromancer, Emberlord, Sunheart** | Build Heat, set them alight, blow them up, and let the Heat out before it burns you | Groups that stand close together |
+| **Frostcaller, Stormsage, Stormcrown** | Five layers of ice freeze them, lightning shatters them, and the shards hit everyone near | Groups, and keeping everybody where they are |
+| **Cleric, Lightbringer, Dawnkeeper** | Fight on your own holy ground. Healing beyond full health becomes a shield that makes you stronger | Staying alive, and keeping friends alive |
+| **Hunter, Wildwarden, Wildheart** | Walk and shoot while a wolf, an owl and a white wolf hunt what you mark | Fighting while you walk, and groups on the way to level 60 |
+| **Marksman, Hawkshot, Starpiercer** | Stand still, aim, and make the last of five bolts count. Tumble reloads | Lines of enemies from very far away |
+| **Fletcher, Arrowwing, Seraph** | Arrows float around you in one of three formations, and become wings when you have them all | Groups, and staying out of reach on wings |
+| **Nightblade, Moonshade, Nightweaver** | Stars come back and cut again, and your shadow throws what you throw | Enemies between you and your shadow, many or one |
+| **Duelist, Phantom, Wraithdancer** | Slip behind one enemy, build a combo with quick stabs, and finish it | One enemy, more than any other line |
+| **Windhover, Galewing, Skyreaver** | Dash through the whole crowd for Wind, turn, and send it back as flying slashes | Crowds in a line, and strong single hits up close |
+
+Portraits of every job, combos for each level and tips are in the [play guide](docs/play-guide.md#classes), and every skill is in the
+[skill list](docs/skills.md).
 
 ## Getting around
 

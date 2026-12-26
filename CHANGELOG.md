@@ -11,6 +11,7 @@
   - **Seraph:** more mint, less violet. Ten Thousand Feathers ends in a rain of fletchings
   - The star circle on the floor is left to magic and the moon, and sunrays to fire and light
   - Shadow Leap has a moon, Quick Step a breeze, Storm of Feathers leaves and wind
+- The [play guide](docs/play-guide.md#classes) shows a portrait of every job, and says how each line plays, what it is best at and how hard it is
 
 ## 0.28.1
 
