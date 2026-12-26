@@ -21,7 +21,6 @@ const PASS_TIME: float = 0.19
 var open: bool = false
 var both: float = 0.0  # seconds left with both stances at once
 var _fresh: float = 0.0
-var _later: Array[Dictionary] = []  # cuts still to come: {"time", "run"}
 var _passes: int = 0
 var _pass_spec: Dictionary = {}
 var _pass_time: float = 0.0
@@ -70,20 +69,12 @@ func tick(delta: float) -> void:
 	both = maxf(0.0, both - delta)
 	_fresh = maxf(0.0, _fresh - delta)
 	show_stance(player.doll, job, DB.item(str(Game.hero.equipment.get("weapon", {}).get("id", ""))), open, both > 0.0)
-	for cut: Dictionary in _later.duplicate():
-		cut["time"] = float(cut["time"]) - delta
-		if float(cut["time"]) <= 0.0:
-			_later.erase(cut)
-			(cut["run"] as Callable).call()
+	_run_later(delta)
 	if _passes > 0:
 		_storm_on(delta)
 	# Hovering: falls slowly while cutting.
 	if open and player.attack_lock > 0.0 and not player.is_on_floor() and not player.is_climbing() and not player.swims():
 		player.velocity.y = minf(player.velocity.y, FLOAT_FALL)
-
-
-func _soon(time: float, run: Callable) -> void:
-	_later.append({"time": time, "run": run})
 
 
 # --- Turning and moving -----------------------------------------------------------------------

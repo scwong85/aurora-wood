@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.28.0
+
+- **A third way for the Ranger: Fletcher, Arrowwing and Seraph.** Now every class has three. Arrows float around you, and you fight with them
+  - **Three formations.** The Halo circles you and takes hits, the Fan shoots along with you, the Spear lends your shots its point. Release fires all
+    arrows, as a ring, one for each enemy, or as one giant arrow
+  - **Ascend** turns the arrows into wings. Glide, jump again in the air, and shoot feathers, until the last one is gone. One pair at level 30, two at
+    level 60, three at level 90
+  - **Arrowwing**, level 60: with four wings two formations work at once. Prism Shot breaks in three, Arrowfall rains in the shape of your formation,
+    and Guardian Quill shields the whole party
+  - **Seraph**, level 90: Constellation hangs stars in the air with beams between them, and Ten Thousand Feathers opens the sky and gives you your wings
+  - **Skyfletch Set** at level 100, to craft or to find. Its fourth piece lets winged shots keep their feather now and then
+
 ## 0.27.0
 
 - **The Windhover line is complete.** Every Shade can now choose it at level 30, next to Nightblade and Duelist

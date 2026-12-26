@@ -125,6 +125,7 @@ Each second job has its own rhythm, shown by the gauge under your health. Third 
 | Spellweaver | Cleric, Lightbringer, Dawnkeeper | INT | Wand, staff | Shields and holy ground |
 | Ranger | Hunter, Wildwarden, Wildheart | DEX | Bow | A pack that does as you say |
 | Ranger | Marksman, Hawkshot, Starpiercer | DEX | Crossbow | Stand still, aim, five bolts |
+| Ranger | Fletcher, Arrowwing, Seraph | DEX | Bow | Floating arrows that become wings |
 | Shade | Nightblade, Moonshade, Nightweaver | LUK | Claw | Two of you throwing stars |
 | Shade | Duelist, Phantom, Wraithdancer | LUK | Dagger | Always behind them |
 | Shade | Windhover, Galewing, Skyreaver | LUK | Dagger | Dash through, turn, send slashes back |
@@ -229,6 +230,29 @@ close and protects you.
 - **Level 60:** Comet Bolt down a line. Skyfall Bolt loads the crossbow by itself, so use it when empty
 - **Level 90:** Falling Star needs no bolt: use it while you reload. One Shot is always aimed
 - Stay far away. Long Watch and Far Sight reward it
+
+### Fletcher, Arrowwing, Seraph
+
+![Ten Thousand Feathers](media/guide/seraph.jpg)
+
+**Gauge: Arrows.** Six of them float around you, eight at level 60 and twelve at level 90. They come back with time, and sooner while your shots hit.
+Formation changes how they float. Hold up for the Halo or down for the Spear.
+
+| | While they float | Release |
+| --- | --- | --- |
+| Halo, around you | Now and then an arrow takes a whole hit for you | A ring that throws enemies back |
+| Fan, behind you | One shoots along with every attack | Every arrow finds its own enemy |
+| Spear, above your shoulder | Your shots reach three more enemies, hit harder and crit more | One giant arrow |
+
+- **Ascend** needs all your arrows. They become your wings: glide with jump held, jump once more in the air, and shoot two feathers with every attack.
+  Each feather lasts two attacks, and the wings are gone with the last one
+- **Bread and butter:** Ascend as soon as you can, hold Twinflight and walk. Between two flights, Release and let the arrows come back
+- **Last feathers:** Release them before they are gone. From the wings they hit harder
+- **Featherstep** leaves an arrow in the ground, so step away through a crowd
+- **Level 60:** with four wings your last two formations work at once. Fan and Spear for a fight, Halo and Spear for a boss that hits hard. Arrowfall
+  rains in the shape of your formation and keeps your arrows. Guardian Quill shields you and friends nearby
+- **Level 90:** with Everplume every hit puts part of a feather back. Constellation where they stand, then Ten Thousand Feathers when your wings are gone,
+  because it gives them back
 
 ### Nightblade, Moonshade, Nightweaver
 

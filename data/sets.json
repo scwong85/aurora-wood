@@ -232,6 +232,17 @@
       "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
     }
   },
+  "skyfletch": {
+    "name": "Skyfletch Set",
+    "job": "fletcher",
+    "pieces": ["skyfletch_hat", "skyfletch_top", "skyfletch_trousers", "skyfletch_boots", "skyfletch_gloves"],
+    "bonus": {
+      "2": {"dex": 40, "str": 20, "hp_pct": 8},
+      "3": {"wa": 45, "ma": 45, "crit_rate": 6},
+      "4": {"feather_luck": 40},
+      "5": {"final_attack": 12, "crit_damage": 35, "attack_speed": 5}
+    }
+  },
   "homecoming": {
     "name": "Homecoming Set",
     "pieces": ["undertow_earring", "promise_ring", "homelight_pendant", "sailcloth_mantle"],

@@ -33,8 +33,8 @@ func test_spread_hits_all_land() -> void:
 		for id: String in Game.hero.skills:
 			if DB.skills[id].get("kind", "") == "dance":
 				continue  # moves from one enemy to the next; see test_fourth_jobs
-			if DB.skills[id]["type"] == "passive":
-				continue
+			if DB.skills[id]["type"] == "passive" or id == "featherstep":
+				continue  # the arrow of Featherstep waits for an enemy; see test_fletcher
 			var look: Dictionary = DB.effects.get(id, {})
 			if done.has(id) or not (look.has("spread") or look.has("linger")) or not DB.skills[id].has("hits"):
 				continue
@@ -52,7 +52,7 @@ func _count_hits(id: String, apart: bool) -> void:
 	var numbers: int = 0
 	Game.hero.mp = 9999
 	Game.hero.stats["dex"] = 9999
-	if DB.skills[id]["type"] == "stance":
+	if DB.skills[id]["type"] == "stance" or DB.skills[id].get("kind", "") == "release":
 		player.gauge.gain(99)  # the cut of a turn needs full Wind
 	assert_true(SkillCaster.cast(player, id, true), id)
 	for pet: Variant in player.pack.pets.values():

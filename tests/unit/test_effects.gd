@@ -2,7 +2,7 @@ extends GutTest
 ## Skill looks are data, so this checks that the data is complete and that no two skills look alike.
 
 const PARTS: Array = ["cast", "strike", "impact", "shot", "field", "tick", "aura", "finish", "answer", "charged", "land",
-	"gather", "stand", "rise", "burst", "frozen", "shatter", "shield", "echo", "hover", "stoop"]
+	"gather", "stand", "rise", "burst", "frozen", "shatter", "shield", "echo", "hover", "stoop", "halo", "fan", "spear", "fold", "hop"]
 
 
 func _entries() -> Dictionary:

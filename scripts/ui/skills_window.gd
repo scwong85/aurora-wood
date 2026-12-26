@@ -157,7 +157,7 @@ static func describe(skill: Dictionary, level: int) -> String:
 		"final_attack": "% chance of an extra hit", "coin_find": "% coins from monsters",
 		"edge_power": "%% damage for each %s" % _pip(skill), "pillar_power": "% shattered pillar damage",
 		"shatter_power": "% shatter damage", "far_power": "% damage to far enemies", "shadow_power": "% shadow strength", "back_power": "% backstab damage",
-		"turn_power": "% damage after a turn",
+		"turn_power": "% damage after a turn", "arrow_power": "% damage of floating arrows",
 		"parry_heal": "% HP on a parry", "pet_damage": "% pet damage", "gauge_bonus": "more %s at most" % _pip(skill),
 	}
 	for key: String in stats:
@@ -177,6 +177,16 @@ static func describe(skill: Dictionary, level: int) -> String:
 		parts.append("a second cut with %d%%" % int(skill["echo"]))
 	if skill.has("share"):
 		parts.append("%d%% of your damage" % int(Scaling.value(skill["share"], level)))
+	if skill.get("kind", "") == "release":
+		parts.append("for each arrow")
+	if skill.has("along"):
+		parts.append("Halo: a block every %.1fs. Fan: %d%% of each attack again. Spear: +%d%% critical rate and +%d%% critical damage" % [Scaling.value(skill["block"], level), int(Scaling.value(skill["along"], level)), int(Scaling.value(skill["point"], level)), int(Scaling.value(skill["point"], level)) * 2])
+	if skill.has("per_arrow"):
+		parts.append("+%d%% for each arrow around you" % int(skill["per_arrow"]))
+	if skill.has("split"):
+		parts.append("two side arrows with %d%%" % int(skill["split"]))
+	if skill.has("ascends"):
+		parts.append("gives you wings")
 	if skill.has("both"):
 		parts.append("both stances for %.1fs" % Scaling.value(skill["both"], level))
 	if skill.has("spends"):

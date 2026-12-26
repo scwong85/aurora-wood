@@ -431,7 +431,7 @@ func test_every_line_has_its_own_gauge_or_pack_and_one_buff() -> void:
 			for skill: Dictionary in DB.skills_for(owner_id):
 				buffs += int(skill["type"] == "buff")
 		assert_lte(buffs, 1, job + " keeps at most one buff to renew")
-	assert_eq(names.size(), 11)
+	assert_eq(names.size(), 12)
 
 
 func test_changing_job_changes_the_style() -> void:

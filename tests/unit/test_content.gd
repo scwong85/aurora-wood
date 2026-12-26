@@ -141,7 +141,7 @@ func test_third_job_balance_curve() -> void:
 
 ## Third jobs: one per second job, one signature skill, more to learn than points to spend.
 func test_third_jobs() -> void:
-	assert_eq(_jobs(3).size(), 11)
+	assert_eq(_jobs(3).size(), 12)
 	var seconds: Dictionary = {}
 	for job: String in _jobs(3):
 		seconds[DB.classes[job]["from"]] = true
@@ -158,7 +158,7 @@ func test_third_jobs() -> void:
 			assert_true(ResourceLoader.exists("res://assets/ui/icons/%s.png" % skill["icon"]), skill["id"])
 		assert_gt(points, 91, job)
 		assert_eq(signatures, 1, job)
-	assert_eq(seconds.size(), 11, "every second job leads somewhere")
+	assert_eq(seconds.size(), 12, "every second job leads somewhere")
 
 
 ## Level 100 should take some 10 to 15 hours of play, so gear hunting becomes the long game. Two thirds is fighting, at 25 kills a minute.
@@ -196,7 +196,7 @@ func test_fourth_job_balance_curve() -> void:
 
 ## Fourth jobs: five skills each. A stronger main attack, a mastery, a second tool, a rule change and an ultimate.
 func test_fourth_jobs() -> void:
-	assert_eq(_jobs(4).size(), 11)
+	assert_eq(_jobs(4).size(), 12)
 	var thirds: Dictionary = {}
 	for job: String in _jobs(4):
 		var from: String = DB.classes[job]["from"]
@@ -220,7 +220,7 @@ func test_fourth_jobs() -> void:
 		assert_eq(points, 40, job + " cannot learn everything by level 100")
 		assert_eq(ultimates.size(), 1, job)
 		assert_gt(_worth(_first_attack(job), 1), _worth(_first_attack(from), 20), job + " starts above its third job")
-	assert_eq(thirds.size(), 11, "every third job leads somewhere")
+	assert_eq(thirds.size(), 12, "every third job leads somewhere")
 
 
 func _worth(id: String, level: int) -> float:
@@ -331,7 +331,7 @@ func _dress(hero: CharacterData, first: String) -> void:
 
 ## Every branch can find a usable weapon at every gear step, and it matches its mastery.
 func test_second_job_gear_and_skills() -> void:
-	assert_eq(_branches().size(), 11)
+	assert_eq(_branches().size(), 12)
 	for branch: String in _branches():
 		assert_between(DB.skills_for(branch).size(), 8, 12, branch)
 		var kind: String = str(DB.classes[branch]["starter"]).trim_prefix("fen_")

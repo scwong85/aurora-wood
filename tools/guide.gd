@@ -9,7 +9,7 @@ const SHOTS: Dictionary = {
 	"sunheart": ["burning_sky", 50], "stormcrown": ["worldstorm", 44], "dawnkeeper": ["sunspear", 24],
 	"wildheart": ["storm_of_feathers", 14], "starpiercer": ["falling_star", 44], "nightweaver": ["black_moon", 40],
 	"wraithdancer": ["danse_macabre", 22],
-	"skyreaver": ["open_sky", 60],
+	"skyreaver": ["open_sky", 60], "seraph": ["ten_thousand_feathers", 70],
 }
 
 var _game: Node = null

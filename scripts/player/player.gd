@@ -388,6 +388,8 @@ func _move(delta: float, direction: float, vertical: float, act: bool) -> void:
 		else:
 			velocity.y = -(float(total["jump_velocity"]) if Game.world.course == null else Game.world.course.jump)
 			Sound.play("jump")
+	elif _buffer > 0.0 and act and not grounded and style.hop():
+		_buffer = 0.0
 	move_and_slide()
 
 

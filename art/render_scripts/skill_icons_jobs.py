@@ -1,5 +1,7 @@
 """Pictures for the second and third jobs and the other first jobs. Drawn with the Pen from skill_icons.py."""
 
+from math import cos, sin
+
 ICONS = {}
 
 
@@ -293,3 +295,27 @@ each("clear_skies", ("sun", 0, -4, 24, "#ffd06a", "#fff0b0"), ("cloud", -22, 26,
 each("windmate", ("wing", -10, 2, 40, -1, "#bfe4ff", "#7f9fe0"), ("wing", 10, 2, 40, 1, "#bfe4ff", "#7f9fe0"), ("path", [(-10, 0), ((0, -28), (10, 0)), ((8, 26), (0, 40)), ((-8, 26), (-10, 0))], "#ffffff"), ("poly", [(-4, -10), (4, -10), (0, 0)], "#ffc24d", 2))
 each("open_sky", ("rays", 0, 0, 74, "#ffffff", 14, .7), ("poly", [(6, -50), (18, -20), (6, -4), (20, 18), (2, 50), (-14, 20), (-2, 0), (-16, -22)], "#ffe6a8"), ("feather", -30, -8, -60, 22, "#7fe0d0"), ("feather", 32, 8, -120, 22, "#ffd06a"))
 each("ever_aloft", ("halo", 0, 30, 30, "#ffd06a", 5), ("boot", 6, 2, 1.0, "#5f7898", "#f3e6cb"), ("wing", -12, 4, 30, -1, "#ffffff", "#a8d8d8"))
+
+# --- Fletcher, Arrowwing and Seraph -----------------------------------------------------------
+FLY = {"head": "#ffffff", "shaft": "#cfe8f0", "vane": "#8ff0c8"}
+LILAC = {"head": "#ffffff", "shaft": "#d8ccff", "vane": "#b79bff"}
+each("twinflight", ("arrow", 30, -38, -45, 84, FLY), ("arrow", 42, -10, -45, 84, LILAC))
+each("formation", ("disc", 0, 0, 11, "#ffffff"), *[("arrow", 35 * cos(a * 1.0472 + .4), 35 * sin(a * 1.0472 + .4), a * 60 + 113, 34, FLY if a % 2 else LILAC) for a in range(6)])
+each("release", ("rays", -20, 20, 90, "#b79bff", 12, .5), *[("arrow", x, y, a, 62, c) for x, y, a, c in ((-14, -42, -78, FLY), (18, -34, -58, LILAC), (40, -10, -30, FLY), (44, 22, -4, LILAC))])
+each("ascend", ("halo", 0, -30, 15, "#ffe6a8", 5), ("wing", -6, 10, 46, -1, "#8ff0c8", "#7f8fe0"), ("wing", 6, 10, 46, 1, "#8ff0c8", "#7f8fe0"), ("arrow", 0, -20, -90, 62, LILAC))
+each("featherstep", ("wind", [(-48, -20, 30), (-46, 4, 24)], "#c8ffe6"), ("boot", 14, -6, 1.0, "#3f8f9a", "#e6fff4"), ("arrow", -24, 44, 100, 48, LILAC))
+each("fletchers_hand", ("bow", 4, 0, 0, 40), ("feather", -20, 22, -60, 34, "#8ff0c8", "#3f8f9a"))
+each("fair_wind", ("wind", [(-46, -28, 62), (-40, 28, 54)], "#d6f5ff"), ("arrow", 44, 0, 0, 84, FLY))
+each("keen_fletching", ("target", 6, -4, 32), ("arrow", 6, -4, -35, 70, FLY))
+each("light_quills", ("feather", -20, 22, -110, 46, "#cbb8ff", "#5a4aa0"), ("feather", 2, 24, -88, 50, "#e6dcff", "#5a4aa0"), ("feather", 24, 22, -66, 46, "#8ff0c8", "#3f8f9a"))
+each("prism_shot", ("poly", [(-2, -26), (22, 18), (-26, 18)], "#e6fbff"), ("line", [(-50, 6), (-14, 2)], "#ffffff", 7), ("line", [(12, -2), (48, -24)], "#8ff0c8", 7), ("line", [(14, 6), (50, 6)], "#9fd8ff", 7), ("line", [(18, 13), (46, 36)], "#b79bff", 7))
+each("second_pair", ("wing", -4, -8, 42, -1, "#8ff0c8", "#7fb8e0"), ("wing", 4, -8, 42, 1, "#8ff0c8", "#7fb8e0"), ("wing", -4, 24, 30, -1, "#cbb8ff", "#7a62c8"), ("wing", 4, 24, 30, 1, "#cbb8ff", "#7a62c8"))
+each("guardian_quill", ("shield", 0, 0, 36, "#7fb8e8", "#4a78b8"), ("arrow", -14, -30, -90, 58, FLY), ("arrow", 14, -30, -90, 58, LILAC))
+each("arrowfall", ("cloud", 0, -32, 24, "#d8ccff", "#8f7fd0"), ("arrow", -30, 26, 90, 46, FLY), ("arrow", 0, 44, 90, 54, LILAC), ("arrow", 30, 24, 90, 46, FLY))
+each("true_flight", ("eye", 0, -8, 32, "#4fc8a8", "#ffffff"), ("arrow", 46, 32, 0, 92, LILAC))
+each("light_bones", ("wing", -10, 0, 40, -1, "#ffffff", "#b8d8e8"), ("boot", 10, 4, 1.05, "#7a62c8", "#e6fff4"))
+each("aurora_volley", ("path", [(-50, 20), ((-20, -30), (10, 0)), ((30, 16), (50, -24)), (50, 0), ((30, 40), (4, 22)), ((-20, 4), (-50, 44))], "#b79bff"), ("arrow", 44, -34, -28, 88, FLY), ("arrow", 48, -4, -28, 88, LILAC))
+each("bright_plumage", ("rays", 0, 0, 72, "#ffffff", 16, .4), *[("feather", 0, 6, a, 46, c, "#5a4aa0") for a, c in ((-150, "#b79bff"), (-30, "#b79bff"), (-120, "#9fd8ff"), (-60, "#9fd8ff"), (-90, "#8ff0c8"))])
+each("constellation", ("line", [(-38, 24), (-16, -26), (8, 14), (34, -30)], "#b8c8ff", 5), ("star", -38, 24, 13, "#ffffff"), ("star", -16, -26, 15, "#ffe6a8"), ("star", 8, 14, 13, "#ffffff"), ("star", 34, -30, 16, "#ffffff"))
+each("ten_thousand_feathers", ("rays", 0, 0, 78, "#e6dcff", 18, .7), *[("feather", 30 * cos(a * .7854), 30 * sin(a * .7854), a * 45, 26, ("#8ff0c8", "#b79bff")[a % 2], "#5a4aa0") for a in range(8)], ("star", 0, 0, 16, "#ffffff"))
+each("everplume", ("halo", 0, 0, 40, "#ffe6a8", 5), ("feather", -4, 26, -78, 58, "#ffffff", "#c9a860"))

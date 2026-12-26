@@ -300,7 +300,9 @@ func _reached(skill: Dictionary, way: int, list: Array) -> Array:
 		reach = WindStyle.REACH if not open else float(skill["slash"]["range"]) * (1.0 if player.gauge.value > 0 else 0.6)
 		most = most if not open or player.gauge.value > 0 else 2
 		kind = "projectile"
-	match "projectile" if kind in ["gale", "storm"] else "aoe" if kind == "updraft" else kind:
+	if kind == "arrowfall" and (player.style as FeatherStyle).formation == Quiver.SPEAR:
+		most = 3
+	match "projectile" if kind in ["gale", "storm"] else "aoe" if kind in ["updraft", "arrowfall"] else "howl" if kind == "release" else kind:
 		"melee":
 			var rect: Rect2 = Rect2(player.global_position + Vector2(-10.0 if way > 0 else 10.0 - reach, -58), Vector2(reach, 64))
 			if skill.has("dash"):
@@ -387,6 +389,17 @@ func _worth(id: String, way: int, list: Array, hit: float) -> float:
 			power *= 6.0 / reached.size()
 		"storm":
 			power *= 3.0
+		"release":
+			# Arrows are kept for the wings when those are almost ready, and wings are used up first.
+			var feathers: FeatherStyle = player.style as FeatherStyle
+			var soon: bool = _level("ascend") > 0 and float(player.cooldowns.get("ascend", 0.0)) < 5.0
+			if held < most if not feathers.winged else held > 2.0:
+				return 0.0
+			if soon and not feathers.winged:
+				return 0.0
+			power *= held * (1.0 if feathers.formation == Quiver.SPEAR else 1.0 / reached.size())
+		"arrowfall":
+			power *= (1.0 + held * float(skill["per_arrow"]) / 100.0) * (1.45 if (player.style as FeatherStyle).formation == Quiver.SPEAR else 1.0)
 		"gale":
 			power *= 3.0 if absf(_nearest(reached).center().x - player.center().x) < 90.0 else 1.5
 	power *= 1.0 + float(skill.get("returns", 0.0))
@@ -513,6 +526,16 @@ func _prepare(list: Array) -> bool:
 				return true
 			var open: bool = (player.style as WindStyle).open
 			if (player.gauge.value == 0 if open else player.gauge.value == player.gauge.most()) and _ready_to("turn_the_wind") and _go("turn_the_wind", way):
+				return true
+		"feather":
+			var feathers: FeatherStyle = player.style as FeatherStyle
+			if hero.hp < float(Game.stats()["max_hp"]) * 0.7 and _ready_to("guardian_quill") and player.gauge.value > 3 and _go("guardian_quill", way):
+				return true
+			if not feathers.winged and player.gauge.value == player.gauge.most() and _ready_to("ascend") and _go("ascend", way):
+				return true
+			# The Spear for one enemy, the Fan for more. With four wings the two go together.
+			var form: int = Quiver.FAN if list.filter(func(m: Monster) -> bool: return m.center().distance_to(player.center()) < 480.0).size() > 2 else Quiver.SPEAR
+			if not feathers.holds(form) and player.gauge.value > 0 and _ready_to("formation") and _go("formation", way):
 				return true
 		"aim":
 			if player.gauge.value == 0 and _ready_to("recoil_roll") and _go("recoil_roll", way if gap > 200.0 else -way):

@@ -196,6 +196,33 @@ func _shape_halo(_p: float) -> void:
 	_polyline(line, Color(core, alpha), _n("w", 3.0) * 0.4)
 
 
+## Stars that light up one after the other, with beams between them. n, w, h, size.
+func _shape_constellation(_p: float) -> void:
+	var alpha: float = _presence(0.1, 0.4)
+	var count: int = int(_n("n", 6))
+	var last: Vector2 = Vector2.ZERO
+	for i: int in count:
+		var born: float = clampf((_time - i * 0.07) / 0.14, 0.0, 1.0)
+		var u: float = i / float(count - 1)
+		var high: float = 0.2 if i % 2 == 0 else 0.86
+		var spot: Vector2 = Vector2((u - 0.5) * _n("w", 400.0), -_n("h", 200.0) * (high + 0.09 * sin(i * 2.7)) + sin(_time * 2.0 + i) * 3.0)
+		if i > 0 and born > 0.0:
+			var tip: Vector2 = last.lerp(spot, born)
+			var beat: float = 0.75 + 0.25 * sin(_time * 14.0 + i * 1.9)
+			_line(last, tip, Color(edge, alpha * 0.5), 12.0)
+			_line(last, tip, Color(tint, alpha * beat), 7.0)
+			_line(last, tip, Color(core, alpha), 2.5)
+		last = spot
+	for i: int in count:
+		if _time < i * 0.07:
+			break
+		var u: float = i / float(count - 1)
+		var high: float = 0.2 if i % 2 == 0 else 0.86
+		var spot: Vector2 = Vector2((u - 0.5) * _n("w", 400.0), -_n("h", 200.0) * (high + 0.09 * sin(i * 2.7)) + sin(_time * 2.0 + i) * 3.0)
+		_glint(spot, _n("size", 24.0) * (1.0 + 0.15 * sin(_time * 6.0 + i)), Color(tint, alpha))
+		_glint(spot, _n("size", 24.0) * 0.6, Color(core, alpha))
+
+
 # --- Living things ----------------------------------------------------------------------------
 
 ## A spirit head that lunges forward with open jaws. kind: dragon, wolf, owl or wolf_face; size, reach.

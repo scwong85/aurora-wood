@@ -98,6 +98,19 @@ It joined in 0.27.0, so it has no numbers from before. Two fights of 25 seconds 
 The Skyreaver is strong against one target, but still behind the Wraithdancer (135% in the same fights). The bot always turns at the right moment.
 A player who does not will be lower.
 
+## The Fletcher line
+
+New in 0.28.0. Measured like the Windhover, against the average of all twelve jobs of that level:
+
+| Job | Level | Group | Boss |
+| --- | --- | --- | --- |
+| Fletcher | 45 | 109% | 81% |
+| Arrowwing | 60 | 115% | 93% |
+| Arrowwing | 75 | 95% | 92% |
+| Seraph | 100 | 117% | 92% |
+
+It is better in groups than against one enemy. In return it moves while it shoots, and the Halo and Guardian Quill make it hard to bring down.
+
 ## The Lancer line
 
 The numbers were low, and the rhythm was easy to lose. With a pause of a moment before each action, a Dragoon kept only 60% of the damage.

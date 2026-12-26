@@ -15,14 +15,14 @@ the orchard to the bottom of the old mine, across the misty Mirefen, over the Au
 on to a desert, a harbor in the clouds, a city that counted stars, into the Aurora Wood itself, and
 down to a sea that keeps everything people forgot.
 
-- Choose one of four classes at level 10, then one of eleven second jobs at level 30, master it at level 60 and finish it at level 90
-- Eleven lines that each play their own way: parry, dive, charge, burn, shatter, shield, hunt, aim, swap, backstab or change stance
+- Choose one of four classes at level 10, then one of twelve second jobs at level 30, master it at level 60 and finish it at level 90
+- Twelve lines that each play their own way: parry, dive, charge, burn, shatter, shield, hunt, aim, swap, backstab, change stance or grow wings
 - Explore 63 hand-laid maps with ropes, ladders and hidden ledges
 - Find gear that shows on your hero, and risk upgrade scrolls on it
 - Enter the Shifting Wood, a dungeon that is new every time and never ends
 - Share the whole world with up to three friends, whatever their level: a six-digit code is enough
 - Trade, dance, and beat bosses that ask something of the whole party
-- Craft gear, scrolls and one of eleven class sets
+- Craft gear, scrolls and one of twelve class sets
 - Wear gear sets, and ride a sand strider or a seahorse
 - Fill the monster book, earn titles, and race a new wood every day
 - Share a trunk between your heroes, visit the stylist, and race the clock across Moonbell Crossing

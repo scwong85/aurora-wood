@@ -5,6 +5,7 @@ extends RefCounted
 
 var player: Player = null
 var job: String = ""
+var _later: Array[Dictionary] = []  # things still to come: {"time", "run"}
 
 
 static func create(hero: Player) -> Playstyle:
@@ -19,6 +20,7 @@ static func create(hero: Player) -> Playstyle:
 		"moon": made = MoonStyle.new()
 		"ghost": made = GhostStyle.new()
 		"wind": made = WindStyle.new()
+		"feather": made = FeatherStyle.new()
 		_: made = Playstyle.new()
 	made.player = hero
 	made.job = Game.hero.class_id
@@ -48,6 +50,11 @@ func note() -> String:
 ## Colour of the gauge.
 func tone() -> Color:
 	return Color(str(player.gauge.rules().get("c", "ffc94a")))
+
+
+## Asked when jump is pressed in the air. Returns true if the style made the hero jump again.
+func hop() -> bool:
+	return false
 
 
 ## True while the style itself moves or holds the hero, so no other action may start.
@@ -159,6 +166,19 @@ func overheal(_amount: int) -> void:
 
 
 # --- Shared helpers ---------------------------------------------------------------------------
+
+func _soon(time: float, run: Callable) -> void:
+	_later.append({"time": time, "run": run})
+
+
+## Call this in `tick` if the style uses `_soon`.
+func _run_later(delta: float) -> void:
+	for thing: Dictionary in _later.duplicate():
+		thing["time"] = float(thing["time"]) - delta
+		if float(thing["time"]) <= 0.0:
+			_later.erase(thing)
+			(thing["run"] as Callable).call()
+
 
 func rank() -> int:
 	return int(Game.hero.class_def()["tier"])

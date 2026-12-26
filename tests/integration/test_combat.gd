@@ -68,6 +68,8 @@ func test_every_skill_of_every_class() -> void:
 				monster.def = monster.def.duplicate()
 				monster.def["avoid"] = 0
 				player.style.clear()
+				if player.style is FeatherStyle:
+					player.gauge.gain(99)  # wings need every arrow
 				if skill.get("kind", "") == "detonate":
 					monster.inflict("burn", 5.0, 1.0)
 				monster.hp = 100000000  # must outlive an ultimate

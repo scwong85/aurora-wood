@@ -1,5 +1,5 @@
 extends WorldTest
-## The eleven level 100 class sets, and what their fourth piece changes.
+## The twelve level 100 class sets, and what their fourth piece changes.
 
 
 func _wear(job: String) -> void:

@@ -6,6 +6,7 @@ const SMOOTH: float = 16.0
 const FAR: float = 220.0
 enum Part { X, Y, FACING, ANIM, SPEED, STRIDE, HEALTH, FLAGS, PETS }
 enum Flag { DEAD = 1, HIDDEN = 2, STILL = 4, MOUNTED = 8, HOVER = 16, BOTH = 32 }
+const QUIVER: int = 64  # everything above the flags says how the arrows of a Fletcher float
 
 var id: int = 0
 var health: float = 1.0
@@ -21,6 +22,7 @@ var _job: String = "novice"
 var _weapon: String = ""
 var _pets: Array[Sprite2D] = []
 var _strider: Sprite2D = null
+var _quiver: Quiver = null
 var _plate: Label = Label.new()
 
 
@@ -107,13 +109,27 @@ func hear_move(parts: PackedFloat32Array) -> void:
 
 
 static func _stance(style: Playstyle) -> int:
+	if style is FeatherStyle:
+		return (style as FeatherStyle).code() * QUIVER
 	var wind: WindStyle = style as WindStyle
 	return 0 if wind == null else Flag.HOVER * int(wind.open) + Flag.BOTH * int(wind.both > 0.0)
 
 
-## The stance of a friend from the Windhover line.
+## The stance of a friend from the Windhover line, or the arrows around one from the Fletcher line.
 func _stand(flags: int) -> void:
 	WindStyle.show_stance(doll, _job, DB.item(_weapon), flags & Flag.HOVER, flags & Flag.BOTH)
+	if DB.classes[_job].get("style", "") != "feather":
+		if _quiver != null:
+			_quiver.queue_free()
+			_quiver = null
+		return
+	if _quiver == null:
+		_quiver = Quiver.new()
+		add_child(_quiver)
+	_quiver.rank = int(DB.classes[_job]["tier"])
+	_quiver.facing = facing
+	_quiver.read(flags / QUIVER)
+	_quiver.modulate.a = doll.modulate.a
 
 
 func swing(anim: String, duration: float) -> void:

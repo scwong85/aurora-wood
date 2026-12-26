@@ -23,6 +23,7 @@ spellweaver frostcaller stormsage stormcrown
 spellweaver cleric lightbringer dawnkeeper
 ranger hunter wildwarden wildheart
 ranger marksman hawkshot starpiercer
+ranger fletcher arrowwing seraph
 shade nightblade moonshade nightweaver
 shade duelist phantom wraithdancer
 shade windhover galewing skyreaver""".splitlines()]

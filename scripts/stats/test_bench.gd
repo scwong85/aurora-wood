@@ -2,6 +2,7 @@ class_name TestBench
 extends RefCounted
 ## Shortcuts for heroes made as test heroes: any level, any class, points and gear included.
 
+const NEEDED: Array[String] = ["ascend", "release", "formation", "stance", "guard", "order"]
 const FLAG: String = "test_hero"
 const NO_FAINT: String = "no_faint"
 const BOTTLES: int = 50
@@ -37,6 +38,7 @@ static func rebuild(hero: CharacterData, class_id: String, level: int, spend: bo
 	if spend:
 		hero.auto_assign()
 		spend_skill_points(hero)
+		_free_keys(hero)
 	if gear:
 		dress(hero)
 	else:
@@ -69,6 +71,17 @@ static func spend_skill_points(hero: CharacterData) -> void:
 			learned = false
 			for skill: Dictionary in DB.skills_for(owner_id):
 				learned = hero.learn(str(skill["id"])) or learned
+
+
+## A line cannot play without its stance, wings or guard. They take the keys of main attacks that a later job replaced.
+static func _free_keys(hero: CharacterData) -> void:
+	var needed: Array = hero.skills.keys().filter(func(id: String) -> bool:
+		return not (id in hero.skill_keys) and (DB.skills[id]["type"] in NEEDED or DB.skills[id].get("kind", "") in NEEDED))
+	for i: int in hero.skill_keys.size():
+		var skill: Dictionary = DB.skills.get(hero.skill_keys[i], {})
+		var old: bool = skill.get("type", "") == "active" and skill["class"] != hero.class_id and Scaling.value(skill.get("cooldown"), 1) <= 0.0
+		if old and not needed.is_empty():
+			hero.skill_keys[i] = needed.pop_front()
 
 
 ## The set of the hero's job line, as far as the level allows it.

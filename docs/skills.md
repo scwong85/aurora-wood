@@ -374,6 +374,47 @@ From level 90. Follows Hawkshot.
 | <img src="../assets/ui/skills/one_shot.png" width="40"> | **One Shot** | ultimate | 5 | 225 | 60.0 s | Ultimate. The whole sky holds its breath. Always perfectly aimed, always loaded, and it only ever takes one. |
 | <img src="../assets/ui/skills/unblinking.png" width="40"> | **Unblinking** | passive | 5 |  |  | You keep your aim after a shot and on the move, and carry more bolts. |
 
+### Fletcher
+
+From level 30. Follows Ranger.
+
+| | Skill | Kind | Level | Mana | Wait | What it does |
+| --- | --- | --- | --- | --- | --- | --- |
+| <img src="../assets/ui/skills/twinflight.png" width="40"> | **Twinflight** | active | 20 | 22 |  | Two arrows, side by side. You can walk while you shoot, and every attack that hits brings your floating arrows back sooner. |
+| <img src="../assets/ui/skills/formation.png" width="40"> | **Formation** | formation | 5 | 0 | 0.4 s | Change how your arrows float. Halo: they circle you, and one takes a hit for you now and then. Fan: they shoot along with your bow. Spear: your shots pierce more enemies and crit more. Hold up for the Halo or down for the Spear. |
+| <img src="../assets/ui/skills/release.png" width="40"> | **Release** | active | 20 | 34 | 1.5 s | Let all floating arrows go. Halo: a ring that throws enemies back. Fan: every arrow finds its own enemy. Spear: they become one giant arrow. |
+| <img src="../assets/ui/skills/ascend.png" width="40"> | **Ascend** | ascend | 15 | 39 | 13.0 s | Needs all your arrows. They close up on your back and become wings: glide, jump again in the air, and shoot two feathers with every attack. Each feather lasts two attacks, or a few seconds. The wings are gone with the last one. |
+| <img src="../assets/ui/skills/featherstep.png" width="40"> | **Featherstep** | movement | 10 | 8 | 1.8 s | A quick step through danger. It leaves an arrow in the ground that goes off when an enemy comes near. |
+| <img src="../assets/ui/skills/fletchers_hand.png" width="40"> | **Fletcher's Hand** | passive | 15 |  |  | You made every one of these arrows yourself. Steadier damage and better aim with a bow. |
+| <img src="../assets/ui/skills/fair_wind.png" width="40"> | **Fair Wind** | buff | 15 | 32 | 5.0 s | The air carries your arrows. Attack and speed rise. |
+| <img src="../assets/ui/skills/keen_fletching.png" width="40"> | **Keen Fletching** | passive | 15 |  |  | Straighter feathers, truer arrows. More critical hits. |
+| <img src="../assets/ui/skills/light_quills.png" width="40"> | **Light Quills** | passive | 10 |  |  | Your floating arrows and feathers hit harder. |
+
+### Arrowwing
+
+From level 60. Follows Fletcher.
+
+| | Skill | Kind | Level | Mana | Wait | What it does |
+| --- | --- | --- | --- | --- | --- | --- |
+| <img src="../assets/ui/skills/prism_shot.png" width="40"> | **Prism Shot** | active | 20 | 44 |  | Three hits in a line. With arrows floating around you, the shot breaks in three on its way through them. |
+| <img src="../assets/ui/skills/second_pair.png" width="40"> | **Second Pair** | passive | 20 |  |  | Four wings. While you are winged, your last two formations work at once, and Release does both. Floating arrows hit harder. |
+| <img src="../assets/ui/skills/guardian_quill.png" width="40"> | **Guardian Quill** | quill | 20 | 50 | 16.0 s | Two of your arrows stand guard: a shield that also cures ailments. Friends nearby get half of it. |
+| <img src="../assets/ui/skills/arrowfall.png" width="40"> | **Arrowfall** | active | 30 | 125 | 8.0 s | Your arrows rise, and come down as a hundred. Halo: all around you, and they slow. Fan: over everyone ahead. Spear: all of them on one enemy. You keep your arrows, and the more you have the harder it rains. |
+| <img src="../assets/ui/skills/true_flight.png" width="40"> | **True Flight** | passive | 20 |  |  | They go where you look. More critical hits, and harder ones. |
+| <img src="../assets/ui/skills/light_bones.png" width="40"> | **Light Bones** | passive | 20 |  |  | There is a reason birds do not wear boots. Faster, tougher, harder to hit. |
+
+### Seraph
+
+From level 90. Follows Arrowwing.
+
+| | Skill | Kind | Level | Mana | Wait | What it does |
+| --- | --- | --- | --- | --- | --- | --- |
+| <img src="../assets/ui/skills/aurora_volley.png" width="40"> | **Aurora Volley** | active | 10 | 68 |  | Five hits of northern light. It breaks in three on its way through your arrows. |
+| <img src="../assets/ui/skills/bright_plumage.png" width="40"> | **Bright Plumage** | passive | 10 |  |  | Six wings, and every feather is sharp. |
+| <img src="../assets/ui/skills/constellation.png" width="40"> | **Constellation** | active | 10 | 90 | 16.0 s | Your arrows hang in the air ahead like stars, joined by beams that cut everyone who stands among them. |
+| <img src="../assets/ui/skills/ten_thousand_feathers.png" width="40"> | **Ten Thousand Feathers** | ultimate | 5 | 225 | 60.0 s | Ultimate. Six wings open, and the whole sky is feathers. Afterwards you have all your arrows, and your wings. |
+| <img src="../assets/ui/skills/everplume.png" width="40"> | **Everplume** | passive | 5 |  |  | While you are winged, every attack that hits puts part of a feather back. Shoot well, and you stay in the air. |
+
 ## Shade
 
 From level 10.
