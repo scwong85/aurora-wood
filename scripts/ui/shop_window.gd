@@ -5,12 +5,16 @@ var npc_id: String = ""
 var _content: HBoxContainer = UiTheme.row(14)
 var _coins: Label = UiTheme.label("", 17)
 var _tab: String = "equip"
+var _about: RichTextLabel = UiTheme.rich("", 870, 14, UiTheme.INK_SOFT)
 
 
 func _build() -> void:
 	set_title(str(DB.npcs[npc_id]["name"]) + "'s Shop")
 	body.add_child(_coins)
 	body.add_child(_content)
+	_about.custom_minimum_size.y = 62
+	body.add_child(_about)
+	_describe({})
 
 
 func refresh() -> void:
@@ -58,7 +62,9 @@ func _fill() -> void:
 		line.add_child(text)
 		var each: int = ItemFactory.sell_price(str(item["id"]))
 		var sell: Button = UiTheme.button("Sell %d" % (each * int(item["qty"])), _sell.bind(i))
-		sell.tooltip_text = ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item)
+		sell.tooltip_text = ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item, true)
+		sell.focus_entered.connect(_describe.bind(item))
+		sell.mouse_entered.connect(_describe.bind(item))
 		line.add_child(sell)
 		bag.add_child(line)
 	_content.add_child(_side("Sell", bag))
@@ -68,13 +74,20 @@ func _slot(item: Dictionary) -> SlotButton:
 	var slot: SlotButton = SlotButton.new(42)
 	slot.show_item(item)
 	slot.focus_mode = FOCUS_NONE
+	slot.pressed.connect(_describe.bind(item))
+	slot.mouse_entered.connect(_describe.bind(item))
 	return slot
+
+
+func _describe(item: Dictionary) -> void:
+	_about.text = "Point at something, or tap its picture, to read about it here. Gear is compared with what you wear." if item.is_empty() \
+		else ItemFactory.display_name(item) + "  ·  " + ItemFactory.describe(item, true, true).replace("\n", "  ·  ")
 
 
 func _side(text: String, content: Control) -> VBoxContainer:
 	var side: VBoxContainer = UiTheme.column(6)
 	side.add_child(UiTheme.label(text, 19))
-	side.add_child(UiTheme.scroll(content, Vector2(430, 400)))
+	side.add_child(UiTheme.scroll(content, Vector2(430, 340)))
 	return side
 
 
@@ -82,7 +95,9 @@ func _buy_button(id: String, qty: int) -> Button:
 	var cost: int = int(DB.item(id)["price"]) * qty
 	var button: Button = UiTheme.button("Buy" if qty == 1 else "x%d" % qty, _buy.bind(id, qty, cost))
 	button.disabled = Game.hero.coins < cost
-	button.tooltip_text = DB.item_name(id) + "\n" + ItemFactory.describe(ItemFactory.create(id))
+	button.tooltip_text = DB.item_name(id) + "\n" + ItemFactory.describe(ItemFactory.create(id), true)
+	button.focus_entered.connect(_describe.bind(ItemFactory.create(id)))
+	button.mouse_entered.connect(_describe.bind(ItemFactory.create(id)))
 	return button
 
 

@@ -537,6 +537,9 @@ They drop from Lethea and Aurelion (most often), Madame Nacre, Nidra and the Sta
 
 ![Using a scroll](media/guide/scrolls.jpg)
 
+Point at a piece of gear, or tap it, to compare it with what you wear: green is better, red is worse. A two-handed weapon is compared with your weapon
+and shield together, a ring with the ring it would replace.
+
 The bag sorts by type, level, rarity or name, with the buttons at its bottom. The best comes first, and split stacks become one. The shared trunk has a
 **Sort** button for each side.
 

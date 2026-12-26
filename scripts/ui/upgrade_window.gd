@@ -41,7 +41,7 @@ func _offer(list: VBoxContainer, scroll: Dictionary, item: Dictionary, place: St
 		return false
 	var line: HBoxContainer = UiTheme.row()
 	var preview: SlotButton = SlotButton.new(42)
-	preview.show_item(item)
+	preview.show_item(item, false)
 	preview.focus_mode = FOCUS_NONE
 	line.add_child(preview)
 	var text: VBoxContainer = UiTheme.column(0)

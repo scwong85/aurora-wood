@@ -50,7 +50,7 @@ func _slots(names: Array[String]) -> VBoxContainer:
 		var line: HBoxContainer = UiTheme.row()
 		var slot: SlotButton = SlotButton.new()
 		var item: Dictionary = Game.hero.equipment.get(slot_name, {})
-		slot.show_item(item)
+		slot.show_item(item, false)
 		slot.pressed.connect(_take_off.bind(slot_name))
 		line.add_child(slot)
 		var text: VBoxContainer = UiTheme.column(0)

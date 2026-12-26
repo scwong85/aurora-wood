@@ -3,6 +3,7 @@ extends Button
 ## Square slot showing an icon, a stack count and an optional key hint.
 ## Skills and potions can be dragged onto hotbar slots with the mouse.
 
+var _compared: Dictionary = {}  # the piece of gear whose tooltip compares it with what is worn
 var payload: Dictionary = {}  # {"kind": "skill"|"item", "id": String}
 var accepts: String = ""  # payload kind this slot takes when something is dropped on it
 var on_drop: Callable = Callable()
@@ -68,7 +69,8 @@ func show_skill(skill: Dictionary, amount: String = "", border: Color = Color.WH
 	_icon.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 3)
 
 
-func show_item(item: Dictionary) -> void:
+func show_item(item: Dictionary, compare: bool = true) -> void:
+	_compared = item if compare else {}
 	if item.is_empty():
 		show_icon("", Color.WHITE)
 		tooltip_text = ""
@@ -81,7 +83,18 @@ func show_item(item: Dictionary) -> void:
 	GearSprite.paint_icon(_icon, def)
 	_rank = ["common", "uncommon", "rare", "unique"].find(rarity)
 	_dots.queue_redraw()
-	tooltip_text = ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item)
+	tooltip_text = ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item, compare)
+
+
+func _make_custom_tooltip(_for_text: String) -> Object:
+	return gear_tip(_compared)
+
+
+## A tooltip with the better and the worse in colour, or null for the plain one.
+static func gear_tip(item: Dictionary) -> Control:
+	if GearCompare.with_worn(item).is_empty():
+		return null
+	return UiTheme.rich(ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item, true, true), 360, 15)
 
 
 ## Dots for rarity, for eyes that cannot tell the frames apart.

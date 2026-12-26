@@ -98,8 +98,8 @@ func _fill_detail() -> void:
 	var id: String = str(item["id"])
 	var def: Dictionary = DB.item(id)
 	_detail.add_child(UiTheme.label(ItemFactory.display_name(item), 18))
-	var text: String = ItemFactory.describe(item).replace("\n", "  ·  ")
-	_detail.add_child(UiTheme.wrapped(text, 400, 14))
+	var text: String = ItemFactory.describe(item, true, true).replace("\n", "  ·  ")
+	_detail.add_child(UiTheme.rich(text, 400, 14))
 	var problem: String = Game.hero.equip_problem(id) if _tab == "equip" else ""
 	if problem != "":
 		_detail.add_child(UiTheme.label(problem, 14, UiTheme.bad()))

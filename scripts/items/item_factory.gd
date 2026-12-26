@@ -87,15 +87,16 @@ static func sell_price(id: String) -> int:
 	return floori(float(DB.item(id).get("price", 0)) * 0.3)
 
 
-static func describe(item: Dictionary) -> String:
+## With `compare` it also says what changes against the gear worn now, in colour if `rich`.
+static func describe(item: Dictionary, compare: bool = false, rich: bool = false) -> String:
 	var def: Dictionary = DB.item(str(item["id"]))
 	var lines: PackedStringArray = []
 	if def.has("desc"):
 		lines.append(str(def["desc"]))
 	if def.get("tab", "") == "equip":
-		var stats: Dictionary = total_stats(item)
-		for key: String in stats:
-			lines.append("%s: %+d" % [STAT_NAMES.get(key, key), int(stats[key])])
+		var change: Dictionary = GearCompare.with_worn(item) if compare else {}
+		lines.append_array(GearCompare.notes(change, rich))
+		lines.append_array(GearCompare.stat_lines(item, change, rich))
 		lines.append("Upgrade slots: %d" % int(item.get("slots", 0)))
 	if def.has("set"):
 		lines.append(describe_set(str(def["set"])))

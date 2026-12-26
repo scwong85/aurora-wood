@@ -135,6 +135,22 @@ static func wrapped(text: String, width: float, size: int = 15, color: Color = I
 	return node
 
 
+## Text with colours in it, as [color] tags.
+static func rich(text: String, width: float, size: int = 15, color: Color = INK) -> RichTextLabel:
+	var node: RichTextLabel = RichTextLabel.new()
+	node.bbcode_enabled = true
+	node.fit_content = true
+	node.scroll_active = false
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	node.custom_minimum_size.x = wide(width)
+	node.set_meta("points", size)
+	node.add_theme_font_size_override("normal_font_size", sized(size))
+	node.add_theme_color_override("default_color", color)
+	node.text = text
+	return node
+
+
 static func button(text: String, action: Callable, min_width: float = 0.0) -> Button:
 	var node: Button = Button.new()
 	node.text = text

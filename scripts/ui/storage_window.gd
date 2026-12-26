@@ -13,7 +13,7 @@ var _tabs: HBoxContainer = UiTheme.row(4)
 var _trunk_label: Label = UiTheme.label("", 18)
 var _trunk_coins: Label = UiTheme.label("", 16)
 var _bag_coins: Label = UiTheme.label("", 16)
-var _about: Label = UiTheme.wrapped("", 880, 15, UiTheme.INK_SOFT)
+var _about: RichTextLabel = UiTheme.rich("", 880, 15, UiTheme.INK_SOFT)
 
 
 func _build() -> void:
@@ -90,7 +90,7 @@ func _fill(grid: GridContainer, slots: Array, on_press: Callable) -> void:
 func _describe(item: Dictionary) -> void:
 	_about.text = "Pick an item to move it across. Every %s shares this trunk." % ("test hero" if trunk.group == "test"
 		else DifficultyRules.load_mode(trunk.group).display_name + " hero") if item.is_empty() \
-		else ItemFactory.display_name(item) + "  ·  " + ItemFactory.describe(item).replace("\n", "  ·  ")
+		else ItemFactory.display_name(item) + "  ·  " + ItemFactory.describe(item, true, true).replace("\n", "  ·  ")
 
 
 func _store(index: int) -> void:

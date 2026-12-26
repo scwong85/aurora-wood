@@ -89,7 +89,7 @@ func _details() -> Control:
 	var id: String = str(recipe["item"])
 	var qty: int = int(recipe.get("qty", 1))
 	side.add_child(UiTheme.label(DB.item_name(id) + ("" if qty == 1 else " x%d" % qty), 20))
-	side.add_child(UiTheme.scroll(UiTheme.wrapped(ItemFactory.describe(ItemFactory.create(id)), 390, 14), Vector2(410, 170)))
+	side.add_child(UiTheme.scroll(UiTheme.rich(ItemFactory.describe(ItemFactory.create(id), true, true), 390, 14), Vector2(410, 170)))
 	if DB.item(id)["tab"] == "equip":
 		side.add_child(UiTheme.wrapped("Each stat gets up to 20% on top, at random.", 400, 14, UiTheme.INK_SOFT))
 	for need: String in recipe["needs"]:

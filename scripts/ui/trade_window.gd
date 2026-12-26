@@ -17,7 +17,7 @@ var _their_coins: Label = UiTheme.label("", 16)
 var _their_word: Label = UiTheme.label("", 16)
 var _bag: GridContainer = GridContainer.new()
 var _agree: Button = null
-var _about: Label = UiTheme.wrapped("", 760, 14, UiTheme.INK_SOFT)
+var _about: RichTextLabel = UiTheme.rich("", 760, 14, UiTheme.INK_SOFT)
 
 
 func _build() -> void:
@@ -139,7 +139,7 @@ func _slot(item: Dictionary, on_press: Callable) -> SlotButton:
 
 func _describe(item: Dictionary) -> void:
 	_about.text = "Pick something in your bag to offer it. It changes hands when both of you agree. Every change asks both of you again." if item.is_empty() \
-		else ItemFactory.display_name(item) + "  ·  " + ItemFactory.describe(item).replace("\n", "  ·  ")
+		else ItemFactory.display_name(item) + "  ·  " + ItemFactory.describe(item, true, true).replace("\n", "  ·  ")
 
 
 func _give(index: int) -> void:
