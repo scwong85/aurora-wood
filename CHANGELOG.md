@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.31.0
 
 - **Completed quests are hidden** in the quest log. **Show** lists them, and the game remembers your choice
 - **Gear is compared with what you wear**, in the bag, shop, trunk, workshop and trades. Point at a piece or select it: better in green, worse in red,
