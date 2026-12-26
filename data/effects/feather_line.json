@@ -18,7 +18,7 @@
     ],
     "halo": [
       {"shape": "ring", "r": 74, "w": 9, "sq": 0.36, "life": 0.3, "c": "8ff0c8"},
-      {"shape": "orbit", "kind": "arrow", "n": 6, "r": 66, "sq": 0.34, "len": 22, "speed": 700, "angle": 0, "life": 0.35, "c": "8ff0c8", "edge": "352a6e", "core": "ffffff"}
+      {"shape": "orbit", "kind": "fletching", "c2": "a47bff", "n": 6, "r": 66, "sq": 0.34, "len": 22, "speed": 700, "angle": 0, "life": 0.35, "c": "8ff0c8", "edge": "352a6e", "core": "ffffff"}
     ],
     "fan": [
       {"shape": "burst", "n": 9, "r": 74, "w": 7, "angle": 200, "arc": 130, "life": 0.28, "c": "9fd8ff"}
@@ -35,7 +35,7 @@
   "formation:dart": {
     "speed": 760,
     "shot": [
-      {"shape": "missile", "kind": "arrow", "len": 26, "trail": 54, "tw": 0.18, "c": "9fd8ff", "edge": "352a6e", "core": "ffffff"}
+      {"shape": "missile", "kind": "fletching", "c2": "a47bff", "len": 26, "trail": 54, "tw": 0.18, "c": "9fd8ff", "edge": "352a6e", "core": "ffffff"}
     ],
     "impact": [
       {"shape": "burst", "n": 4, "r": 26, "w": 5, "life": 0.15, "c": "9fd8ff"}
@@ -61,7 +61,7 @@
   "release:fan": {
     "speed": 700, "impact_sound": "impact_blade",
     "shot": [
-      {"shape": "missile", "kind": "arrow", "len": 36, "trail": 90, "tw": 0.2, "c": "9fd8ff", "edge": "352a6e", "core": "ffffff"},
+      {"shape": "missile", "kind": "fletching", "c2": "a47bff", "len": 36, "trail": 90, "tw": 0.2, "c": "9fd8ff", "edge": "352a6e", "core": "ffffff"},
       {"shape": "glow", "x": -14, "r": 20, "a": 0.4, "add": true, "c": "9fd8ff"}
     ],
     "impact": [
@@ -72,7 +72,7 @@
   "release:spear": {
     "speed": 900, "spread": 0.05, "impact_sound": "impact_heavy",
     "shot": [
-      {"shape": "missile", "kind": "arrow", "len": 150, "trail": 260, "tw": 0.2, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
+      {"shape": "missile", "kind": "great_arrow", "c2": "8ff0c8", "len": 170, "trail": 260, "tw": 0.2, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
       {"shape": "halo", "x": -60, "r": 26, "sq": 1.9, "w": 5, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
       {"shape": "halo", "x": -104, "r": 18, "sq": 1.9, "w": 4, "c": "8ff0c8", "edge": "352a6e", "core": "ffffff"},
       {"shape": "glow", "x": -40, "r": 70, "sq": 0.7, "a": 0.5, "add": true, "c": "b79bff"}
@@ -115,7 +115,7 @@
       {"shape": "motes", "kind": "feather", "n": 8, "w": 70, "h": 60, "size": 9, "life": 0.6, "c": "8ff0c8", "edge": "352a6e", "core": "ffffff"}
     ],
     "stand": [
-      {"shape": "missile", "kind": "arrow", "len": 40, "y": -2, "x": 0, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
+      {"shape": "missile", "kind": "fletching", "c2": "8ff0c8", "len": 40, "y": -2, "x": 0, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
       {"shape": "halo", "y": -4, "r": 26, "sq": 0.3, "w": 3, "c": "8ff0c8", "edge": "352a6e", "core": "ffffff"},
       {"shape": "motes", "kind": "glint", "n": 4, "w": 40, "h": 50, "y": -24, "size": 6, "c": "e6dcff"}
     ],
@@ -164,7 +164,7 @@
     "gesture": "cross", "sound": "guard",
     "cast": [
       {"shape": "shield", "follow": true, "r": 62, "a": 0.5, "life": 0.6, "c": "9fd8ff", "edge": "352a6e"},
-      {"shape": "orbit", "follow": true, "kind": "arrow", "n": 4, "r": 70, "sq": 0.4, "len": 34, "speed": 420, "angle": -90, "life": 0.7, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
+      {"shape": "orbit", "follow": true, "kind": "fletching", "c2": "8ff0c8", "n": 4, "r": 70, "sq": 0.4, "len": 34, "speed": 420, "angle": -90, "life": 0.7, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
       {"shape": "ring", "on": "feet", "r": 150, "w": 12, "sq": 0.3, "life": 0.5, "c": "d6f5ff"}
     ]
   },
@@ -175,15 +175,15 @@
       {"shape": "sigil", "on": "feet", "r": 80, "points": 6, "speed": 60, "life": 0.9, "c": "b79bff", "edge": "352a6e", "core": "ffffff"}
     ],
     "halo": [
-      {"shape": "fall", "kind": "arrow", "n": 34, "w": 430, "len": 44, "h": 360, "slope": 0, "stagger": 0.02, "delay": 0.2, "stay": 0.4, "life": 1.4, "c": "8ff0c8", "edge": "352a6e", "core": "ffffff"},
+      {"shape": "fall", "kind": "fletching", "c2": "a47bff", "n": 34, "w": 430, "len": 44, "h": 360, "slope": 0, "stagger": 0.02, "delay": 0.2, "stay": 0.4, "life": 1.4, "c": "8ff0c8", "edge": "352a6e", "core": "ffffff"},
       {"shape": "sigil", "r": 210, "points": 8, "speed": 24, "life": 1.2, "c": "8ff0c8", "edge": "352a6e", "core": "ffffff"}
     ],
     "fan": [
-      {"shape": "fall", "kind": "arrow", "n": 38, "w": 520, "len": 44, "h": 380, "slope": 0.45, "stagger": 0.018, "delay": 0.2, "stay": 0.35, "life": 1.4, "c": "9fd8ff", "edge": "352a6e", "core": "ffffff"},
+      {"shape": "fall", "kind": "fletching", "c2": "a47bff", "n": 38, "w": 520, "len": 44, "h": 380, "slope": 0.45, "stagger": 0.018, "delay": 0.2, "stay": 0.35, "life": 1.4, "c": "9fd8ff", "edge": "352a6e", "core": "ffffff"},
       {"shape": "glow", "y": -60, "r": 260, "a": 0.35, "add": true, "life": 1.0, "c": "9fd8ff"}
     ],
     "spear": [
-      {"shape": "fall", "kind": "arrow", "n": 16, "w": 90, "len": 64, "h": 420, "slope": 0, "stagger": 0.035, "delay": 0.2, "stay": 0.3, "life": 1.3, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
+      {"shape": "fall", "kind": "fletching", "c2": "8ff0c8", "n": 16, "w": 90, "len": 64, "h": 420, "slope": 0, "stagger": 0.035, "delay": 0.2, "stay": 0.3, "life": 1.3, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
       {"shape": "fall", "kind": "spear", "n": 1, "w": 0, "len": 190, "h": 420, "slope": 0, "drop": 0.07, "delay": 0.8, "stay": 0.4, "life": 1.3, "c": "b79bff", "edge": "352a6e", "core": "ffffff"},
       {"shape": "ring", "delay": 0.85, "r": 130, "w": 18, "sq": 0.3, "life": 0.4, "c": "b79bff"}
     ],

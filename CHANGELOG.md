@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.1
+
+- **New floating arrows.** Only the fletching is there now: three swept vanes around a quill of light, in mint and violet, slowly turning. Shots, Arrowfall
+  and the giant arrow of the Spear use it as well
+
 ## 0.28.0
 
 - **A third way for the Ranger: Fletcher, Arrowwing and Seraph.** Now every class has three. Arrows float around you, and you fight with them

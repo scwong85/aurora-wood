@@ -1,17 +1,18 @@
 class_name Quiver
 extends Node2D
-## The arrows that float around a hero of the Fletcher line. Each formation has its own shape, and after Ascend the same
+## The arrows that float around a hero of the Fletcher line, of which only the fletchings can be seen. Each formation has its own shape, and after Ascend the same
 ## arrows are the feathers of the wings. Heroes and friends are drawn the same way, from one number (`code`).
 
 enum { HALO, FAN, SPEAR, NONE }
 
 const MIDDLE: Vector2 = Vector2(0, -30)
 const FOLLOW: float = 13.0  # how quickly an arrow finds its new place
-const LENGTH: float = 30.0
+const LENGTH: float = 33.0
 const PAIRS: Array[Array] = [[1.0, 0.0, 0.0], [0.72, 34.0, 10.0], [0.8, -38.0, -6.0]]  # size, turn in degrees, height
 const FEATHERS: int = 6  # on each wing of a pair
 const MINT: Color = Color("8ff0c8")
-const VIOLET: Color = Color("b79bff")
+const BLUE: Color = Color("86b8ff")
+const VIOLET: Color = Color("a47bff")
 const DARK: Color = Color("352a6e")
 
 var rank: int = 2
@@ -93,15 +94,15 @@ func _place_of(i: int) -> Vector3:
 	match formation:
 		HALO:
 			var turn: float = _time * 1.7 + i * TAU / most
-			return Vector3(cos(turn) * 46.0, MIDDLE.y + sin(turn) * 15.0 + bob * 0.5, atan2(cos(turn) * 0.33, -sin(turn)))
+			return Vector3(cos(turn) * 54.0, MIDDLE.y + sin(turn) * 18.0 + bob * 0.5, atan2(cos(turn) * 0.33, -sin(turn)))
 		SPEAR:
 			# A wedge above the shoulder, point first.
 			var row: float = ceilf(i / 2.0)
-			return Vector3(facing * (44.0 - row * 13.0), -70.0 + (row * 4.5 if i % 2 == 0 else -row * 4.5) + bob * 0.4, 0.0 if facing > 0 else PI)
+			return Vector3(facing * (52.0 - row * 102.0 / most * 1.15), -82.0 + (row * 5.0 if i % 2 == 0 else -row * 5.0) + bob * 0.4, 0.0 if facing > 0 else PI)
 	# Fan: stacked behind the back, every point forward.
 	var u: float = i / float(most - 1)
 	var angle: float = deg_to_rad(lerpf(160.0, 268.0, u))
-	var far: float = 46.0 + 8.0 * float(i % 2)
+	var far: float = (46.0 if i % 2 == 0 else 64.0) + most
 	return Vector3(facing * cos(angle) * far, MIDDLE.y + sin(angle) * far * 0.95 + bob, 0.0 if facing > 0 else PI)
 
 
@@ -116,25 +117,21 @@ func _paint(sheet: Sheet) -> void:
 			_draw_crown(sheet)
 	if _open >= 1.0:
 		return
+	var small: float = [1.0, 0.92, 0.78][clampi(rank - 2, 0, 2)]
 	for i: int in _spots.size():
 		# Half of the Halo passes in front of the hero.
 		var near: bool = formation == HALO and _spots[i].y > MIDDLE.y
 		if near == front and _sizes[i] > 0.0:
-			_draw_arrow(sheet, _spots[i], _turns[i], _sizes[i] * (1.0 if formation != HALO or near else 0.85), 1.0 - _open, MINT.lerp(VIOLET, i / float(_spots.size())))
+			_draw_arrow(sheet, _spots[i], _turns[i], _sizes[i] * small * (1.0 if formation != HALO or near else 0.85), 1.0 - _open, (MINT if i % 2 == 0 else VIOLET).lerp(BLUE, 0.35 * i / float(_spots.size())), _time * 1.8 + i * 0.7)
 	sheet._place(Vector2.ZERO)
 
 
-func _draw_arrow(sheet: Sheet, at: Vector2, angle: float, size: float, alpha: float, tone: Color) -> void:
+## Only the fletching is there. The rest of the arrow is light, and leaves a short trail.
+func _draw_arrow(sheet: Sheet, at: Vector2, angle: float, size: float, alpha: float, tone: Color, roll: float) -> void:
 	sheet._place(at, angle, Vector2(size, size))
-	var half: float = LENGTH * 0.5
 	var clear: Color = Color(tone, 0.0)
-	sheet._shade([Vector2(half, 0), Vector2(-half, -9), Vector2(-half * 1.9, 0), Vector2(-half, 9)], [Color(tone, 0.4 * alpha), clear, clear, clear])
-	sheet._line(Vector2(-half, 0), Vector2(half - 6.0, 0), Color(DARK, alpha), 5.0)
-	sheet._line(Vector2(-half, 0), Vector2(half - 6.0, 0), Color(Color.WHITE, alpha), 2.0)
-	sheet._put([Vector2(half + 3.0, 0), Vector2(half - 12.0, -7), Vector2(half - 12.0, 7)], Color(DARK, alpha))
-	sheet._put([Vector2(half, 0), Vector2(half - 10.0, -4.5), Vector2(half - 10.0, 4.5)], Color(tone, alpha))
-	for side: float in [-1.0, 1.0]:
-		sheet._fan([Vector2(-half + 9.0, 0), Vector2(-half + 1.0, side * 6.0), Vector2(-half - 6.0, side * 6.0), Vector2(-half, 0)], Color(tone, alpha))
+	sheet._shade([Vector2(LENGTH * 0.4, 0), Vector2(-LENGTH * 0.2, -13), Vector2(-LENGTH * 1.35, 0), Vector2(-LENGTH * 0.2, 13)], [Color(tone, 0.5 * alpha), clear, clear, clear])
+	sheet._fletching(LENGTH, roll, tone, tone.lerp(BLUE if tone.g > tone.b else VIOLET, 0.55), DARK, alpha)
 
 
 ## Every arrow is a few feathers of the wings, so both thin out evenly as the arrows are spent.

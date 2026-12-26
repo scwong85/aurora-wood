@@ -142,7 +142,8 @@ A job line gets its own way of playing from a few parts, all driven by data:
 - **Stances** (`WindStyle`): the same skill does something else in each. A `slash` block says what it is as a flying slash, `echo` how strong its
   second cut is, and `stance:...` in `data/effects/` is what circles the hero (`PaperDoll.surround`). Friends see it through `Ally.Flag`.
 - **Floating arrows** (`FeatherStyle`, `Quiver`): the gauge is the number of arrows. `Quiver` draws them, and the wings, for heroes and friends alike from
-  one number (`Quiver.code_of`), which travels with the flags of `Ally.report`. `Playstyle.hop` gives a style a second jump.
+  one number (`Quiver.code_of`), which travels with the flags of `Ally.report`. `DrawBatch._fletching` keeps
+  every finished shape, so a dozen of them cost next to nothing. `Playstyle.hop` gives a style a second jump.
 - `mobile` in `classes.json` lets a job walk while it shoots.
 
 ## Combat

@@ -207,6 +207,16 @@ func _thing(kind: String, point: Vector2, angle: float, size: float, alpha: floa
 			_solid([Vector2(0, 0), Vector2(-s * 0.32, -s * 0.13), Vector2(-s * 0.22, 0), Vector2(-s * 0.32, s * 0.13)], tint, alpha)
 			for side: float in [-1.0, 1.0]:
 				_fan([Vector2(-s * 0.72, 0), Vector2(-s * 0.9, side * s * 0.13), Vector2(-s * 1.08, side * s * 0.13), Vector2(-s * 0.94, 0)], Color(tint, alpha))
+		"fletching":
+			_at = Transform2D(deg_to_rad(angle), point - _polar(angle, s * 0.5))
+			_fletching(s, _time * 9.0 + point.x, tint, Color(str(recipe.get("c2", tint.to_html(false)))), edge, alpha)
+		"great_arrow":
+			_line(Vector2(-s, 0), Vector2(-s * 0.2, 0), Color(edge, alpha), s * 0.05)
+			_line(Vector2(-s, 0), Vector2(-s * 0.2, 0), Color(core, alpha), s * 0.022)
+			_solid([Vector2(0, 0), Vector2(-s * 0.3, -s * 0.12), Vector2(-s * 0.2, 0), Vector2(-s * 0.3, s * 0.12)], tint, alpha, 4.0)
+			_fan([Vector2(-s * 0.03, 0), Vector2(-s * 0.27, -s * 0.09), Vector2(-s * 0.2, 0)], Color(core, alpha))
+			_at = Transform2D(deg_to_rad(angle), point - _polar(angle, s * 0.82))
+			_fletching(s * 0.5, _time * 14.0, tint, Color(str(recipe.get("c2", tint.to_html(false)))), edge, alpha)
 		"dart":
 			_solid([Vector2(0, 0), Vector2(-s * 0.3, -s * 0.12), Vector2(-s, -s * 0.07), Vector2(-s, s * 0.07), Vector2(-s * 0.3, s * 0.12)], tint, alpha)
 			_needle(Vector2(-s * 0.95, 0), Vector2(-s * 0.05, 0), s * 0.12, Color(core, alpha), 0.8)

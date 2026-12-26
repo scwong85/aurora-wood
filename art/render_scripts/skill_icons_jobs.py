@@ -300,7 +300,7 @@ each("ever_aloft", ("halo", 0, 30, 30, "#ffd06a", 5), ("boot", 6, 2, 1.0, "#5f78
 FLY = {"head": "#ffffff", "shaft": "#cfe8f0", "vane": "#8ff0c8"}
 LILAC = {"head": "#ffffff", "shaft": "#d8ccff", "vane": "#b79bff"}
 each("twinflight", ("arrow", 30, -38, -45, 84, FLY), ("arrow", 42, -10, -45, 84, LILAC))
-each("formation", ("disc", 0, 0, 11, "#ffffff"), *[("arrow", 35 * cos(a * 1.0472 + .4), 35 * sin(a * 1.0472 + .4), a * 60 + 113, 34, FLY if a % 2 else LILAC) for a in range(6)])
+each("formation", ("star", 0, 0, 15, "#ffffff"), *[("feather", 22 * cos(a * 1.0472 + .5), 22 * sin(a * 1.0472 + .5), a * 60 + 28.6, 27, ("#8ff0c8", "#b79bff")[a % 2], "#352a6e") for a in range(6)])
 each("release", ("rays", -20, 20, 90, "#b79bff", 12, .5), *[("arrow", x, y, a, 62, c) for x, y, a, c in ((-14, -42, -78, FLY), (18, -34, -58, LILAC), (40, -10, -30, FLY), (44, 22, -4, LILAC))])
 each("ascend", ("halo", 0, -30, 15, "#ffe6a8", 5), ("wing", -6, 10, 46, -1, "#8ff0c8", "#7f8fe0"), ("wing", 6, 10, 46, 1, "#8ff0c8", "#7f8fe0"), ("arrow", 0, -20, -90, 62, LILAC))
 each("featherstep", ("wind", [(-48, -20, 30), (-46, 4, 24)], "#c8ffe6"), ("boot", 14, -6, 1.0, "#3f8f9a", "#e6fff4"), ("arrow", -24, 44, 100, 48, LILAC))
