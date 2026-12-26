@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.30.1
 
 - **Skills without a button.** Double-click a skill in the Skills window, or tap it twice, to use it at once. The window closes for it, and says why if
   the skill cannot be used yet
