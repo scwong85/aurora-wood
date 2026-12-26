@@ -99,6 +99,8 @@ func test_every_map_is_completable() -> void:
 			for thing: Dictionary in map.def[kind]:
 				var cell: Vector2i = Vector2i(int(thing["x"]), int(thing["y"]))
 				assert_true(seen.has(cell), "%s: %s %s at %s is reachable" % [id, kind, thing.get("id", thing.get("monster", "")), cell])
+		var doors: Array = map.def["portals"].map(func(portal: Dictionary) -> Vector2i: return Vector2i(int(portal["x"]), int(portal["y"])))
+		assert_eq(Reach.traps(map, start, doors), [], id + " has no pit without a way out")
 		for spawn: Dictionary in map.def["spawns"]:
 			assert_true(DB.monsters.has(spawn["monster"]), id)
 	for id: String in DB.maps:

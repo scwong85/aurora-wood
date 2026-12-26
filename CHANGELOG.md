@@ -1,5 +1,10 @@
 # Changelog
 
+## Next
+
+- **No more pits without a way out.** Steps lead up from the pit in the Honeycomb Cliffs and from the last room of the Mirror Halls. A test now
+  looks for such pits on every map and in random dungeons
+
 ## 0.30.1
 
 - **Skills without a button.** Double-click a skill in the Skills window, or tap it twice, to use it at once. The window closes for it, and says why if

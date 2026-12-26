@@ -20,6 +20,7 @@ func test_every_random_area_can_be_crossed_and_cleared() -> void:
 			assert_true(map.is_surface(start), label)
 			var seen: Dictionary = Reach.from(map, start)
 			assert_true(seen.has(Vector2i(area["gate"][0], area["gate"][1])), label + " gate")
+			assert_eq(Reach.traps(map, start, [Vector2i(area["gate"][0], area["gate"][1])]), [], label + " has no pit without a way out")
 			for spawn: Dictionary in area["spawns"]:
 				var cell: Vector2i = Vector2i(int(spawn["x"]), int(spawn["y"]))
 				assert_true(seen.has(cell), "%s %s at %s" % [label, spawn["monster"], cell])
