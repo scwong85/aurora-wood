@@ -35,8 +35,17 @@ func _fill() -> void:
 		if QuestLog.state(hero, id) == "done" and DB.quests.has(id):
 			done.append(str(DB.quests[id]["name"]))
 	if not done.is_empty():
-		_content.add_child(UiTheme.label("Completed (%d)" % done.size(), 17))
-		_content.add_child(UiTheme.wrapped(", ".join(done), 480, 14, UiTheme.INK_SOFT))
+		var shown: bool = Settings.get_value("show_done_quests")
+		var head: HBoxContainer = UiTheme.row(10)
+		var title: Label = UiTheme.label("Completed (%d)" % done.size(), 17)
+		title.size_flags_horizontal = SIZE_EXPAND_FILL
+		head.add_child(title)
+		head.add_child(UiTheme.button("Hide" if shown else "Show", func() -> void:
+			Settings.set_value("show_done_quests", not shown)
+			refresh(), 80))
+		_content.add_child(head)
+		if shown:
+			_content.add_child(UiTheme.wrapped(", ".join(done), 480, 14, UiTheme.INK_SOFT))
 
 
 static func objective_label(hero: CharacterData, id: String, index: int, size: int) -> Label:

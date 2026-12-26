@@ -156,3 +156,29 @@ func test_gear_reward_follows_the_job() -> void:
 	_button("? Something Sharper").pressed.emit()
 	assert_eq(Game.hero.inventory.count("bronze_dagger"), 1)
 	assert_eq(Game.hero.inventory.count("honeycomb"), 0)
+
+
+func test_completed_quests_are_hidden_until_asked_for() -> void:
+	await start("hearthwick", "vanguard", 30)
+	ui = GameUi.new()
+	ui.world = world
+	add_child(ui)
+	var id: String = DB.quests.keys()[0]
+	Game.hero.quests[id] = {"state": "done", "progress": []}
+	assert_eq(QuestLog.state(Game.hero, id), "done")
+	Settings.set_value("show_done_quests", false)
+	ui._toggle("menu_quests")
+	var labels: Callable = func() -> bool: return ui._window.find_children("*", "Label", true, false).any(
+		func(node: Label) -> bool: return not node.is_queued_for_deletion() and str(DB.quests[id]["name"]) in node.text)
+	var press: Callable = func(text: String) -> void:
+		for node: Button in ui._window.find_children("*", "Button", true, false):
+			if node.text == text and not node.is_queued_for_deletion():
+				node.pressed.emit()
+				return
+		fail_test("no button " + text)
+	assert_false(labels.call())
+	press.call("Show")
+	assert_true(labels.call())
+	press.call("Hide")
+	assert_false(labels.call())
+	ui.close_all()

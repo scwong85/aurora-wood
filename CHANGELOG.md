@@ -2,6 +2,7 @@
 
 ## Next
 
+- **Completed quests are hidden** in the quest log. **Show** lists them, and the game remembers your choice
 - **Gear is compared with what you wear**, in the bag, shop, trunk, workshop and trades. Point at a piece or select it: better in green, worse in red,
   with what you would lose and what happens to your sets
 - **Sort your bag** by type, level, rarity or name. The best comes first, split stacks become one and free slots go to the end. The shared trunk sorts too

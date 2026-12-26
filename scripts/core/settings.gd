@@ -32,7 +32,7 @@ var values: Dictionary = {
 	"text_scale": 1.0, "safe_colors": false, "calm_scenery": false, "fewer_flashes": false, "game_speed": 1.0,
 	"pad_style": "auto", "pad_swap_confirm": false, "rumble": 0.6, "stick_deadzone": 0.4,
 	"touch_controls": "auto", "touch_size": 1.0, "touch_opacity": 0.8, "touch_swap": false,
-	"relay": "",
+	"relay": "", "show_done_quests": false,
 	"direct": false,
 	"save_place": "",  # web only: "folder" or "browser", once the player has chosen
 }
