@@ -50,6 +50,7 @@ func show_icon(art: String, tint: Color, amount: String = "", border: Color = Co
 	_rank = 0
 	_dots.queue_redraw()
 	_count.text = amount
+	_count.add_theme_color_override("font_color", Color.WHITE)
 	if art == "":
 		return
 	_icon = UiTheme.icon(art, tint, 0)
@@ -81,6 +82,9 @@ func show_item(item: Dictionary, compare: bool = true) -> void:
 	show_icon(str(def["icon"]), Color(str(def.get("tint", "ffffff"))), str(qty) if qty > 1 else "",
 		Color.WHITE if rarity == "common" else ItemFactory.rarity_color(str(item["id"])))
 	GearSprite.paint_icon(_icon, def)
+	if int(item.get("ups", 0)) > 0:  # scrolls that worked
+		_count.text = "+%d" % int(item["ups"])
+		_count.add_theme_color_override("font_color", Color("b8f58a"))
 	_rank = ["common", "uncommon", "rare", "unique"].find(rarity)
 	_dots.queue_redraw()
 	tooltip_text = ItemFactory.display_name(item) + "\n" + ItemFactory.describe(item, compare)

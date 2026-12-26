@@ -60,3 +60,21 @@ func test_a_set_that_would_break_is_named() -> void:
 	var other: Dictionary = _slot_items(slot, 1)[0]
 	assert_eq(GearCompare.with_worn(other)["sets"], {set_id: [1, 0]})
 	assert_eq(GearCompare.with_worn(ItemFactory.create(piece))["sets"], {}, "the same piece again changes nothing")
+
+
+func test_upgrades_show_on_the_piece_and_its_icon() -> void:
+	var sword: Dictionary = ItemFactory.create("wooden_sword")
+	var most: int = int(sword["slots"])
+	assert_eq(ItemFactory.describe_upgrades(sword), "Upgrades: %d left" % most)
+	var icon: SlotButton = add_child_autofree(SlotButton.new())
+	icon.show_item(sword)
+	assert_eq(icon._count.text, "")
+	sword["ups"] = 2
+	sword["slots"] = most - 3
+	sword["bonus"] = {"wa": 4}
+	assert_eq(ItemFactory.describe_upgrades(sword), "Upgrades: 2 worked, 1 failed, %d left" % (most - 3))
+	assert_string_contains(ItemFactory.describe(sword), "counted above: Weapon Attack +4")
+	icon.show_item(sword)
+	assert_eq(icon._count.text, "+2")
+	icon.show_item(ItemFactory.create("red_potion", 5))
+	assert_eq(icon._count.text, "5")

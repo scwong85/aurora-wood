@@ -137,7 +137,9 @@ func test_upgrade_window_uses_scrolls() -> void:
 	_button("Upgrade").pressed.emit()
 	_button("Upgrade").pressed.emit()
 	assert_eq(int(Game.hero.equipment["weapon"]["ups"]), 2)
-	assert_eq(ui._kind, "", "closes when the scrolls run out")
+	assert_eq(ui._kind, "upgrade", "stays open to show how the last one went")
+	assert_string_contains((ui._window as UpgradeWindow)._news, "Success!")
+	assert_true(_button("Upgrade") == null or _button("Upgrade").disabled, "but the scrolls are gone")
 
 
 func test_respec_prices_follow_difficulty() -> void:

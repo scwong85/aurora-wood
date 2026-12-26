@@ -1,5 +1,10 @@
 # Changelog
 
+## Next
+
+- **Upgrades show on your gear.** The icon carries a green +2 for two scrolls that worked, the text counts what worked, failed and is left and names
+  what was added. The upgrade window says how each try went, and stays open after the last scroll
+
 ## 0.31.0
 
 - **Completed quests are hidden** in the quest log. **Show** lists them, and the game remembers your choice

@@ -543,7 +543,8 @@ and shield together, a ring with the ring it would replace.
 The bag sorts by type, level, rarity or name, with the buttons at its bottom. The best comes first, and split stacks become one. The shared trunk has a
 **Sort** button for each side.
 
-Gear has upgrade slots. Use a scroll from your bag, then choose the item. Each try uses a slot, whether it works or not.
+Gear has upgrade slots. Use a scroll from your bag, then choose the item. Each try uses a slot, whether it works or not. The window tells
+how it went, the icon carries a green **+2** for two scrolls that worked, and the text of the item counts what worked, what failed and what is left.
 
 | Scroll | Weapon | Armor | When |
 | --- | --- | --- | --- |

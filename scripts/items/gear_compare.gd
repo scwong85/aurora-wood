@@ -59,7 +59,7 @@ static func stat_lines(item: Dictionary, change: Dictionary, rich: bool) -> Pack
 		if amount == 0 and step == 0:
 			continue
 		var text: String = "%s: %+d" % [ItemFactory.STAT_NAMES.get(key, key), amount] if amount != 0 else "%s: none" % ItemFactory.STAT_NAMES.get(key, key)
-		lines.append(text if change.is_empty() or step == 0 else text + " " + _tinted("(%+d)" % step, step > 0, rich))
+		lines.append(text if change.is_empty() or step == 0 else text + " " + tinted("(%+d)" % step, step > 0, rich))
 	return lines
 
 
@@ -70,14 +70,14 @@ static func notes(change: Dictionary, rich: bool) -> PackedStringArray:
 		return lines
 	var instead: Array = change["instead"]
 	if change["blocked"]:
-		lines.append(_tinted("Your weapon needs both hands", false, rich))
+		lines.append(tinted("Your weapon needs both hands", false, rich))
 	else:
 		lines.append("Compared with %s, which you wear" % " and ".join(instead) if not instead.is_empty() else "You wear nothing there")
 	for gear: String in change["sets"]:
 		var pieces: Array = change["sets"][gear]
-		lines.append(_tinted("%s: %d to %d pieces" % [DB.sets[gear]["name"], pieces[0], pieces[1]], pieces[1] > pieces[0], rich))
+		lines.append(tinted("%s: %d to %d pieces" % [DB.sets[gear]["name"], pieces[0], pieces[1]], pieces[1] > pieces[0], rich))
 	return lines
 
 
-static func _tinted(text: String, better: bool, rich: bool) -> String:
+static func tinted(text: String, better: bool, rich: bool) -> String:
 	return "[color=#%s]%s[/color]" % [(UiTheme.good() if better else UiTheme.bad()).to_html(false), text] if rich else text

@@ -97,11 +97,31 @@ static func describe(item: Dictionary, compare: bool = false, rich: bool = false
 		var change: Dictionary = GearCompare.with_worn(item) if compare else {}
 		lines.append_array(GearCompare.notes(change, rich))
 		lines.append_array(GearCompare.stat_lines(item, change, rich))
-		lines.append("Upgrade slots: %d" % int(item.get("slots", 0)))
+		var extra: PackedStringArray = []
+		for key: String in item.get("bonus", {}):
+			if int(item["bonus"][key]) != 0:
+				extra.append("%s %+d" % [STAT_NAMES.get(key, key), int(item["bonus"][key])])
+		if not extra.is_empty():
+			lines.append("Added to this piece, and counted above: " + ", ".join(extra))
+		lines.append(describe_upgrades(item, rich))
 	if def.has("set"):
 		lines.append(describe_set(str(def["set"])))
 	lines.append("Sells for %d coins" % sell_price(str(item["id"])) if def.get("price", 0) else "Cannot be sold")
 	return "\n".join(lines)
+
+
+## How the scrolls on a piece of gear went: "Upgrades: 2 worked, 1 failed, 4 left".
+static func describe_upgrades(item: Dictionary, rich: bool = false) -> String:
+	var left: int = int(item.get("slots", 0))
+	var worked: int = int(item.get("ups", 0))
+	var failed: int = maxi(0, int(DB.item(str(item["id"])).get("upgrade_slots", 0)) - left - worked)
+	var parts: PackedStringArray = []
+	if worked > 0:
+		parts.append(GearCompare.tinted("%d worked" % worked, true, rich))
+	if failed > 0:
+		parts.append(GearCompare.tinted("%d failed" % failed, false, rich))
+	parts.append("%d left" % left if left > 0 or not parts.is_empty() else "none possible")
+	return "Upgrades: " + ", ".join(parts)
 
 
 ## Name, worn pieces and each step's bonus of a gear set. Reached steps are ticked.
